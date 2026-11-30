@@ -158,7 +158,6 @@
   .feedbox { flex: none; margin-left: auto; margin-top: 3.2rem; }   /* to the right of the text, level with the first line under the name (the name's line and its gap are 3.2rem tall); below the text on a phone, with no extra space */
   /* The buttons only line up with the first line of text when they sit beside it. When they wrap under the text (a narrow row, a wider Japanese button), the margin goes. */
   @container (max-width: 36.7rem) { .feedbox { margin-top: 0; margin-left: 0; width: 100%; max-width: 22rem; } }   /* under the text: on its left edge */
-  @container (max-width: 41.2rem) { .intro-body:has(.feed.ja:not([hidden])) .feedbox { margin-top: 0; } }
   .feed { margin: 0; max-width: none; }
   .feedbox .feed { display: flex; flex-direction: column; align-items: stretch; gap: 0.9rem; }   /* the llamas over the sponsor, the same width */
   .feedbox .feedlink { justify-content: flex-start; }
@@ -275,14 +274,8 @@
   .app .links { margin-top: auto; padding-top: 0.35rem; }
   .app h4 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.2rem; }
   /* The Japanese name, which the repository and the file are called by: there, but second. */
-  h1 .jp, .app h4 .jp { font-weight: 400; color: var(--quiet); }
+  h1 .jp, h2 .jp, .app h4 .jp, .logcap .jp { font-weight: 400; color: var(--quiet); }
   .app h4 .jp { font-size: 0.8em; }   /* smaller than the name, so the longest titles with marks (Audio Reader) keep to one line in a four-across card */
-  /* Press an app's Japanese name and its description is read in Japanese instead. */
-  button.jp { font: inherit; font-weight: 400; color: var(--quiet); background: none;
-    border: 0; padding: 0; cursor: pointer; text-align: left;
-    text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  button.jp[aria-pressed="true"] { color: var(--ink); }
-  p.ja { line-height: 1.75; }
   .app p { margin: 0 0 0.35rem; }
   .links { font-size: 0.85rem; color: var(--quiet); }
   .links a { margin-right: 1rem; white-space: nowrap; }
@@ -327,7 +320,7 @@
   .app.home ul.adds li { margin-bottom: 0.85rem; line-height: 1.5; break-inside: avoid; }
   .app.home .actions .links.go { padding-top: 0.3rem; margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 0.9rem; }   /* the buttons at the bottom of the right column, centred in it */
   .app.home .actions .gobtn { margin-right: 0; }
-  .app.home .home-text > p.en, .app.home .home-text > p.ja { max-width: none; margin-bottom: 1.1rem; }   /* the words as wide as the columns under them, so their right edges meet */
+  .app.home .home-text > p.en { max-width: none; margin-bottom: 1.1rem; }   /* the words as wide as the columns under them, so their right edges meet */
   @media (min-width: 64rem) {
     /* the picture exactly as wide as the app cards' pictures below: one of the grid's four columns
        (the page is min(70rem, the window less 2.5rem) wide, with three gaps of 1.75rem) */
@@ -344,7 +337,6 @@
   ul.adds li { padding-left: 1rem; position: relative; line-height: 1.5; }
   ul.adds li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.38rem; height: 1px; background: var(--quiet); }
   ul.adds b { font-weight: 600; }
-  ul.adds.ja li { line-height: 1.7; }
   .app.home .links.go { padding-top: 0.9rem; margin-bottom: 0.1rem; }
   .app.home .links { margin-top: 0; }
   @media (max-width: 40rem) {
@@ -394,11 +386,11 @@
     --step: 2px 2px 0 var(--ink), 4px 4px 0 var(--ink);           /* a button's shadow, a pixel staircase at its corners */
     --step-soft: 3px 3px 0 var(--hard), 6px 6px 0 var(--hard); }  /* a picture's or a card's */
   h1, h2, .jump, .apps .group, .app h4, .links, .feedlink, .gobtn, footer.kumo .copy { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
-  h1 button.jp, .app h4 button.jp { font-family: "Geist Mono", ui-monospace, monospace; }   /* the Japanese names in the reading face: the pixel face has no kana */
+  h1 .jp, h2 .jp, .app h4 .jp, .logcap .jp { font-family: "Geist Mono", ui-monospace, monospace; }   /* the Japanese names in the reading face: the pixel face has no kana */
   /* the face is drawn on an 11px grid and is sharpest at 11, 22 and 33px */
   h1 { font-size: 33px; line-height: 1.1; }
-  h1 button.jp { font-size: 0.7em; }
-  .app h4 button.jp { font-size: 11px; }   /* the mono is wider: a little smaller keeps Connections' name on its line */
+  h1 .jp, h2 .jp { font-size: 0.7em; }
+  .app h4 .jp { font-size: 11px; }   /* the mono is wider: a little smaller keeps Connections' name on its line */
   h2 { font-size: 22px; color: var(--ink); border-bottom: 0; padding-bottom: 0.6rem;
     background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px) left bottom / 100% 2px no-repeat; }
   .jump { font-size: 1rem; }
@@ -496,16 +488,14 @@
        data-dark-alt="The same small drawn figure in a pointed hat, now in dark round sunglasses, with a seal reading wander">
   <div class="intro-body">
   <div class="intro-text">
-    <h1>wander the dev <button type="button" class="jp" aria-pressed="false" title="日本語で読む">彷徨う</button></h1>
+    <h1>wander the dev <span class="jp">彷徨う</span></h1>
     <p class="ethos en">I make small things &mdash; some apps, a few pixel art games &mdash; mostly for a little E Ink phone, and tinker with
     home servers that several of them talk to. They keep to themselves: no accounts, nothing sent to me. Most of the work is deciding what to leave out.
-    Glad you stopped by. Something broken? Open an issue, write to
+    Something broken? Open an issue, write to
     <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or come by the <a href="https://discord.gg/UMW8yJg7dQ">Discord</a>. Happy trails!</p>
-    <p class="ethos ja" lang="ja" hidden>小さなものを作っている。ピクセルアートのゲームもいくつか。ほとんどは小さな電子ペーパーの電話のためのもので、そのいくつかがやりとりする家のサーバーも少しいじっている。どれも自分のことだけをする——アカウントも、私に送られるものもない。仕事の大半は、何を省くかを決めること。立ち寄ってくれてうれしい。壊れているところがあれば、issueを開くか、<a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>まで。<a href="https://discord.gg/UMW8yJg7dQ">Discord</a>にも寄ってください。よい旅を。</p>
   </div>
   <div class="feedbox">
   <p class="feed en"><a class="feedlink" href="https://square.link/u/AGu8oT10"><svg class="llama" aria-hidden="true"><use href="#llama"/></svg><span>Feed the Llamas</span></a><a class="feedlink sponsor" href="https://github.com/sponsors/wanderwildwood"><svg class="heart" aria-hidden="true" viewBox="-5 -5 26 26"><path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z"/></svg><span>Sponsor on GitHub</span></a></p>
-  <p class="feed ja" lang="ja" hidden><a class="feedlink" href="https://square.link/u/AGu8oT10"><svg class="llama" aria-hidden="true"><use href="#llama"/></svg><span>ラマに餌をやる</span></a><a class="feedlink sponsor" href="https://github.com/sponsors/wanderwildwood"><svg class="heart" aria-hidden="true" viewBox="-5 -5 26 26"><path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002ZM4.25 2.5c-1.336 0-2.75 1.164-2.75 3 0 2.15 1.58 4.144 3.365 5.682A20.58 20.58 0 0 0 8 13.393a20.58 20.58 0 0 0 3.135-2.211C12.92 9.644 14.5 7.65 14.5 5.5c0-1.836-1.414-3-2.75-3-1.373 0-2.609.986-3.029 2.456a.749.749 0 0 1-1.442 0C6.859 3.486 5.623 2.5 4.25 2.5Z"/></svg><span>GitHubでスポンサーになる</span></a></p>
   </div>
   </div>
 </div>
@@ -520,22 +510,19 @@
   </div>
   <div class="descrow">
   <div class="desc">
-  <h4><a href="wanderthegame/">Wander</a> <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 散歩 sanpo</button> <span class="coming en">&mdash; Coming soon</span><span class="coming ja" lang="ja" hidden>&mdash; もうすぐ</span></h4>
+  <h4><a href="wanderthegame/">Wander</a> <span class="jp">/ 散歩 sanpo</span> <span class="coming en">&mdash; Coming soon</span></h4>
   <p class="en">A walk in the redwoods with Kumo the llama: a quiet, ASMR-like game about stopping,
   noticing and connecting. Made for the Mudita Kompakt.</p>
   <p class="en">One walk is one day, about twelve minutes by the real clock, from the morning mist to dusk.
   There is nothing to win and no words on the screen.</p>
-  <p class="ja" lang="ja" hidden>ラマのクモとレッドウッドの森を歩く。立ち止まり、気づき、つながることの、静かでASMRのようなゲーム。Mudita Kompaktのために作った。</p>
-  <p class="ja" lang="ja" hidden>一度の散歩は一日。朝の霧から夕暮れまで、本当の時計でおよそ十二分。勝ち負けはなく、画面に言葉もない。</p>
   </div>
   <div class="side">
   <p class="en peeknote"><a class="peekmark" href="wanderthegame/" title="Wander" aria-label="Wander, the game's page"></a>Where Wander peeks out over an app further down this page, that app and the game are
   connected: the game takes something of it into the wood.</p>
-  <p class="ja peeknote" lang="ja" hidden><a class="peekmark" href="wanderthegame/" title="Wander" aria-label="Wander, the game's page"></a>このページの下のほうで、アプリの上からwanderがのぞいていたら、そのアプリとゲームはつながっている。ゲームは、そのアプリから何かを森へ持ちこむ。</p>
   <img class="spacer" src="shots/wood-log.png" width="216" height="45" alt="">
   </div>
   </div>
-  <p class="links go foot"><span class="under-desc"><a class="gobtn" href="wanderthegame/"><span class="en">Walk through the game's page</span><span class="ja" lang="ja" hidden>ゲームのページを歩いてみる</span></a></span><span class="under-side"><a class="gobtn" href="wanderthegame/#soon"><span class="en">Tell me when it's out</span><span class="ja" lang="ja" hidden>出たら知らせて</span></a></span></p>
+  <p class="links go foot"><span class="under-desc"><a class="gobtn" href="wanderthegame/"><span class="en">Walk through the game's page</span></a></span><span class="under-side"><a class="gobtn" href="wanderthegame/#soon"><span class="en">Tell me when it's out</span></a></span></p>
 
   <div class="floor" aria-hidden="true">
     <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 4%">
@@ -576,7 +563,7 @@
   </div>
   <div class="capline">
   <span class="seal" title="Log" aria-hidden="true"></span>
-  <p class="logcap"><i>Log</i> &mdash; a decomposition simulator. One fallen coast redwood, one living scene a
+  <p class="logcap"><i>Log</i> <span class="jp">/ 朽木 kuchiki</span> &mdash; a decomposition simulator. One fallen coast redwood, one living scene a
   day for a year, until it is soil and a row of young trees. Kin to <a href="wanderthegame/">Wander</a>. <span class="coming">Coming soon.</span></p>
   </div>
 </div>
@@ -696,7 +683,7 @@
 </script>
 
 <details class="bigdrawer" id="apps">
-<summary class="appcard"><h2 class="perch">Apps for the Mudita Kompakt<img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
+<summary class="appcard"><h2 class="perch">Apps for the Mudita Kompakt <span class="jp">/ ムディタ</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
   <p class="applead">56 apps for the Kompakt's E Ink screen: everyday tools, reading and listening, the outdoors,
   instruments and games, each doing only its own thing. <span class="openhint">Open the shelf</span></p>
   <div class="kbox" aria-hidden="true">
@@ -729,7 +716,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
        alt="Home's home screen, top to bottom: 09:41; the date, battery and notifications; three lines from Glance (10:00 Library, the weather, the pinned note Return the library books); six home apps by name (Messaging, Handset, Connections, Datebook, Mailbox, Pictures), Messaging and Mailbox each marked with an asterisk and their newest message under them (Ada Whitlock: Found you. Two minutes. and Hazel Finch: Book club: Thursday at seven); the music strip with its controls while Music Box plays the made-up song Morning Mist; and at the foot the line Carry only what you need."></a>
   <div class="home-text">
   <div class="titlebar">
-  <h4><svg class="mark" aria-hidden="true"><use href="#hut"/></svg>Home <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 庵 iori</button></h4>
+  <h4><svg class="mark" aria-hidden="true"><use href="#hut"/></svg>Home <span class="jp">/ 庵 iori</span></h4>
   <p class="links top">
     <a href="https://github.com/wanderwildwood/iori">Source</a>
     <a href="https://github.com/wanderwildwood/iori/releases/latest">Release notes</a>
@@ -741,7 +728,6 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
   It is also what ties the apps on this page together. It runs on the Kompakt (MuditaOS K or
   KompaktOS) and on other Android phones from Android 10 on, and is built on gezimos's
   <a href="https://github.com/gezimos/inkos">inkOS</a>. It also:</p>
-  <p class="ja" lang="ja" hidden>庵は、電話のロックを外したときに見える画面。アイコンの並びではなく、使うアプリが名前で、短い言葉で並び、その上に時刻と今日の予定と天気。このページのアプリをひとつにまとめるのも庵。KompaktのMuditaOS KでもKompaktOSでも、Android 10以降のほかの電話でも動き、gezimosの<a href="https://github.com/gezimos/inkos">inkOS</a>をもとにしている。ほかにも：</p>
   <div class="cols">
   <ul class="adds en">
     <li><b>Installs the apps here</b> and keeps them up to date, from Settings → Your apps. The core apps, <span class="nw">marked <svg class="hut-inline" aria-hidden="true"><use href="#hut"/></svg>,</span> come first.</li>
@@ -750,22 +736,15 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
     <li><b>Which app opens what</b>: calls, texts, contacts, maps, pictures and more, chosen in one place.</li>
     <li><b>Today on the home screen</b>: up to three lines from <a href="#hitome">Glance</a> under your apps, such as events, the weather and what is unread.</li>
   </ul>
-  <ul class="adds ja" lang="ja" hidden>
-    <li><b>ここのアプリを入れて、新しく保つ</b>。設定 → Your appsから。基本のアプリ（印 <svg class="hut-inline" aria-hidden="true"><use href="#hut"/></svg>）が先。</li>
-    <li><b>電話ひとつに、Nextcloudのアカウントひとつ。</b>庵で一度サインインすれば、印 <svg class="nc-inline" aria-hidden="true"><use href="#nc"/></svg> のアプリはそれを使える。もう何も打たなくていい。</li>
-    <li><b>ここのアプリのダークモード</b>。MuditaOSでスイッチひとつ。</li>
-    <li><b>何をどのアプリで開くか</b>。電話、メッセージ、連絡先、地図、写真などを一か所で選ぶ。</li>
-    <li><b>今日のことをホーム画面に</b>。アプリの下に<a href="#hitome">一目</a>から三行まで：予定、天気、未読など。</li>
-  </ul>
   <div class="actions">
-  <p class="links go"><a class="gobtn" href="home/"><span class="en">How Home works</span><span class="ja" lang="ja" hidden>庵のしくみ</span></a><a class="gobtn" href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk"><span class="en">Download</span><span class="ja" lang="ja" hidden>ダウンロード</span></a></p>
+  <p class="links go"><a class="gobtn" href="home/"><span class="en">How Home works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk"><span class="en">Download</span></a></p>
   </div>
   </div>
   </div>
 </div>
 
 
-<!-- Each app card's description (p.en, and p.ja saying the same) is 40 to 45 words, counted with the tags stripped. Write a new card, or edit one, to that length. Wander, the game card at the top, is the one exception and runs longer. -->
+<!-- Each app card's description (p.en) is 40 to 45 words, counted with the tags stripped. Write a new card, or edit one, to that length. Wander, the game card at the top, is the one exception and runs longer. -->
 <details class="drawer" name="appcats" id="everyday">
 <summary class="group">Everyday <span class="count">21</span></summary>
 <div class="apps">
@@ -773,11 +752,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kotozute">
   <a class="page" href="messaging/"><img class="shot" src="shots/kotozute.png" data-dark="shots/dark/kotozute.png" width="400" height="627" loading="lazy"
        alt="The Messaging inbox: conversations newest first, under All, Groups and Unknown tabs"></a>
-  <h4><a href="messaging/">Messaging</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 言伝 kotozute</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4><a href="messaging/">Messaging</a> <span class="tail"><span class="jp">/ 言伝 kotozute</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer
   so you can text from a keyboard. Signal voice calls too. With <a href="#hitome">Glance</a>, what
   is unread on the lock screen; with <a href="#ibasho">Whereabouts</a>, Send where I am.</p>
-  <p class="ja" lang="ja" hidden>SMS・MMS・Signalをひとつの受信箱に。電話が自分のパソコンにページを出すので、キーボードからも送れる。Signalは音声通話も。<a href="#hitome">一目</a>と使えば、未読がロック画面に。<a href="#ibasho">居場所</a>と使えば、今いる場所を送れる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/kotozute/releases/latest/download/kotozute.apk">Download</a>
     <a href="https://github.com/wanderwildwood/kotozute">Source</a>
@@ -789,11 +767,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="itodenwa">
   <img class="shot" src="shots/itodenwa.png" data-dark="shots/dark/itodenwa.png" width="400" height="627" loading="lazy"
        alt="Handset&#x27;s Recents tab: calls with Ada Whitlock, Tomas Reyes, Nina Park and others, each with a direction arrow and time, and missed calls in bold">
-  <h4>Handset <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 糸電話 itodenwa</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Handset <span class="tail"><span class="jp">/ 糸電話 itodenwa</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Favorites, Recents, Contacts and a keypad. Nothing in a list dials on a touch, a call is
   answered by holding the button down, and numbers you don't know can ring, stay silent or be
   turned away. The other half of <a href="#kotozute">Messaging</a>.</p>
-  <p class="ja" lang="ja" hidden>お気に入り、履歴、連絡先、キーパッド。リストに触れただけでは発信しない。電話はボタンを長押しして出る。知らない番号は、鳴らす・黙らせる・断るから選べる。<a href="#kotozute">言伝</a>の片割れ。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/itodenwa/releases/latest/download/itodenwa.apk">Download</a>
     <a href="https://github.com/wanderwildwood/itodenwa">Source</a>
@@ -805,12 +782,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="enishi">
   <img class="shot" src="shots/enishi.png" data-dark="shots/dark/enishi.png" width="400" height="627" loading="lazy"
        alt="Connections: the All list of people">
-  <h4>Connections <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 縁 enishi</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Connections <span class="tail"><span class="jp">/ 縁 enishi</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Everyone you know, under tabs for all, favorites and groups. A person's page lists each number
   to call or text, then your recent calls with them. <a href="#kotozute">Messaging</a> and <a
   href="#tayori">Mailbox</a> use it. It can sync with your own
   Nextcloud or other CardDAV server, and nothing else.</p>
-  <p class="ja" lang="ja" hidden>知り合いみんなを、すべて・お気に入り・グループのタブで。人のページには番号ごとに通話とメッセージ、そのあとに最近の通話。<a href="#kotozute">言伝</a>も<a href="#tayori">便り</a>もここを使う。自分のNextcloudなどのCardDAVサーバーと同期でき、ほかへは何も送らない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/enishi/releases/latest/download/enishi.apk">Download</a>
     <a href="https://github.com/wanderwildwood/enishi">Source</a>
@@ -822,11 +798,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tayori">
   <a class="page" href="mailbox/"><img class="shot" src="shots/tayori.png" data-dark="shots/dark/tayori.png" width="400" height="627" loading="lazy"
        alt="The Mailbox inbox: messages newest first, each with its sender and first lines"></a>
-  <h4><a href="mailbox/">Mailbox</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 便り tayori</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4><a href="mailbox/">Mailbox</a> <span class="tail"><span class="jp">/ 便り tayori</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Any mail account that takes a password, read and written in black and white, a page
   at a time. Thunderbird for Android, redrawn for this screen. Pictures in a message load only when
   you ask. With <a href="#hitome">Glance</a>, what is unread on the lock screen.</p>
-  <p class="ja" lang="ja" hidden>パスワードで入れるメールアカウントなら何でも、白黒で、一画面ずつ読み書きする。Thunderbird for Androidを、この画面のために描き直したもの。メールの中の画像は、頼んだときだけ読み込む。<a href="#hitome">一目</a>と使えば、未読がロック画面に。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tayori/releases/latest/download/tayori.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tayori">Source</a>
@@ -838,11 +813,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="koyomi">
   <img class="shot" src="shots/koyomi.png" data-dark="shots/dark/koyomi.png" width="400" height="627" loading="lazy"
        alt="Datebook month view for November 2026: a full month of made-up events (choir practice every Tuesday, lunch with Ada, dentist, farmers market, Thanksgiving), with today&#x27;s date highlighted">
-  <h4>Datebook <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 暦 koyomi</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Datebook <span class="tail"><span class="jp">/ 暦 koyomi</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Month, week, day and agenda, with repeats of every ordinary shape and reminders that light the
   screen. It syncs with your own Nextcloud or other CalDAV server, or follows a calendar by its link. With
   <a href="#hitome">Glance</a>, today's events on the lock screen.</p>
-  <p class="ja" lang="ja" hidden>月・週・日・予定一覧。ふつうの繰り返しはどんな形でも組め、通知は画面を灯す。自分のNextcloudなどのCalDAVサーバーとじかに同期し、リンクからの購読もできる。<a href="#hitome">一目</a>と使えば、今日の予定がロック画面に。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/koyomi/releases/latest/download/koyomi.apk">Download</a>
     <a href="https://github.com/wanderwildwood/koyomi">Source</a>
@@ -854,10 +828,9 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tokei">
   <a class="page" href="time/"><img class="shot" src="shots/tokei.png" data-dark="shots/dark/tokei.png" width="400" height="627" loading="lazy"
        alt="Time&#x27;s Timer tab: Tea 5 min ready to start, Bread and Laundry running with the time each rings, and a 1 h Slow cooker timer"></a>
-  <h4><a href="time/">Time</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 時計 tokei</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4><a href="time/">Time</a> <span class="tail"><span class="jp">/ 時計 tokei</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Alarms without a limit, in groups such as Office and Home that switch on, off or skip a day
   together. Timers that ring with the phone locked, a stopwatch, a world clock. With <a href="#soramoyo">Sky</a>, a line of weather as it rings.</p>
-  <p class="ja" lang="ja" hidden>数に限りのないアラームを、「仕事」「家」のようにまとめて、一度に入れたり切ったり一日休ませたり。ロック中でも鳴るタイマー、ストップウォッチ、世界時計。<a href="#soramoyo">空模様</a>と使えば、鳴る画面に天気が一行。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tokei/releases/latest/download/tokei.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tokei">Source</a>
@@ -869,11 +842,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="shashinki">
   <a class="page" href="lens/"><img class="shot" src="shots/shashinki.png" data-dark="shots/dark/shashinki.png" width="400" height="627" loading="lazy"
        alt="Lens viewfinder showing the emulator&#x27;s scene of a small house, with Shadows turned on (bold), the last picture&#x27;s thumbnail, the shutter and the flash button"></a>
-  <h4><a href="lens/">Lens</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 写真機 shashinki</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4><a href="lens/">Lens</a> <span class="tail"><span class="jp">/ 写真機 shashinki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Photos and video laid out as Mudita's own camera is, with HDR, Night and QR codes
   read as you point. A code can go to <a href="#satsuire">Wallet</a> as a card, a sign-in code to
   <a href="#aikotoba">Passwords</a>. Open Camera underneath; nothing drawn over the viewfinder.</p>
-  <p class="ja" lang="ja" hidden>写真と動画。画面の配置はMudita純正のカメラと同じで、HDRと夜景も。QRコードは向けるだけで読む。読んだコードは<a href="#satsuire">札入</a>にカードとして、二段階認証のコードは<a href="#aikotoba">合言葉</a>へ。中身はOpen Camera。ファインダーの上には何も描かない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/shashinki/releases/latest/download/shashinki.apk">Download</a>
     <a href="https://github.com/wanderwildwood/shashinki">Source</a>
@@ -885,11 +857,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="garo">
   <img class="shot" src="shots/garo.png" data-dark="shots/dark/garo.png" width="400" height="627" loading="lazy"
        alt="Pictures showing the Walks folder: a three-across grid of grayscale landscapes (mountain ridges, a path, pine forest, plowed fields)">
-  <h4>Pictures <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 画廊 garō</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Pictures <span class="tail"><span class="jp">/ 画廊 garō</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">The pictures on the phone, by folder, a page at a time. Crop, turn or write on one, and save it
   where you choose. With your own Immich or Nextcloud server, its pictures too, and the camera
   backed up there.</p>
-  <p class="ja" lang="ja" hidden>電話の中の写真を、フォルダごとに一枚ずつ。切り抜き、回し、書き込んだものは、選んだ場所に保存。自分のImmichかNextcloudのサーバーがあれば、その写真も並び、カメラの写真をそこへバックアップ。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/garo/releases/latest/download/garo.apk">Download</a>
     <a href="https://github.com/wanderwildwood/garo">Source</a>
@@ -901,11 +872,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="chizu">
   <img class="shot" src="shots/chizu.png" data-dark="shots/dark/chizu.png" width="400" height="627" loading="lazy"
        alt="Atlas guiding a drive: a large arrow bearing right in 1.6 km onto route 99, the two turns after it, the speed limit beside the speed, and a Map button">
-  <h4>Atlas <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 地図 chizu</button></h4>
+  <h4>Atlas <span class="jp">/ 地図 chizu</span></h4>
   <p class="en">A map of the world for E Ink, built from CoMaps. Download a region and search,
   drive, walk or cycle with no connection, or let the map and routes come online where you have
   none. While you drive, a card shows the next turn.</p>
-  <p class="ja" lang="ja" hidden>E Inkのための世界地図。CoMapsから作った。地域をダウンロードすれば、接続なしで検索も、車・徒歩・自転車の道案内も。地図のない所では、地図も経路もオンラインで出せる。運転中は次の曲がり角がカードに出る。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/chizu/releases/latest/download/chizu.apk">Download</a>
     <a href="https://github.com/wanderwildwood/chizu">Source</a>
@@ -917,12 +887,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="hitome">
   <img class="shot" src="shots/hitome.png" data-dark="shots/dark/hitome.png" width="400" height="627" loading="lazy"
        alt="The Kompakt lock screen: today's four events, the weather, unread texts and missed calls under the clock, and Music Box's controls above the padlock">
-  <h4>Glance <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 一目 hitome</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Glance <span class="tail"><span class="jp">/ 一目 hitome</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Today's events, the weather and what is unread, on the lock screen, from
   <a href="#koyomi">Datebook</a>, <a href="#soramoyo">Sky</a>, <a href="#kotozute">Messaging</a> and
   <a href="#tayori">Mailbox</a>, with pinned notes and the next dose too, in the size you choose.
   Press a line to open its app; press power twice for the flashlight.</p>
-  <p class="ja" lang="ja" hidden>今日の予定、天気、未読を、ロック画面に。<a href="#koyomi">暦</a>・<a href="#soramoyo">空模様</a>・<a href="#kotozute">言伝</a>・<a href="#tayori">便り</a>から。ピン留めしたメモや次の服薬も。文字の大きさは選べる。行を押せば、そのアプリが開く。電源を二度押せばライトが点く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/hitome/releases/latest/download/hitome.apk">Download</a>
     <a href="https://github.com/wanderwildwood/hitome">Source</a>
@@ -934,11 +903,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tana">
   <a class="page" href="cabinet/"><img class="shot" src="shots/tana.png" data-dark="shots/dark/tana.png" width="400" height="627" loading="lazy"
        alt="Cabinet with two files chosen in the Shared folder on a home server, with Copy, Move, Delete and More along the foot"></a>
-  <h4><a href="cabinet/">Cabinet</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 棚 tana</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4><a href="cabinet/">Cabinet</a> <span class="tail"><span class="jp">/ 棚 tana</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">A file manager, with the shared drives on your own servers as places like any other, and other
   apps open and save through it. A copy is written whole or not at all. PDFs open and print here;
   a track (.gpx) opens in <a href="#chikei">Topo</a>.</p>
-  <p class="ja" lang="ja" hidden>ファイル管理。自分のサーバーの共有ドライブも、ほかの場所と同じように並び、ほかのアプリもここを通して開き、保存できる。コピーは丸ごと書かれるか、まったく書かれないか。PDFはここで読めて、印刷も。軌跡（.gpx）は<a href="#chikei">地形</a>で開く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tana/releases/latest/download/tana.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tana">Source</a>
@@ -950,11 +918,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="soroban">
   <img class="shot" src="shots/soroban.png" data-dark="shots/dark/soroban.png" width="400" height="627" loading="lazy"
        alt="Abacus&#x27;s Calculate page: a bracketed sum, (48.50−12.75)÷2 = 17.875, with (1,250+375)×1.08 = 1,755 above it in the history">
-  <h4>Abacus <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 算盤 soroban</button></h4>
+  <h4>Abacus <span class="jp">/ 算盤 soroban</span></h4>
   <p class="en">Sums with brackets and the scientific functions a page away, a graph of up to three
   curves, and a programmer's calculator in four bases. Converts 24 kinds of unit, currency included,
   and counts days between dates. 0.1 + 0.2 comes to 0.3. Unitto underneath.</p>
-  <p class="ja" lang="ja" hidden>かっこ付きの計算、一枚めくれば関数電卓。曲線三本までのグラフと、四つの基数を並べるプログラマ電卓。単位換算は通貨を含めて24種、日付の間の日数も数える。0.1 + 0.2 は0.3になる。中身はUnitto。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/soroban/releases/latest/download/soroban.apk">Download</a>
     <a href="https://github.com/wanderwildwood/soroban">Source</a>
@@ -966,11 +933,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="aikotoba">
   <img class="shot" src="shots/aikotoba.png" data-dark="shots/dark/aikotoba.png" width="400" height="627" loading="lazy"
        alt="Passwords' Codes tab: five made-up accounts, each with its six-digit two-step code and the seconds left">
-  <h4>Passwords <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 合言葉 aikotoba</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Passwords <span class="tail"><span class="jp">/ 合言葉 aikotoba</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Sign-ins and their two-step codes in a KeePass file, the same one KeePassXC opens on
   a computer. Press a code to copy it; fill sign-ins in other apps. It locks when the screen goes
   dark; a copy clears after thirty seconds. No internet.</p>
-  <p class="ja" lang="ja" hidden>ログイン情報と二段階認証のコードを、KeePassファイルに。パソコンのKeePassXCで開くのと同じファイル。コードは押せばコピー。ほかのアプリのログインも埋める。画面が暗くなると鍵がかかり、コピーは三十秒で消える。インターネットなし。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/aikotoba/releases/latest/download/aikotoba.apk">Download</a>
     <a href="https://github.com/wanderwildwood/aikotoba">Source</a>
@@ -982,11 +948,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="satsuire">
   <img class="shot" src="shots/satsuire.png" data-dark="shots/dark/satsuire.png" width="400" height="627" loading="lazy"
        alt="Wallet&#x27;s card list: two favorites (Greenfield Co-op, Harbor Library), tickets not yet valid, a gym pass valid until Dec 31, and a pool pass marked Expired">
-  <h4>Wallet <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 札入 satsuire</button></h4>
+  <h4>Wallet <span class="jp">/ 札入 satsuire</span></h4>
   <p class="en">Loyalty and library cards, tickets and boarding passes, drawn as barcodes a scanner
   reads off this screen. Scan one in, or read it from a picture, PDF or pass file. Catima
   underneath. A ticket's days can go into <a href="#koyomi">Datebook</a>. No internet.</p>
-  <p class="ja" lang="ja" hidden>ポイントカード、図書館カード、切符、搭乗券。読み取り機がこの画面からそのまま読めるバーコードで描く。カメラで読み込むか、写真・PDF・パスファイルから。中身はCatima。切符の日付は<a href="#koyomi">暦</a>へ。インターネットなし。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/satsuire/releases/latest/download/satsuire.apk">Download</a>
     <a href="https://github.com/wanderwildwood/satsuire">Source</a>
@@ -998,11 +963,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="fukuyaku">
   <img class="shot" src="shots/fukuyaku.png" data-dark="shots/dark/fukuyaku.png" width="400" height="627" loading="lazy"
        alt="Medicine&#x27;s Today screen: yesterday&#x27;s 9:00 PM Magnesium dose not marked, then today&#x27;s eye drops, Amoxicillin and Vitamin D doses with skipped and taken times">
-  <h4>Medicine <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 服薬 fukuyaku</button></h4>
+  <h4>Medicine <span class="jp">/ 服薬 fukuyaku</span></h4>
   <p class="en">Reminders that ring at each dose, answered from the lock screen with Taken, Skip or
   Snooze. Every dose goes into a log, rung or not, and a refill can go into
   <a href="#koyomi">Datebook</a>. It reminds and keeps a record; it does not advise.</p>
-  <p class="ja" lang="ja" hidden>服薬の時間ごとに鳴るリマインダー。ロック画面のまま「飲んだ」「飛ばす」「あとで」。鳴っても鳴らなくても、すべての服用が記録に残る。補充の日は<a href="#koyomi">暦</a>へ。知らせて記録はするが、助言はしない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/fukuyaku/releases/latest/download/fukuyaku.apk">Download</a>
     <a href="https://github.com/wanderwildwood/fukuyaku">Source</a>
@@ -1014,11 +978,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="ibasho">
   <a class="page" href="whereabouts/"><img class="shot" src="shots/ibasho.png" data-dark="shots/dark/ibasho.png" width="400" height="627" loading="lazy"
        alt="Whereabouts Commands tab: the bluetooth and bluetoothscan commands, each listing the permissions it needs with Grant buttons"></a>
-  <h4><a href="whereabouts/">Whereabouts</a> <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 居場所 ibasho</button></h4>
+  <h4><a href="whereabouts/">Whereabouts</a> <span class="jp">/ 居場所 ibasho</span></h4>
   <p class="en">Finds your phone when it is lost: where it is, a ring, a lock. With <a href="https://github.com/wanderwildwood/ibasho-server/releases/latest">its server</a>, the
   people who share with you appear on one map. Another app can ask it where you are, once,
   and it asks you first.</p>
-  <p class="ja" lang="ja" hidden>なくした電話を探す。どこにあるか、鳴らす、ロックする。<a href="https://github.com/wanderwildwood/ibasho-server/releases/latest">専用のサーバー</a>があれば、共有してくれる人たちがひとつの地図に現れる。ほかのアプリが一度だけ居場所を尋ねることもでき、そのときは先にあなたに聞く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/ibasho/releases/latest/download/ibasho.apk">Download</a>
     <a href="https://github.com/wanderwildwood/ibasho">Source</a>
@@ -1030,11 +993,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="nikka">
   <img class="shot" src="shots/nikka.png" data-dark="shots/dark/nikka.png" width="400" height="627" loading="lazy"
        alt="Practice&#x27;s Today page: five habits with their cue lines and streaks, three ticked for the day">
-  <h4>Practice <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 日課 nikka</button></h4>
+  <h4>Practice <span class="jp">/ 日課 nikka</span></h4>
   <p class="en">A meditation timer and a habit tracker. Sit with a warm-up and an interval bell,
   or breathe by 4-7-8, box or your own counts. Your own habits keep streaks, rest days and a month
   of days. Every sitting is logged; the bells ring on time.</p>
-  <p class="ja" lang="ja" hidden>瞑想タイマーと習慣の記録。準備の時間と合間の鐘で座り、4-7-8やボックス、自分で決めた秒数で呼吸もできる。自分の習慣には連続日数、休みの日、一か月の暦。座った時間はすべて記録され、鐘は時間どおりに鳴る。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/nikka/releases/latest/download/nikka.apk">Download</a>
     <a href="https://github.com/wanderwildwood/nikka">Source</a>
@@ -1061,11 +1023,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="yumecho">
   <img class="shot" src="shots/yumecho.png" data-dark="shots/dark/yumecho.png" width="400" height="627" loading="lazy"
        alt="Dream Log&#x27;s log screen: the Arm for the night button above dreams grouped by night">
-  <h4>Dream Log <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 夢帳 yumechō</button> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Dream Log <span class="tail"><span class="jp">/ 夢帳 yumechō</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Arm it before sleep; if a dream wakes you, press a volume key in the dark and say it. By morning
   it is written down, transcribed on the phone itself. Each dream keeps its recording, and its
   words can go to <a href="#oboegaki">Memo</a> or your Nextcloud.</p>
-  <p class="ja" lang="ja" hidden>眠る前に構えておく。夢で目が覚めたら、暗がりで音量キーを押して話すだけ。朝には書き起こされている。文字起こしは電話の中で。夢ごとに録音が残り、言葉は<a href="#oboegaki">覚書</a>にも、自分のNextcloudにも残せる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/yumecho/releases/latest/download/yumecho.apk">Download</a>
     <a href="https://github.com/wanderwildwood/yumecho">Source</a>
@@ -1077,11 +1038,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="zeni">
   <img class="shot" src="shots/zeni.png" data-dark="shots/dark/zeni.png" width="400" height="627" loading="lazy"
        alt="Bitcoin&#x27;s Transact tab: a testnet wallet&#x27;s latest transactions (sent and received, Oct 31 to Nov 3)">
-  <h4>Bitcoin <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 銭 zeni</button></h4>
+  <h4>Bitcoin <span class="jp">/ 銭 zeni</span></h4>
   <p class="en">A Bitcoin wallet for a Blockstream Jade, which keeps the keys and signs over
   Bluetooth. Send and receive, or hold two phones back to back to hand a payment request across.
   Bitcoin only, with no Lightning, Liquid or swaps; Blockstream's Green underneath.</p>
-  <p class="ja" lang="ja" hidden>Blockstream Jadeと使うビットコインのウォレット。鍵はJadeが持ち、Bluetoothで署名する。送る、受け取る、二台の電話を背中合わせにすれば、支払いの依頼を渡せる。ビットコインだけで、ライトニングもLiquidもスワップもない。中身はBlockstreamのGreen。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/zeni/releases/latest/download/zeni.apk">Download</a>
     <a href="https://github.com/wanderwildwood/zeni">Source</a>
@@ -1093,11 +1053,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="honryu">
   <img class="shot" src="shots/honryu.png" data-dark="shots/dark/honryu.png" width="400" height="627" loading="lazy"
        alt="Torrents with four free films: Night of the Living Dead downloading, Big Buck Bunny paused, The General and Sintel seeding">
-  <h4>Torrents <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 奔流 honryū</button></h4>
+  <h4>Torrents <span class="jp">/ 奔流 honryū</span></h4>
   <p class="en">Magnet links and torrent files, choosing which files to fetch, RSS feeds, a
   scheduler and a proxy with a kill switch. LibreTorrent underneath, in black and white, with
   nothing that slides. Others in a torrent see your internet address; nothing else goes anywhere.</p>
-  <p class="ja" lang="ja" hidden>マグネットリンクとトレントファイル。取ってくるファイルを選べて、RSSフィード、スケジューラー、キルスイッチつきのプロキシもある。中身はLibreTorrent。白と黒だけで、画面は滑らない。同じトレントの相手にはインターネット上のアドレスが見えるが、ほかには何も送られない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/honryu/releases/latest/download/honryu.apk">Download</a>
     <a href="https://github.com/wanderwildwood/honryu">Source</a>
@@ -1116,11 +1075,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="mimidoku">
   <a class="page" href="audio-reader/"><img class="shot" src="shots/mimidoku.png" data-dark="shots/dark/mimidoku.png" width="400" height="627" loading="lazy"
        alt="Audio Reader&#x27;s player: The Wind in the Willows by Kenneth Grahame, chapter 4 Mr. Badger at 0:11:35 of 0:30:30, with Back, Sleep, Speed, Marks, Lock and More along the top"></a>
-  <h4><a href="audio-reader/">Audio Reader</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 耳読 mimidoku</button> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4><a href="audio-reader/">Audio Reader</a> <span class="tail"><span class="jp">/ 耳読 mimidoku</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">An audiobook player. Point it at a folder of books, tell it once how they are laid out, and it
   keeps your place in each one. It also reads an Audiobookshelf server or a Nextcloud folder.
   Chapters, a sleep timer, playback speed and bookmarks.</p>
-  <p class="ja" lang="ja" hidden>オーディオブックのプレーヤー。本のフォルダを指し、並び方を一度教えれば、一冊ごとに読みかけの場所を覚えている。Audiobookshelfのサーバーや、Nextcloudのフォルダも読める。章、スリープタイマー、再生速度、しおり。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/mimidoku/releases/latest/download/mimidoku.apk">Download</a>
     <a href="https://github.com/wanderwildwood/mimidoku">Source</a>
@@ -1132,10 +1090,9 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="jimeikin">
   <a class="page" href="music-box/"><img class="shot" src="shots/jimeikin.png" data-dark="shots/dark/jimeikin.png" width="400" height="627" loading="lazy"
        alt="The Songs list in Music Box: made-up songs by Nina Park, Tomas Reyes Quartet and Ada Whitlock"></a>
-  <h4><a href="music-box/">Music Box</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 自鳴琴 jimeikin</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4><a href="music-box/">Music Box</a> <span class="tail"><span class="jp">/ 自鳴琴 jimeikin</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">A music player for a folder of your own music, a music server you run, internet radio and
   YouTube Music. Downloads stay on the phone as ordinary music files. Rename any song, album or artist, and heart the songs you love.</p>
-  <p class="ja" lang="ja" hidden>音楽プレーヤー。自分の音楽のフォルダ、自分で動かす音楽サーバー、ネットラジオ、YouTube Musicに。ダウンロードした曲は普通の音楽ファイルとして電話に残る。曲、アルバム、アーティストの名前は自由に変えられ、好きな曲にはハートを。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/jimeikin/releases/latest/download/jimeikin.apk">Download</a>
     <a href="https://github.com/wanderwildwood/jimeikin">Source</a>
@@ -1147,11 +1104,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kirinuki">
   <a class="page" href="feeds/"><img class="shot" src="shots/kirinuki.png" data-dark="shots/dark/kirinuki.png" width="400" height="627" loading="lazy"
        alt="Feeds listing the feeds, the Podcasts folder opened on two podcasts, a gemlog among them"></a>
-  <h4><a href="feeds/">Feeds</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 切抜 kirinuki</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4><a href="feeds/">Feeds</a> <span class="tail"><span class="jp">/ 切抜 kirinuki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Feeds read as plain text, with Gemini, gopher and Spartan alongside, and podcasts played under
   their show notes, marked once heard; fetched on wifi, read with the radio off. The volume keys
   turn the page. No account, or sync with FreshRSS, Miniflux or Nextcloud News.</p>
-  <p class="ja" lang="ja" hidden>フィードを素のテキストで読む。Gemini・gopher・Spartanも並べて、ポッドキャストは番組ノートの下で再生し、聴き終えたものには印。取り込みはWi-Fiで、読むのは電波を切ってから。音量キーでページをめくる。アカウントは要らず、FreshRSS・Miniflux・Nextcloud Newsとの同期もできる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/kirinuki/releases/latest/download/kirinuki.apk">Download</a>
     <a href="https://github.com/wanderwildwood/kirinuki">Source</a>
@@ -1163,11 +1119,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="dajiki">
   <img class="shot" src="shots/dajiki.png" data-dark="shots/dark/dajiki.png" width="400" height="627" loading="lazy"
        alt="Typewriter showing a page of writing, held sideways">
-  <h4>Typewriter <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 打字機 dajiki</button></h4>
+  <h4>Typewriter <span class="jp">/ 打字機 dajiki</span></h4>
   <p class="en">A text editor that opens in landscape and stays there, for writing with a keyboard
   connected to the phone. What you write is plain text, in a folder you choose. It saves when you
   pause, and never over a file that changed elsewhere.</p>
-  <p class="ja" lang="ja" hidden>横向きで開き、ずっと横向きのままのテキストエディタ。電話につないだキーボードで書くためのもの。書いたものは素のテキストで、選んだフォルダに。手を止めれば保存し、よそで変わったファイルの上には書かない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/dajiki/releases/latest/download/dajiki.apk">Download</a>
     <a href="https://github.com/wanderwildwood/dajiki">Source</a>
@@ -1179,11 +1134,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="jibiki">
   <img class="shot" src="shots/jibiki.png" data-dark="shots/dark/jibiki.png" width="400" height="627" loading="lazy"
        alt="Dictionary&#x27;s word page for &quot;quiet&quot;: pronunciation, part of speech, numbered meanings with example lines, and tappable opposite and near words">
-  <h4>Dictionary <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 字引 jibiki</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Dictionary <span class="tail"><span class="jp">/ 字引 jibiki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">An English dictionary and thesaurus in the menu over selected text, in any app.
   Press another word and it goes back into what you were writing. Geese finds goose and stopped
   finds stop, among some 136,000 words, all on the phone.</p>
-  <p class="ja" lang="ja" hidden>英語の辞書と類語辞典。どのアプリでも、選んだ文字の上のメニューから開く。別の言葉を押せば、書いていた文にそのまま戻る。geeseからgoose、stoppedからstopも引ける。約十三万六千語、すべて電話の中に。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/jibiki/releases/latest/download/jibiki.apk">Download</a>
     <a href="https://github.com/wanderwildwood/jibiki">Source</a>
@@ -1195,11 +1149,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="oboegaki">
   <a class="page" href="memo/"><img class="shot" src="shots/oboegaki.png" data-dark="shots/dark/oboegaki.png" width="400" height="627" loading="lazy"
        alt="Memo&#x27;s note list, newest first: a to-do for today at the top, then a pinned Groceries list and notes filed in Home and Trips folders, with the new-note button"></a>
-  <h4><a href="memo/">Memo</a> <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 覚書 oboegaki</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4><a href="memo/">Memo</a> <span class="tail"><span class="jp">/ 覚書 oboegaki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Notes, lists and scanned pages, as plain Markdown on your own Nextcloud or the phone. A shared
   list can be ticked on one phone while added to on another. Voice notes are written down on the
   phone; Desktop Sync opens it all on your computer.</p>
-  <p class="ja" lang="ja" hidden>メモ、リスト、紙の読み取り。ただのMarkdownとして、自分のNextcloudか電話の中に。共有したリストは、片方の電話で印をつけながら、もう片方で書き足せる。音声メモは電話の中で書き起こされ、Desktop Syncでコンピューターからすべて開ける。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/oboegaki/releases/latest/download/oboegaki.apk">Download</a>
     <a href="https://github.com/wanderwildwood/oboegaki">Source</a>
@@ -1211,10 +1164,9 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kondate">
   <img class="shot" src="shots/kondate.png" data-dark="shots/dark/kondate.png" width="400" height="627" loading="lazy"
        alt="Recipes: Lemon Barley Soup scaled to serve 6, the first two ingredients ticked off">
-  <h4>Recipes <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 献立 kondate</button> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Recipes <span class="tail"><span class="jp">/ 献立 kondate</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">A recipe book that keeps a recipe page's words, not the life story above them. Send what you
   lack to <a href="#oboegaki">Memo</a> as a shopping list, and cook a step to a screen with <a href="#tokei">Time</a> timers. Your Nextcloud keeps a copy.</p>
-  <p class="ja" lang="ja" hidden>料理の手帳。レシピのページを共有すれば言葉だけを残し、前置きの身の上話は残さない。足りない材料は<a href="#oboegaki">覚書</a>へ買い物リストとして、作るときは一画面に一手順、時間は<a href="#tokei">時計</a>のタイマーで。自分のNextcloudにも写しを。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/kondate/releases/latest/download/kondate.apk">Download</a>
     <a href="https://github.com/wanderwildwood/kondate">Source</a>
@@ -1226,12 +1178,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tsuyaku">
   <img class="shot" src="shots/tsuyaku.png" data-dark="shots/dark/tsuyaku.png" width="400" height="627" loading="lazy"
        alt="Translate turning a Spanish note to Ada into English, with Copy, Share and To Memo buttons below">
-  <h4>Translate <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 通訳 tsūyaku</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Translate <span class="tail"><span class="jp">/ 通訳 tsūyaku</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">Translation between English and 59 languages, on the phone, in the menu over
   selected text beside <a href="#jibiki">Dictionary</a>. Words in a picture too. Each language
   downloads once; nothing translated leaves the phone. A translation can be copied, shared or sent
   to <a href="#oboegaki">Memo</a>.</p>
-  <p class="ja" lang="ja" hidden>英語と59の言語のあいだの翻訳を、電話の中で。選んだ文字の上のメニューから、<a href="#jibiki">字引</a>の隣に。写真の中の文字も。言語はそれぞれ一度だけダウンロード。訳す文は電話の外に出ない。訳はコピーも共有もでき、<a href="#oboegaki">覚書</a>へも送れる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tsuyaku/releases/latest/download/tsuyaku.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tsuyaku">Source</a>
@@ -1243,12 +1194,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="shoka">
   <img class="shot" src="shots/shoka.png" data-dark="shots/dark/shoka.png" width="400" height="627" loading="lazy"
        alt="Shelf&#x27;s Shelf order tab in Sections: Fiction (3) and Crime &amp; mystery (2) with numbered books, a search-the-catalog field, and a &#x27;Try again&#x27; button for the one book not found">
-  <h4>Shelf <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 書架 shoka</button> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Shelf <span class="tail"><span class="jp">/ 書架 shoka</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Scan a book's barcode and Shelf finds its Dewey number and its place on your
   shelves, by number or in broad sections with Fiction first. Shared through Nextcloud, or saved as
   a spreadsheet. With <a href="#mimidoku">Audio Reader</a>, Listen opens a book you have a recording
   of.</p>
-  <p class="ja" lang="ja" hidden>本のバーコードを読むと、十進分類の番号と、棚のどこに戻すかを示す。番号順か、小説を先にした大まかな区分で。Nextcloudで共有、表計算のファイルにも書き出せる。<a href="#mimidoku">耳読</a>に録音があれば、「聴く」でその本が開く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/shoka/releases/latest/download/shoka.apk">Download</a>
     <a href="https://github.com/wanderwildwood/shoka">Source</a>
@@ -1281,11 +1231,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tancho">
   <img class="shot" src="shots/tancho.png" data-dark="shots/dark/tancho.png" width="400" height="627" loading="lazy"
        alt="Birding listening: birds named as they are heard, each with the time and how sure it is">
-  <h4>Birding <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 探鳥 tanchō</button></h4>
+  <h4>Birding <span class="jp">/ 探鳥 tanchō</span></h4>
   <p class="en">Names the birds it hears, offline, with BirdNET running on the phone itself. Where
   you are and the week of the year leave out birds that cannot be here. A bird's eBird and Wikipedia
   pages are a press away, opened in your browser.</p>
-  <p class="ja" lang="ja" hidden>聞こえた鳥の名前を告げる。オフラインで、BirdNETは電話の中で動く。今いる場所と一年のどの週かで、ここにいるはずのない鳥は外す。その鳥のeBirdとWikipediaのページはひと押しで、ブラウザに開く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tancho/releases/latest/download/tancho.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tancho">Source</a>
@@ -1297,11 +1246,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="chikei">
   <img class="shot" src="shots/chikei.png" data-dark="shots/dark/chikei.png" width="400" height="627" loading="lazy"
        alt="USGS topo of Yosemite Valley with a recorded track and marked places, with no setup">
-  <h4>Topo <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 地形 chikei</button></h4>
+  <h4>Topo <span class="jp">/ 地形 chikei</span></h4>
   <p class="en">Maps for walking off the road: contours, trails and forest roads, offline once an
   area is downloaded. Public land and lot lines need region packs from a server of your own.
   Tracks go to CalTopo; a .gpx from <a href="#tana">Cabinet</a> opens here.</p>
-  <p class="ja" lang="ja" hidden>道を外れて歩くための地図。等高線、山道、林道を、地域を一度ダウンロードすればオフラインで。公有地と地番の境界には、自分のサーバーの地域パックが要る。軌跡はCalTopoへ、<a href="#tana">棚</a>の.gpxはここで開く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/chikei/releases/latest/download/chikei.apk">Download</a>
     <a href="https://github.com/wanderwildwood/chikei">Source</a>
@@ -1313,11 +1261,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="yorimichi">
   <img class="shot" src="shots/yorimichi.png" data-dark="shots/dark/yorimichi.png" width="400" height="627" loading="lazy"
        alt="Detour&#x27;s walk screen: a compass arrow pointing north-northeast, 1.0 mi, a coordinate near Greenwich, and a notice that random places can be private property or unsafe, above Open in maps and Somewhere else buttons">
-  <h4>Detour <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 寄り道 yorimichi</button></h4>
+  <h4>Detour <span class="jp">/ 寄り道 yorimichi</span></h4>
   <p class="en">Press once and it picks somewhere near you to walk to, inside the distance you
   chose, with no particular reason to go there, and gives you an arrow and a distance to follow.
   There is no map; the coordinate opens in the phone's map app.</p>
-  <p class="ja" lang="ja" hidden>一度押せば、選んだ距離の内側で、近くのどこかを歩いて行く先に選ぶ。そこへ行く理由は特にない。あとは矢印と距離に従うだけ。地図はなく、座標は電話の地図アプリで開く。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/yorimichi/releases/latest/download/yorimichi.apk">Download</a>
     <a href="https://github.com/wanderwildwood/yorimichi">Source</a>
@@ -1329,11 +1276,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kinokocho">
   <img class="shot" src="shots/kinokocho.png" data-dark="shots/dark/kinokocho.png" width="400" height="627" loading="lazy"
        alt="Mushroom Journal&#x27;s page for Amanita bisporigera, the destroying angel: &quot;This one can kill&quot;, comes on in 6–24 hours, a line drawing of the mushroom, and what to look for">
-  <h4>Mushroom Journal <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 茸帳 kinokochō</button></h4>
+  <h4>Mushroom Journal <span class="jp">/ 茸帳 kinokochō</span></h4>
   <p class="en">Write a mushroom down while standing over it, and work out at home what it might
   be. It covers the southern Appalachians for now. A find can go to someone who knows. It narrows a
   list, never decides, and says nothing about eating one.</p>
-  <p class="ja" lang="ja" hidden>きのこの前に立ったまま書き留め、何なのかは家でゆっくり考える。今のところアパラチア山脈南部が対象。見つけたものは詳しい人に送れる。候補を絞りはするが、決めはしない。食べられるかどうかには一切触れない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/kinokocho/releases/latest/download/kinokocho.apk">Download</a>
     <a href="https://github.com/wanderwildwood/kinokocho">Source</a>
@@ -1345,11 +1291,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="yakuso">
   <img class="shot" src="shots/yakuso.png" data-dark="shots/dark/yakuso.png" width="400" height="627" loading="lazy"
        alt="Herbal&#x27;s herbs, A to Z: burdock and cinnamon marked with a caution sign, chamomile ticked as in the cupboard">
-  <h4>Herbal <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 薬草 yakusō</button></h4>
+  <h4>Herbal <span class="jp">/ 薬草 yakusō</span></h4>
   <p class="en">A book of 44 herbs for tea: what each is traditionally used for, what the research
   says, how to brew it and who should not take it. A finder by everyday need, a brew timer, a
   journal and a cupboard. Not medical advice.</p>
-  <p class="ja" lang="ja" hidden>お茶にする薬草44種の本。昔からの使われ方、研究でわかっていること、淹れ方、飲んではいけない人をそれぞれに。日々の不調から探せる索引、ブリュータイマー、飲んだ記録、手持ちの棚。医療の助言ではありません。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/yakuso/releases/latest/download/yakuso.apk">Download</a>
     <a href="https://github.com/wanderwildwood/yakuso">Source</a>
@@ -1361,11 +1306,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="okiba">
   <img class="shot" src="shots/okiba.png" data-dark="shots/dark/okiba.png" width="400" height="627" loading="lazy"
        alt="Parked: a spot marked 26 minutes ago with the note &quot;Lot B, near the stairs&quot;, How far? reading 510 ft W, and a parking meter counting down to 4:05 PM">
-  <h4>Parked <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 置き場 okiba</button></h4>
+  <h4>Parked <span class="jp">/ 置き場 okiba</span></h4>
   <p class="en">Remembers where you left the car. Press a button as you get out and it marks the spot; press
   another on the way back and it says how far and which way. A parking meter rings before time is
   up. No internet permission.</p>
-  <p class="ja" lang="ja" hidden>車をどこに停めたかを覚えている。降りるときにボタンをひとつ押せば、その場所を記録する。戻るときにもうひとつ押せば、距離と方角を教える。パーキングメーターも内蔵で、時間切れの前に鳴る。インターネットの権限はなし。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/okiba/releases/latest/download/okiba.apk">Download</a>
     <a href="https://github.com/wanderwildwood/okiba">Source</a>
@@ -1377,9 +1321,8 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="amime">
   <img class="shot" src="shots/amime.png" data-dark="shots/dark/amime.png" width="400" height="627" loading="lazy"
        alt="Mesh in a conversation with a neighbor, the last message still waiting for a confirmation">
-  <h4>Mesh <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 網目 amime</button></h4>
+  <h4>Mesh <span class="jp">/ 網目 amime</span></h4>
   <p class="en">A companion for MeshCore and Meshtastic LoRa radios. Messages go over Bluetooth to the radio beside you and out through a mesh that needs no towers, no carrier and no internet. Channels, their QR codes and the radio's settings are all in the app.</p>
-  <p class="ja" lang="ja" hidden>MeshCoreとMeshtasticのLoRa無線機のための相棒。メッセージはBluetoothで手元の無線機へ、そこから鉄塔も通信会社もインターネットもいらない網へ。チャンネルもそのQRコードも、無線機の設定も、アプリの中で。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/amime/releases/latest/download/amime.apk">Download</a>
     <a href="https://github.com/wanderwildwood/amime">Source</a>
@@ -1391,12 +1334,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="soramoyo">
   <img class="shot" src="shots/soramoyo.png" data-dark="shots/dark/soramoyo.png" width="400" height="627" loading="lazy"
        alt="Sky&#x27;s Today page: 50°F, mostly cloudy, ENE wind 13 mph with gusts to 29, the high and low, no rain likely in the next 12 hours, and a strip of hourly temperatures">
-  <h4>Sky <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 空模様 soramoyō</button> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set" data-ja-title="庵の基本のアプリ"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <h4>Sky <span class="tail"><span class="jp">/ 空模様 soramoyō</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
   <p class="en">The days ahead, the rain radar, the moon and the sun's hours, and your own weather station if
   you have one. Weather alerts in the US and about 150 other countries, and wildfire alerts in
   the US. Air quality too, modeled rather than
   measured. With <a href="#hitome">Glance</a>, the weather on the lock screen.</p>
-  <p class="ja" lang="ja" hidden>この先の数日、雨雲レーダー、月と太陽の出入り、それに自分の気象観測装置があればそれも。気象警報はアメリカとほか約150の国で、山火事の警報はアメリカで。大気の質も、測った値ではなくモデルの値で。<a href="#hitome">一目</a>と使えば、天気がロック画面に。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/soramoyo/releases/latest/download/soramoyo.apk">Download</a>
     <a href="https://github.com/wanderwildwood/soramoyo">Source</a>
@@ -1408,11 +1350,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="zatsuno">
   <img class="shot" src="shots/zatsuno.png" data-dark="shots/dark/zatsuno.png" width="400" height="627" loading="lazy"
        alt="Patient assessment at the primary stage: Alert and Minor bleeding picked, with End and Note in the top bar">
-  <h4>Field Kit <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 雑嚢 zatsunō</button></h4>
+  <h4>Field Kit <span class="jp">/ 雑嚢 zatsunō</span></h4>
   <p class="en">Thirty-six first-aid pages that open on what to do now, a patient assessment in the
   words the courses use, twelve knots, a compass with your position, SOS on the camera flash, and an
   emergency card <a href="#hitome">Glance</a> can show. No internet.</p>
-  <p class="ja" lang="ja" hidden>「まず何をするか」から開く三十六の救急ページ、講習の言葉どおりの傷病者評価、結び十二種、現在地つきのコンパス、カメラのフラッシュで送るSOS、<a href="#hitome">一目</a>に出せる緊急カード。インターネットなし。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/zatsuno/releases/latest/download/zatsuno.apk">Download</a>
     <a href="https://github.com/wanderwildwood/zatsuno">Source</a>
@@ -1431,11 +1372,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="onsa">
   <img class="shot" src="shots/onsa.png" data-dark="shots/dark/onsa.png" width="400" height="627" loading="lazy"
        alt="Tuner set to guitar in drop D, the strings' notes laid out">
-  <h4>Tuner <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 音叉 onsa</button></h4>
+  <h4>Tuner <span class="jp">/ 音叉 onsa</span></h4>
   <p class="en">A tuner, chromatic or by instrument, with a pitch plot, a cents readout and temperaments well
   past equal, and a metronome a tap away. In tune is read from where the needle sits on
   the center line, never from a color.</p>
-  <p class="ja" lang="ja" hidden>チューナー。クロマチックでも楽器ごとでも。音高のグラフ、セント表示、平均律のはるか先までの音律、そしてすぐ呼び出せるメトロノーム。合っているかは色ではなく、針が中心の線のどこにあるかで読む。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/onsa/releases/latest/download/onsa.apk">Download</a>
     <a href="https://github.com/wanderwildwood/onsa">Source</a>
@@ -1447,11 +1387,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="hanauta">
   <img class="shot" src="shots/hanauta.png" data-dark="shots/dark/hanauta.png" width="400" height="627" loading="lazy"
        alt="Hum&#x27;s piano roll for a take called Kitchen waltz, in G major at 120 a minute, with the note D5 chosen and the edit buttons below">
-  <h4>Hum <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 鼻歌 hanauta</button></h4>
+  <h4>Hum <span class="jp">/ 鼻歌 hanauta</span></h4>
   <p class="en">Hum or sing a tune and it is written down as notes on a piano roll, to fix there and
   send to a computer as MIDI or sheet music. A click can count you in. One line of melody; chords
   are not read.</p>
-  <p class="ja" lang="ja" hidden>鼻歌や歌を音符に書き取る。ピアノロールで直し、MIDIや楽譜としてコンピューターへ送れる。クリックで拍を数えて入ることもできる。旋律は一本だけで、和音は読まない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/hanauta/releases/latest/download/hanauta.apk">Download</a>
     <a href="https://github.com/wanderwildwood/hanauta">Source</a>
@@ -1463,11 +1402,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="josho">
   <img class="shot" src="shots/josho.png" data-dark="shots/dark/josho.png" width="400" height="627" loading="lazy"
        alt="Engraver showing a Romanesca engraved on two staves with figured bass, compiled in a second">
-  <h4>Engraver <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 浄書 jōsho</button></h4>
+  <h4>Engraver <span class="jp">/ 浄書 jōsho</span></h4>
   <p class="en">Type LilyPond and get an engraved score: LilyPond itself runs on the phone, offline,
   in well under a second once warm. Scores live as plain .ly files in a folder you pick, includes
   and all, each with a PDF beside it. No network.</p>
-  <p class="ja" lang="ja" hidden>LilyPondを打てば、浄書された楽譜になる。LilyPond本体が電話の上でオフラインのまま動き、温まれば一秒もかからない。楽譜は選んだフォルダーの普通の.lyファイルで、インクルードも含め、それぞれの横にPDFが置かれる。ネットワークは使わない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/josho/releases/latest/download/josho.apk">Download</a>
     <a href="https://github.com/wanderwildwood/josho">Source</a>
@@ -1479,11 +1417,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="utahon">
   <img class="shot" src="shots/utahon.png" data-dark="shots/dark/utahon.png" width="400" height="627" loading="lazy"
        alt="Songbook showing a song called Paper Boats, its chords set over the words of the first verse, with buttons for auto scroll and chords below">
-  <h4>Songbook <span class="tail"><button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 歌本 utahon</button> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account" data-ja-title="庵のNextcloudアカウントでサインインできる"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Songbook <span class="tail"><span class="jp">/ 歌本 utahon</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Chords, words and tab saved from the page they were found on or typed in, to play
   from offline. Press a chord for its box, move the key with − and +, and let the sheet step on.
   Folders by artist, setlists and ChordPro files.</p>
-  <p class="ja" lang="ja" hidden>見つけたページから保存した、あるいは手で打ったコードと歌詞とタブ譜を、オフラインで弾くために。コードに触れれば押さえ方の図が出る。−と+でキーを変え、譜面は自動で一行ずつ先へ進む。アーティストごとのフォルダ、セットリスト、ChordProファイル。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/utahon/releases/latest/download/utahon.apk">Download</a>
     <a href="https://github.com/wanderwildwood/utahon">Source</a>
@@ -1495,11 +1432,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="mizumori">
   <img class="shot" src="shots/mizumori.png" data-dark="shots/dark/mizumori.png" width="400" height="627" loading="lazy"
        alt="Level showing a tilt along one edge">
-  <h4>Level <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 水盛 mizumori</button></h4>
+  <h4>Level <span class="jp">/ 水盛 mizumori</span></h4>
   <p class="en">A spirit level that knows whether it is lying flat or standing on an edge, and shows
   the right vial for each. It says level only when it is. Degrees or percent, calibrated for each
   way it is held, and a sound when level.</p>
-  <p class="ja" lang="ja" hidden>平らに置かれているか、縁で立っているかを自分で知り、それぞれに合った気泡管を見せる水準器。水平と言うのは、本当に水平のときだけ。角度でも勾配でも。持ち方ごとに較正でき、水平になれば音で知らせる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/mizumori/releases/latest/download/mizumori.apk">Download</a>
     <a href="https://github.com/wanderwildwood/mizumori">Source</a>
@@ -1511,11 +1447,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="sokudokei">
   <img class="shot" src="shots/sokudokei.png" data-dark="shots/dark/sokudokei.png" width="400" height="627" loading="lazy"
        alt="Speedometer at 20 mph, with altitude, position and air pressure below">
-  <h4>Speedometer <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 速度計 sokudokei</button></h4>
+  <h4>Speedometer <span class="jp">/ 速度計 sokudokei</span></h4>
   <p class="en">How fast you are going, how high you are, and what the air is doing. Press the speed
   and it fills the screen. No map, no history, and your position never leaves the phone. Not
   accurate enough to navigate by.</p>
-  <p class="ja" lang="ja" hidden>どれだけ速く進んでいるか、どれだけ高いところにいるか、空気がどうしているか。速度を押せば画面いっぱいに。地図も履歴もなく、居場所は電話の外に出ない。道案内に使えるほど正確ではない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/sokudokei/releases/latest/download/sokudokei.apk">Download</a>
     <a href="https://github.com/wanderwildwood/sokudokei">Source</a>
@@ -1527,11 +1462,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="seizu">
   <img class="shot" src="shots/seizu.png" data-dark="shots/dark/seizu.png" width="400" height="627" loading="lazy"
        alt="Star Chart&#x27;s sky chart over Greenwich with constellation figures and star names, planets marked, and the bottom row: minus, Facing north, Point, plus">
-  <h4>Star Chart <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 星図 seizu</button></h4>
+  <h4>Star Chart <span class="jp">/ 星図 seizu</span></h4>
   <p class="en">The sky over you as a paper star atlas draws it, black on white: nine thousand stars, the
   constellations and planets, at any moment and place. Hold up the phone and press Point for the
   sky it faces. Tap anything for its altitude and bearing.</p>
-  <p class="ja" lang="ja" hidden>頭上の空を、紙の星図のように白地に黒で描く。九千の星、星座と惑星を、好きな時と場所で。電話をかざして「Point」を押せば、向いた先の空が出る。どれかを押せば、その高度と方位が出る。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/seizu/releases/latest/download/seizu.apk">Download</a>
     <a href="https://github.com/wanderwildwood/seizu">Source</a>
@@ -1543,12 +1477,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tenken">
   <img class="shot" src="shots/tenken.png" data-dark="shots/dark/tenken.png" width="400" height="627" loading="lazy"
        alt="Car Check listing a stored and a pending trouble code">
-  <h4>Car Check <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 点検 tenken</button></h4>
+  <h4>Car Check <span class="jp">/ 点検 tenken</span></h4>
   <p class="en">What the check-engine light is on for, read through a Bluetooth OBD-II adapter. Each
   code says whether it is stored or only pending, and clearing them tells you when the car
   refuses. The codes can go to <a href="#koyomi">Datebook</a> as a reminder or into
   <a href="#oboegaki">Memo</a>.</p>
-  <p class="ja" lang="ja" hidden>エンジン警告灯がなぜ点いているのかを、Bluetooth OBD-IIアダプタで読む。コードごとに記録済みか保留中かを示し、消去を車が拒んだときはそう伝える。コードは<a href="#koyomi">暦</a>に予定として、<a href="#oboegaki">覚書</a>にメモとして残せる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/tenken/releases/latest/download/tenken.apk">Download</a>
     <a href="https://github.com/wanderwildwood/tenken">Source</a>
@@ -1560,11 +1493,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="enkaku">
   <img class="shot" src="shots/enkaku.png" data-dark="shots/dark/enkaku.png" width="400" height="627" loading="lazy"
        alt="The remote, connected to a Kodi called Front Room">
-  <h4>Remote <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 遠隔 enkaku</button></h4>
+  <h4>Remote <span class="jp">/ 遠隔 enkaku</span></h4>
   <p class="en">A Bluetooth remote, keyboard and mouse for a television, a media box or a computer. Nothing to
   install: it pairs as a keyboard does. Kodi works over Wi-Fi too. A d-pad or touchpad, media and
   channel buttons, the volume keys put to work.</p>
-  <p class="ja" lang="ja" hidden>テレビ、メディアボックス、パソコンのための、Bluetoothのリモコン・キーボード・マウス。相手側に入れるものはない。キーボードと同じように繋がる。KodiならWi-Fiでも動かせる。十字キーかタッチパッド、メディアとチャンネルのボタン、それに音量キーも使う。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/enkaku/releases/latest/download/enkaku.apk">Download</a>
     <a href="https://github.com/wanderwildwood/enkaku">Source</a>
@@ -1583,11 +1515,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kuroban">
   <img class="shot" src="shots/kuroban.png" data-dark="shots/dark/kuroban.png" width="400" height="627" loading="lazy"
        alt="Go, a game in progress on a nine by nine board">
-  <h4>Go <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 九路盤 kuroban</button></h4>
+  <h4>Go <span class="jp">/ 九路盤 kuroban</span></h4>
   <p class="en">A game of Go on a 9×9 board, against GNU Go or the person opposite, with handicaps,
   a hint when you want one, and the board counted at the end. Set up a position from a book and play
   it out.</p>
-  <p class="ja" lang="ja" hidden>九路盤の碁。相手はGNU Goか、向かいに座る人。置き碁、欲しいときのヒント、終局には盤面を数える。本に載った局面を並べて、続きを打つこともできる。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/kuroban/releases/latest/download/kuroban.apk">Download</a>
     <a href="https://github.com/wanderwildwood/kuroban">Source</a>
@@ -1614,11 +1545,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="keitaiyugi">
   <img class="shot" src="shots/keitaiyugi.png" width="400" height="627" loading="lazy"
        alt="Handheld Games playing a homebrew puzzle game">
-  <h4>Handheld Games <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 携帯遊戯 keitaiyugi</button></h4>
+  <h4>Handheld Games <span class="jp">/ 携帯遊戯 keitaiyugi</span></h4>
   <p class="en">Game Boy games, drawn in four grays for a screen that has no color. The picture lands at exactly
   three times size, so nothing is resampled. Puzzle and turn-based games play well, and Zelda too;
   a game that scrolls, like Mario, does not.</p>
-  <p class="ja" lang="ja" hidden>ゲームボーイのゲームを、色のない画面のために四階調の灰色で。絵はきっかり三倍の大きさに収まるので、何も補間されない。パズルやターン制のゲーム、それにゼルダはよく遊べる。マリオのように画面が流れるものは向かない。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/keitaiyugi/releases/latest/download/keitaiyugi.apk">Download</a>
     <a href="https://github.com/wanderwildwood/keitaiyugi">Source</a>
@@ -1660,11 +1590,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="ekikyo">
   <img class="shot" src="shots/ekikyo.png" data-dark="shots/dark/ekikyo.png" width="400" height="627" loading="lazy"
        alt="An I Ching reading: the question asked, hexagram 51 with its changing line marked, an arrow to hexagram 16 it becomes, and the start of Legge&#x27;s judgment">
-  <h4>I Ching <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 易経 ekikyō</button></h4>
+  <h4>I Ching <span class="jp">/ 易経 ekikyō</span></h4>
   <p class="en">The Book of Changes in James Legge's 1882 translation. Cast a hexagram with three
   coins or yarrow-stalk odds, line by line, and read the judgment, the changing lines and the
   hexagram it becomes. A hexagram for the day, a journal, and all 64.</p>
-  <p class="ja" lang="ja" hidden>ジェームズ・レッグによる1882年の英訳で読む易経。三枚の硬貨か筮竹の確率で一爻ずつ卦を立て、卦辞と変爻、そして之卦を読む。今日の卦、占いの記録、六十四卦のすべて。</p>
   <p class="links">
     <a href="https://github.com/wanderwildwood/ekikyo/releases/latest/download/ekikyo.apk">Download</a>
     <a href="https://github.com/wanderwildwood/ekikyo">Source</a>
@@ -1686,10 +1615,9 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
     <img src="shots/wood-bolete.png" width="30" height="24" alt="" style="left: -4px">
   </div>
   <div class="sntext">
-  <h4>On Supernote <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ スーパーノート</button></h4>
+  <h4>On Supernote <span class="jp">/ スーパーノート</span></h4>
   <p class="en">Some of these apps also run on Supernote's Nomad and Manta, which run Android 11. The same
   downloads install on them; each app's card has its link.</p>
-  <p class="ja" lang="ja" hidden>ここのアプリのいくつかは、Android 11で動くSupernoteのNomadとMantaでも動く。同じダウンロードでそのまま入る。リンクは各アプリのカードに。</p>
   <p class="chips">
     <a class="chip" href="#soramoyo">Sky</a>
     <a class="chip" href="#kuroban">Go</a>
@@ -1759,15 +1687,13 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   <a class="lymishot" href="stop-motion/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
        alt="Stop Motion's capture screen over a movement study: a felted figure on a cutting mat leans in toward the lens and settles into a crouch, the last frame showing faintly over each new one."></a>
   <div class="lymitext">
-  <h4><a href="stop-motion/">Stop Motion</a> <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 駒撮り komadori</button></h4>
+  <h4><a href="stop-motion/">Stop Motion</a> <span class="jp">/ 駒撮り komadori</span></h4>
   <p class="en">Frame-by-frame capture for stop motion.
   On the Xiaomi 17 Ultra it reaches all three rear lenses where other apps find one.</p>
   <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
   Onion skin shows the last frame faintly over the next; drawn guides mark where things were; an interval
   timer shoots on its own; and every lens can save RAW.</p>
-  <p class="ja" lang="ja" hidden>コマ撮りのために一コマずつ撮る道具。Xiaomi 17 Ultraでは、ほかのアプリが一つしか使えない背面の三つのレンズすべてに届く。</p>
-  <p class="ja" lang="ja" hidden>露出、ピント、ホワイトバランスは作品全体を通して固定されるので、何日も離れて撮ったコマもそろう。前のコマが次のコマに薄く重なるオニオンスキン、物の位置を示す描いたガイド、ひとりでに撮るインターバルタイマー、どのレンズでもRAWで保存。</p>
-  <p class="links go"><a class="gobtn" href="stop-motion/"><span class="en">How Stop Motion works</span><span class="ja" lang="ja" hidden>駒撮りのしくみ</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span><span class="ja" lang="ja" hidden>ダウンロード</span></a>
+  <p class="links go"><a class="gobtn" href="stop-motion/"><span class="en">How Stop Motion works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
     <a href="https://github.com/wanderwildwood/komadori">Source</a>
     <a href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a>
     <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
@@ -1781,19 +1707,6 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
 </main>
 <footer class="kumo"><a href="wanderthegame/"><picture><source srcset="kumo-dark.gif" media="(prefers-color-scheme: dark)" data-dark-source><img src="kumo.gif" width="172" height="140" alt="Kumo the llama grazing. Opens the page of Wander, the game." loading="lazy"></picture><img class="shroom" src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 0.7rem"><img class="shroom" src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 2.2rem"><img class="shroom" src="shots/wood-tuft.png" width="21" height="15" alt="" style="right: 2rem"><img class="shroom" src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="right: 0.6rem"></a><p class="copy">© 2026 wander wildwood</p></footer>
 <script>
-document.querySelectorAll('button.jp').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var box = b.closest('.app, .intro'), ja = b.getAttribute('aria-pressed') !== 'true';
-    box.querySelectorAll('p.en, ul.en, .coming.en, .gobtn .en').forEach(function (p) { p.hidden = ja; });
-    box.querySelectorAll('p.ja, ul.ja, .coming.ja, .gobtn .ja').forEach(function (p) { p.hidden = !ja; });
-    box.querySelectorAll('[data-ja-title]').forEach(function (a) {
-      if (!a.dataset.enTitle) a.dataset.enTitle = a.title;
-      a.title = ja ? a.dataset.jaTitle : a.dataset.enTitle;
-      a.setAttribute('aria-label', a.title);
-    });
-    b.setAttribute('aria-pressed', ja ? 'true' : 'false');
-  });
-});
 if (/Android/.test(navigator.userAgent)) {
   document.querySelectorAll('a.obtainium').forEach(function (a) { a.hidden = false; });
 }

@@ -65,14 +65,6 @@
   .quiet, small { color: var(--quiet); }
   small { font-size: 0.85rem; }
   p > small:only-child { display: block; line-height: 1.55; }
-  button.jp { font: inherit; font-weight: 400; color: var(--quiet); background: none;
-    border: 0; padding: 0; cursor: pointer;
-    text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  button.jp[aria-pressed="true"] { color: var(--ink); }
-  button.jp::after { content: "日本語"; display: inline-block; margin-left: 0.5rem; padding: 0 0.35rem; font-size: 0.8rem;
-    line-height: 1.5; vertical-align: 0.15em; border: 2px solid var(--rule); color: var(--quiet); }
-  button.jp[aria-pressed="true"]::after { content: "English"; }
-  [lang="ja"] { line-height: 1.8; }
   /* how to play: each line beside its own small drawing from the field guide */
   .note { list-style: none; padding: 0; margin: 0 0 1rem; }
   .note li { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0; border-bottom: 2px solid var(--rule); margin: 0; }
@@ -153,9 +145,9 @@
     --step: 2px 2px 0 var(--ink), 4px 4px 0 var(--ink);
     --step-soft: 3px 3px 0 rgba(0,0,0,.18), 6px 6px 0 rgba(0,0,0,.18); }
   body { font: 15px/1.7 "Geist Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
-  h1, h2, .home, a.btn, button.jp::after { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
+  h1, h2, .home, a.btn { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
   h1 { font-size: 33px; line-height: 1.1; }   /* the face is sharpest at 11, 22 and 33px */
-  h1 button.jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; }   /* the pixel face has no kana */
+  h1 .jp { font-weight: 400; color: var(--quiet); font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; }   /* the pixel face has no kana */
   h2 { font-size: 22px; color: var(--ink); border-bottom: 0; padding-bottom: 0.6rem;
     background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px) left bottom / 100% 2px no-repeat; }
   .note li { border-bottom: 0; background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px) left bottom / 100% 2px no-repeat; }
@@ -170,8 +162,6 @@
 </style>
 <noscript><style>
   .look, .foot { height: 3rem; margin-bottom: 0; } .page { margin-bottom: 2rem; } .cue { display: none; }
-  div.ja[hidden] { display: block !important; margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--rule); }
-  button.jp { text-decoration: none; cursor: default; } button.jp::after { content: none; }
 </style></noscript>
 </head>
 <body>
@@ -184,7 +174,7 @@
   <p class="home"><a href="../">wander 彷徨う</a></p>
 
   <section class="page" id="top" style="--gap: 0">
-    <h1>Wander <button type="button" class="jp" aria-pressed="false" title="日本語で読む" aria-label="散歩 sanpo: 日本語で読む (read in Japanese)">/ 散歩 sanpo</button></h1>
+    <h1>Wander <span class="jp">/ 散歩 sanpo</span></h1>
     <div class="en">
       <img class="seal" src="../seal-pixel.png" width="30" height="48" alt="The game's seal: WANDER in two columns, WAN and DER, stamped in rough ink." data-alt-ja="ゲームの印。WANDER の文字を二列（WAN と DER）に、かすれたインクで押した判。">
       <p>Wander is a walking game. You guide an old man and his llama, Kumo, through the coast redwoods.
@@ -192,12 +182,6 @@
       <p>Nothing on the screen tells you what to do. There's no score and nothing to win. The game is
       whatever you stop to look at.</p>
       <p class="buttons"><a class="btn small" href="#soon">Tell me when it's out</a></p>
-    </div>
-    <div class="ja" lang="ja" hidden>
-      <img class="seal" src="../seal-pixel.png" width="30" height="48" alt="ゲームの印。WANDER の文字を二列（WAN と DER）に、かすれたインクで押した判。">
-      <p>Wander は、歩くゲームです。おじいさんと、ラマのクモ（雲）を導いて、海岸のレッドウッドの森を歩きます。一度遊ぶと、それが一日。朝の霧の中へ出かけ、ランタンの明かりでテントに入ります。</p>
-      <p>画面は何も教えてくれません。点数も、勝ち負けもありません。立ち止まって眺めたものが、そのままゲームになります。</p>
-      <p class="buttons"><a class="btn small" href="#soon">出たら知らせて</a></p>
     </div>
   </section>
   <div class="look" data-look aria-hidden="true"></div>
@@ -213,11 +197,6 @@
       <p>Stay put long enough and the old man sits down. A while after that he lies back and tips his
       hat over his eyes. The daylight hardly moves while you rest, so there's never a reason to hurry.</p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>立ち止まるためのゲーム</h2>
-      <p>歩きつづけていると、見えるのは道くらいです。立ち止まると、森はあなたのまわりで、いつもの一日を続けます。何もなかったところに、きのこが顔を出す。ナメクジが道を渡りはじめる。</p>
-      <p>そのままじっとしていると、おじいさんは腰をおろします。しばらくすると寝ころんで、帽子を顔にのせます。休んでいるあいだ、日はほとんど傾きません。急ぐ理由は、どこにもありません。</p>
-    </div>
   </section>
 
   <section class="page" data-thing="deer">
@@ -230,11 +209,6 @@
       ears: they swing toward things you haven't noticed yet.</p>
       <p>Now and then Kumo stops and tugs the lead. The old man turns and walks back, and there's
       something under the fern Kumo is looking at.</p>
-    </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>きのこの場所は、クモが知っている</h2>
-      <p>クモは引き綱につながれて、後ろからついてきます。急がせることはできません。たいていは草を食んでいます。でも、耳を見ていてください。あなたがまだ気づいていないものの方へ、すっと向きます。</p>
-      <p>ときどき、クモが立ち止まって綱を引きます。おじいさんが振り返ってそこまで戻ると、クモの見ているシダの下に、何かがあります。</p>
     </div>
   </section>
 
@@ -252,13 +226,6 @@
       strikes a light with flint and steel, and blows it into a fire. Hold your thumb on the fire and the kettle goes
       on. After that there's nothing to do but drink the tea.</p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>籠と、焚き火と、一杯のお茶</h2>
-      <p>籠に入る量は決まっています。山盛りになったら、あとは残していきます。残したものは、また別の日のために育ちつづけます。</p>
-      <img class="kinds" src="kinds.png" width="62" height="15" loading="lazy"
-           alt="森の地面に並ぶ五つのきのこ：アンズタケ、イグチ、ベニテングタケ、アミガサタケ、マッシュルーム。">
-      <p>ときどき、古い石の輪に出会います。そこを指で長押しすると、おじいさんは膝をつき、火打ち石で火花を飛ばし、息を吹きかけて火をおこします。火を長押しすれば、やかんをかけます。あとはもう、お茶を飲むだけです。</p>
-    </div>
   </section>
 
   <section class="page">
@@ -273,11 +240,6 @@
       pick a mushroom or a sprig of herbs and he drops it in his little pot for supper. Each thing is something he made, found or kept, and the blanket fills up
       slowly over the year.</p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>持ち歩いているもの</h2>
-      <p>おじいさんをタップすると、毛布を広げて、籠の中身を並べます。その日のきのこ、やかん、毛ばりの箱、彫りかけのミソサザイ、紡いでいる毛糸。</p>
-      <p>飾りのためのものは、ひとつもありません。川のそばで毛ばりの箱を選べば、釣りに行きます。野営地できのこや薬草をひとつ選べば、小さな鍋に入れて夕ごはんにします。どれも、自分で作ったか、見つけたか、取っておいたものです。毛布の上は、一年をかけて少しずつにぎやかになります。</p>
-    </div>
   </section>
 
   <section class="page right">
@@ -290,11 +252,6 @@
       goes in on its own, drawn the way he'd draw it, never written as a list of things still missing.</p>
       <p>There's a page for what grows, one for what moves, the year and its moons, and a map that starts
       folded small and opens out as the walk gets longer. The last page is for the things nobody can explain.</p>
-    </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>ノート</h2>
-      <p>おじいさんは籠に小さな革のノートを入れています。いつでも籠から出して開けます。見つけたものは、ひとりでに書きこまれます。おじいさんが描くように描かれ、まだ足りないものの一覧になることはありません。</p>
-      <p>育つもののページ、動くもののページ、一年とその月のページ、そして地図。地図ははじめ小さくたたまれていて、歩く道がのびるにつれて広がっていきます。最後のページは、誰にも説明できないもののためにあります。</p>
     </div>
   </section>
 
@@ -310,12 +267,6 @@
       <p>The seasons follow your own calendar, turned around if you live south of the equator. If you use
       <a href="../#soramoyo">Sky</a>, today's weather turns up in the wood as well.</p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>ここに住むもの</h2>
-      <p>ここは北カリフォルニアの海岸のレッドウッドの森で、出てくるのはみな、本当にこの森にいる生きものです。サギが小川で魚をとる。カワガラスが石の上で体をひょこひょこ揺らす。どこか頭の上でワタリガラスが鳴き交わし、暗くなるとツチボタルが光ります。</p>
-      <p>ここでは、何とも戦わず、何も狩りません。眺めて、そっとしておきます。</p>
-      <p>季節は実際の暦のとおりにめぐり、南半球にお住まいなら逆になります。<a href="../#soramoyo">空模様</a>のアプリを使っていれば、今日の天気も森にやってきます。</p>
-    </div>
   </section>
 
   <section class="page right">
@@ -329,11 +280,6 @@
       the tent.</p>
       <p>That's the day. Open the game again that night and they're asleep, and the notebook is
       there to read, with everything you met drawn in it. The next walk starts tomorrow morning.</p>
-    </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>散歩は一日に一度</h2>
-      <p>一日は、歩いておよそ十二分。座るのは、好きなだけ。日が落ちると、おじいさんはランタンをはずし、ふたりはその小さな明かりの輪の中を、テントを張る時間まで歩きつづけます。</p>
-      <p>今日はそれでおしまいです。その夜にもう一度ゲームを開くと、ふたりは眠っていて、ノートが読めます。出会ったものが、みんな描いてあります。次の散歩は、明日の朝に始まります。</p>
     </div>
   </section>
 
@@ -352,18 +298,6 @@
       or <a href="field-guide-print.png">larger, to print</a>. Walking with someone needs NFC on in both
       phones, Wander open on both, and the notebook shut.</small></p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>遊びかた</h2>
-      <ul class="note">
-        <li><img src="note-1.png" width="192" height="82" alt="" loading="lazy"><span>道の先をタップすると歩きだします。</span></li>
-        <li><img src="note-2.png" width="192" height="66" alt="" loading="lazy"><span>何かのそばで長押しすると、それに合ったことをします。</span></li>
-        <li><img src="note-3.png" width="192" height="96" alt="" loading="lazy"><span>震えるまで長押しして、そのまま指を動かすと、あたりを見回せます。</span></li>
-        <li><img src="note-4.png" width="192" height="64" alt="" loading="lazy"><span>ノートは野営地にあります。夜にタップすると開きます。</span></li>
-        <li><img src="note-5.png" width="192" height="78" alt="" loading="lazy"><span>誰かと歩く：夜の野営で、二台の電話を背中合わせにします。</span></li>
-        <li><img src="note-6.png" width="192" height="64" alt="" loading="lazy"><span>ゆっくり行っても、失うものは何もありません。</span></li>
-      </ul>
-      <p><small>説明書はこれで全部です。<a href="field-guide.png">電話用の一枚</a>と、<a href="field-guide-print.png">印刷用の大きな版</a>もあります（どちらも英語）。誰かと歩くには、両方の電話で NFC をオンにし、両方で Wander を開き、ノートを閉じておきます。</small></p>
-    </div>
   </section>
 
   <section class="page right">
@@ -381,13 +315,6 @@
       <p>Your notebook is kept in your phone's backup, and the game saves a copy to Documents/Wander every
       night. While he's sitting, the screen stays awake for up to fifteen minutes, so a long rest isn't cut short.</p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>あなたの電話で</h2>
-      <p>Wander は、Android 12 以降の電話なら、どれでも動きます。縦向きで遊びます。Mudita Kompakt の E Ink 画面のために、十六階調のグレーで描きました。<span class="grays" aria-hidden="true"></span></p>
-      <p>通信は一切しません。アカウントもなく、何も集めません。求める権限はふたつだけ。長押ししたときの小さな振動と、誰かと歩くときにだけ使う NFC です。</p>
-      <p>音を出して遊んでみてください。靴音が、木の根、石、泥、雪、水の上で、それぞれ違います。ゲームの中に言葉はないので、翻訳するものもありません。</p>
-      <p>ノートは電話のバックアップに含まれます。そのうえ、ゲームが毎晩 Documents/Wander にも写しを保存します。おじいさんが座っているあいだは、長い休憩が途中で切れないよう、最長十五分、画面をつけたままにします。</p>
-    </div>
   </section>
 
   <section class="page" style="--gap: 30vh">
@@ -399,13 +326,6 @@
       <a href="https://superbrothershq.com/">Superbrothers</a>' <a href="https://en.wikipedia.org/wiki/Superbrothers:_Sword_%26_Sworcery_EP">Sword &amp; Sworcery</a>, and to <a href="https://hcsoftware.sourceforge.net/jason-rohrer/">Jason Rohrer</a>, whose games let the rules do the talking.</p>
       <p>If you have a question, or you found something in the wood and want to tell someone, write to
       <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or come by the <a href="https://discord.gg/UMW8yJg7dQ">Discord</a>.</p>
-    </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>作った人</h2>
-      <img class="maker" src="maker.png" width="40" height="46" loading="lazy" alt="ゲームの絵で描いた wander wildwood の胸像。淡い幹を背に、高いとんがり帽子、楕円のめがね、もじゃもじゃのひげ。">
-      <p>ゲームの Wander を作っているのは、作り手の wander。<a href="../">小さなアプリ</a>も、いろいろ作っています。</p>
-      <p><a href="https://en.wikipedia.org/wiki/Fumito_Ueda">上田文人</a>の『<a href="https://en.wikipedia.org/wiki/Ico">ICO</a>』、<a href="https://www.mightanddelight.com/">Might and Delight</a> の『<a href="https://www.bookoftravels.com/">Book of Travels</a>』、<a href="https://superbrothershq.com/">Superbrothers</a> の『<a href="https://en.wikipedia.org/wiki/Superbrothers:_Sword_%26_Sworcery_EP">Sword &amp; Sworcery</a>』、そして、ルールそのものに語らせる<a href="https://hcsoftware.sourceforge.net/jason-rohrer/">ジェイソン・ローラー</a>のゲームに、多くを負っています。</p>
-      <p>質問があるとき、森で何か見つけて誰かに話したくなったときは、<a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a> へどうぞ。<a href="https://discord.gg/UMW8yJg7dQ">Discord</a>でも。</p>
     </div>
   </section>
 
@@ -428,33 +348,12 @@
       <p><small>Shared under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>:
       pass it on as it is, with credit, and not for money.</small></p>
     </div>
-    <div class="ja" lang="ja" hidden>
-      <h2>もうすぐ</h2>
-      <p>Wander は、まだ出ていません。メールを送ってくだされば、出た日に短いお知らせを一通、それまでにときどき、ゲームのことを少しお送りします。</p>
-      <p class="buttons"><a class="btn" href="mailto:email@wanderthe.dev?subject=Wander%20waitlist&amp;body=Wander%E3%81%8C%E5%87%BA%E3%81%9F%E3%82%89%E7%9F%A5%E3%82%89%E3%81%9B%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">出たら知らせて</a>
-      <small><a href="../feed.xml">リリースのフィード</a>でも追えます</small></p>
-      <p>Wander は無料です。何か払いたい方は、好きな額を直接<a href="https://square.link/u/AGu8oT10">ラマたち</a>へ。</p>
-      <p class="buttons"><a class="btn" href="https://square.link/u/AGu8oT10"><img src="llama.png" width="22" height="22" alt=""> ラマにごはんを</a></p>
-      <p><small><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ja">CC BY-NC-ND 4.0</a>：そのままの形で、作者名を添えて、お金を取らずに分けてください。</small></p>
-    </div>
   </section>
 </main>
 <script src="art.js"></script>
 <script>
 var figs = document.querySelectorAll('img[data-alt-ja]');
 figs.forEach(function (i) { i.dataset.altEn = i.alt; });
-document.querySelectorAll('button.jp').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var ja = b.getAttribute('aria-pressed') !== 'true';
-    document.querySelectorAll('div.en').forEach(function (d) { d.hidden = ja; });
-    document.querySelectorAll('div.ja').forEach(function (d) { d.hidden = !ja; });
-    document.documentElement.lang = ja ? 'ja' : 'en';
-    b.setAttribute('aria-pressed', ja ? 'true' : 'false');
-    b.title = ja ? 'Read in English' : '日本語で読む';
-    b.setAttribute('aria-label', '散歩 sanpo: ' + (ja ? 'read in English' : '日本語で読む (read in Japanese)'));
-    figs.forEach(function (i) { i.alt = ja ? i.dataset.altJa : i.dataset.altEn; });
-  });
-});
 
 /* ---- The walk ---------------------------------------------------------------------------------------
    One small grey picture (W x H game pixels), scaled up S times. Scrolling down walks them on: the wood
@@ -1063,7 +962,7 @@ document.querySelectorAll('button.jp').forEach(function (b) {
     var SMALL = ['together-0', 'together-1', 'together-2', 'hop-0', 'hop-1', 'hop-2', 'heron', 'geese', 'thrush-0', 'thrush-1', 'dipper', 'bird-1', 'bird-5', 'bird-8'];
     var ctx = null, out = null, bufs = {}, asked = {}, bed = {}, want = false, got = 0, hour = 0, dark = 0, bt = 0;
     function label() {
-      var s = document.documentElement.lang === 'ja' ? (want ? '音：オン' : '音：オフ') : (want ? 'Sound: on' : 'Sound: off');
+      var s = want ? 'Sound: on' : 'Sound: off';
       btn.title = s; btn.setAttribute('aria-label', s); btn.setAttribute('aria-pressed', want ? 'true' : 'false');
     }
     function load(name, then) {
@@ -1126,7 +1025,6 @@ document.querySelectorAll('button.jp').forEach(function (b) {
       if (want) start(); else stop();
     });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (want && ctx) start(); });   // (quiet while it isn't looked at)
-    document.querySelectorAll('button.jp').forEach(function (b) { b.addEventListener('click', label); });
     try { want = localStorage.getItem('wander-sound') === '1'; } catch (e) {}
     if (want) {   // left on last time: it can only start at a touch
       var first = function () { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); if (want) start(); };

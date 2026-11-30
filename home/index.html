@@ -72,13 +72,7 @@
   li { margin-bottom: 0.5rem; }
   b { font-weight: 600; }
   [hidden] { display: none !important; }
-  .ja { line-height: 1.75; }
-  /* The Japanese name: press it and the page is read in Japanese instead. */
   h1 .jp { font-weight: 400; color: var(--quiet); }
-  button.jp { font: inherit; font-weight: 400; color: var(--quiet); background: none;
-    border: 0; padding: 0; cursor: pointer; text-align: left;
-    text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  button.jp[aria-pressed="true"] { color: var(--ink); }
   .hut, .nc { height: 0.8em; vertical-align: -0.06em; color: var(--quiet); }
   .hut { width: 0.96em; } .nc { width: 1.97em; }
   /* Light or dark, in the corner. */
@@ -330,7 +324,7 @@
     --step-soft: 3px 3px 0 var(--hard), 6px 6px 0 var(--hard); }
   body { font: 15px/1.7 "Geist Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
   h1, h2, .back, a.btn, button.daynight, .toc, .stage .cap { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
-  h1 button.jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; }   /* the pixel face has no kana */
+  h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; }   /* the pixel face has no kana */
   h1 { font-size: 33px; line-height: 1.15; }   /* the face is sharpest at 11, 22 and 33px */
   h2 { font-size: 22px; color: var(--ink); border-bottom: 0; padding-bottom: 0.6rem;
     background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px) left bottom / 100% 2px no-repeat; }
@@ -357,24 +351,22 @@
 <header class="hero" data-shot="iori">
 <div class="hero-text">
 <svg class="hut-draw" viewBox="18 21.5 45 37.5" aria-hidden="true"><path pathLength="1" d="M20.69,44.88C24.81,39.50 30.44,31.69 36.44,25.38C38.25,24.00 42.00,23.88 43.94,25.12C50.12,31.38 55.75,39.19 60.31,44.38M24.44,44.75C34.81,44.12 46.06,44.19 56.81,44.62M28.31,44.88C28.12,48.56 28.19,52.31 28.50,56.00M52.81,44.75C53.06,48.56 52.94,52.31 52.62,56.12M37.06,56.00C36.88,53.56 36.94,51.38 37.25,49.25C39.50,49.00 42.00,49.00 44.19,49.31C44.44,51.50 44.38,53.75 44.12,56.00M22.69,56.50C34.19,55.88 47.31,56.00 58.81,56.62"/></svg>
-<h1>Home <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 庵 iori</button></h1>
+<h1>Home <span class="jp">/ 庵 iori</span></h1>
 
 <p class="lede en">The home screen made for the apps on this site: your apps as a short list of
 words, on the Mudita Kompakt and other phones. This page tells what Home adds to inkOS, what stays on
 the phone, what it sends, and how to go back to the phone's own home screen.</p>
-<p class="lede ja" lang="ja" hidden>このサイトのアプリのために作ったホーム画面。アプリを短い言葉の一覧で並べる。Mudita Kompaktでも、ほかの電話でも。このページでは、inkOSに足したもの、電話に残るもの、送るもの、電話のもとのホーム画面への戻り方を書く。</p>
 
-<p class="go"><a class="btn" href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk"><span class="en">Download iori.apk</span><span class="ja" lang="ja" hidden>iori.apkをダウンロード</span></a><a class="btn plain" href="https://github.com/wanderwildwood/iori"><span class="en">Source</span><span class="ja" lang="ja" hidden>ソース</span></a></p>
+<p class="go"><a class="btn" href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk"><span class="en">Download iori.apk</span></a><a class="btn plain" href="https://github.com/wanderwildwood/iori"><span class="en">Source</span></a></p>
 
 <nav class="toc en" aria-label="On this page"><a href="#what">What Home is</a><a href="#nextcloud">One Nextcloud account</a><a href="#your-apps">Your apps</a><a href="#network">What Home sends</a><a href="#home-app">Going back</a><a href="#credit">Credit</a></nav>
-<nav class="toc ja" lang="ja" aria-label="このページ" hidden><a href="#what">庵とは</a><a href="#nextcloud">ひとつのNextcloudアカウント</a><a href="#your-apps">「Your apps」</a><a href="#network">庵が送るもの</a><a href="#home-app">もとに戻す</a><a href="#credit">クレジット</a></nav>
 </div>
 
 
 </header>
 
 <section id="what" class="rv">
-<h2><span class="en">What Home is</span><span class="ja" lang="ja" hidden>庵とは</span></h2>
+<h2><span class="en">What Home is</span></h2>
 <div class="en">
 <p>A plain home screen of words for E Ink phones: the apps you choose, by name, and a drawer
 with the rest. It is made and tried on the Mudita Kompakt, on Mudita's own system (MuditaOS K)
@@ -401,24 +393,10 @@ adds:</p>
 <p data-shot="iori-settings">For Settings, pinch on an empty part of the home screen: quick settings open, and All Settings
 is there.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p>電子ペーパーの電話のための、文字だけの素朴なホーム画面。選んだアプリが名前で並び、ほかはアプリ一覧に。Mudita Kompaktで、Mudita自身のシステム（MuditaOS K）と<a href="https://github.com/gezimos/KompaktOS">KompaktOS</a>の上で作り、試している。Android 10以降のほかの電話にも入る。</p>
-<p>gezimosの<a href="https://github.com/gezimos/inkos">inkOS</a>から分かれたもの。inkOSでできることは、そのまま残る。庵は別のアプリなので、inkOSの上書きではなく、並べて入る。足したもの：</p>
-<ul>
-  <li>六ページの初回設定。ようこそとプライバシー、セットアップ、アプリ、既定のアプリ、Nextcloud、テーマとホームのアプリ。「<b>Settings → Run setup again</b>」（設定 → セットアップをもう一度）でまた開ける。何もリセットされない。</li>
-  <li>このサイトのアプリのための、<a href="#nextcloud">ひとつのNextcloudアカウント</a>。</li>
-  <li>アプリを入れて更新する<a href="#your-apps">「Your apps」</a>。</li>
-  <li>ダークモード。MuditaOSでは「<b>Settings → Dark mode</b>」で庵が暗くなり、このサイトのアプリもそれに従う。KompaktOSやほかの電話では、電話自身のダーク設定に従う。</li>
-  <li>既定のアプリ。アプリが開くものの種類（通話、メッセージ、連絡先、カレンダー、アラーム、写真、地図など）ごとに一行で、いまAndroidがどのアプリを使うかを示す。選ばれていない行を押し、アプリを選んで「Always」（常時）。</li>
-  <li>ホームのアプリの下に、<a href="../#hitome">一目</a>からの行を三つまで。今日の予定、天気、未読。押せば、その行のアプリが開く。</li>
-  <li>アプリ一覧のフォルダー、どのプレーヤーでも使えるロック画面の音楽の操作。MuditaOS 2.0以降では、アプリごとのE-inkモード（アプリ一覧でアプリを長押し）。</li>
-</ul>
-<p>設定は、ホーム画面の何もないところをピンチする。クイック設定が開き、そこに「All Settings」がある。</p>
-</div>
 </section>
 
 <section id="nextcloud" class="rv">
-<h2><span class="en">One Nextcloud account</span><span class="ja" lang="ja" hidden>ひとつのNextcloudアカウント</span></h2>
+<h2><span class="en">One Nextcloud account</span></h2>
 <div class="split">
 <div>
 <div class="en">
@@ -435,15 +413,9 @@ account to these apps only, each checked by its package name and by the key its 
 signed with; anything else gets nothing. On this site they carry Nextcloud's mark
 <svg class="nc" aria-hidden="true"><use href="#nc"/></svg> after their name.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p>Nextcloudには一度だけサインインする。初回設定のNextcloudのページか、「<b>Settings → Nextcloud account</b>」で。庵はブラウザーでNextcloud自身のログインを開く。ブラウザーのない電話では、アプリパスワード（別の機器のNextcloudで、Settings、Security、Devices &amp; sessionsから作る。名前はHomeに）か、ログインパスワードを打ち込む。ログインパスワードは、アプリパスワードをもらうために一度だけ使い、残すのはアプリパスワードだけ。サーバーのアドレスはhttpsで始まるもの。</p>
-<p>庵はそのアプリパスワードをひとつだけ、電話のキーストアの鍵で閉じて、バックアップから外したファイルに置く。Nextcloudの機器の一覧では一行なので、そこで消せば、どのアプリも一度にサインアウトする。庵でサインアウトすると、サーバーにも消すよう頼む。</p>
-<p>使えるアプリには「<b>Use the phone's Nextcloud account</b>」（電話のNextcloudアカウントを使う）という行がある。庵はアカウントをこれらのアプリにだけ渡し、パッケージ名とリリースの署名の鍵で一つずつ確かめる。ほかには何も渡さない。このサイトでは、名前のあとにNextcloudの印 <svg class="nc" aria-hidden="true"><use href="#nc"/></svg> がついている。</p>
-</div>
 
 <p class="en">Each of them still works without Home, with its own sign-in. An app that does not
 have the row yet signs in on its own, as before.</p>
-<p class="ja" lang="ja" hidden>どのアプリも、庵がなくても自分のサインインで動く。その行がまだないアプリは、これまでどおり自分でサインインする。</p>
 </div>
 <figure class="fan" aria-label="One account, eleven apps">
 <div class="from" aria-hidden="true"><svg class="big"><use href="#hut"/></svg><svg class="nc"><use href="#nc"/></svg></div>
@@ -466,7 +438,7 @@ have the row yet signs in on its own, as before.</p>
 </section>
 
 <section id="your-apps" class="rv">
-<h2><span class="en">Your apps, and how each download is checked</span><span class="ja" lang="ja" hidden>「Your apps」と、ダウンロードの確かめ方</span></h2>
+<h2><span class="en">Your apps, and how each download is checked</span></h2>
 <div class="split">
 <div>
 <div class="en">
@@ -492,40 +464,26 @@ nothing is installed. The downloaded file is deleted either way.</p>
 <p data-shot="iori-installing">Android asks once to let Home install apps (Install unknown apps), and asks before each first
 install. From Android 12 on, an app Home installed is then updated without asking again.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p>「<b>Settings → Your apps</b>」に、このサイトのアプリがグループごとのフォルダーで並ぶ。基本のアプリが先。フォルダーには、電話に入っている数か、更新できる数が出る。フォルダーの中では、アプリごとに何をするものか、電話の中の版か「Not installed」（未インストール）、そして「Install」「Update」「Up to date」。一覧は<a href="../apps.json">wanderthe.dev/apps.json</a>から読み、つながらないときのために最後の写しを残す。</p>
-<p>初回設定にも同じアプリがチェックボックスのページで並び、まだ入っていない基本のアプリには最初からチェックが入っている。このサイトでは、基本のアプリの名前のあとに庵の小屋の印 <svg class="hut" aria-hidden="true"><use href="#hut"/></svg> がついている。</p>
-<p>「Install」か「Update」を押すと、そのアプリ自身のGitHubのリリースからダウンロードする。入れるのは、次がすべて合うときだけ：</p>
-<ul class="checks">
-  <li>大きさとチェックサム（SHA-256）が一覧のとおり。</li>
-  <li>一覧にあるアプリと版、そのもの。</li>
-  <li>一覧の鍵だけで署名されている。</li>
-  <li>その鍵が、庵がそのアプリについてもともと持っている鍵と同じ。</li>
-  <li>この庵が作られたときに出ていたリリースより古くない。</li>
-</ul>
-<p>だから、このサイトの一覧が、アプリの鍵を替えたり、庵の知らないアプリを持ち込んだりはできない。更新は、電話にあるアプリと同じ署名でなければならない。合わなければ何も入れない。ダウンロードしたファイルは、どちらにしても消す。</p>
-<p>Androidは一度だけ、庵にアプリを入れさせてよいか（「Install unknown apps」）を聞き、初めて入れるアプリごとに確認する。Android 12以降では、庵が入れたアプリは、そのあと聞かれずに更新できる。</p>
-</div>
 </div>
 <figure class="folder-fig" data-shot="iori-folder">
 <div class="folder" aria-label="A folder in Your apps">
 <div class="fh"><span>Outdoors</span><small><b>1 update</b></small></div>
 <div class="app"><div>Mushroom Journal<span class="state">Not installed</span></div><button type="button" class="act">Install</button>
   <div class="meter"><i></i></div>
-  <div class="step" data-s="1"><span class="en">From its own GitHub release</span><span class="ja" lang="ja" hidden>そのアプリ自身のGitHubのリリースから</span></div>
-  <div class="step" data-s="2"><span class="en">Size and checksum as listed; package and version as listed</span><span class="ja" lang="ja" hidden>大きさとチェックサム、パッケージと版：一覧のとおり</span></div>
-  <div class="step" data-s="3"><span class="en">Signed with the key Home already holds for it</span><span class="ja" lang="ja" hidden>庵がもともと持っている鍵で署名されている</span></div>
+  <div class="step" data-s="1"><span class="en">From its own GitHub release</span></div>
+  <div class="step" data-s="2"><span class="en">Size and checksum as listed; package and version as listed</span></div>
+  <div class="step" data-s="3"><span class="en">Signed with the key Home already holds for it</span></div>
 </div>
 <div class="app"><div>Birding<span>1.7.47 on the phone</span></div><span class="act">Update</span></div>
 <div class="app"><div>Star Chart<span>0.5.23 on the phone</span></div><span class="act done">Up to date</span></div>
 </div>
-<figcaption class="folder-note"><span class="en">Press Install to see it work through its steps.</span><span class="ja" lang="ja" hidden>「Install」を押すと、順に進むのが見える。</span></figcaption>
+<figcaption class="folder-note"><span class="en">Press Install to see it work through its steps.</span></figcaption>
 </figure>
 </div>
 </section>
 
 <section id="network" class="rv">
-<h2><span class="en">What Home sends</span><span class="ja" lang="ja" hidden>庵が送るもの</span></h2>
+<h2><span class="en">What Home sends</span></h2>
 <div class="split">
 <div>
 <div class="en">
@@ -544,30 +502,22 @@ nothing of Home's. Glance's lines come
 from Glance on the phone and do not leave it. A crash report is sent only if you choose to, as an
 email from your own mail app.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p>あなたについては何も送らない。庵には自分のサーバーがない。inkOSと違ってインターネットを使うが、次のことだけ：</p>
-<ul>
-  <li><b>Your apps</b>：設定で開いたときに、wanderthe.dev/apps.jsonから一覧を読む。ダウンロードするのは、頼んだアプリだけ。そこか、初回設定のアプリのページか、足りないアプリを庵が勧めたときに。それも、このサイト自身のGitHubのリリースからだけ。初回設定のページは、「GET」を押すまでどこにもつながらない。</li>
-  <li><b>Nextcloud</b>：サインインしたサーバーにだけ、サインインとサインアウトのために。</li>
-</ul>
-<p>これらの通信では、アプリは「Home」と名のるだけで、電話の機種やAndroidのビルドは送らない。設定、使った回数、ホーム画面に出るものは、すべて電話に残り、Android自身のバックアップも庵のものは何も持っていかない。一目の行は電話の中の一目から来て、外へは出ない。クラッシュの報告は、送ると決めたときだけ、自分のメールアプリからのメールとして。</p>
-</div>
 </div>
 <figure class="fan reach" aria-label="Where Home connects: wanderthe.dev for the list, GitHub for the apps you ask for, your own Nextcloud; and no server of its own">
 <div class="from" aria-hidden="true"><svg class="big"><use href="#hut"/></svg></div>
 <svg class="lines" viewBox="0 0 64 128" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--i:0" d="M0 64 C 28 64, 36 16, 64 16"/><path pathLength="1" style="--i:1" d="M0 64 C 28 64, 36 48, 64 48"/><path pathLength="1" style="--i:2" d="M0 64 C 28 64, 36 80, 64 80"/><path class="none" pathLength="1" d="M0 64 C 28 64, 36 112, 64 112"/></svg>
 <ul class="apps">
-  <li style="--i:0"><span class="en">wanderthe.dev <span><i>· </i>the list of apps</span></span><span class="ja" lang="ja" hidden>wanderthe.dev <span><i>· </i>アプリの一覧</span></span></li>
-  <li style="--i:1"><span class="en">GitHub <span><i>· </i>the apps you ask for</span></span><span class="ja" lang="ja" hidden>GitHub <span><i>· </i>頼んだアプリ</span></span></li>
-  <li style="--i:2"><span class="en">your Nextcloud <span><i>· </i>sign in, sign out</span></span><span class="ja" lang="ja" hidden>自分のNextcloud <span><i>· </i>サインインとアウト</span></span></li>
-  <li class="none" style="--i:3"><span class="en"><s>a server of Home's own</s> <span><i>· </i>none</span></span><span class="ja" lang="ja" hidden><s>庵自身のサーバー</s> <span><i>· </i>ない</span></span></li>
+  <li style="--i:0"><span class="en">wanderthe.dev <span><i>· </i>the list of apps</span></span></li>
+  <li style="--i:1"><span class="en">GitHub <span><i>· </i>the apps you ask for</span></span></li>
+  <li style="--i:2"><span class="en">your Nextcloud <span><i>· </i>sign in, sign out</span></span></li>
+  <li class="none" style="--i:3"><span class="en"><s>a server of Home's own</s> <span><i>· </i>none</span></span></li>
 </ul>
 </figure>
 </div>
 </section>
 
 <section id="home-app" class="rv">
-<h2><span class="en">Setting it as the home app, and going back</span><span class="ja" lang="ja" hidden>ホームのアプリにする、もとに戻す</span></h2>
+<h2><span class="en">Setting it as the home app, and going back</span></h2>
 <div class="en">
 <p>Download <a href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk">iori.apk</a>
 and open it. Every release is signed with the same key, so a newer one installs over it and keeps
@@ -584,16 +534,10 @@ and shortcuts are given to each on its own. On Android 13 and later, if Home's s
 accessibility or notification access are greyed out, open its App info, press ⋮, then Allow
 restricted settings.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p><a href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk">iori.apk</a>をダウンロードして開く。どのリリースも同じ鍵で署名しているので、新しいものはそのまま上に入り、設定も残る。<a href="https://github.com/ImranR98/Obtainium">Obtainium</a>で更新を追うなら、<a href="https://github.com/wanderwildwood/iori">github.com/wanderwildwood/iori</a>を加える。</p>
-<p>初回設定の「Setup」のページで、庵を電話が開くホーム画面にできる。あとからなら「<b>Settings → Advanced → Set as default launcher</b>」。</p>
-<p>電話のもとのホーム画面に戻すには、「<b>Settings → Advanced → Exit Home</b>」を押して、もとのものを選ぶ（MuditaOS KのKompaktなら、Mudita自身のホーム画面）。パソコンからなら、<a href="../mktweaks/#defaults">Kompakt tweaks</a>の「Default apps」で。庵をアンインストールしても、電話はもとのホーム画面に戻る。</p>
-<p>Androidにとって、庵とinkOSは別々のアプリ。ユーザー補助、通知へのアクセス、ウィジェット、ショートカットは、それぞれに別に与える。Android 13以降で、庵のユーザー補助や通知へのアクセスのスイッチが灰色なら、アプリ情報を開き、⋮を押して「Allow restricted settings」（制限付き設定を許可）。</p>
-</div>
 </section>
 
 <section id="credit" class="rv" data-shot="iori">
-<h2><span class="en">Credit and licence</span><span class="ja" lang="ja" hidden>クレジットとライセンス</span></h2>
+<h2><span class="en">Credit and licence</span></h2>
 <div class="en">
 <p>Home is free software under the GNU General Public License, version 3. Nearly all of it is
 <a href="https://github.com/gezimos/inkos">inkOS</a> by <a href="https://github.com/gezimos">gezimos</a>,
@@ -605,51 +549,36 @@ has made your phone better, the coffee cup in About Home opens gezimos's Buy Me 
 plain inkOS, go to <a href="https://github.com/gezimos/inkos">gezimos's repository</a>.</p>
 <p>Nextcloud and the Nextcloud logo are trademarks of Nextcloud GmbH.</p>
 </div>
-<div class="ja" lang="ja" hidden>
-<p>庵はフリーソフトウェアで、ライセンスはGNU General Public License, version 3。そのほとんどは<a href="https://github.com/gezimos">gezimos</a>の<a href="https://github.com/gezimos/inkos">inkOS</a>（GPL-3.0）。inkOSは<a href="https://github.com/DroidWorksStudio/mLauncher">mLauncher</a>から分かれ、mLauncherは<a href="https://github.com/tanujnotes/Olauncher">Olauncher</a>から分かれたもの。どちらもGPL-3.0。ロック画面の音楽の帯は、gezimosの<a href="https://github.com/gezimos/Katapult">Katapult</a>にならった。</p>
-<p>「<b>Settings → About Home → Licenses</b>」に、すべてのライブラリーとフォントとそのライセンス。inkOSで電話がよくなったと思ったら、About Homeのコーヒーカップから、gezimosのBuy Me a Coffeeへ。素のinkOSは<a href="https://github.com/gezimos/inkos">gezimosのリポジトリー</a>に。</p>
-<p>NextcloudとNextcloudのロゴは、Nextcloud GmbHの商標。</p>
-</div>
 </section>
 
 </div>
 <aside class="stage" aria-label="Home's screens, as the page goes on">
 <figure class="phone">
 <div class="body"><i class="key l"></i><i class="key r"></i><div class="face"><i class="ear"></i><div class="screen">
-<img data-name="iori" data-cap="Home" data-cap-ja="庵" src="../shots/iori.png" data-dark="../shots/dark/iori.png" width="400" height="627" alt="Home" loading="eager" class="on">
-<img data-name="iori-firstrun-welcome" data-cap="The first run: welcome" data-cap-ja="初回設定：ようこそ" src="../shots/iori-firstrun-welcome.png" data-dark="../shots/dark/iori-firstrun-welcome.png" width="400" height="627" alt="The first run: welcome" loading="eager">
-<img data-name="iori-nextcloud" data-cap="The first run: Nextcloud" data-cap-ja="初回設定：Nextcloud" src="../shots/iori-nextcloud.png" data-dark="../shots/dark/iori-nextcloud.png" width="400" height="627" alt="The first run: Nextcloud" loading="eager">
-<img data-name="iori-apps" data-cap="Settings → Your apps" data-cap-ja="設定 → Your apps" src="../shots/iori-apps.png" data-dark="../shots/dark/iori-apps.png" width="400" height="627" alt="Settings → Your apps" loading="eager">
-<img data-name="iori-darkhome" data-cap="Home at night" data-cap-ja="夜の庵" src="../shots/dark/iori.png" data-dark="../shots/iori.png" width="400" height="627" alt="Home at night" loading="eager">
-<img data-name="iori-defaults" data-cap="Settings → Default apps" data-cap-ja="設定 → 既定のアプリ" src="../shots/iori-defaults.png" data-dark="../shots/dark/iori-defaults.png" width="400" height="627" alt="Settings → Default apps" loading="eager">
-<img data-name="iori-lines" data-cap="Home lines" data-cap-ja="ホームの行" src="../shots/iori-lines.png" data-dark="../shots/dark/iori-lines.png" width="400" height="627" alt="Home lines" loading="eager">
-<img data-name="iori-drawer" data-cap="A folder in the app drawer" data-cap-ja="アプリ一覧のフォルダー" src="../shots/iori-drawer.png" data-dark="../shots/dark/iori-drawer.png" width="400" height="627" alt="A folder in the app drawer" loading="eager">
-<img data-name="iori-settings" data-cap="Settings" data-cap-ja="設定" src="../shots/iori-settings.png" data-dark="../shots/dark/iori-settings.png" width="400" height="627" alt="Settings" loading="eager">
-<img data-name="iori-nextcloud-account" data-cap="Settings → Nextcloud account" data-cap-ja="設定 → Nextcloudアカウント" src="../shots/iori-nextcloud-account.png" data-dark="../shots/dark/iori-nextcloud-account.png" width="400" height="627" alt="Settings → Nextcloud account" loading="eager">
-<img data-name="iori-firstrun" data-cap="The first run: your apps" data-cap-ja="初回設定：アプリ" src="../shots/iori-firstrun.png" data-dark="../shots/dark/iori-firstrun.png" width="400" height="627" alt="The first run: your apps" loading="eager">
-<img data-name="iori-folder" data-cap="Your apps: a folder" data-cap-ja="Your apps：フォルダー" src="../shots/iori-folder.png" data-dark="../shots/dark/iori-folder.png" width="400" height="627" alt="Your apps: a folder" loading="eager">
-<img data-name="iori-installing" data-cap="Your apps: getting an app" data-cap-ja="Your apps：入れているところ" src="../shots/iori-installing.png" data-dark="../shots/dark/iori-installing.png" width="400" height="627" alt="Your apps: getting an app" loading="eager">
+<img data-name="iori" data-cap="Home" src="../shots/iori.png" data-dark="../shots/dark/iori.png" width="400" height="627" alt="Home" loading="eager" class="on">
+<img data-name="iori-firstrun-welcome" data-cap="The first run: welcome" src="../shots/iori-firstrun-welcome.png" data-dark="../shots/dark/iori-firstrun-welcome.png" width="400" height="627" alt="The first run: welcome" loading="eager">
+<img data-name="iori-nextcloud" data-cap="The first run: Nextcloud" src="../shots/iori-nextcloud.png" data-dark="../shots/dark/iori-nextcloud.png" width="400" height="627" alt="The first run: Nextcloud" loading="eager">
+<img data-name="iori-apps" data-cap="Settings → Your apps" src="../shots/iori-apps.png" data-dark="../shots/dark/iori-apps.png" width="400" height="627" alt="Settings → Your apps" loading="eager">
+<img data-name="iori-darkhome" data-cap="Home at night" src="../shots/dark/iori.png" data-dark="../shots/iori.png" width="400" height="627" alt="Home at night" loading="eager">
+<img data-name="iori-defaults" data-cap="Settings → Default apps" src="../shots/iori-defaults.png" data-dark="../shots/dark/iori-defaults.png" width="400" height="627" alt="Settings → Default apps" loading="eager">
+<img data-name="iori-lines" data-cap="Home lines" src="../shots/iori-lines.png" data-dark="../shots/dark/iori-lines.png" width="400" height="627" alt="Home lines" loading="eager">
+<img data-name="iori-drawer" data-cap="A folder in the app drawer" src="../shots/iori-drawer.png" data-dark="../shots/dark/iori-drawer.png" width="400" height="627" alt="A folder in the app drawer" loading="eager">
+<img data-name="iori-settings" data-cap="Settings" src="../shots/iori-settings.png" data-dark="../shots/dark/iori-settings.png" width="400" height="627" alt="Settings" loading="eager">
+<img data-name="iori-nextcloud-account" data-cap="Settings → Nextcloud account" src="../shots/iori-nextcloud-account.png" data-dark="../shots/dark/iori-nextcloud-account.png" width="400" height="627" alt="Settings → Nextcloud account" loading="eager">
+<img data-name="iori-firstrun" data-cap="The first run: your apps" src="../shots/iori-firstrun.png" data-dark="../shots/dark/iori-firstrun.png" width="400" height="627" alt="The first run: your apps" loading="eager">
+<img data-name="iori-folder" data-cap="Your apps: a folder" src="../shots/iori-folder.png" data-dark="../shots/dark/iori-folder.png" width="400" height="627" alt="Your apps: a folder" loading="eager">
+<img data-name="iori-installing" data-cap="Your apps: getting an app" src="../shots/iori-installing.png" data-dark="../shots/dark/iori-installing.png" width="400" height="627" alt="Your apps: getting an app" loading="eager">
 </div><div class="nav" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M23 12H5M12.5 4.5 5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="9.5" fill="none" stroke="currentColor" stroke-width="3.2"/></svg><svg viewBox="0 0 26 26"><path d="M9 4v12M17 10v12M9 22v0M17 4v0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></div></div></div>
-<p class="cap" aria-live="polite"><span class="en">Home</span><span class="ja" lang="ja" hidden>庵</span></p>
+<p class="cap" aria-live="polite"><span class="en">Home</span></p>
 <figcaption>
 <p class="en">Home has a dark mode too. On MuditaOS it is a switch in Home's Settings.</p>
-<p class="ja" lang="ja" hidden>庵にもダークモードがある。MuditaOSでは、庵の設定のスイッチで。</p>
-<button type="button" class="daynight" aria-pressed="false" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><span class="en">Day or night</span><span class="ja" lang="ja" hidden>昼か夜か</span></button>
+<button type="button" class="daynight" aria-pressed="false" hidden><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><span class="en">Day or night</span></button>
 </figcaption>
 </figure>
 </aside>
 </div>
 </main>
 <script>
-document.querySelectorAll('button.jp').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var ja = b.getAttribute('aria-pressed') !== 'true';
-    document.querySelectorAll('main .en').forEach(function (e) { e.hidden = ja; });
-    document.querySelectorAll('main .ja').forEach(function (e) { e.hidden = !ja; });
-    document.documentElement.lang = ja ? 'ja' : 'en';
-    b.setAttribute('aria-pressed', ja ? 'true' : 'false');
-  });
-});
 </script>
 <script src="../theme.js"></script>
 <script>
@@ -705,16 +634,6 @@ document.querySelectorAll('button.jp').forEach(function (b) {
   var stage = document.querySelector('.stage'); if (!stage) return;
   var screen = stage.querySelector('.screen'), cap = stage.querySelector('.cap');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // the Japanese twins of marked English paragraphs and items take the same picture
-  document.querySelectorAll('section').forEach(function (sec) {
-    var en = sec.querySelector(':scope > div.en, :scope .split > div > div.en, :scope div.en');
-    var ja = sec.querySelector('div.ja');
-    if (!en || !ja) return;
-    ['li', 'p'].forEach(function (t) {
-      var a = en.querySelectorAll(t), b = ja.querySelectorAll(t);
-      a.forEach(function (x, i) { if (x.dataset.shot && b[i]) b[i].dataset.shot = x.dataset.shot; });
-    });
-  });
   screen.querySelectorAll('img').forEach(function (img) {
     img.addEventListener('error', function () { img.dataset.broken = '1'; });
   });
@@ -728,7 +647,6 @@ document.querySelectorAll('button.jp').forEach(function (b) {
     img.classList.add('on');
     if (!still) { screen.classList.remove('flash'); void screen.offsetWidth; screen.classList.add('flash'); }
     cap.querySelector('.en').textContent = img.dataset.cap;
-    cap.querySelector('.ja').textContent = img.dataset.capJa;
   }
   var marks = [].slice.call(document.querySelectorAll('[data-shot]'));
   if ('IntersectionObserver' in window) {

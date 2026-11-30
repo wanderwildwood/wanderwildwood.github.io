@@ -21,12 +21,7 @@
   /* No drawn Kompakt here: this app is for a camera phone, and its pictures are wide. The words run
      down one column, the pictures across it. */
   .flow { max-width: 46rem; }
-  .ja { line-height: 1.85; }
-  /* The Japanese name: press it and the page is read in Japanese instead, as on Home's page. */
-  button.jp { font: inherit; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; font-weight: 400;
-    color: var(--quiet); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
-    text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  button.jp[aria-pressed="true"] { color: var(--ink); }
+  h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; font-weight: 400; color: var(--quiet); }   /* the pixel face has no kana */
   .flow figure.wide.lead { margin-top: 2rem; }
   @media (max-width: 52rem) { h1 { font-size: 22px; } }
 
@@ -74,31 +69,29 @@
 <p class="back"><a href="../" aria-label="Back to wander">&larr; wander</a></p>
 <div class="flow">
 <header class="hero">
-<h1>Stop Motion <button type="button" class="jp" aria-pressed="false" title="日本語で読む">/ 駒撮り komadori</button></h1>
+<h1>Stop Motion <span class="jp">/ 駒撮り komadori</span></h1>
 <p class="lede en">A camera for films made one frame at a time, made for our stop-motion practice,
 <a href="https://lyminalkin.com">Lyminalkin</a>. Phones change their minds about every picture; Stop Motion
 makes the camera decide once and hold to it, so frames shot days apart still match.</p>
-<p class="lede ja" lang="ja" hidden>一コマずつ作る映像のためのカメラ。私たちのコマ撮りの営み、<a href="https://lyminalkin.com">Lyminalkin</a>のために作った。電話のカメラは一枚ごとに考えを変える。駒撮りはカメラに一度だけ決めさせ、それを守らせる。だから何日も離れて撮ったコマもそろう。</p>
-<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download komadori.apk</span><span class="ja" lang="ja" hidden>komadori.apkをダウンロード</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori"><span class="en">Source</span><span class="ja" lang="ja" hidden>ソース</span></a></p>
+<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download komadori.apk</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori"><span class="en">Source</span></a></p>
 <figure class="wide lead"><img src="spoon.gif" width="640" height="294"
   alt="Stop Motion's capture screen over a film of a felted bear in a jacket: he holds up a small carved wooden spoon, turns it, and holds it out, the last frame showing faintly over each new one. At the foot, the line 23mm · locked.">
-<figcaption><span class="en">The capture screen, locked, with onion skin on.</span><span class="ja" lang="ja" hidden>ロックした撮影画面。オニオンスキンが入っている。</span></figcaption></figure>
+<figcaption><span class="en">The capture screen, locked, with onion skin on.</span></figcaption></figure>
 </header>
 
 <section id="lock" class="rv">
-<h2><span class="en">The lock</span><span class="ja" lang="ja" hidden>ロック</span></h2>
+<h2><span class="en">The lock</span></h2>
 <p class="en">Lock lets the phone decide exposure, focus and color once, reads back what the sensor
 actually used, and shoots every later frame with those exact numbers. The lock is saved with the film,
 so closing the app loses nothing. Light can still change, so after each frame the app says if the
 brightness drifted, and shutter, ISO and warmth can be nudged on top of the lock.</p>
-<p class="ja" lang="ja" hidden>Lockは、露出、ピント、色を電話に一度だけ決めさせ、センサーが実際に使った値を読み返し、それからのコマをすべてそのとおりの値で撮る。ロックは作品といっしょに保存されるので、アプリを閉じても何も失われない。それでも光は変わるので、コマを撮るたびに明るさがずれていないかを知らせ、ロックの上からシャッター、ISO、あたたかさを少し動かせる。</p>
 <figure class="flick" aria-labelledby="flick-cap">
 <div class="pair" aria-hidden="true">
-<div class="col"><div class="name"><b class="en">Auto</b><b class="ja" lang="ja" hidden>自動</b><span class="n" data-row="auto">1/30</span></div>
+<div class="col"><div class="name"><b class="en">Auto</b><span class="n" data-row="auto">1/30</span></div>
 <div class="swatch" data-row="auto"></div>
 <svg class="strip" viewBox="0 0 300 12" data-row="auto" preserveAspectRatio="none"></svg>
 <svg class="chart" viewBox="0 0 300 64" data-row="auto"><line class="zero" x1="0" y1="32" x2="300" y2="32"/><polyline class="trace"/><line class="head" y1="2" y2="62"/><circle class="dot" r="3"/></svg></div>
-<div class="col"><div class="name"><b class="en">Locked</b><b class="ja" lang="ja" hidden>ロック</b><span class="n" data-row="lock">1/30</span></div>
+<div class="col"><div class="name"><b class="en">Locked</b><span class="n" data-row="lock">1/30</span></div>
 <div class="swatch" data-row="lock"></div>
 <svg class="strip" viewBox="0 0 300 12" data-row="lock" preserveAspectRatio="none"></svg>
 <svg class="chart" viewBox="0 0 300 64" data-row="lock"><line class="zero" x1="0" y1="32" x2="300" y2="32"/><polyline class="trace"/><line class="head" y1="2" y2="62"/><circle class="dot" r="3"/></svg></div>
@@ -106,32 +99,30 @@ brightness drifted, and shutter, ISO and warmth can be nudged on top of the lock
 <div class="foot">
 <p id="flick-cap"><span class="en">Thirty frames each way, drawn to the size of the app's own test. Left on auto, each
 frame's average brightness wandered over a spread of 12.5 levels; locked, over 2.2 at most. The big square plays
-the frames in turn; the strip under it is all thirty side by side.</span><span class="ja" lang="ja" hidden>それぞれ三十コマ。アプリ自身の試しの大きさで描いた。自動のままでは、コマごとの平均の明るさが12.5の幅でゆれ、ロックでは多くても2.2。大きな四角はコマを順に映し、その下の帯は三十コマを横に並べたもの。</span></p>
-<button type="button" class="play" aria-pressed="true"><span class="en">Pause</span><span class="ja" lang="ja" hidden>止める</span></button>
+the frames in turn; the strip under it is all thirty side by side.</span></p>
+<button type="button" class="play" aria-pressed="true"><span class="en">Pause</span></button>
 </div>
 </figure>
 <!-- SLOT (koma-shots): the capture screen, locked -->
 </section>
 
 <section id="onion" class="rv">
-<h2><span class="en">Onion skin</span><span class="ja" lang="ja" hidden>オニオンスキン</span></h2>
+<h2><span class="en">Onion skin</span></h2>
 <p class="en">The last frame shows faintly over the live picture, so each move is made against the one
 before. Up to three frames can show, the older fainter, and a slider on the left edge sets how strongly.
 A difference view turns whatever has not moved black, and holding Compare flips to the last frame at
 full strength.</p>
-<p class="ja" lang="ja" hidden>前のコマがいまの映像に薄く重なるので、一つ前と見くらべながら動かせる。三コマまで重ねられ、古いものほど薄い。濃さは左の縁のスライダーで。差分の表示にすると動いていないところは黒くなり、Compareを押しているあいだは前のコマがそのままの濃さで出る。</p>
 <figure class="onion">
 <img src="onion-still.webp" width="320" height="294" loading="lazy"
   alt="One moment from the picture at the top, held still: the figure's face shows twice, the earlier frame faint behind the live one, a little to the left and higher.">
 <figcaption class="en"><p>The picture at the top, held still: the face shows twice, the live picture and,
 fainter, a little higher and to the left, the frame before. The gap between them is the move.</p></figcaption>
-<figcaption class="ja" lang="ja" hidden><p>上の映像を止めたもの。顔が二つ見える。いまの映像と、その少し上、少し左に薄く、前のコマ。そのあいだが、動かした幅。</p></figcaption>
 </figure>
 <!-- SLOT (koma-shots): onion skin -->
 </section>
 
 <section id="rest" class="rv">
-<h2><span class="en">And the rest</span><span class="ja" lang="ja" hidden>ほかに</span></h2>
+<h2><span class="en">And the rest</span></h2>
 <ul class="feats en">
 <li><b>Lenses</b> named as on a full-frame camera, 14mm, 23mm, 75mm, with RAW on every one.</li>
 <li><b>Focus</b> by a tap, held with a long press; focus peaking; a focus pull between two distances.</li>
@@ -142,46 +133,25 @@ fainter, a little higher and to the left, the frame before. The gap between them
 <li><b>Timing</b>: the film's rate and how long each frame holds, played back as it will run.</li>
 <li><b>Also</b> a live histogram, a green-screen matte, test shots kept out of the film, a warning when the phone runs hot.</li>
 </ul>
-<ul class="feats ja" lang="ja" hidden>
-<li><b>レンズ</b>はフルサイズのカメラでの見え方で呼ぶ。14mm、23mm、75mm。どれでもRAWが撮れる。</li>
-<li><b>ピント</b>は押して合わせ、長押しで留める。ピーキング。二つの距離のあいだのピント送り。</li>
-<li><b>ガイド</b>。一コマごとの幅の目盛りがついた描いた道、16:9、2.39:1、正方形のマスク、水平器。</li>
-<li><b>シャッター</b>は画面、音量ボタン、Bluetoothのリモコンで。セルフタイマー。0.3秒から一分までのインターバル。</li>
-<li><b>知らせ</b>。コマを撮るたびに、明るさがずれたか、カメラそのものが動いたかを言う。</li>
-<li><b>Review</b>。コマを指で送り、押せば等倍。取り消せる削除、撮りなおし、挿入、続いたコマのコピーや移動。</li>
-<li><b>Timing</b>。作品の速さと、それぞれのコマをとどめる長さ。再生は仕上がりのとおりに。</li>
-<li><b>ほかに</b>、その場のヒストグラム、グリーンスクリーンの切り抜き、作品に入らない試し撮り、電話が熱くなったときの知らせ。</li>
-</ul>
 <!-- SLOT (koma-shots): Review -->
 </section>
 
 <section id="get" class="rv">
-<h2><span class="en">Get it</span><span class="ja" lang="ja" hidden>入手</span></h2>
+<h2><span class="en">Get it</span></h2>
 <p class="en">Stop Motion was made on and for the Xiaomi 17 Ultra, where other stop-motion apps find one
 rear lens and this one reaches all three. It needs Android 12 or later. It does not edit or assemble the
 film: each film is a folder of numbered frames with their timing, and the ffmpeg command that turns them
 into a video on a computer.</p>
-<p class="ja" lang="ja" hidden>駒撮りはXiaomi 17 Ultraの上で、そのために作った。ほかのコマ撮りアプリには背面レンズが一つしか見えないが、駒撮りは三つすべてに届く。Android 12以降が要る。編集や組み立てはしない。作品は番号つきのコマとそのタイミングのフォルダーで、パソコンでそれを動画にするffmpegのコマンドがとなりに置かれる。</p>
-<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download komadori.apk</span><span class="ja" lang="ja" hidden>komadori.apkをダウンロード</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori"><span class="en">Source</span><span class="ja" lang="ja" hidden>ソース</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori/releases/latest"><span class="en">Release notes</span><span class="ja" lang="ja" hidden>リリースノート</span></a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
+<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download komadori.apk</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori"><span class="en">Source</span></a><a class="btn plain" href="https://github.com/wanderwildwood/komadori/releases/latest"><span class="en">Release notes</span></a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
 <p class="en">Every release has a checksum beside the APK, and Obtainium can keep it up to date. Free
 software under the GNU General Public License, version 3; its chroma key comes from
 <a href="https://obsproject.com/">OBS Studio</a>, and two details of its focus handling from
 <a href="https://opencamera.org.uk/">Open Camera</a>.</p>
-<p class="ja" lang="ja" hidden>どのリリースにもAPKのとなりにチェックサムがあり、Obtainiumで新しく保てる。ライセンスはGNU General Public License, version 3のフリーソフトウェア。クロマキーは<a href="https://obsproject.com/">OBS Studio</a>から、ピントの扱いの二つの細かいところは<a href="https://opencamera.org.uk/">Open Camera</a>から。</p>
 </section>
 
 </div>
 </main>
 <script>
-document.querySelectorAll('button.jp').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var ja = b.getAttribute('aria-pressed') !== 'true';
-    document.querySelectorAll('main .en').forEach(function (e) { e.hidden = ja; });
-    document.querySelectorAll('main .ja').forEach(function (e) { e.hidden = !ja; });
-    document.documentElement.lang = ja ? 'ja' : 'en';
-    b.setAttribute('aria-pressed', ja ? 'true' : 'false');
-  });
-});
 
 // The lock, drawn. Two runs of thirty frames with the spread of the README's own test (left to the
 // phone: a standard deviation of 4.89 and a spread of 12.49 brightness levels; locked: 0.61 and 2.16,
@@ -226,7 +196,6 @@ document.querySelectorAll('button.jp').forEach(function (b) {
     if (!run && timer) { clearInterval(timer); timer = null; }
     btn.setAttribute('aria-pressed', want ? 'true' : 'false');
     btn.querySelector('.en').textContent = want ? 'Pause' : 'Play';
-    btn.querySelector('.ja').textContent = want ? '止める' : '動かす';
   }
   btn.addEventListener('click', function () { want = !want; sync(); });
   if ('IntersectionObserver' in window) {
