@@ -4,8 +4,105 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-11-26T21:14:08Z</updated>
+  <updated>2026-12-01T04:44:31Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.57</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.57"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.57</id>
+    <updated>2026-12-01T04:44:31Z</updated>
+    <content type="text"># Messaging 1.35.57
+
+- Signal groups are sent the way Signal&#x27;s own apps send them: the message is encrypted once for the whole group and goes out in one request, where before each member was sent to in turn. Groups of any size send faster, and a busy group no longer runs into &quot;Signal is limiting how fast this account can send&quot;. If someone in a group stops getting your messages, Settings → Signal → Network → &quot;Send group messages one by one&quot; goes back to the old way
+- A group message that reached the group is no longer marked &quot;Not sent&quot; when only the copy for your other devices was refused. It shows as sent, and the copy is delivered afterwards
+- When someone is removed from a group, on this phone or on another of your devices, this phone stops sending to them at once
+- Settings → Signal → Connection now counts the copies arriving from your other devices (seen, filed, refused and why), and how group messages went out. If messages you send from another device do not show up here, that line says where they stop
+- Register a number: any number you can get a text or a call on works, not only this phone&#x27;s, typed with spaces, dashes or brackets as you like. The screen stays in place above the keyboard, with the button in reach
+- Once this version has opened your Signal data, an older version of Messaging cannot be installed over it</content>
+  </entry>
+  <entry>
+    <title>KOReader for the Kompakt 0.2.0</title>
+    <link href="https://github.com/wanderwildwood/koreader-kompakt/releases/tag/v0.2.0"/>
+    <id>https://github.com/wanderwildwood/koreader-kompakt/releases/tag/v0.2.0</id>
+    <updated>2026-12-01T03:37:55Z</updated>
+    <content type="text">KOReader for the Kompakt is now a setup with the SimpleUI plugin: a home screen with the book you are in, a library of covers, three tabs at the foot, Lato and larger type, and none of the gray the plugin would otherwise draw.
+
+The download holds the two Lato fonts and a settings file for SimpleUI. The plugin itself comes from its own author&#x27;s release. The steps are in the README.
+
+The older patch, which restyled KOReader&#x27;s own menus, is no longer in the download. It is kept in `old-patch/` and still works by itself.</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.70</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.70"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.70</id>
+    <updated>2026-12-01T03:25:58Z</updated>
+    <content type="text"># Mailbox 0.1.70
+
+- A message the mail server has accepted is never sent a second time. If filing it in Sent fails, it stays in the Outbox as &quot;Sent. Not yet filed in Sent.&quot; and only the filing is tried again
+- A message that cannot be sent always says why in the Outbox, and one that had been passed over without a word is now sent
+- Replies carry clean In-Reply-To and References headers, folded, however long the conversation
+- A percent sign in the sender address no longer stops a send on some servers
+- A press and hold in an empty message, subject or recipient field offers Paste
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Cabinet 0.9.29</title>
+    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.29"/>
+    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.29</id>
+    <updated>2026-12-01T03:25:40Z</updated>
+    <content type="text"># Cabinet 0.9.29
+
+- Bring in from another app: the New folder button now also offers Android&#x27;s file picker, and the files picked there are copied into the folder you are in. This reaches places no app may list as a folder, such as the phone&#x27;s bug reports (shown in the picker once Developer options is on)
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.24</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.24"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.24</id>
+    <updated>2026-12-01T03:24:38Z</updated>
+    <content type="text"># Feeds 0.6.24
+
+- Settings has &quot;Main page shows&quot;: everything, podcasts only, or articles only
+- Episodes you have started and not finished wait under Continue at the top of the main page, newest first, each with its place; pressing one opens it to carry on
+- Rows are marked &quot;On phone&quot; when they work with the radio off: an episode whose sound is downloaded, an article whose whole text is kept
+- The new setting travels with the rest in settings export and import
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Practice 0.2.12</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.12"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.12</id>
+    <updated>2026-12-01T03:24:25Z</updated>
+    <content type="text"># Practice 0.2.12
+
+- Arrange habits, on Today: move a habit up or down, and see the archived ones
+- A habit can be archived from its own page. It leaves Today and keeps its whole history, and can be brought back
+- A habit&#x27;s page shows its days by week, month or year, with arrows to go back; in the year, a press on a month opens it
+- Backups carry archived habits; older backups still read
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.43</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.43"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.43</id>
+    <updated>2026-12-01T03:24:13Z</updated>
+    <content type="text"># Shelf 0.1.43
+
+- Import a library file: exports from LibraryThing (JSON, tab-delimited or CSV), Goodreads and StoryGraph, Shelf&#x27;s own files, or any CSV with a header row. Books already on the shelf are left as they are and counted; rows that could not be read are listed with the reason
+- Export writes four kinds of file: the spreadsheet in shelf order, a Goodreads-style CSV (LibraryThing and StoryGraph read it too), a LibraryThing tab-delimited file, and a JSON backup of every record
+- A book with a number but no title is added and looked up
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Parked 0.2.21</title>
+    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.21"/>
+    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.21</id>
+    <updated>2026-12-01T03:23:56Z</updated>
+    <content type="text"># Parked 0.2.21
+
+- Open in maps hands the spot to any maps app that takes a location, such as Atlas. Where none does (Mudita&#x27;s own Maps takes no location from other apps), the coordinates are copied and Maps is opened, so you hold its search box and paste
+- Dialogs are never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.56</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.56"/>
@@ -152,17 +249,6 @@
 
 - When the phone is set to a language other than the one dreams are heard in, the main screen offers to hear them in the phone&#x27;s language. Nothing downloads until you press Hear in; Not now hides it for that language
 - The offer is shown only for the languages in Settings, never while Dream Log is armed</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.52</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.52"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.52</id>
-    <updated>2026-11-25T02:18:13Z</updated>
-    <content type="text"># Messaging 1.35.52
-
-- Linking this phone to Signal follows Signal 8.37.3: the link code&#x27;s encryption is now done by Signal&#x27;s own library
-- A link code nobody scans now ends after about five minutes with a clear &quot;nobody scanned the code in time&quot;, instead of waiting forever
-- The conversation list no longer shows random previews in italics: italics mark a draft and nothing else</content>
   </entry>
   <entry>
     <title>Topo 0.2.25</title>
@@ -512,71 +598,5 @@
     <content type="text"># Recipes 0.2.28
 
 - A long step, description or note turns a page at a time on whole lines, never opening on half a line</content>
-  </entry>
-  <entry>
-    <title>Glance 0.1.61</title>
-    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.61"/>
-    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.61</id>
-    <updated>2026-11-23T10:42:08Z</updated>
-    <content type="text"># Glance 0.1.61
-
-- Messaging&#x27;s unread count is back beside the MuditaOS 2.0 lock screen</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.73</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.73"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.73</id>
-    <updated>2026-11-23T10:42:02Z</updated>
-    <content type="text"># Audio Reader 1.3.73
-
-- A book named “Author - Title”, as a file or a folder, shows its author instead of “No author”
-- Previous on the lock screen, a headset or in a car goes back by the skip amount (20 seconds unless changed); Next still moves to the next chapter</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.48</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.48"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.48</id>
-    <updated>2026-11-22T23:25:38Z</updated>
-    <content type="text"># Music Box 2.18.48
-
-- The settings cog stays in the top-right corner on every tab
-- Long About sections turn a page at a time on whole lines, never opening on half a line</content>
-  </entry>
-  <entry>
-    <title>Glance 0.1.60</title>
-    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.60"/>
-    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.60</id>
-    <updated>2026-11-22T23:25:31Z</updated>
-    <content type="text"># Glance 0.1.60
-
-- On MuditaOS, Glance&#x27;s panel on the lock screen stays light in dark mode, as the phone&#x27;s own lock screen does; the app itself still goes dark
-- Long About sections turn a page at a time on whole lines, never opening on half a line</content>
-  </entry>
-  <entry>
-    <title>Cycle 0.3.19</title>
-    <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.19"/>
-    <id>https://github.com/wanderwildwood/cycle/releases/tag/v0.3.19</id>
-    <updated>2026-11-22T23:20:21Z</updated>
-    <content type="text"># Cycle 0.3.19
-
-- The fertile window is a short bar under each date again, with a dot on the day of ovulation; the dotted box around it was louder than the box around today</content>
-  </entry>
-  <entry>
-    <title>Herbal 0.1.2</title>
-    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.2"/>
-    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.2</id>
-    <updated>2026-11-22T23:12:52Z</updated>
-    <content type="text"># Herbal 0.1.2
-
-- Long About sections turn a page at a time on whole lines, never opening on half a line</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.68</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.68"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.68</id>
-    <updated>2026-11-22T23:12:46Z</updated>
-    <content type="text"># Mailbox 0.1.68
-
-- Long About sections turn a page at a time on whole lines, never opening on half a line</content>
   </entry>
 </feed>
