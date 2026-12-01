@@ -558,7 +558,7 @@
 <div class="apps" id="log">
 <div class="app full logcard" id="kuchiki">
   <div class="shotwrap logwrap">
-  <span class="logimg"><canvas id="logcv" width="739" height="150" hidden></canvas><img id="logstill" src="shots/log/log-day250.png" width="739" height="150"
+  <span class="logimg"><canvas id="logcv" width="739" height="150" hidden></canvas><img id="logstill" src="shots/log/log-day250.png?2" width="739" height="150"
      alt="A fallen coast redwood on its two hundred and fiftieth day: soft, sunken wood, moss and young sprouts on its back, fungi on its flank, the root plate slumping at its end."></span>
   </div>
   <div class="capline">
@@ -578,7 +578,7 @@
   if (!cv || !window.fetch) return;
   var ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   fetch('shots/log/log-loops.json').then(function (r) { return r.json(); }).then(function (m) {
-    var base = new Image(); base.src = 'shots/log/log-day250.png';
+    var base = new Image(); base.src = 'shots/log/log-day250.png?2';
     var loops = m.loops.map(function (l) { var im = new Image(); im.src = l.file; l.im = im;
       l.cycle = l.ms.reduce(function (a, b) { return a + b; }, 0); return l; });
     var t0 = performance.now(), last = {}, visible = true, raf = 0;
@@ -609,13 +609,14 @@
       body = new Int16Array(m.w); for (var x = 0; x < m.w; x++) { var y = topY[x];
         while (y < m.h - 1 && !(d[(y * m.w + x) * 4 + 3] && d[((y + 2) * m.w + x) * 4 + 3])) y++; body[x] = y; }
     }
-    var body = null;
+    var body = null, ROOT = m.w - 150;
     function swayBase(t) {
       if (!topY) edges();
       ctx.drawImage(base, 0, BACK, m.w, m.h - BACK, 0, BACK, m.w, m.h - BACK);         // the log's body stays still
       for (var y = 0; y < BACK; y += 3) {                                                // what stands on its back rocks, tips most
         var k = (BACK - y) / BACK, dx = Math.round(Math.sin(t / 900 + y * 0.09) * 1.4 * k + Math.sin(t / 2300) * k);
-        ctx.drawImage(base, 0, y, m.w, 3, dx, y, m.w, 3);
+        ctx.drawImage(base, 0, y, ROOT, 3, dx, y, ROOT, 3);
+        ctx.drawImage(base, ROOT, y, m.w - ROOT, 3, ROOT, y, m.w - ROOT, 3);   // the root plate stands still
       }
     }
     var slugIm = new Image(); slugIm.src = 'shots/log/beings_l_slug.png';
