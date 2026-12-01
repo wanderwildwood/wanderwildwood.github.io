@@ -571,21 +571,21 @@
 
 <script>
 /* The log on the home page alive: the game's own loops for its day 250 (slug, millipede, salamander,
-   wren, springtails...), each at its frame times; they rest after a minute, as in the game, and wake when the log
-   comes back into view. Still with prefers-reduced-motion. */
+   wren, springtails...), each at its frame times, for as long as the log is in view. It moves the same for
+   everyone. */
 (function () {
   var cv = document.getElementById('logcv'), still = document.getElementById('logstill');
-  if (!cv || !window.fetch || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!cv || !window.fetch) return;
   var ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   fetch('shots/log/log-loops.json').then(function (r) { return r.json(); }).then(function (m) {
     var base = new Image(); base.src = 'shots/log/log-day250.png';
     var loops = m.loops.map(function (l) { var im = new Image(); im.src = l.file; l.im = im;
       l.cycle = l.ms.reduce(function (a, b) { return a + b; }, 0); return l; });
-    var t0 = performance.now(), last = {}, REST = 60000, visible = true, raf = 0;
+    var t0 = performance.now(), last = {}, visible = true, raf = 0;
     function frameAt(l, t) { var k = t % l.cycle; for (var i = 0; i < l.n; i++) { k -= l.ms[i]; if (k < 0) return i; } return 0; }
     function draw(t) {
-      var changed = false, rest = t > REST;
-      loops.forEach(function (l) { var f = rest ? 0 : frameAt(l, t); if (last[l.id] !== f) { last[l.id] = f; changed = true; } });
+      var changed = false;
+      loops.forEach(function (l) { var f = frameAt(l, t); if (last[l.id] !== f) { last[l.id] = f; changed = true; } });
       var tick = Math.floor(t / 120);                       // the page's own movements step in whole pixels, 8 a second
       if (tick !== last.__tick) { last.__tick = tick; changed = true; }
       if (changed) {
@@ -594,7 +594,7 @@
         loops.forEach(function (l) { if (l.im.complete) ctx.drawImage(l.im, last[l.id] * l.w, 0, l.w, l.h, l.x, l.y, l.w, l.h); });
         shrooms(t); flecks(t); bugs(t); slug(t); needles(t);
       }
-      if (!rest && visible) raf = requestAnimationFrame(function () { draw(performance.now() - t0); });
+      if (visible) raf = requestAnimationFrame(function () { draw(performance.now() - t0); });
     }
     // ---- the home page's own small life: sunflecks, a slug, sprouts swaying, needles falling ----
     var topY = null, BACK = 0;                              // the log's top edge per column, from the picture itself
@@ -673,9 +673,6 @@
     }
     function wake() { t0 = performance.now(); last = {}; cancelAnimationFrame(raf); draw(0); }
     base.onload = function () { cv.hidden = false; still.hidden = true; wake(); };
-    var lastWake = 0;
-    function nudge() { var n = performance.now(); if (visible && n - lastWake > 2000 && performance.now() - t0 > REST) { lastWake = n; wake(); } }
-    cv.addEventListener('pointermove', nudge); addEventListener('scroll', nudge, { passive: true });
     new IntersectionObserver(function (es) { es.forEach(function (e) {
       var was = visible; visible = e.isIntersecting; if (visible && !was) wake(); }); }).observe(cv);
   });
