@@ -1,7 +1,6 @@
 /* Settle's tide, drawn the way the app draws it: a small picture in whole pixels, the sea coming from the top.
    Four seconds up the shore, six drawing back, as the app breathes. A stand-in drawing until the app's own art
-   is made. With prefers-reduced-motion it is two stills that change at the turn of the breath, which is also
-   what the e-ink phone shows.
+   is made. It moves the same for everyone.
 
    settleTide(canvas, { low: 0.24, high: 0.62 })   the edge's place, as a share of the height, out and in.
    The colors come from the canvas's CSS: --sand --wet --rim --sea --deep --fleck --foam (hex). */
@@ -10,7 +9,6 @@ function settleTide(cv, o) {
   var ctx = cv.getContext('2d');
   var IN = 4000, OUT = 6000, CYCLE = IN + OUT, TICK = 125;
   var low = o.low == null ? 0.24 : o.low, high = o.high == null ? 0.62 : o.high;
-  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NAMES = ['sand', 'wet', 'rim', 'sea', 'deep', 'fleck', 'foam'], c = {}, img = null, last = -1, t0 = performance.now();
 
   function colors() {
@@ -31,7 +29,6 @@ function settleTide(cv, o) {
   /* how far up the shore the sea is: 0 drawn back, 1 all the way in */
   function reach(t) {
     var k = t % CYCLE;
-    if (still) return k < IN ? 1 : 0;
     return k < IN ? 0.5 - 0.5 * Math.cos(Math.PI * k / IN) : 0.5 + 0.5 * Math.cos(Math.PI * (k - IN) / OUT);
   }
   /* the edge is scalloped: lobes of foam reaching down the shore, a slow swell along it */
@@ -61,7 +58,7 @@ function settleTide(cv, o) {
   }
   function frame() {
     if (!document.hidden) {
-      var t = performance.now() - t0, tick = still ? (t % CYCLE < IN ? 0 : 1) : Math.floor(t / TICK);
+      var t = performance.now() - t0, tick = Math.floor(t / TICK);
       if (tick !== last) { last = tick; draw(t); }
     }
     requestAnimationFrame(frame);
