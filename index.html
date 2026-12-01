@@ -686,10 +686,10 @@
 <style>
   /* Settle's card: Log's raised ground, the shore breathing on it (four seconds in, six out), the short caption under it */
   #nagi { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
-    padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center;
-    --sand: #d6d5d0; --wet: #bcbbb5; --rim: #a3a29c; --sea: #92918d; --deep: #807f7b; --fleck: #a8a7a2; --foam: #f6f6f2; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #nagi { --sand: #383836; --wet: #2c2c2a; --rim: #232322; --sea: #1e1e1d; --deep: #171716; --fleck: #2a2a29; --foam: #b9b8b2; } }
-  :root[data-theme="dark"] #nagi { --sand: #383836; --wet: #2c2c2a; --rim: #232322; --sea: #1e1e1d; --deep: #171716; --fleck: #2a2a29; --foam: #b9b8b2; }
+    padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center; }
+  /* the shore is the app's own grays; in the dark it is dimmed as Log's picture is */
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #nagi canvas { filter: brightness(.68) contrast(1.06) sepia(.08); } }
+  :root[data-theme="dark"] #nagi canvas { filter: brightness(.68) contrast(1.06) sepia(.08); }
   @media (max-width: 40rem) { #nagi { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
   #nagi .tidewrap { position: relative; padding: 1.4rem 0 0.4rem; }
   #nagi a.tideimg { display: block; width: 100%; max-width: 1060px; margin: 0 auto; }
@@ -705,7 +705,7 @@
 <div class="app full tidecard" id="nagi">
   <div class="shotwrap tidewrap">
   <a class="tideimg" href="https://github.com/wanderwildwood/nagi/releases/latest/download/nagi.apk" aria-label="Download Settle"><canvas id="tidecv" width="246" height="72" role="img"
-     aria-label="A shore seen from above: the sea runs up the sand for four seconds and draws back for six."></canvas></a>
+     aria-label="A shore seen from above: the sea runs up over the sand for four seconds, covers it, and draws back off it for six."></canvas></a>
   </div>
   <div class="capline">
   <a class="seal" href="https://github.com/wanderwildwood/nagi/releases/latest/download/nagi.apk" title="Download Settle" aria-label="Download Settle"></a>
@@ -714,8 +714,8 @@
   </div>
 </div>
 </div>
-<script src="shots/settle/tide.js?2"></script>
-<script>settleTide(document.getElementById('tidecv'), { low: 0.2, high: 0.7 });</script>
+<script src="shots/settle/tide.js?3"></script>
+<script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames.png');</script>
 
 
 <details class="bigdrawer" id="apps">
