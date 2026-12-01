@@ -564,7 +564,7 @@
   <div class="capline">
   <span class="seal" title="Log" aria-hidden="true"></span>
   <p class="logcap"><i>Log</i> <span class="jp">/ 朽木 kuchiki</span> &mdash; a decomposition simulator. One fallen coast redwood, one living scene a
-  day for a year, until it is soil and a row of young trees. Kin to <a href="wanderthegame/">Wander</a>. <span class="coming">Coming soon.</span></p>
+  day for a year, until it is soil and a row of young trees. <span class="coming">Coming soon.</span></p>
   </div>
 </div>
 </div>
@@ -592,11 +592,11 @@
         ctx.clearRect(0, 0, m.w, m.h);
         swayBase(t);                                          // the sprouts and ferns on its back rock in a breeze
         loops.forEach(function (l) { if (l.im.complete) ctx.drawImage(l.im, last[l.id] * l.w, 0, l.w, l.h, l.x, l.y, l.w, l.h); });
-        shrooms(t); flecks(t); bugs(t); slug(t); needles(t);
+        shrooms(t); bugs(t); slug(t); needles(t);
       }
       if (visible) raf = requestAnimationFrame(function () { draw(performance.now() - t0); });
     }
-    // ---- the home page's own small life: sunflecks, a slug, sprouts swaying, needles falling ----
+    // ---- the home page's own small life: a slug, sprouts swaying, needles falling ----
     var topY = null, BACK = 0;                              // the log's top edge per column, from the picture itself
     function edges() {
       var c = document.createElement('canvas'); c.width = m.w; c.height = m.h; var x2 = c.getContext('2d'); x2.drawImage(base, 0, 0);
@@ -618,24 +618,11 @@
         ctx.drawImage(base, 0, y, m.w, 3, dx, y, m.w, 3);
       }
     }
-    var fl = [{ x: 120, w: 70, h: 26, v: 0.010 }, { x: 430, w: 56, h: 20, v: 0.007 }, { x: 610, w: 44, h: 18, v: 0.012 }];
-    function flecks(t) {
-      ctx.save(); ctx.globalCompositeOperation = 'source-atop';
-      fl.forEach(function (f, i) {
-        var x = Math.round((f.x + t * f.v) % (m.w + f.w)) - f.w, y = Math.round(BACK - 6 + 10 * Math.sin(t / 5000 + i) + 8 * i);
-        for (var r = 0; r < 3; r++) {                                       // a soft patch in three stepped rings, no blur
-          ctx.globalAlpha = 0.07 + r * 0.05; ctx.fillStyle = '#fff8e8';
-          var w = f.w * (1 - r * 0.28), h = f.h * (1 - r * 0.28);
-          ctx.beginPath(); ctx.ellipse(x + f.w / 2, y, w / 2, h / 2, 0, 0, 7); ctx.fill();
-        }
-      });
-      ctx.restore();
-    }
     var slugIm = new Image(); slugIm.src = 'shots/log/beings_l_slug.png';
     function slug(t) {
       if (!slugIm.complete || !body) return;
       var span = m.w - 260, x = 60 + Math.round((t / 260) % span), f = Math.floor(t / 350) % 8;
-      var y = body[Math.min(m.w - 1, x + 26)] - 8;                           // gliding along the log's back
+      var y = BACK + 4;                                                     // gliding level along the wood, under the moss: not over the plants
       ctx.drawImage(slugIm, f * 53, 0, 53, 9, x, y, 53, 9);
     }
     function needles(t) {                                                    // now and then a spray turning down past the log
@@ -666,7 +653,7 @@
         ctx.drawImage(mil.im, f * mil.w, 0, mil.w, mil.h, m.w - 230 - (x - 70), Math.round(body[100] + 38 + 3 * Math.sin(x / 40)), mil.w, mil.h);
       }
       // the beetle: 3 x 2 px dark, legs flicking, walking in spurts across the top
-      var B = 16000, k = (t % B) / B, go = Math.floor(t / 1100) % 3 !== 2, bx = 140 + Math.round(k * 420), by = body[Math.min(m.w - 1, bx + 1)] + 6;
+      var B = 16000, k = (t % B) / B, go = Math.floor(t / 1100) % 3 !== 2, bx = 140 + Math.round(k * 420), by = BACK + 2;
       ctx.fillStyle = '#2b2520'; ctx.fillRect(bx, by, 3, 2); ctx.fillStyle = '#3a322b';
       if (go && Math.floor(t / 150) % 2) { ctx.fillRect(bx - 1, by + 2, 1, 1); ctx.fillRect(bx + 3, by, 1, 1); }
       else { ctx.fillRect(bx - 1, by, 1, 1); ctx.fillRect(bx + 3, by + 2, 1, 1); }
