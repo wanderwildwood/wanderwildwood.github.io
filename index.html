@@ -1649,8 +1649,11 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <script>
 /* A category link (in the row, or a #hash on arrival) opens its drawer first, then goes there. */
 document.querySelectorAll('details.drawer').forEach(function (d) {     // one drawer open at a time (his ask 11-26)
+  // from the press itself: the browser folds the open drawer before 'toggle' arrives, and the page jumps in between
+  d.querySelector('summary').addEventListener('click', function () { window.drawerOpenedAt = Date.now(); });
   d.addEventListener('toggle', function () {
     if (!d.open) return;
+    window.drawerOpenedAt = Date.now();   // the page jumps while the one above folds: the bottom-fold below waits it out
     var closed = false;
     document.querySelectorAll('details.drawer[open]').forEach(function (o) { if (o !== d) { o.open = false; closed = true; } });
     // the one above closing would throw the reader down the page: keep them at the top of the drawer they opened
@@ -1675,7 +1678,10 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   // closes, so the categories are all folded when they come back (the shelf itself stays open); the page is held still while it folds (his ask 11-26)
   var busy = false;                                  // (this script runs before Stop Motion's card is on the page)
   addEventListener('scroll', function () {
-    if (busy) return; busy = true;
+    if (busy) return;
+    // a drawer just opened: the one above folding can drop the page to its bottom, which must not fold the new one
+    if (Date.now() - (window.drawerOpenedAt || 0) < 800) return;
+    busy = true;
     requestAnimationFrame(function () {
       busy = false;
       var open = document.querySelectorAll('details.drawer[open]'); if (!open.length) return;
