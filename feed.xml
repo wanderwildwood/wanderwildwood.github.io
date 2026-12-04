@@ -4,8 +4,16 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-03T23:19:35Z</updated>
+  <updated>2026-12-04T12:31:54Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.21</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.21"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.21</id>
+    <updated>2026-12-04T12:31:54Z</updated>
+    <content type="text">- Spoken directions with a natural voice, downloaded once when you switch voice instructions on.
+- 59 voices in 23 languages to choose from; listen to a few seconds of each before downloading.</content>
+  </entry>
   <entry>
     <title>Datebook 0.1.82</title>
     <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.82"/>
@@ -619,17 +627,6 @@
     <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.26</id>
     <updated>2026-12-02T21:46:22Z</updated>
     <content type="text"># Mesh 0.3.26
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Passwords 0.1.34</title>
-    <link href="https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.34"/>
-    <id>https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.34</id>
-    <updated>2026-12-02T21:46:00Z</updated>
-    <content type="text"># Passwords 0.1.34
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
