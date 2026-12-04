@@ -4,8 +4,122 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-02T21:59:13Z</updated>
+  <updated>2026-12-03T23:19:35Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Datebook 0.1.82</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.82"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.82</id>
+    <updated>2026-12-03T23:19:35Z</updated>
+    <content type="text"># Datebook 0.1.82
+
+- Settings: the phone&#x27;s own PC Sync calendar is hidden while empty on more phones; when it holds events it is named &quot;The phone&#x27;s own calendar (PC Sync)&quot;, so it never looks like your other phone calendar (#7)</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.41</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.41"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.41</id>
+    <updated>2026-12-03T22:21:25Z</updated>
+    <content type="text"># Memo 0.3.41
+
+- Tasks: a task with a due date can repeat every so many days, weeks, months or years, set on its own page
+- Tasks: ticking Done on a repeating task&#x27;s page moves it on to its next time, as the tick in the list does
+- Checklists: &quot;Add an item&quot; stays on screen as a long list grows</content>
+  </entry>
+  <entry>
+    <title>Mushroom Journal 0.3.47</title>
+    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.47"/>
+    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.47</id>
+    <updated>2026-12-03T21:04:58Z</updated>
+    <content type="text">- The camera works again on MuditaOS 2.0: the phone&#x27;s own camera there takes no photo for other apps, so Lens or another installed camera app is asked by name.</content>
+  </entry>
+  <entry>
+    <title>Translate 0.9.31</title>
+    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.31"/>
+    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.31</id>
+    <updated>2026-12-03T21:04:48Z</updated>
+    <content type="text">- The camera works again on MuditaOS 2.0: the phone&#x27;s own camera there takes no photo for other apps, so Lens or another installed camera app is asked by name.</content>
+  </entry>
+  <entry>
+    <title>Pictures 0.8.32</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.32"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.32</id>
+    <updated>2026-12-03T20:36:21Z</updated>
+    <content type="text">- Private: the screen keeps still while the passcode is asked, so turning the phone meanwhile no longer loses the move.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.64</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.64"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.64</id>
+    <updated>2026-12-03T19:59:32Z</updated>
+    <content type="text">- A Signal message longer than about 2,000 characters now really arrives whole. 1.35.63 meant to fix this, but on the phone it still kept only the first part.</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.20</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20</id>
+    <updated>2026-12-03T16:05:20Z</updated>
+    <content type="text">- The map-update count on the menu button shows whole.
+- Lists: a turn back opens the page you came from.
+- Dialogs keep their rim in dark mode.</content>
+  </entry>
+  <entry>
+    <title>Chess+ 1.3.32-chessplus</title>
+    <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus"/>
+    <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus</id>
+    <updated>2026-12-03T15:57:42Z</updated>
+    <content type="text"># Chess+ 1.3.32
+
+- Lists: a turn back opens the page you came from
+- Lists: the last page of a long list opens on a whole row, with the blank left under the end
+- Dialogs: never taller than their window, so dark mode keeps the whole rim</content>
+  </entry>
+  <entry>
+    <title>Recipes 0.2.30</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.30"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.30</id>
+    <updated>2026-12-03T15:57:12Z</updated>
+    <content type="text"># Recipes 0.2.30
+
+- Nextcloud: sync and sign-in go over https only. An http:// address is refused, at home too, and nothing is sent to it. If your Nextcloud was signed in at an http:// address, sign in again with its https address.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.63</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.63"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.63</id>
+    <updated>2026-12-03T15:55:38Z</updated>
+    <content type="text">- A Signal message longer than about 2,000 characters arrives whole; before, only its first part was kept.
+- A long conversation opens and updates faster: quotes and unsent messages are looked up directly instead of going through every message.
+- A view-once picture is decoded no larger than the screen needs.
+- Signal&#x27;s library updated to 0.108.8, the version Signal itself now ships.</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.17</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17</id>
+    <updated>2026-12-03T15:47:59Z</updated>
+    <content type="text">- Tuner&#x27;s tuning fork on a song&#x27;s top bar opens Tuner; Back comes back to the song.
+- Without Tuner on the phone, the fork says what Tuner is and offers its page.</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.28</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.28"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.28</id>
+    <updated>2026-12-03T15:47:51Z</updated>
+    <content type="text">- Play the next episode: a setting; when an episode ends, the next unplayed one of the show starts.
+- Where episodes are saved: the phone or an SD card, when one is in.
+- Episodes whose links pass through many redirects now download.
+- A failed download says so, and a tap tries again.</content>
+  </entry>
+  <entry>
+    <title>Pictures 0.8.31</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.31"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.31</id>
+    <updated>2026-12-03T15:47:41Z</updated>
+    <content type="text">- After an edit is saved, the viewer shows the edited copy, wherever it was saved.
+- The save screen starts beside the original.
+- Private: a locked album, opened with the phone&#x27;s screen lock. Pictures moved there are kept sealed inside the app, never backed up, and deleted if Pictures is uninstalled.</content>
+  </entry>
   <entry>
     <title>Level 0.1.42</title>
     <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.42"/>
@@ -520,181 +634,5 @@
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.62</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.62"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.62</id>
-    <updated>2026-12-02T15:02:30Z</updated>
-    <content type="text"># Messaging 1.35.62
-
-Signal
-- Fetching contacts from Signal and finding contacts by number work again where one person was known twice, once by account and once by number. Both stopped with &quot;Signal would not answer&quot;</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.61</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.61"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.61</id>
-    <updated>2026-12-02T12:50:24Z</updated>
-    <content type="text"># Messaging 1.35.61
-
-Signal
-- A new person&#x27;s first messages arrive. Someone who found you by your number writes to it until you accept them, and those messages were dropped on a linked device. Messages already missed cannot come back
-- One chosen message: the Reply and Delete icons on the bar show again, in light and dark</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.52</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.52"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.52</id>
-    <updated>2026-12-02T02:32:36Z</updated>
-    <content type="text"># Music Box 2.18.52
-
-- Fixed: a song already on the phone no longer drops off its server playlist at the next library read (a bug in 2.18.51)
-- Settings → &quot;Keep server playlists on the phone&quot;, off until you turn it on: every song on the server&#x27;s playlists downloads on Wi-Fi after each library read. Taking a song off a playlist deletes nothing
-- Settings → &quot;Keep recently played songs&quot;, off until you turn it on: server songs played to the end on Wi-Fi stay on the phone, up to 25, 50, 100 or 200. Past that number the least recently played of these are deleted. Nothing else ever is: not a favorite, a playlist song, a song you downloaded yourself or one in the queue
-- A song the player has already loaded in full is kept from that copy, not downloaded a second time</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.47</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.47"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.47</id>
-    <updated>2026-12-02T02:32:24Z</updated>
-    <content type="text"># Lens 0.1.47
-
-- &quot;Tap the viewfinder to take the picture&quot; waits until the exposure has really stopped changing on the spot you tapped, so a tap on something very bright, like a lamp, is no longer taken too soon
-- The same wait now works in HDR, Shadows and Night, which came out overexposed in 0.1.46
-
-Thanks to gitty323 for testing it so closely.</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.46</id>
-    <updated>2026-12-02T01:57:08Z</updated>
-    <content type="text"># Lens 0.1.46
-
-- &quot;Tap the viewfinder to take the picture&quot; now waits for the exposure to settle on the spot you tapped before it takes the picture. In 0.1.45 the first picture at a new spot was taken too soon and came out washed out or too dark
-
-Thank you to gitty323 for catching it within the hour.</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.51</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.51"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.51</id>
-    <updated>2026-12-02T00:50:30Z</updated>
-    <content type="text"># Music Box 2.18.51
-
-- With Mudita&#x27;s Kalm launcher as Home and its notification access on, pressing Home no longer ends the music: a Stop sent by the launcher while a song is playing is ignored. A Stop key on a headset or in a car still stops (#12)
-- Settings → &quot;On phone only&quot;: Songs, Albums, Artists, Playlists and search show only what is on the phone, and ask nothing of the server or the internet. A line at the top of the library says the filter is on; a tap on it shows everything again (#14)
-- Settings → &quot;Keep server favorites on the phone&quot;, off until you turn it on: songs and albums starred on a Navidrome or other Subsonic server download on Wi-Fi after each library read. Starred artists are left out, there is a limit of 2,000 songs at once, and removing a star deletes nothing (#13)
-
-Thank you to baud-9600 for tracking the launcher&#x27;s Stop down to its source, and to gitty323 for the two offline requests.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.26</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.26"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.26</id>
-    <updated>2026-12-02T00:50:18Z</updated>
-    <content type="text"># Feeds 0.6.26
-
-- In an article, a turn back opens exactly the page you came from, by swipe, edge tap or volume key
-- After a change of text size, the page settles on a whole line, and so does a turn back inside a very long paragraph</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.45</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.45"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.45</id>
-    <updated>2026-12-02T00:50:05Z</updated>
-    <content type="text"># Lens 0.1.45
-
-- A new setting, off until you turn it on: &quot;Tap the viewfinder to take the picture&quot;. A tap sets focus and exposure at that spot, then takes the picture. Photos only: in video mode a tap still only focuses
-- In long lists, the last page opens on a whole row, and a turn back opens the page you came from
-
-The tap setting was asked for on GitHub (#1). Thank you.</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.60</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.60"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.60</id>
-    <updated>2026-12-01T22:39:59Z</updated>
-    <content type="text"># Messaging 1.35.60
-
-Signal
-- A person with no name, number or username yet reads &quot;Unknown&quot;, as in Signal, and never as part of their account id. Opening the conversation asks for their profile, so the name arrives sooner
-- Signal calls: Speaker and Mute are there while the call is still ringing. Mute chosen before the answer holds once the call connects
-- A message request&#x27;s notification says only &quot;Message request&quot;. Opening it shows Accept, Delete and Block. Anything sent into a request accepts it properly first
-
-Choosing a message
-- One chosen Signal message: Reply, React, Copy and Delete on the bar, with Forward under the three dots
-- One chosen text message: React, Copy and Delete on the bar, with Forward under the three dots
-- React has an icon of its own, a face with a plus
-
-Typing
-- Selected text has no gray band, and the word being typed has no dotted line under it, in light and dark. Thank you to baud-9600 for the change (#13)
-
-Desktop Sync
-- The &quot;Use HTTPS&quot; note says what the browser&#x27;s warning is and how to pass it (Advanced, then Proceed), that it needs no VPN, and that an app installed from the http address has to be installed again from the https one</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.50</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.50"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.50</id>
-    <updated>2026-12-01T22:35:00Z</updated>
-    <content type="text"># Music Box 2.18.50
-
-- Reading a large library from a Navidrome or other Subsonic server no longer freezes the app at the last album (#16). The read also carries on if you leave the page
-- While songs are being kept on the phone, the playlist, album or artist page stays where it was: no error text in place of the list, no jump to the top (#15), and each song&#x27;s mark appears as it lands
-- Dialogs are never taller than their window, so dark mode keeps the whole rim
-- In long lists, the last page opens on a whole row, and a turn back opens the page you came from
-
-Thank you to the people who reported both, with traces that pointed straight at the cause.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.25</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.25"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.25</id>
-    <updated>2026-12-01T22:34:47Z</updated>
-    <content type="text"># Feeds 0.6.25
-
-Syncing
-- A feed that has not changed is not read again. With many podcasts, an ordinary sync now takes seconds, not minutes. Every feed is still read in full once a week
-- The line counts as it goes, &quot;Syncing… 12 of 44&quot;, for as long as the sync takes. It no longer gives up after two minutes with &quot;Could not sync just now&quot;
-- A sync that is running is not cut short by a new one: adding a feed or importing a list waits its turn
-- A sync the phone stopped part-way says so, &quot;Sync was interrupted. 12 of 44 feeds done.&quot;, and blames no feed
-- A feed that failed is named with the real reason: could not connect, timed out, the server&#x27;s error number, the download broke off, not a feed. The reason stays on the feed&#x27;s own page until it works again
-
-Adding feeds
-- OPML import takes older address forms (itpc, pcast, feed), trims stray spaces, and knows an http and an https address as the same feed
-- After an import: how many feeds were added, how many were already here, and which could not be used and why. It says when the new feeds will wait for Wi-Fi
-- With &quot;Podcasts only&quot; on the main page, feeds not fetched yet are listed as &quot;Nothing fetched yet&quot;, so a new show is not out of sight
-- Find a podcast says when the directory itself is not answering, and when it shows only the first 50
-
-Lists
-- On the main page, &quot;more&quot; and &quot;Fewer&quot; sit directly under Continue
-- In long lists, the last page opens on a whole row, and a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.43</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.43"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.43</id>
-    <updated>2026-12-01T22:34:27Z</updated>
-    <content type="text"># Handset 0.1.43
-
-- Keypad: holding the number you typed copies it. With nothing typed, holding the line pastes
-- Keypad: a whole number that belongs to nobody yet offers Add to Contacts above it
-- Dialogs are never taller than their window, so dark mode keeps the whole rim
-- In long lists, the last page opens on a whole row, and a turn back opens the page you came from
-
-Both keypad changes were asked for on the Mudita forum. Thank you.</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.13</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.13"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.13</id>
-    <updated>2026-12-01T22:34:05Z</updated>
-    <content type="text"># Practice 0.2.13
-
-- The Year view&#x27;s key reads in plain words, &quot;Black: done. Empty: not done. Dash: rest. Press a month to open it.&quot;, and is never cut off at the foot of the page
-- In long lists, the last page opens on a whole row, and a turn back opens the page you came from</content>
   </entry>
 </feed>
