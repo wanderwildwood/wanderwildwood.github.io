@@ -4,8 +4,25 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-05T05:31:29Z</updated>
+  <updated>2026-12-05T17:16:56Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.53</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.53"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.53</id>
+    <updated>2026-12-05T17:16:56Z</updated>
+    <content type="text">Music Box 2.18.53
+
+Keeps server playlists and recently played songs on the phone. Downloaded songs stay on their server playlists. Privacy policy updated to reflect data kept.</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.31</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31</id>
+    <updated>2026-12-05T16:23:57Z</updated>
+    <content type="text">- In a show&#x27;s episode list, an episode you have started now shows how far in you are, the same as on the main page under Continue.
+- When a row&#x27;s date, place and &quot;On phone&quot; do not fit on one line, the last of them moves whole to the next line instead of being cut short.</content>
+  </entry>
   <entry>
     <title>Feeds 0.6.30</title>
     <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.30"/>
@@ -591,28 +608,6 @@
     <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.33</id>
     <updated>2026-12-02T21:47:54Z</updated>
     <content type="text"># Remote 0.2.33
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Connections 0.2.44</title>
-    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.44"/>
-    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.44</id>
-    <updated>2026-12-02T21:47:42Z</updated>
-    <content type="text"># Connections 0.2.44
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>I Ching 0.1.13</title>
-    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.13"/>
-    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.13</id>
-    <updated>2026-12-02T21:47:26Z</updated>
-    <content type="text"># I Ching 0.1.13
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
