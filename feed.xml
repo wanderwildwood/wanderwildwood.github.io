@@ -4,8 +4,39 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-04T12:31:54Z</updated>
+  <updated>2026-12-05T05:31:29Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Feeds 0.6.30</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.30"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.30</id>
+    <updated>2026-12-05T05:31:29Z</updated>
+    <content type="text">- Show notes written as plain text keep their paragraphs instead of running together in one block.
+- Long show notes now start right under the episode&#x27;s title, so the first page is no longer nearly empty.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.66</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.66"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.66</id>
+    <updated>2026-12-05T01:57:20Z</updated>
+    <content type="text">- Signal: the app again sends small keepalive pings on its Signal connection, as Signal&#x27;s own app does again, and opens a fresh connection when one goes unanswered. Messages keep arriving after the phone has been locked a while.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.65</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.65"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.65</id>
+    <updated>2026-12-05T01:20:40Z</updated>
+    <content type="text">- In Desktop Sync, a picture you click now opens big enough to see. Small pictures (group picture messages often arrive shrunk) used to open tiny; they now grow up to twice their size, and large photos fit the window.</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.29</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29</id>
+    <updated>2026-12-04T23:10:50Z</updated>
+    <content type="text">- Episodes show the full show notes: many podcasts keep them in a field Feeds did not read, so only a short teaser came through.
+- A progress bar under the episode&#x27;s time: tap it to jump there, or drag and let go.
+- Tapping a chapter or a transcript line while an episode plays now jumps there.</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.21</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.21"/>
@@ -582,51 +613,6 @@
     <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.13</id>
     <updated>2026-12-02T21:47:26Z</updated>
     <content type="text"># I Ching 0.1.13
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Typewriter 0.1.52</title>
-    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.52"/>
-    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.52</id>
-    <updated>2026-12-02T21:47:15Z</updated>
-    <content type="text"># Typewriter 0.1.52
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Cycle 0.3.20</title>
-    <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.20"/>
-    <id>https://github.com/wanderwildwood/cycle/releases/tag/v0.3.20</id>
-    <updated>2026-12-02T21:47:01Z</updated>
-    <content type="text"># Cycle 0.3.20
-
-- Calendar screenshot: the fertile window as a bar under each day, ovulation as a dot
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Topo 0.2.26</title>
-    <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.26"/>
-    <id>https://github.com/wanderwildwood/chikei/releases/tag/v0.2.26</id>
-    <updated>2026-12-02T21:46:46Z</updated>
-    <content type="text"># Topo 0.2.26
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Mesh 0.3.26</title>
-    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.26"/>
-    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.26</id>
-    <updated>2026-12-02T21:46:22Z</updated>
-    <content type="text"># Mesh 0.3.26
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
