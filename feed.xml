@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-05T17:16:56Z</updated>
+  <updated>2026-12-06T12:28:30Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.54</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.54"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.54</id>
+    <updated>2026-12-06T12:28:30Z</updated>
+    <content type="text">Music Box 2.18.54
+
+Takes out the guard against the Kalm launcher stopping playback. It did not help: the stop comes from Kalm itself when it has notification access (#12). Until Kalm is fixed, revoke its notification access or use the Standard launcher.</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.53</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.53"/>
@@ -597,17 +606,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.41</id>
     <updated>2026-12-02T21:48:07Z</updated>
     <content type="text"># Medicine 0.1.41
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Remote 0.2.33</title>
-    <link href="https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.33"/>
-    <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.33</id>
-    <updated>2026-12-02T21:47:54Z</updated>
-    <content type="text"># Remote 0.2.33
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
