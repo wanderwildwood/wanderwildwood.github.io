@@ -4,8 +4,26 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-06T12:28:30Z</updated>
+  <updated>2026-12-08T20:09:42Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Dictionary 0.1.31</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.31"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.31</id>
+    <updated>2026-12-08T20:09:42Z</updated>
+    <content type="text">Dictionary 0.1.31
+
+Looking up ice now shows ice before ICE: the exact match comes first, other capitalizations after.</content>
+  </entry>
+  <entry>
+    <title>Speedometer 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.36</id>
+    <updated>2026-12-08T20:08:00Z</updated>
+    <content type="text">Speedometer 0.1.36
+
+The screen now redraws only when a number you can see changes, so it refreshes far less while you stand still.</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.54</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.54"/>
@@ -583,29 +601,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.30</id>
     <updated>2026-12-02T21:48:34Z</updated>
     <content type="text"># Hum 0.1.30
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.30</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.30"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.30</id>
-    <updated>2026-12-02T21:48:22Z</updated>
-    <content type="text"># Pictures 0.8.30
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from
-- Video: the volume keys turn the video&#x27;s sound, not the ringer</content>
-  </entry>
-  <entry>
-    <title>Medicine 0.1.41</title>
-    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.41"/>
-    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.41</id>
-    <updated>2026-12-02T21:48:07Z</updated>
-    <content type="text"># Medicine 0.1.41
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
