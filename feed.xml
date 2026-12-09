@@ -4,8 +4,71 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-08T20:09:42Z</updated>
+  <updated>2026-12-09T06:14:47Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Pictures 0.8.33</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.33"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.33</id>
+    <updated>2026-12-09T06:14:47Z</updated>
+    <content type="text"># Pictures 0.8.33
+
+- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.18</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.18"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.18</id>
+    <updated>2026-12-09T02:08:27Z</updated>
+    <content type="text"># Songbook 0.1.18
+
+- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.45</id>
+    <updated>2026-12-09T01:59:19Z</updated>
+    <content type="text"># Shelf 0.1.45
+
+- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
+  </entry>
+  <entry>
+    <title>Medicine 0.1.42</title>
+    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.42"/>
+    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.42</id>
+    <updated>2026-12-09T01:50:14Z</updated>
+    <content type="text"># Medicine 0.1.42
+
+- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
+  </entry>
+  <entry>
+    <title>Recipes 0.2.31</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.31"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.31</id>
+    <updated>2026-12-09T01:41:28Z</updated>
+    <content type="text"># Recipes 0.2.31
+
+- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
+  </entry>
+  <entry>
+    <title>Mesh 0.3.27</title>
+    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.27"/>
+    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.27</id>
+    <updated>2026-12-09T01:32:39Z</updated>
+    <content type="text">Mesh 0.3.27
+
+Negative transmit power from the radio now shows correctly instead of as a huge number.</content>
+  </entry>
+  <entry>
+    <title>Datebook 0.1.83</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.83"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.83</id>
+    <updated>2026-12-09T01:01:50Z</updated>
+    <content type="text">Datebook 0.1.83
+
+The Check for updates row is gone from Settings; updates come through the store.</content>
+  </entry>
   <entry>
     <title>Dictionary 0.1.31</title>
     <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.31"/>
@@ -528,82 +591,5 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <content type="text"># Feeds 0.6.27
 
 - Header: a clock set back no longer leaves it saying Syncing until the clock catches up</content>
-  </entry>
-  <entry>
-    <title>Mushroom Journal 0.3.46</title>
-    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.46"/>
-    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.46</id>
-    <updated>2026-12-02T21:50:20Z</updated>
-    <content type="text"># Mushroom Journal 0.3.46
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Handheld Games 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.44</id>
-    <updated>2026-12-02T21:49:55Z</updated>
-    <content type="text"># Handheld Games 0.1.44
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Engraver 0.0.20</title>
-    <link href="https://github.com/wanderwildwood/josho/releases/tag/v0.0.20"/>
-    <id>https://github.com/wanderwildwood/josho/releases/tag/v0.0.20</id>
-    <updated>2026-12-02T21:49:39Z</updated>
-    <content type="text"># Engraver 0.0.20
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.30</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.30"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.30</id>
-    <updated>2026-12-02T21:49:26Z</updated>
-    <content type="text"># Dictionary 0.1.30
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Torrents 0.1.31</title>
-    <link href="https://github.com/wanderwildwood/honryu/releases/tag/v0.1.31"/>
-    <id>https://github.com/wanderwildwood/honryu/releases/tag/v0.1.31</id>
-    <updated>2026-12-02T21:49:05Z</updated>
-    <content type="text"># Torrents 0.1.31
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Glance 0.1.64</title>
-    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.64"/>
-    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.64</id>
-    <updated>2026-12-02T21:48:47Z</updated>
-    <content type="text"># Glance 0.1.64
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Hum 0.1.30</title>
-    <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.30"/>
-    <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.30</id>
-    <updated>2026-12-02T21:48:34Z</updated>
-    <content type="text"># Hum 0.1.30
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
   </entry>
 </feed>
