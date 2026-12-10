@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-10T03:02:12Z</updated>
+  <updated>2026-12-10T12:56:46Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.55</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.55"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.55</id>
+    <updated>2026-12-10T12:56:46Z</updated>
+    <content type="text"># Music Box 2.18.55
+
+A playlist read from an .m3u file kept in a subfolder of your music folder, such as Music/Christmas Music/Christmas Music.m3u8, opens again instead of crashing the app (#18).</content>
+  </entry>
   <entry>
     <title>I Ching 0.1.14</title>
     <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.14"/>
@@ -569,18 +578,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <content type="text"># Parked 0.2.22
 
 - PRIVACY: Open in maps may copy the coordinates to the clipboard
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.40</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.40"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.40</id>
-    <updated>2026-12-02T21:52:26Z</updated>
-    <content type="text"># Memo 0.3.40
-
-- PRIVACY and README: what Memo asks of Home, and the phone&#x27;s Nextcloud account
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
   </entry>
