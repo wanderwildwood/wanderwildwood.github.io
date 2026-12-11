@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-10T12:56:46Z</updated>
+  <updated>2026-12-11T01:57:15Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Pictures 0.8.34</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.34"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.34</id>
+    <updated>2026-12-11T01:57:15Z</updated>
+    <content type="text"># Pictures 0.8.34
+
+- no code change; the report was about Cabinet and Messaging, not Pictures</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.55</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.55"/>
@@ -567,17 +576,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <content type="text"># Tuner 0.1.57
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Parked 0.2.22</title>
-    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.22"/>
-    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.22</id>
-    <updated>2026-12-02T21:52:40Z</updated>
-    <content type="text"># Parked 0.2.22
-
-- PRIVACY: Open in maps may copy the coordinates to the clipboard
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
   </entry>
