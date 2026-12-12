@@ -461,7 +461,7 @@
   @media (max-width: 40rem) { #kuchiki { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
   #kuchiki, #kuchiki .logwrap { min-width: 0; }   /* (the scene never widens the card: on a narrow screen it is cropped) */
   #kuchiki .logwrap { position: relative; padding: 1.4rem 0 0.4rem; }
-  #kuchiki .logimg { display: block; width: 100%; max-width: 1060px; margin: 0 auto; }   /* across the card, as Settle's shore */
+  #kuchiki .logimg { display: block; max-width: 100%; width: 800px; margin: 0 auto; overflow: hidden; }   /* (its size in whole pixels: the script under the card) */
   #kuchiki .logimg img { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
   #kuchiki [hidden] { display: none !important; }
   #kuchiki .seal { position: static; flex: 0 0 auto; width: 1.875rem; height: 3rem; background: var(--ink); opacity: 0.85;
@@ -488,6 +488,23 @@
 </div>
 </div>
 
+<script>
+/* The splash at whole pixels: each of the scene's pixels a whole number of the screen's (as many as fit the card), and on
+   a screen narrower than the scene, its middle at one to one. The GIF is the game's own scenes (shots/log/log-seasons.gif). */
+(function () {
+  var img = document.getElementById('logsplash'); if (!img) return;
+  var a = img.closest('a'), wrap = a.parentElement, SW = 800, SH = 360;
+  function fit() {
+    var dpr = window.devicePixelRatio || 1, avail = wrap.clientWidth, K = Math.max(1, Math.floor(avail * dpr / SW));
+    var w = SW * K / dpr, h = SH * K / dpr, show = Math.min(w, Math.floor(avail * dpr) / dpr);
+    img.style.width = w + 'px'; img.style.height = h + 'px'; img.style.maxWidth = 'none';
+    img.style.marginLeft = (w > show ? -Math.round((w - show) / 2 * dpr) / dpr : 0) + 'px';
+    a.style.width = show + 'px'; a.style.height = h + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+  if (window.matchMedia) matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)').addEventListener('change', fit);
+})();
+</script>
 
 <!-- Settle: a card under Log's. The seal and the name are the download; there is no page of its own yet. -->
 <style>
