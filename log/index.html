@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wander: log</title>
+<meta name="description" content="A decomposition simulator. An old redwood falls; for a year, one living scene a day shows it becoming soil. For the Mudita Kompakt and any phone with Android 12 or later.">
+<link rel="canonical" href="https://wanderthe.dev/log/">
+<meta name="theme-color" content="#d0d0d0">
+<link rel="icon" type="image/png" href="seal.png">
+<link rel="preload" href="art/page.json" as="fetch" crossorigin>
+<!-- The log is the game's own art (art/ in gray, art-color/ in color, both made from the game's assets by pack.py,
+     pixel for pixel), cut out of its wood and laid on the page. Scrolling runs its year; the words under it, like a
+     museum label, change to the next as the year goes on. -->
+<style>
+  /* Two grounds, as the game has two screens, neither of them white. E-ink: the Kompakt's paper gray, the
+     slips a step lighter (the palette's 14) with their torn edge; color: the warm stone, the slips the notebook paper. */
+  :root { --page: #d0d0d0; --paper: #eeeeee; --edge: #b4b4b4; --ink: #3c3c3c; --soft: #5e5e5e; --hair: #9c9c9c;
+    --serif: C059, "Century Schoolbook", "New Century Schoolbook", "Century Schoolbook L", "TeX Gyre Schola", Georgia, serif;
+    --pixel: "Departure Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
+  html[data-display="color"] { --page: #dcd7cf; --paper: #f6eddb; --edge: #c7b9ab; --ink: #3a2c27; --soft: #665d55; --hair: #ab9f92; }
+  @font-face { font-family: "Departure Mono"; src: url(../fonts/DepartureMono-Regular.woff2) format("woff2"); font-display: swap; }
+  * { box-sizing: border-box; }
+  html { background: var(--page); overflow-x: hidden; }
+  body { margin: 0; color: var(--ink); background: var(--page); font: 15.5px/1.55 var(--serif); -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  [hidden] { display: none !important; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-style: dotted; }
+  a:focus-visible, button:focus-visible, [data-being]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* ---- the log, alone on the paper ---- */
+  .log { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; }
+  #scene { display: block; image-rendering: pixelated; image-rendering: crisp-edges;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 26%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%);
+    mask-composite: intersect; }
+  /* the day, small and quiet under the log, in the site's pixel face */
+  .when-label { position: fixed; z-index: 1; left: 0; top: 0; margin: 0; white-space: nowrap; text-align: center;
+    font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--soft); pointer-events: none; }
+  /* before the fall: a small mark under the giant, bobbing in two steps */
+  .cue { position: fixed; z-index: 1; left: 0; top: 0; width: 22px; height: 14px; background: var(--soft); pointer-events: none;
+    clip-path: polygon(0 0, 100% 0, 100% 29%, 50% 100%, 0 29%); transition: opacity .3s steps(3); }
+  .cue.gone { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .cue { animation: bob 1.6s steps(2) infinite; } }
+  @keyframes bob { 50% { translate: 0 4px; } }
+  .corner-seal { position: fixed; z-index: 4; left: 14px; top: 14px; display: block; line-height: 0; padding: 4px;
+    background: var(--paper); border: 2px solid var(--edge); }
+  .corner-seal img { width: 30px; height: 48px; image-rendering: pixelated; }   /* the seal's 30 x 48 grid, one px each, on phones too (whole pixels) */
+  .corner-seal:hover { border-color: var(--ink); }
+  #display { position: fixed; z-index: 4; right: 14px; top: 14px; font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--edge); padding: 6px 8px; cursor: pointer; }
+  #display:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  @media (max-width: 40rem) { .corner-seal { left: 8px; top: 8px; padding: 3px; } #display { right: 8px; top: 8px; } }
+
+  /* ---- the ruler: the year as a hairline at the right edge, quiet, the classes ticked, a small mark for today ---- */
+  .ruler { position: fixed; z-index: 3; right: 10px; top: 24vh; bottom: 24vh; width: 20px; pointer-events: none; }
+  .ruler::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--hair); }
+  .ruler i { position: absolute; right: 0; width: 4px; height: 1px; background: var(--hair); }
+  .ruler i span { position: absolute; right: 7px; top: -4px; font: 9px/1 var(--pixel); color: var(--hair); letter-spacing: .04em; }
+  .ruler b { position: absolute; right: -2px; width: 5px; height: 3px; margin-top: -1px; background: var(--soft); }
+  @media (max-width: 40rem) { .ruler { right: 4px; } .ruler i span { display: none; } }
+
+  /* ---- a being's slip: the game's torn scrap, small, beside the log, a hairline to where the thing is ---- */
+  .slip { position: fixed; z-index: 3; left: 0; top: 0; width: max-content; max-width: 15rem; padding: 5px 10px 6px;
+    font: italic 13px/1.2 var(--serif); color: var(--ink); opacity: 0; transition: opacity .4s steps(4); pointer-events: none; }
+  .slip.on { opacity: 1; }
+  .slip small { display: block; font: 11px/1.3 var(--serif); color: var(--ink); margin-top: 1px; }
+  .slip canvas { position: absolute; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+  .lead { position: fixed; z-index: 2; left: 0; top: 0; width: 1px; background: var(--soft); opacity: 0; transition: opacity .4s steps(4); pointer-events: none; }
+  .lead.on { opacity: .7; }
+  .lead::after { content: ""; position: absolute; left: -2px; width: 5px; height: 5px; border: 1px solid var(--ink); background: var(--paper); }
+  .lead.down::after { bottom: -3px; } .lead.up::after { top: -3px; }
+  @media (max-width: 40rem) { .slip { font-size: 11.5px; max-width: 11.5rem; padding: 4px 8px 5px; } .slip small { font-size: 10px; } }
+
+  /* ---- the label: the words on the page itself under the log, like a museum label beside a specimen (the pick,
+     11-26); one piece at a time, a plain cut to the next as the year goes on ---- */
+  .label { position: fixed; z-index: 2; left: 0; top: 0; }
+  .leaf { position: relative; }
+  .leaf .when { margin: 0 0 0.45rem; font: 11px/1.2 var(--pixel); letter-spacing: .06em; color: var(--soft); text-transform: lowercase; }
+  .leaf h1 { margin: 0 0 0.5rem; font: italic 400 31px/1.05 var(--serif); letter-spacing: -0.01em; }
+  .leaf h1 span { font-style: normal; font-size: 15px; color: var(--soft); margin-left: 0.55rem; vertical-align: 0.4em; }
+  .leaf h2 { margin: 0 0 0.45rem; font: italic 400 23px/1.15 var(--serif); }
+  .leaf p { margin: 0 0 0.65rem; text-wrap: pretty; }
+  .leaf .sub { font-style: italic; color: var(--soft); }
+  .leaf .game { padding-top: 0.55rem; color: var(--soft); background: repeating-linear-gradient(90deg, var(--edge) 0 2px, transparent 2px 4px) left top / 2.5rem 1px no-repeat; }
+  .leaf .quiet { color: var(--soft); }
+  .leaf small { display: block; font-size: 13px; line-height: 1.45; color: var(--soft); }
+  .leaf .home { margin: 0 0 0.9rem; font: 11px/1 var(--pixel); letter-spacing: .06em; }
+  .leaf .home a { display: inline-block; padding: 4px 7px; border: 2px solid var(--edge); text-decoration: none; }
+  .leaf .home a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .leaf .dl { display: inline-block; font: italic 18px/1 var(--serif); padding: 0.5rem 0.85rem; border: 2px solid var(--ink); text-decoration: none; }
+  .leaf .dl:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }   /* a hover flips ink and paper at once */
+  .leaf code.sha { overflow-wrap: anywhere; font-size: 11px; }
+  .leaf .llamas { display: flex; gap: 0.9rem; align-items: flex-start; margin: 0.1rem 0 0.7rem; }
+  .leaf .llamas svg { flex: none; width: 33px; height: 27px; margin-top: 0.25rem; }
+  .leaf .llamas svg path { fill: var(--soft); }
+  .leaf .llamas p { margin: 0; }
+  .leaf ul.feat { list-style: none; padding: 0; margin: 0; }
+  .leaf ul.feat li { padding: 0.3rem 0 0.4rem; background: repeating-linear-gradient(90deg, var(--edge) 0 2px, transparent 2px 4px) left bottom / 100% 1px no-repeat; }
+  .leaf ul.feat li:last-child { background: none; }
+  .leaf .pageno { position: absolute; right: 0; top: 1px; margin: 0; font: 10px/1 var(--pixel); letter-spacing: .06em; color: var(--hair); }
+  /* a word that names something on the log: a dotted line under it; touched, the thing shows */
+  [data-being] { text-decoration: underline dotted var(--soft); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+  [data-being]:hover, [data-being].lit { text-decoration-color: var(--ink); text-decoration-style: solid; }
+  @media (max-width: 40rem) { body { font-size: 15px; } .leaf h1 { font-size: 27px; } .leaf h2 { font-size: 20px; } }
+
+  /* the scroll's length: the year is read by scrolling, the label changing as it goes */
+  #track { position: relative; z-index: 0; }
+  #book { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: normal; }   /* (the pieces, for the label to take its words from) */
+
+  /* without the script there is no log: the pieces just follow one another as pages */
+  html:not(.live) .log, html:not(.live) .ruler, html:not(.live) .when-label, html:not(.live) .label, html:not(.live) .cue { display: none; }
+  html:not(.live) #book { position: static; width: auto; height: auto; overflow: visible; clip-path: none; max-width: 34rem; margin: 2rem auto; padding: 0 16px; }
+  html:not(.live) #book .piece { margin: 0 0 2.5rem; }
+  @media (prefers-reduced-motion: reduce) { .slip, .lead, .cue { transition: none; } }
+</style>
+</head>
+<body>
+<div class="log"><canvas id="scene" width="776" height="452" role="img" aria-label="A coast redwood, cut out on the page, as the game draws it on the day shown below it: standing at first, then fallen."></canvas></div>
+<p class="when-label" id="when" aria-live="polite"></p>
+<div class="cue" id="cue" aria-hidden="true"></div>
+<a class="corner-seal" href="https://wanderthe.dev/" aria-label="wanderthe.dev" title="wanderthe.dev"><img src="seal.png" width="30" height="48" alt=""></a>
+<button type="button" id="display" aria-pressed="false" hidden>Color</button>
+<div class="ruler" id="ruler" aria-hidden="true"><b id="mark"></b></div>
+<div class="slip" id="slip"></div>
+<div class="lead" id="lead"></div>
+<section class="label" id="label" aria-live="polite" aria-label="About the log">
+  <div class="leaf" id="leaf"></div>
+</section>
+<div id="track">
+<main id="book">
+  <section class="piece" data-u="-1">
+    <p class="home"><a href="https://wanderthe.dev/">wanderthe.dev</a></p>
+    <h1>wander: log<span lang="ja">朽木</span></h1>
+    <p class="sub">A decomposition simulator, for the Mudita Kompakt and any phone with Android 12 or later.</p>
+    <p>An old redwood falls. For a year, one living scene a day shows it becoming soil.</p>
+    <p class="quiet">Kin to <a href="../wanderthegame/">Wander</a>.</p>
+  </section>
+
+  <section class="piece" data-u="1"
+           data-slip="Coast redwood, fallen" data-line="Its heartwood resists rot; a log may lie for centuries." data-at="300,236">
+    <p class="when">Day 1</p>
+    <h2>It falls</h2>
+    <p>Two creaks, a long tear, then the crash. It is the only big movement in the game. Everything after is slow.</p>
+  </section>
+
+  <section class="piece">
+    <h2>One scene a day</h2>
+    <p>A few small things move in it for about a minute, then it rests. Away for a week, and the days you missed pass by
+    in a few seconds.</p>
+  </section>
+
+  <section class="piece" data-u="55" data-feature="life_longhorn">
+    <p class="when">The first weeks</p>
+    <h2>The bark loosens</h2>
+    <p>The needles brown and drop. <span data-being="life_longhorn" data-name="Redwood longhorn beetle" data-line="Its larvae eat between bark and wood for a year.">Longhorn beetles</span>
+    bore under the bark, a <span data-being="beings_millipede_log" data-name="Yellow-spotted millipede" data-line="It eats fallen leaves and passes them on as crumbs.">millipede</span>
+    walks its edge, and a <span data-being="beings_wren" data-name="Pacific wren" data-line="It hunts the insects the log feeds, and nests in roots.">wren</span>
+    hunts in the roots.</p>
+    <p class="game">The rot runs fastest at first, through the five classes foresters give fallen logs.</p>
+  </section>
+
+  <section class="piece" data-u="178" data-feature="growth_huck_berry">
+    <p class="when">Summer</p>
+    <h2>Moss and sprouts</h2>
+    <p>Bark comes away in slabs and moss covers its back. A <span data-being="growth_huck_berry" data-name="Red huckleberry" data-line="Birds drop its seeds here, on the soft wood of the log.">huckleberry</span>
+    roots in the soft wood and fruits in July. A <span data-being="beings_conk" data-name="Red-belted conk" data-line="It eats the log from within, adding a new band each year.">conk</span>
+    starts its first band, a <span data-being="beings_squirrel" data-name="Douglas squirrel" data-line="It eats truffles of the conifers' root fungi, spreading their spores.">squirrel</span>
+    eats on top, and a <span data-being="beings_woodpecker" data-name="Pileated woodpecker" data-line="It digs into the softened log for the beetle larvae inside.">woodpecker</span> digs for beetles.</p>
+    <p class="game">The calendar is real: seventy-three seasons of five days, dated from the north coast redwoods.</p>
+  </section>
+
+  <section class="piece" data-u="244" data-feature="beings_wings_log">
+    <p class="when">The first rains</p>
+    <h2>Wings on the log</h2>
+    <p>After the first rain the <span data-being="life_termite_soldier" data-name="Dampwood termite (soldier)" data-line="Its great jaws guard galleries where the colony eats rotted wood.">termites</span>
+    fly, and in the morning their <span data-being="beings_wings_log" data-name="Dampwood termite wings" data-line="Shed after the flight, by pairs seeking another soft, wet log.">wings</span>
+    lie on the log. <span data-being="beings_fuligo" data-name="Dog vomit slime mold" data-line="It eats bacteria on wet wood; beetles carry its spores.">Slime molds</span> spread over the wet wood.</p>
+    <p class="game">Some days come once a year or less: a bear at the log, a dusting of snow.</p>
+  </section>
+
+  <section class="piece" data-u="292" data-feature="beings_salamander_log">
+    <p class="when">November</p>
+    <h2>Fungi and salamanders</h2>
+    <p>Soft and wet now. <span data-being="beings_salamander_log" data-name="Wandering salamander" data-line="It hides under the log's bark and climbs the living crowns too.">Salamanders</span>
+    live under the bark, and <span data-being="beings_gymnopilus" data-name="Gymnopilus" data-line="It fruits from redwood wood gone soft with rot.">Gymnopilus</span>
+    and <span data-being="beings_mycena" data-name="Bonnets">bonnets</span> come up through the moss. A
+    <span data-being="rare_bear_hollow" data-name="Black bear" data-line="It tears rotted wood open for grubs, scattering it across the floor.">bear</span> has torn one end open.</p>
+    <p class="game">With Sky on the phone, the log has today's real weather. Tap a being, and a slip gives its name;
+    press and hold, and a hand lens shows the smallest of them.</p>
+  </section>
+
+  <section class="piece" data-u="344" data-feature="@roots">
+    <p class="when">Winter</p>
+    <h2>The long soft years</h2>
+    <p>It slumps and sinks, and the <span data-being="@roots" data-name="Its root plate" data-line="As its roots rot, the lifted soil falls back into a mound.">wall of roots</span>
+    wears down to a mound. Now and then, <span data-being="rare_snow" data-name="Snow">snow</span>.</p>
+    <p class="quiet">A real redwood log lies for centuries. Here it takes a year.</p>
+  </section>
+
+  <section class="piece" data-u="386" data-feature="@row">
+    <p class="when">Then</p>
+    <h2>The row</h2>
+    <p>Where it lay, a row of <span data-being="@row" data-name="Young coast redwoods" data-line="Sprouted from buds in the fallen trunk: the same tree, again.">young redwoods</span>
+    stands, straighter than any forest would plant them.</p>
+    <p class="game">Then another tree falls and the year begins again, a little different, the old rows still standing.</p>
+  </section>
+
+  <section class="piece" id="notes">
+    <h2>Made for e-ink, and in color</h2>
+    <ul class="feat">
+      <li>Gray on the Kompakt's screen, at its own pixels; in color on an ordinary Android phone.</li>
+      <li>In the game, the seal in the corner opens the field notes: the version, the links, the license. Held a
+      moment, it goes between gray and color.</li>
+      <li>The wood's sound, made for it and nothing recorded, plays while the scene moves, and settles with it: wind on
+      windy days, beetles in the first months, the woodpecker in its season, and the fall's creaks, long tear and crash.
+      It follows the phone's ringer: silent only on full silent (vibrate still plays), and quiet in a call or while
+      other audio plays.</li>
+      <li>With Sky on the phone the log has today's real weather. If Birding is on the phone (a version that shares
+      today's birds), a few of the redwood's own cousins of those birds call by the log that day. Log reads only the
+      species names, on the phone, and sends them nowhere.</li>
+      <li>The save stays on this phone only: uninstalling the game, clearing its storage or moving to a new phone
+      starts a new log. The days pass while it is closed.</li>
+      <li>No network (it has no internet permission at all), no ads, no account, nothing to buy.</li>
+    </ul>
+  </section>
+
+  <section class="piece" id="origin">
+    <h2>Where it came from</h2>
+    <p>Log grew out of the nature studies made for <a href="../wanderthegame/">Wander</a>. So much had
+    gathered behind that game that there was enough for a second.</p>
+    <p>This one teaches the redwood forest more openly, through the body of one fallen tree. The coast redwood is a
+    foundation species: the tree the whole habitat is built on.</p>
+  </section>
+
+  <section class="piece" id="download">
+    <h2>Download</h2>
+    <!-- the release block: the link is the releases repo's fixed-name "latest" asset, so a later release changes only
+         the version and the sha256 here -->
+    <div class="release">
+      <p><a class="dl" href="https://github.com/wanderwildwood/kuchiki/releases/latest/download/kuchiki.apk">Download Log</a></p>
+      <p><small>kuchiki.apk, version 0.1.0, sha256 <code class="sha">b444cf4c57f6f9210b931867f9fd91e84b5ace4adb6aad04812221b115cf2a7a</code></small></p>
+      <p><small>Download the APK and open it, or add <code>https://github.com/wanderwildwood/kuchiki</code> to Obtainium
+      to keep it up to date. Every release has a checksum beside the APK. Something wrong, or something to say?
+      <a href="https://github.com/wanderwildwood/kuchiki/issues">Open an issue</a>, or write to email@wanderthe.dev.</small></p>
+    </div>
+    <!-- ======== end of the release block ======== -->
+    <div class="llamas">
+      <svg viewBox="0 0 22 18" aria-hidden="true" shape-rendering="crispEdges"><path fill="#606060" d="M15 0h3v1H15zM15 1h3v1H15zM15 2h7v1H15zM15 3h7v1H15zM15 4h5v1H15zM15 5h5v1H15zM15 6h5v1H15zM15 7h5v1H15zM0 8h20v1H0zM0 9h20v1H0zM0 10h20v1H0zM0 11h20v1H0zM2 12h18v1H2zM2 13h18v1H2zM2 14h2v1H2zM5 14h2v1H5zM14 14h2v1H14zM17 14h2v1H17zM2 15h2v1H2zM5 15h2v1H5zM14 15h2v1H14zM17 15h2v1H17zM2 16h2v1H2zM5 16h2v1H5zM14 16h2v1H14zM17 16h2v1H17zM2 17h2v1H2zM5 17h2v1H5zM14 17h2v1H14zM17 17h2v1H17z"/></svg>
+      <div>
+        <p class="when">Feed the llamas</p>
+        <p>The game is free. If you'd like to pay something, pay what you want
+        <a href="https://square.link/u/AGu8oT10">straight to the llamas</a>.</p>
+      </div>
+    </div>
+    <p><small>Shared under CC BY-NC-ND 4.0: free to share as it is, with credit, and not for money. Log is kin to
+    <a href="../wanderthegame/">Wander</a>.</small></p>
+  </section>
+</main>
+</div>
+
+<script>
+"use strict";
+document.documentElement.classList.add("live");
+// every visit opens on the tree standing: no restored scroll (a reload mid-page starts at the top again)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+let userScrolled = false;
+const FALL_DOY = 23, DAYS = 386, SNOW = [340, 347];    // (keep in step with pack.py)
+const CROP = { x: 24, y: 0, w: 776, h: 452 };          // the log's room in the game's 800 x 480, up to where the tree stood
+const ROOM = [140, 452];                               // the lying log's own rows (what must fit the window)
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+let still = RM.matches;
+RM.addEventListener && RM.addEventListener("change", e => { still = e.matches; layout(); });
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MSTART = [1,32,60,91,121,152,182,213,244,274,305,335];
+
+// ---------- the calendar and the weather the page runs on ----------
+const doyOf = d => (FALL_DOY - 1 + d - 1) % 365 + 1;
+function dateOf(d) { const y = doyOf(d); let m = 11; while (MSTART[m] > y) m--; return MONTHS[m] + " " + (y - MSTART[m] + 1); }
+const SKY = [[8,"clear"],[15,"rain"],[24,"fog"],[38,"rain"],[46,"clear"],[66,"rain"],[80,"clear"],[92,"rain"],[110,"clear"],
+  [130,"fog"],[150,"clear"],[162,"fog"],[200,"clear"],[214,"fog"],[238,"clear"],[256,"rain"],[262,"fog"],[278,"rain"],
+  [286,"fog"],[305,"rain"],[314,"fog"],[334,"rain"],[352,"fog"],[362,"rain"],[372,"clear"],[386,"fog"]];
+function skyOf(d) { for (const [e, s] of SKY) if (d <= e) return s; return "fog"; }
+const snowOf = d => d >= SNOW[0] && d <= SNOW[1];
+function hash(str, n) { let h = 2166136261 ^ n; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; h = Math.imul(h, 3266489917); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+const windyOf = d => skyOf(d) === "rain" && hash("wind", d / 5 | 0) < 0.5;
+const inDoy = (y, r) => r[0] <= r[1] ? y >= r[0] && y <= r[1] : y >= r[0] || y <= r[1];
+// true to the day: its days of the log and of the calendar (what a page names comes in only if those allow it)
+const truly = (g, d) => d >= (g.from || 1) && d <= (g.to || DAYS) && (!g.doy || inDoy(doyOf(d), g.doy)) && (g.snow !== 1 || snowOf(d));
+function open(id, g, d) {                          // the scene's own gates, as the game's (chance held for five days)
+  if (!truly(g, d)) return false;
+  const sky = skyOf(d), wet = sky !== "clear" || skyOf(d - 1) === "rain", windy = windyOf(d), snow = snowOf(d);
+  if (g.sky && !g.sky.includes(sky)) return false;
+  if (g.wet === 1 && !wet || g.wet === 0 && wet) return false;
+  if (g.windy === 1 && !windy || g.windy === 0 && windy) return false;
+  if (g.snow === 0 && snow) return false;
+  if (g.round != null && g.round < 1 && hash(id, 7) >= g.round) return false;
+  if (g.p != null && g.p < 1 && hash(id, d / 5 | 0) >= g.p) return false;
+  return true;
+}
+
+// ---------- the art: two sets, the same names (art/ gray, art-color/ color) ----------
+let P = null, ART = "art/";
+const pics = new Map();
+let dirty = true;
+const stale = new Set();
+function pic(f) {
+  let e = pics.get(f);
+  if (!e) { e = { im: new Image(), ok: false }; e.im.decoding = "async";
+    e.im.onload = () => { e.ok = true; dirty = true; stale.add(f); }; e.im.src = ART + f; pics.set(f, e); }
+  return e.ok ? e.im : null;
+}
+const stageOf = (i, d) => P.layers[i] && P.layers[i].find(s => d >= s.a && d <= s.b);
+function loopsFor(d) {
+  return P.loops.filter(l => open(l.id, l.g, d))
+    .sort((a, b) => (b.r - a.r) || (hash(a.id, d / 5 | 0) - hash(b.id, d / 5 | 0))).slice(0, P.budget).sort((a, b) => a.l - b.l);
+}
+function filesFor(d) {
+  const f = [];
+  for (let i = 0; i < P.layers.length; i++) { const s = stageOf(i, d); if (s) f.push(s.f); const n = s && stageOf(i, s.b + 1); if (n) f.push(n.f); }
+  for (const p of P.props) if (open(p.id, p.g, d)) f.push(p.f);
+  for (const l of loopsFor(d)) f.push(l.f);
+  return f;
+}
+function canvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").imageSmoothingEnabled = false; return c; }
+
+// ---------- the creep: one fixed threshold per pixel, so between two stages each pixel turns once, at its own moment ----------
+// An ordered dither with a slow wander in it (clumps that creep, not a screen of dots): the threshold for each pixel of a
+// 128 x 64 tile, ranked to spread evenly over 0..1, then one mask tile per level. The change is whole pixels, no blending.
+const LV = 24, TILE_W = 128, TILE_H = 64;
+const masks = (() => {
+  const B8 = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,
+    51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, s = t => t * t * (3 - 2 * t);
+    const h = (a, b) => hash("creep", a * 7919 + b * 104729), a = h(xi, yi), b = h(xi + 1, yi), c = h(xi, yi + 1), d = h(xi + 1, yi + 1);
+    return a + (b - a) * s(fx) + (c - a) * s(fy) + (a - b - c + d) * s(fx) * s(fy); };
+  const n = TILE_W * TILE_H, v = new Float32Array(n);
+  for (let y = 0; y < TILE_H; y++) for (let x = 0; x < TILE_W; x++) {
+    const w = vn(x / 11, y / 6) * 0.6 + vn(x / 4, y / 3) * 0.15;          // (the wander tiles: 128/11 and 64/6 not whole, but the
+    v[y * TILE_W + x] = w + 0.25 * B8[(y % 8) * 8 + x % 8] / 64;           // seam sits in the dither, unseen at log scale)
+  }
+  const order = [...v.keys()].sort((a, b) => v[a] - v[b]), rank = new Float32Array(n);
+  order.forEach((k, i) => rank[k] = (i + 0.5) / n);
+  const out = [];
+  for (let q = 0; q <= LV; q++) {
+    const c = canvas(TILE_W, TILE_H), g = c.getContext("2d"), im = g.createImageData(TILE_W, TILE_H);
+    for (let k = 0; k < n; k++) if (rank[k] < q / LV) im.data[k * 4 + 3] = 255;
+    g.putImageData(im, 0, 0); out.push(g.createPattern(c, "repeat"));
+  }
+  return out;
+})();
+const tmp = canvas(800, 480), tg = tmp.getContext("2d");
+function drawMasked(dst, im, x, y, q, keep) {     // the picture, only where the creep has reached level q (keep: or not yet)
+  if (q >= LV && keep || q <= 0 && !keep) { dst.drawImage(im, x, y); return; }
+  if (q <= 0 && keep || q >= LV && !keep) return;
+  tg.globalCompositeOperation = "source-over"; tg.clearRect(0, 0, 800, 480); tg.drawImage(im, x, y);
+  tg.globalCompositeOperation = keep ? "destination-in" : "destination-out"; tg.fillStyle = masks[q]; tg.fillRect(0, 0, 800, 480);
+  tg.globalCompositeOperation = "source-over"; dst.drawImage(tmp, 0, 0);
+}
+
+// ---------- the log at a moment of the year (u: a day with its fraction), its still parts, made once per creep step ----------
+const SHROOM = /^beings_(tuft|mycena|xeromphalina|gymnopilus|calocera)/;
+const cache = new Map();
+function day(u) {
+  const d = Math.max(1, Math.min(DAYS, Math.floor(u))), fr = u - Math.floor(u);
+  const plan = [];                                       // per layer: [from picture, to picture, level]
+  for (let i = 0; i < P.layers.length; i++) {
+    const A = stageOf(i, d);
+    if (A) { const B = stageOf(i, A.b + 1), f = Math.min(1, (u - A.a) / (A.b + 1 - A.a));
+      plan.push([A, B, B ? Math.round(f * LV) : 0]); }
+    else { const B = stageOf(i, d + 1); if (B && B.a === d + 1) plan.push([null, B, Math.round(fr * LV)]); }
+  }
+  const props = P.props.filter(p => open(p.id, p.g, d) || open(p.id, p.g, d + 1));
+  const vis = props.map(p => { const now = open(p.id, p.g, d), next = open(p.id, p.g, d + 1);
+    return now && next ? LV : now ? Math.round((1 - fr) * LV) : Math.round(fr * LV); });   // coming or going, a pixel at a time
+  const key = d + "|" + plan.map(p => p[2]).join(",") + "|" + vis.join(",");
+  let c = cache.get(key);
+  if (c && (!c.missing || !c.needs.some(f => stale.has(f)))) return c;
+  const body = canvas(P.w, P.h), b = body.getContext("2d");
+  let missing = false; const needs = [];
+  const get = f => { const im = pic(f); if (!im) { missing = true; needs.push(f); } return im; };
+  for (const [A, B, q] of plan) {
+    const a = A && get(A.f), bb = B && q > 0 && get(B.f);
+    if (a) drawMasked(b, a, A.x, A.y, B ? q : 0, false);
+    if (bb) drawMasked(b, bb, B.x, B.y, q, true);
+  }
+  // the mushrooms are left out of the still: the page grows them (wet season only, October to January)
+  const y = doyOf(d), wetSeason = y >= 274 || y <= 31;
+  props.forEach((p, i) => { if (SHROOM.test(p.id)) return; const im = get(p.f); if (im) drawMasked(b, im, p.x, p.y, vis[i], true); });
+  // a soft line of shadow where it rests on the paper: its own outline, darkened, a few pixels down
+  const out = canvas(P.w, P.h), o = out.getContext("2d"), sh = canvas(P.w, P.h), s = sh.getContext("2d");
+  s.drawImage(body, 0, 0); s.globalCompositeOperation = "source-in"; s.fillStyle = "#000"; s.fillRect(0, 0, P.w, P.h);
+  o.globalAlpha = 0.06; o.drawImage(sh, 0, 4); o.globalAlpha = 0.1; o.drawImage(sh, 0, 2); o.globalAlpha = 1;
+  o.drawImage(body, 0, 0);
+  c = { key, d, out, body, props: new Set(props.filter(p => open(p.id, p.g, d)).map(p => p.id)), loops: loopsFor(d), missing, needs,
+    shrooms: wetSeason ? props.filter(p => SHROOM.test(p.id) && open(p.id, p.g, d)) : [] };
+  cache.set(key, c);
+  if (cache.size > 8) cache.delete(cache.keys().next().value);
+  return c;
+}
+const edgeCache = new Map();
+function edges(D) {              // per column: where the log (or what stands on it) begins, and where its body begins
+  let E = edgeCache.get(D.d); if (E) return E;
+  const a = D.body.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, P.w, P.h).data, A = (x, y) => a[(y * P.w + x) * 4 + 3];
+  const top = new Int16Array(P.w), body = new Int16Array(P.w), rows = [];
+  for (let x = 0; x < P.w; x++) {
+    let y = 0; while (y < P.h && !A(x, y)) y++; top[x] = y;
+    let b = y; while (b < P.h - 7 && !(A(x, b) && A(x, b + 3) && A(x, b + 6))) b++; body[x] = b;
+    if (x > 80 && x < 600 && b < P.h - 7) rows.push(b);
+  }
+  rows.sort((p, q) => p - q);
+  E = { top, body, back: (rows[rows.length >> 1] || 318) + 2 };
+  if (!D.missing) { edgeCache.set(D.d, E); if (edgeCache.size > 20) edgeCache.delete(edgeCache.keys().next().value); }
+  return E;
+}
+function frameAt(l, t) { let cyc = 0; for (const m of l.ms) cyc += m; let m = t % cyc; for (let i = 0; i < l.n; i++) { m -= l.ms[i]; if (m < 0) return i; } return 0; }
+
+// ---------- what the label names: brought onto the log, in its true place, easing in and away a pixel at a time ----------
+let named = [];
+const ease = new Map();                    // id -> { k, it, a } (a: level 0..LV)
+function namedItems(d) {
+  const out = [];
+  for (const pre of named) {
+    if (pre.startsWith("@")) continue;
+    for (const p of P.props) if (p.id.startsWith(pre) && truly(p.g, d)) out.push(["p", p]);
+    for (const l of P.loops) if (l.id.startsWith(pre) && truly(l.g, d)) out.push(["l", l]);
+  }
+  return out;
+}
+function stepEase(d, D) {
+  const want = new Map(namedItems(d).map(([k, it]) => [it.id, [k, it]]));
+  for (const [id, [k, it]] of want) {
+    if (k === "p" && D.props.has(id) || k === "l" && D.loops.includes(it)) continue;   // there that day anyway
+    if (!ease.has(id)) ease.set(id, { k, it, a: 0 });
+  }
+  let moved = false;
+  for (const [id, e] of ease) {
+    const target = want.has(id) ? LV : 0, a0 = e.a;
+    e.a = still ? target : Math.max(0, Math.min(LV, e.a + (target > e.a ? 4 : -4)));
+    if (e.a !== a0) moved = true;
+    if (e.a === 0 && target === 0) ease.delete(id);
+  }
+  return moved;
+}
+
+// ---------- the page's own small life on the log, following the day and season (palette colors; their grays in e-ink) ----------
+// All in whole art pixels, stepping 8 times a second; none of it under reduced motion, and it rests with the loops.
+const LIFE = {   // palette_base.json: bark5, bark2, bark3, water9, shaft light; e-ink: each one's gray (its step x 17)
+  color: { needle: "#685048", beetle: "#2e1e1b", leg: "#422f29", drop: "#879f8f", fleck: "#fbfbf8" },
+  eink: { needle: "#555555", beetle: "#222222", leg: "#333333", drop: "#999999", fleck: "#ffffff" } };
+let ink = LIFE.eink;
+function sway(D, t) {            // what stands on its back (sprouts, ferns, the row) rocks in a breeze, the tips most
+  const E = edges(D), B = E.back;
+  if (t < 0) { wx.drawImage(D.out, 0, 0); return; }
+  wx.drawImage(D.out, 0, B, P.w, P.h - B, 0, B, P.w, P.h - B);
+  for (let y = 0; y < B; y += 3) {
+    const k = (B - y) / B, dx = Math.round(Math.sin(t / 900 + y * 0.09) * 1.4 * k + Math.sin(t / 2300) * k);
+    wx.drawImage(D.out, 0, y, P.w, 3, dx, y, P.w, 3);
+  }
+}
+function shrooms(D, t) {         // the season's mushrooms come up through the moss row by row, stand, and go back down
+  D.shrooms.forEach((p, i) => {
+    const im = pic(p.f); if (!im) return;
+    let g = 1;
+    if (t >= 0) { const k = ((t + i * 3700) % 26000) / 26000; g = k < 0.2 ? 0 : k < 0.5 ? (k - 0.2) / 0.3 : k < 0.85 ? 1 : 1 - (k - 0.85) / 0.15; }
+    const rows = Math.round(im.height * g); if (rows < 1) return;
+    wx.drawImage(im, 0, im.height - rows, im.width, rows, p.x, p.y + im.height - rows, im.width, rows);
+  });
+}
+function flecks(D, d, t) {       // sunflecks drifting over its back, on days with sun (never in rain)
+  if (skyOf(d) === "rain") return;
+  const B = edges(D).back;
+  wx.save(); wx.globalCompositeOperation = "source-atop"; wx.fillStyle = ink.fleck;
+  [[120, 70, 26, 0.010], [430, 56, 20, 0.007], [610, 44, 18, 0.012]].forEach(([x0, w, h, v], i) => {
+    const x = Math.round((x0 + t * v) % (P.w + w)) - w, y = Math.round(B - 4 + 10 * Math.sin(t / 5000 + i) + 8 * i);
+    for (let r = 0; r < 3; r++) {                               // three stepped rings, no blur
+      wx.globalAlpha = (skyOf(d) === "fog" ? 0.04 : 0.07) + r * 0.05;
+      const pw = Math.round(w * (1 - r * 0.28) / 2), ph = Math.round(h * (1 - r * 0.28) / 2);
+      for (let yy = -ph; yy <= ph; yy++) { const half = Math.round(pw * Math.sqrt(1 - (yy * yy) / (ph * ph))); wx.fillRect(x + w / 2 - half | 0, y + yy, half * 2, 1); }
+    }
+  });
+  wx.restore();
+}
+function slug(D, d, t) {         // a banana slug gliding along its back, on wet days in its season
+  const s = P.slug; if (!s || !truly(s.g, d)) return;
+  if (!(skyOf(d) !== "clear" || skyOf(d - 1) === "rain")) return;
+  const im = pic(s.f); if (!im) return;
+  const E = edges(D), x = 120 + Math.round((t / 260) % 520), f = Math.floor(t / 350) % s.n;
+  wx.drawImage(im, f * s.w, 0, s.w, s.h, x, E.body[Math.min(P.w - 1, x + 26)] - s.h + 1, s.w, s.h);
+}
+function rain(D, d, t) {         // on rain days, drops coming down onto it, each a short streak and a one-pixel splash
+  if (skyOf(d) !== "rain") return;
+  const E = edges(D);
+  wx.fillStyle = ink.drop; wx.globalAlpha = 0.6;
+  for (let i = 0; i < 34; i++) {
+    const x = 50 + Math.floor(hash("drop", i) * 720), top = E.top[x];
+    if (top >= P.h - 4) continue;
+    const per = 700 + Math.floor(hash("per", i) * 500), k = ((t + hash("ph", i) * per) % per) / per;
+    const y0 = top - 90, y = Math.round(y0 + k * 1.15 * (top - y0));
+    if (y < top - 3) wx.fillRect(x, y, 1, 3);
+    else if (y < top + 4) { wx.fillRect(x - 1, top - 1, 1, 1); wx.fillRect(x + 1, top - 1, 1, 1); }
+  }
+  wx.globalAlpha = 1;
+}
+function needles(D, d, t) {      // now and then needles turning down past it; more in the autumn and on windy days
+  const y0 = doyOf(d), period = (y0 >= 244 && y0 <= 334) || windyOf(d) ? 5000 : 9000, k = (t % period) / period;
+  if (k > 0.55) return;
+  const seed = Math.floor(t / period), x0 = 120 + (seed * 197) % (P.w - 240), y = Math.round(150 + k / 0.55 * 300);
+  const x = Math.round(x0 + Math.sin(k * 14) * 6), ph = Math.floor(t / 180) % 3;
+  const shapes = [[[0,0],[1,1],[2,2],[3,3],[0,2],[2,0],[1,3],[3,1]], [[0,1],[1,1],[2,1],[3,1],[1,0],[2,2],[0,2],[3,0]], [[3,0],[2,1],[1,2],[0,3],[3,2],[1,0],[2,3],[0,1]]];
+  wx.fillStyle = ink.needle; shapes[ph].forEach(p => wx.fillRect(x + p[0], y + p[1], 1, 1));
+}
+function bugs(D, d, t) {         // the millipede walking its flank in its months; a small beetle in spring and summer
+  const E = edges(D), y0 = doyOf(d);
+  const mil = P.loops.find(l => l.id.startsWith("beings_millipede_log") && truly(l.g, d));
+  if (mil) { const im = pic(mil.f); if (im) {
+    const x = 640 - Math.round((t / 420) % 460), f = Math.floor(t / 200) % mil.n;
+    wx.drawImage(im, f * mil.w, 0, mil.w, mil.h, x, Math.round(E.body[x] + 30 + 3 * Math.sin(x / 40)), mil.w, mil.h); } }
+  if (y0 >= 60 && y0 <= 273 && d <= 230) {
+    const k = (t % 16000) / 16000, go = Math.floor(t / 1100) % 3 !== 2, bx = 140 + Math.round(k * 420), by = E.body[bx + 1] + 6;
+    wx.fillStyle = ink.beetle; wx.fillRect(bx, by, 3, 2); wx.fillStyle = ink.leg;
+    if (go && Math.floor(t / 150) % 2) { wx.fillRect(bx - 1, by + 2, 1, 1); wx.fillRect(bx + 3, by, 1, 1); }
+    else { wx.fillRect(bx - 1, by, 1, 1); wx.fillRect(bx + 3, by + 2, 1, 1); }
+  }
+}
+
+// ---------- the log on screen: whole device pixels per art pixel ----------
+const cv = document.getElementById("scene"), cx = cv.getContext("2d"), logBox = document.querySelector(".log");
+const work = canvas(800, 480), wx = work.getContext("2d");
+const labelEl = document.getElementById("label"), leaf = document.getElementById("leaf");
+let S = 1, dpr = 1, K = 1, box = { left: 0, top: 0, w: 0, h: 0 }, labelBox = { left: 0, top: 0, w: 0 };
+const VIEW = { x: CROP.x, w: CROP.w };                    // the part of the log's room on screen (all of it, but on a phone)
+let panTo = 700;
+function fit() {
+  dpr = window.devicePixelRatio || 1;
+  const W = innerWidth, H = innerHeight, roomH = ROOM[1] - ROOM[0], phone = W < 700;
+  // Whole device pixels per art pixel, the most that fits (the log's own rows under 0.42 of the window, so the label has
+  // its room below). On a phone the nearest to the width, the window cropped (never under seven tenths of the log) and
+  // panning to what the label is about, rather than shrinking the pixels.
+  const roomW = phone ? W : W - 120;
+  const want = Math.min(roomW * dpr / CROP.w, (phone ? H * 0.3 : H * 0.42) * dpr / roomH);
+  K = Math.max(1, phone ? Math.round(want) : Math.floor(want)); VIEW.w = CROP.w;
+  if (CROP.w * K / dpr > roomW) {
+    const vw = Math.floor(roomW * dpr / K);
+    if (phone && vw >= 0.7 * CROP.w) VIEW.w = vw;
+    else { K = Math.max(1, K - 1); VIEW.w = Math.min(CROP.w, Math.floor(roomW * dpr / K)); }
+  }
+  VIEW.x = Math.max(CROP.x, Math.min(CROP.x + CROP.w - VIEW.w, Math.round(panTo - VIEW.w / 2)));
+  cv.width = VIEW.w * K; cv.height = CROP.h * K;
+  S = K / dpr; box.w = cv.width / dpr; box.h = cv.height / dpr;
+  box.left = Math.round((W - box.w) / 2);
+  box.top = Math.round((phone ? Math.max(64, H * 0.1) : H * 0.15) - (ROOM[0] - CROP.y) * S);
+  cv.style.width = box.w + "px"; cv.style.height = box.h + "px";
+  logBox.style.transform = `translate(${box.left}px, ${box.top}px)`;
+  cx.imageSmoothingEnabled = false;
+  const under = Math.round(box.top + (ROOM[1] - CROP.y) * S);
+  const when = document.getElementById("when");
+  when.style.width = box.w + "px"; when.style.transform = `translate(${box.left}px, ${under + 10}px)`;
+  const cue = document.getElementById("cue"), tree = box.left + (722 - VIEW.x) * S;
+  cue.style.transform = `translate(${Math.round(tree - 11)}px, ${under + 10}px)`;   // (in the day label's line, empty before the fall)
+  // the label: under the log, a comfortable measure (about 62 characters), 16 px from the edges on a phone
+  labelBox.w = Math.min(W - 32, 544);
+  labelBox.left = Math.round((W - labelBox.w) / 2);
+  labelBox.top = under + (phone ? 40 : 48);
+  labelEl.style.width = labelBox.w + "px";
+  labelEl.style.transform = `translate(${labelBox.left}px, ${labelBox.top}px)`;
+}
+const toScreen = (x, y) => [box.left + (x - VIEW.x) * S, box.top + (y - CROP.y) * S];
+function pan() {                 // the phone's window drifts toward what the label is about, a whole art pixel at a time
+  const want = Math.max(CROP.x, Math.min(CROP.x + CROP.w - VIEW.w, Math.round(panTo - VIEW.w / 2)));
+  if (VIEW.x === want) return false;
+  VIEW.x = still ? want : VIEW.x + Math.sign(want - VIEW.x) * Math.max(1, Math.round(Math.abs(want - VIEW.x) * 0.15));
+  return true;
+}
+
+// ---------- the fall: the game's frames at the game's own times (kuchiki d2050cb), started by the reader's first scroll ----------
+let T = -1, target = -1, lastSig = "", woke = performance.now();
+let fall = { started: false, done: false, i: 0 };
+window.fallLog = [];                     // [frame, ms since the fall began], for every frame drawn
+const FALL_MS = [1400, 294, 910, 294, 700, 400, 392, 384, 376, 368, 360, 352, 344, 336, 328, 320, 312, 304, 296, 288,
+  150, 150, 160, 200, 240, 300, 340, 380, 420, 480, 560, 660, 800, 1500];
+addEventListener("pointermove", () => { if (performance.now() - woke > 60000) { woke = performance.now(); dirty = true; } }, { passive: true });
+function startFall() {
+  if (fall.started || !P) return;
+  fall.started = true; document.getElementById("cue").classList.add("gone"); label();
+  if (still) { fall.i = P.fall.frames.length - 1; fall.done = true; window.fallLog.push([fall.i, 0]); dirty = true; return; }
+  const t0 = performance.now();
+  const next = () => {                                      // every frame, in order, each held for its own time
+    window.fallLog.push([fall.i, Math.round(performance.now() - t0)]); dirty = true; draw();
+    if (fall.i >= P.fall.frames.length - 1) { setTimeout(() => { fall.done = true; dirty = true; onScroll(); }, 0); return; }
+    setTimeout(() => { fall.i++; next(); }, FALL_MS[fall.i]);
+  };
+  next();
+}
+function draw() {
+  if (!P) return;
+  const now = performance.now(), moving = !still && now - woke < 60000;   // the movements rest after a minute, as the game's do
+  const t = moving ? now - woke : -1;
+  wx.clearRect(0, 0, 800, 480);
+  let sig;
+  if (!fall.done) {
+    panTo = 700; pan();                                     // (on a phone the window shows the tree standing, at the right)
+    const fr = P.fall.frames[fall.i], im = pic(fr.f);
+    sig = "f" + fall.i + "|" + VIEW.x + "|" + cv.width + ART;
+    if (sig === lastSig && !dirty) return;
+    if (im) wx.drawImage(im, fr.x, fr.y);
+  } else {
+    const u = Math.max(1, Math.min(DAYS, T)), D = day(u), d = D.d;
+    const moved = stepEase(d, D) | pan();
+    const frames = D.loops.map(l => t < 0 ? 0 : frameAt(l, t));
+    const extra = [...ease.values()].map(e => e.k + e.it.id + ":" + e.a + ":" + (e.k === "l" && t >= 0 ? frameAt(e.it, t) : 0));
+    const step = t < 0 ? -1 : Math.floor(t / 120);
+    sig = D.key + "|" + frames.join(",") + "|" + extra.join(",") + "|" + step + "|" + VIEW.x + "|" + cv.width + ART;
+    if (sig === lastSig && !dirty && !moved) return;
+    const drawLoop = (l, f) => { const s = pic(l.f); if (s) wx.drawImage(s, f * l.w, 0, l.w, l.h, l.x, l.y, l.w, l.h); };
+    D.loops.forEach((l, i) => { if (l.l < 5) drawLoop(l, frames[i]); });
+    sway(D, t);
+    shrooms(D, t);
+    for (const e of ease.values()) if (e.k === "p") { const im = pic(e.it.f); if (im) drawMasked(wx, im, e.it.x, e.it.y, e.a, true); }
+    D.loops.forEach((l, i) => { if (l.l >= 5) drawLoop(l, frames[i]); });
+    for (const e of ease.values()) if (e.k === "l") { const s = pic(e.it.f); if (s) {
+      const f = t < 0 ? 0 : frameAt(e.it, t), c = canvas(e.it.w, e.it.h); c.getContext("2d").drawImage(s, f * e.it.w, 0, e.it.w, e.it.h, 0, 0, e.it.w, e.it.h);
+      drawMasked(wx, c, e.it.x, e.it.y, e.a, true); } }
+    if (t >= 0) { flecks(D, d, t); bugs(D, d, t); slug(D, d, t); needles(D, d, t); rain(D, d, t); }
+  }
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.drawImage(work, VIEW.x, CROP.y, VIEW.w, CROP.h, 0, 0, cv.width, cv.height);
+  lastSig = sig; dirty = false; stale.clear();
+}
+function tick() {
+  // the day shown follows the scroll's day, creeping, so a quick scroll still shows the days going by
+  if (fall.done && T !== target) {
+    const gap = target - T;
+    T = still || Math.abs(gap) < 0.02 ? target : T + gap * 0.25 + Math.sign(gap) * Math.min(Math.abs(gap), 0.15);
+    label();
+  }
+  draw(); placeSlip();
+  setTimeout(tick, document.hidden ? 1000 : 90);
+}
+
+// ---------- the scroll: one stretch per piece; the label changes to each in its turn; the dated ones hold their day ----------
+const pieces = [...document.querySelectorAll("#book > .piece")];
+const W8 = d => d <= 21 ? 3 : d <= 120 ? 1 : d <= 230 ? 0.8 : d <= 320 ? 0.8 : d <= 365 ? 0.7 : 1.2;   // faster at first
+const PACE = [0]; for (let d = 1; d <= DAYS; d++) PACE[d] = PACE[d - 1] + W8(d);
+const pace = u => u <= 1 ? u - 1 : PACE[Math.floor(u) - 1] + (u - Math.floor(u)) * W8(Math.floor(u));
+function unpace(p) { if (p <= 0) return p + 1; let lo = 1, hi = DAYS; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (PACE[m - 1] <= p) lo = m; else hi = m - 1; }
+  return Math.min(DAYS, lo + (p - PACE[lo - 1]) / W8(lo)); }
+let anchors = [], maxScroll = 1, L = 800;
+function measure() {
+  L = Math.round(innerHeight * 0.95);
+  document.getElementById("track").style.height = ((pieces.length - 1) * L + innerHeight + 2) + "px";
+  anchors = [];
+  pieces.forEach((p, i) => { if (p.dataset.u) anchors.push({ a: i * L - 0.08 * L, b: i * L + 0.5 * L, u: +p.dataset.u, i }); });
+  anchors[0].a = -1e9;
+  maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  buildRuler();
+}
+const smooth = x => x * x * (3 - 2 * x);
+function dayAt(s) {
+  let u = anchors[anchors.length - 1].u;
+  for (let i = 0; i < anchors.length; i++) {
+    const A = anchors[i], N = anchors[i + 1];
+    if (s <= A.b) { u = A.u; break; }
+    if (N && s < N.a) { if (still) { u = A.u; break; }
+      const f = smooth((s - A.b) / (N.a - A.b)); u = unpace(pace(A.u) + f * (pace(N.u) - pace(A.u))); break; }
+  }
+  return u;
+}
+const pieceAt = s => Math.max(0, Math.min(pieces.length - 1, Math.floor((s + 0.3 * L) / L)));
+let current = -1;
+function onScroll() {
+  if (!anchors.length) return;
+  if (userScrolled && scrollY > 4) startFall();           // only the reader's own scroll starts it
+  target = Math.max(1, dayAt(scrollY));
+  if (!fall.done) target = 1;
+  if (fall.done && T < 1) T = 1;
+  turnTo(pieceAt(scrollY));
+  document.getElementById("mark").style.top = (scrollY / maxScroll * 100) + "%";
+  dirty = true; woke = performance.now();
+  label();
+}
+function label() {
+  const n = Math.floor(Math.max(1, T));
+  document.getElementById("when").textContent = !fall.started ? "" : !fall.done ? "the fall" :
+    n > 365 ? "day " + n + " · the row" : "day " + n + " · " + dateOf(n);
+}
+function buildRuler() {        // the classes ticked where the scroll reaches their first days
+  const r = document.getElementById("ruler");
+  r.querySelectorAll("i").forEach(e => e.remove());
+  for (const [d, n] of [[1, "I"], [22, "II"], [121, "III"], [231, "IV"], [321, "V"], [366, "·"]]) {
+    let lo = 0, hi = maxScroll;
+    for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (dayAt(m) < d - 0.01) lo = m; else hi = m; }
+    const i = document.createElement("i"); i.style.top = (hi / maxScroll * 100) + "%";
+    const s = document.createElement("span"); s.textContent = n; i.append(s); r.append(i);
+  }
+}
+
+// ---------- the label: one piece at a time; a plain cut to the next ----------
+let turning = 0;
+function leafHTML(i) { return pieces[i].innerHTML + `<p class="pageno">${i + 1} / ${pieces.length}</p>`; }
+function turnTo(i) {
+  if (i === current) return;
+  const first = current < 0;
+  current = i;
+  const p = pieces[i];
+  named = [...p.querySelectorAll("[data-being]")].map(s => s.dataset.being);
+  { const w = p.dataset.feature && P && whereIs(p.dataset.feature, Math.round(+p.dataset.u)); panTo = w ? w[0] : fall.done ? 415 : 700; }
+  if (first || still) { leaf.innerHTML = leafHTML(i); showSlip(featureSrc()); return; }
+  // a plain cut: one blank frame of the leaf between the two pieces, as a notebook's page goes over; nothing slides
+  clearTimeout(turning);
+  slip.classList.remove("on"); lead.classList.remove("on"); slipFor = null;
+  leaf.innerHTML = "";
+  turning = setTimeout(() => { leaf.innerHTML = leafHTML(i); showSlip(featureSrc()); }, 70);
+}
+const featureSrc = () => { const p = pieces[current]; if (!p) return null;
+  return p.dataset.slip ? p : p.dataset.feature ? leaf.querySelector(`[data-being="${p.dataset.feature}"]`) : null; };
+
+// ---------- the slip: beside the log, a hairline to the thing ----------
+const slip = document.getElementById("slip"), lead = document.getElementById("lead");
+let slipFor = null;
+function whereIs(being, d) {
+  if (!being) return null;
+  if (being === "@roots") return [700, 300];
+  if (being === "@row") { const s = stageOf(2, d); return s ? [s.x + 260, s.y + 30] : null; }
+  const l = P.loops.find(l => l.id.startsWith(being) && truly(l.g, d));
+  if (l) return [l.x + l.w / 2, l.y + l.h / 2];
+  const p = P.props.find(p => p.id.startsWith(being) && truly(p.g, d));
+  if (p) { const im = pic(p.f); return [p.x + (im ? im.width / 2 : 8), p.y + (im ? im.height / 2 : 8)]; }
+  return null;
+}
+function logSpan(x, D) {
+  const E = edges(D); const top = E.top[Math.round(x)];
+  return top >= P.h ? [270, 380] : [top, Math.min(P.h - 1, E.body[Math.round(x)] + 90)];
+}
+function showSlip(src) {
+  slip.classList.remove("on"); lead.classList.remove("on"); slipFor = null;
+  if (!src || !P) return;
+  const name = src.dataset.slip || src.dataset.name, line = src.dataset.line, being = src.dataset.being || src.dataset.feature;
+  if (!name) return;
+  slip.textContent = name;
+  if (line) { const sm = document.createElement("small"); sm.textContent = line; slip.append(sm); }
+  slipFor = { being, at: src.dataset.at ? src.dataset.at.split(",").map(Number) : null };
+  requestAnimationFrame(() => { parchment(slip, hash(name, 1), 1.4); placeSlip(); });
+}
+function placeSlip() {
+  if (!slipFor || !fall.done) { slip.classList.remove("on"); lead.classList.remove("on"); return; }
+  const D = day(Math.max(1, Math.min(DAYS, T))), d = D.d, at = slipFor.at || whereIs(slipFor.being, d);
+  if (!at || at[0] < VIEW.x || at[0] > VIEW.x + VIEW.w) { slip.classList.remove("on"); lead.classList.remove("on"); return; }
+  const [top] = logSpan(at[0], D);
+  const [bx, by] = toScreen(at[0], at[1]);
+  const sw = slip.offsetWidth, sh = slip.offsetHeight;
+  let x = Math.round(bx - sw / 2);
+  x = Math.max(box.left + 4, Math.min(innerWidth - 22 - sw, x));
+  const edge = toScreen(at[0], Math.min(top, at[1]))[1];
+  const y = Math.round(edge - 18 - sh);
+  slip.style.transform = `translate(${x}px, ${y}px)`;
+  lead.style.transform = `translate(${Math.round(bx)}px, ${y + sh}px)`;
+  lead.style.height = Math.max(0, Math.round(by - y - sh)) + "px";
+  lead.classList.add("down"); lead.classList.remove("up");
+  slip.classList.add("on"); lead.classList.add("on");
+}
+// a named word in the label, pointed at or tapped: its slip
+function lit(e) {
+  const s = e.target.closest && e.target.closest("[data-being]"); if (!s || !labelEl.contains(s)) return;
+  labelEl.querySelectorAll("[data-being].lit").forEach(x => x.classList.remove("lit")); s.classList.add("lit"); showSlip(s);
+}
+labelEl.addEventListener("mouseover", lit); labelEl.addEventListener("click", lit); labelEl.addEventListener("focusin", lit);
+new MutationObserver(() => leaf.querySelectorAll("[data-being]").forEach(s => s.tabIndex = 0)).observe(leaf, { childList: true });
+
+// ---------- the parchment: torn on every side, its fibers, a pale torn edge, as the game's sheet; in each palette ----------
+const PAPERS = {
+  eink: { paper: [238, 238, 238], edge: [180, 180, 180], fiber: [230, 230, 230], torn: [246, 246, 246], shade: [0, 0, 0] },
+  color: { paper: [246, 237, 219], edge: [199, 185, 171], fiber: [236, 226, 207], torn: [251, 251, 248], shade: [46, 30, 27] } };
+let paperSet = PAPERS.eink;
+function vnoise(seed) { return x => { const i = Math.floor(x), f = x - i, a = hash("n", seed * 7919 + i), b = hash("n", seed * 7919 + i + 1); return a + (b - a) * f * f * (3 - 2 * f); }; }
+function parchment(el, seed, amp = 1) {
+  const m = 10, w = el.offsetWidth, h = el.offsetHeight;
+  let c = el.querySelector(":scope > canvas");
+  if (!c) { c = document.createElement("canvas"); c.className = "parch"; el.prepend(c); }
+  const W = w + 2 * m + 7, H = h + 2 * m + 7, tag = seed + "|" + (paperSet === PAPERS.color);
+  if (c.width === W && c.height === H && c.dataset.tag === tag) return;
+  c.width = W; c.height = H; c.dataset.tag = tag;
+  c.style.left = -m + "px"; c.style.top = -m + "px"; c.style.width = W + "px"; c.style.height = H + "px";
+  const n = [1, 2, 3, 4].map(i => [vnoise(seed + i), vnoise(seed + i + 40)]);
+  const tear = (along, i) => amp * (3.2 * (n[i][0](along / 36) - 0.5) * 2 + 1.4 * (n[i][1](along / 3) - 0.5) * 2);
+  const L = [], R = [], T = [], B = [];
+  for (let y = 0; y < H; y++) { L[y] = m + tear(y, 0); R[y] = m + w + tear(y, 1); }
+  for (let x = 0; x < W; x++) { T[x] = m + tear(x, 2); B[x] = m + h + tear(x, 3); }
+  const inside = (x, y) => x > L[y] && x < R[y] && y > T[x] && y < B[x];
+  const P0 = paperSet, g = c.getContext("2d"), img = g.createImageData(W, H), px = img.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const o = (y * W + x) * 4;
+    if (inside(x, y)) {
+      const e = Math.min(x - L[y], R[y] - x, y - T[x], B[x] - y);
+      let v = P0.paper;
+      if (e < 2.6) v = (e < 1 && hash("t", y * W + x + seed) > 0.7) ? P0.torn : P0.edge;
+      else if (hash("f", y * 997 + (x / 18 | 0) + seed) > 0.975 && hash("g", y * W + x) > 0.3) v = P0.fiber;
+      px[o] = v[0]; px[o + 1] = v[1]; px[o + 2] = v[2]; px[o + 3] = 255;
+    } else if (y >= 3 && x >= 3 && inside(x - 3, y - 3)) { px[o] = P0.shade[0]; px[o + 1] = P0.shade[1]; px[o + 2] = P0.shade[2]; px[o + 3] = amp < 1 ? 18 : 30; }
+    else if (y >= 6 && x >= 6 && inside(x - 6, y - 6)) { px[o] = P0.shade[0]; px[o + 1] = P0.shade[1]; px[o + 2] = P0.shade[2]; px[o + 3] = amp < 1 ? 0 : 15; }
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// ---------- start ----------
+function layout() { fit(); if (P) { measure(); onScroll(); } lastSig = ""; dirty = true; }
+let rq = 0;
+addEventListener("scroll", () => { if (P) userScrolled = true; if (!rq) rq = requestAnimationFrame(() => { rq = 0; onScroll(); }); }, { passive: true });
+let rz = 0;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 120); });
+(async () => {
+  layout(); scrollTo(0, 0); turnTo(0);
+  P = await (await fetch("art/page.json")).json();
+  P.fall.frames.forEach(f => pic(f.f));                     // the fall first, all of it, before it can start
+  measure(); onScroll(); tick();
+  const order = [], seen = new Set(P.fall.frames.map(f => f.f));
+  const want = f => { if (!seen.has(f)) { seen.add(f); order.push(f); } };
+  for (const u of pieces.map(p => +p.dataset.u).filter(u => u >= 1)) filesFor(u).forEach(want);
+  for (let d = 1; d <= DAYS; d++) filesFor(d).forEach(want);
+  for (const p of P.props) want(p.f); for (const l of P.loops) want(l.f); if (P.slug) want(P.slug.f);
+  let i = 0; const next = () => { const f = order[i++]; if (!f) return; const e = pics.get(f);
+    if (e && e.ok) return next(); pic(f); const im = pics.get(f).im; im.addEventListener("load", next, { once: true }); im.addEventListener("error", next, { once: true }); };
+  for (let k = 0; k < 4; k++) next();
+  if (document.fonts) document.fonts.ready.then(layout);
+  // the color art: once it is there, the E-INK / COLOR switch shows (e-ink by default)
+  const probe = new Image();
+  probe.onload = () => window.DisplayToggle && DisplayToggle.ready();
+  probe.src = "art-color/" + P.fall.frames[0].f;
+})();
+
+// --- shared with /wanderthegame/ (~/Desktop/dev/shared-web/display-toggle.js; change it there, not here) ---
+/* display-toggle.js: the E-INK / COLOR switch shared by the /wanderthegame/ and /log/ pages (2026-11-26).
+ * Copy it into each page (the site keeps pages self-contained); this file is the one source.
+ *
+ * Markup, in the page's .controls row (or wherever the page keeps its buttons):
+ *   <button type="button" id="display" aria-pressed="false" hidden>Color</button>
+ * It stays hidden until the page says it has color (DisplayToggle.ready()), so a page without color art shows nothing.
+ *
+ * The page listens and does its own swap:
+ *   document.addEventListener('palettechange', function (e) { e.detail.mode;  // 'eink' | 'color'  });
+ *   DisplayToggle.ready();          // show the switch and announce the stored mode once
+ *   DisplayToggle.mode();           // 'eink' | 'color'
+ * The choice is kept under one key for both pages: localStorage "ww-display". The default is e-ink.
+ */
+(function () {
+  var KEY = 'ww-display';
+  function read() { try { return localStorage.getItem(KEY) === 'color' ? 'color' : 'eink'; } catch (e) { return 'eink'; } }
+  function write(m) { try { localStorage.setItem(KEY, m); } catch (e) {} }
+  var mode = read();
+  function announce() {
+    document.documentElement.setAttribute('data-display', mode);
+    var b = document.getElementById('display');
+    if (b) { b.setAttribute('aria-pressed', mode === 'color' ? 'true' : 'false'); b.textContent = mode === 'color' ? 'E-ink' : 'Color'; b.title = mode === 'color' ? 'Show it as on the e-ink phone' : 'Show it in color'; }
+    document.dispatchEvent(new CustomEvent('palettechange', { detail: { mode: mode } }));
+  }
+  window.DisplayToggle = {
+    mode: function () { return mode; },
+    set: function (m) { mode = m === 'color' ? 'color' : 'eink'; write(mode); announce(); },
+    ready: function () {
+      var b = document.getElementById('display');
+      if (b) { b.hidden = false; b.addEventListener('click', function () { window.DisplayToggle.set(mode === 'color' ? 'eink' : 'color'); }); }
+      announce();
+    }
+  };
+})();
+
+// The two palettes: on 'palettechange' every picture (the layers, props, loops, the fall) swaps to the other set, and the
+// page's ground, the slips, and the page's own small life take that palette's colors.
+document.addEventListener("palettechange", e => {
+  const color = e.detail.mode === "color", dir = color ? "art-color/" : "art/";
+  paperSet = color ? PAPERS.color : PAPERS.eink; ink = color ? LIFE.color : LIFE.eink;
+  document.querySelector('meta[name="theme-color"]').content = color ? "#dcd7cf" : "#d0d0d0";
+  if (dir !== ART) { ART = dir; pics.clear(); cache.clear(); edgeCache.clear(); if (P) P.fall.frames.forEach(f => pic(f.f)); }
+  if (slipFor) { const c = slip.querySelector("canvas"); if (c) c.dataset.tag = ""; parchment(slip, 7, 1.4); }
+  lastSig = ""; dirty = true;
+});
+</script>
+</body>
+</html>
