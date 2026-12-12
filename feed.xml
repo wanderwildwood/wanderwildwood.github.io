@@ -4,8 +4,93 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-11T01:57:15Z</updated>
+  <updated>2026-12-11T22:31:29Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.68</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.68"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.68</id>
+    <updated>2026-12-11T22:31:29Z</updated>
+    <content type="text"># Messaging 1.35.68
+
+- Signal groups: when a group&#x27;s send permissions have run out, a message goes to each member one by one instead of being refused
+- Signal: the PIN backup check asks the server the way it now expects</content>
+  </entry>
+  <entry>
+    <title>Lens 0.1.51</title>
+    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.51"/>
+    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.51</id>
+    <updated>2026-12-11T21:57:42Z</updated>
+    <content type="text"># Lens 0.1.51
+
+- Save to the SD card: a new setting, shown while a card is in the phone. With no card, or a full one, photos and videos go to the phone and the viewfinder says so
+- Preview for printers: each photo carries a small 160 x 120 copy, which photo printers such as the Selphy show before printing. On to begin with; it can be turned off in settings</content>
+  </entry>
+  <entry>
+    <title>Dictionary 0.1.33</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.33"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.33</id>
+    <updated>2026-12-11T21:52:48Z</updated>
+    <content type="text"># Dictionary 0.1.33
+
+- Words the dictionary did not have, such as misprision and petrichor, now come from the English Wiktionary: about 557,000 words in all, up from 136,000. The app is larger (about 30 MB) and unpacks its word list once more after the update</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.57</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.57"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.57</id>
+    <updated>2026-12-11T19:03:15Z</updated>
+    <content type="text"># Music Box 2.18.57
+
+- Music keeps playing when a launcher such as Kalm clears its notifications. Stopping from the notification still works when the music is paused</content>
+  </entry>
+  <entry>
+    <title>Handset 0.1.44</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.44"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.44</id>
+    <updated>2026-12-11T16:27:45Z</updated>
+    <content type="text"># Handset 0.1.44
+
+- Keypad: a reel-to-reel voicemail icon now sits beneath the 1 key</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.72</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.72"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.72</id>
+    <updated>2026-12-11T16:08:18Z</updated>
+    <content type="text"># Mailbox 0.1.72
+
+- Opening Drafts, or another folder the server lists differently, no longer crashes the app
+- The folder opens from the details already saved on your phone
+- Mailbox no longer crashes when a notification channel goes missing; it sets the channel up again. Accounts without a name show their address in notifications, and silent notifications stay silent</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.56</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.56"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.56</id>
+    <updated>2026-12-11T16:04:39Z</updated>
+    <content type="text"># Music Box 2.18.56
+
+- A YouTube link plays the video&#x27;s own audio. A dubbed track (another language laid over it by YouTube) is used only when there is no original one</content>
+  </entry>
+  <entry>
+    <title>Field Kit 0.1.35</title>
+    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.35"/>
+    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.35</id>
+    <updated>2026-12-11T10:44:21Z</updated>
+    <content type="text"># Field Kit 0.1.35
+
+- Compass screen now scrolls vertically so buttons are reachable on small screens</content>
+  </entry>
+  <entry>
+    <title>Cabinet 0.9.31</title>
+    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.31"/>
+    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.31</id>
+    <updated>2026-12-11T10:42:34Z</updated>
+    <content type="text"># Cabinet 0.9.31
+
+- Updates the JSON library to fix a security issue</content>
+  </entry>
   <entry>
     <title>Pictures 0.8.34</title>
     <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.34"/>
@@ -303,16 +388,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
 - Nextcloud: sync and sign-in go over https only. An http:// address is refused, at home too, and nothing is sent to it. If your Nextcloud was signed in at an http:// address, sign in again with its https address.</content>
   </entry>
   <entry>
-    <title>Messaging 1.35.63</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.63"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.63</id>
-    <updated>2026-12-03T15:55:38Z</updated>
-    <content type="text">- A Signal message longer than about 2,000 characters arrives whole; before, only its first part was kept.
-- A long conversation opens and updates faster: quotes and unsent messages are looked up directly instead of going through every message.
-- A view-once picture is decoded no larger than the screen needs.
-- Signal&#x27;s library updated to 0.108.8, the version Signal itself now ships.</content>
-  </entry>
-  <entry>
     <title>Songbook 0.1.17</title>
     <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17"/>
     <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17</id>
@@ -489,93 +564,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <updated>2026-12-02T21:54:41Z</updated>
     <content type="text"># Cabinet 0.9.30
 
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Abacus 0.2.37</title>
-    <link href="https://github.com/wanderwildwood/soroban/releases/tag/v0.2.37"/>
-    <id>https://github.com/wanderwildwood/soroban/releases/tag/v0.2.37</id>
-    <updated>2026-12-02T21:54:26Z</updated>
-    <content type="text"># Abacus 0.2.37
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Sky 0.13.21</title>
-    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.21"/>
-    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.21</id>
-    <updated>2026-12-02T21:54:13Z</updated>
-    <content type="text"># Sky 0.13.21
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Solitaire 0.1.27</title>
-    <link href="https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.27"/>
-    <id>https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.27</id>
-    <updated>2026-12-02T21:53:58Z</updated>
-    <content type="text"># Solitaire 0.1.27
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Speedometer 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.35</id>
-    <updated>2026-12-02T21:53:46Z</updated>
-    <content type="text"># Speedometer 0.1.35
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Shelf 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.44</id>
-    <updated>2026-12-02T21:53:34Z</updated>
-    <content type="text"># Shelf 0.1.44
-
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Star Chart 0.5.26</title>
-    <link href="https://github.com/wanderwildwood/seizu/releases/tag/v0.5.26"/>
-    <id>https://github.com/wanderwildwood/seizu/releases/tag/v0.5.26</id>
-    <updated>2026-12-02T21:53:21Z</updated>
-    <content type="text"># Star Chart 0.5.26
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Wallet 0.1.33</title>
-    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.33"/>
-    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.33</id>
-    <updated>2026-12-02T21:53:07Z</updated>
-    <content type="text"># Wallet 0.1.33
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Tuner 0.1.57</title>
-    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.57"/>
-    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.57</id>
-    <updated>2026-12-02T21:52:55Z</updated>
-    <content type="text"># Tuner 0.1.57
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
   </entry>
