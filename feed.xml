@@ -4,8 +4,28 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-11T22:31:29Z</updated>
+  <updated>2026-12-12T16:12:49Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Sky 0.13.22</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.22"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.22</id>
+    <updated>2026-12-12T16:12:49Z</updated>
+    <content type="text"># Sky 0.13.22
+
+- Log, the redwood game, can ask for today&#x27;s weather the same way Wander does, so the weather at its log follows the real one</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.33</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.33"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.33</id>
+    <updated>2026-12-12T11:13:13Z</updated>
+    <content type="text"># Feeds 0.6.33
+
+- Sync is much faster, most of all the first sync after an update or after a few days away
+- A sync runs in the foreground with a notice while it works, four feeds at a time, and large podcast feeds are read with far less memory
+- OPML import opens the usual file picker</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.68</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.68"/>
@@ -163,6 +183,15 @@ A playlist read from an .m3u file kept in a subfolder of your music folder, such
     <content type="text"># Dictionary 0.1.32
 
 - A word typed in capitals or with an accent opens that spelling first again</content>
+  </entry>
+  <entry>
+    <title>Mudita Kompakt 0.1.5</title>
+    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.5"/>
+    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.5</id>
+    <updated>2026-12-09T07:51:53Z</updated>
+    <content type="text"># Settle 0.1.5
+
+- No longer stops when you leave the app and come back</content>
   </entry>
   <entry>
     <title>Pictures 0.8.33</title>
@@ -368,6 +397,15 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
 - Dialogs keep their rim in dark mode.</content>
   </entry>
   <entry>
+    <title>Mudita Kompakt 0.1.4</title>
+    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.4"/>
+    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.4</id>
+    <updated>2026-12-03T15:58:03Z</updated>
+    <content type="text">Settle 0.1.4
+
+About has a Credits page: who made the pictures, sounds and program, where the tide comes from, and the font and icons. In About&#x27;s list, a turn back opens the page you came from.</content>
+  </entry>
+  <entry>
     <title>Chess+ 1.3.32-chessplus</title>
     <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus"/>
     <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus</id>
@@ -522,48 +560,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <content type="text"># Car Check 0.1.28
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.71</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.71"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.71</id>
-    <updated>2026-12-02T21:55:54Z</updated>
-    <content type="text"># Mailbox 0.1.71
-
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Tarot 0.1.31</title>
-    <link href="https://github.com/wanderwildwood/tarot/releases/tag/v0.1.31"/>
-    <id>https://github.com/wanderwildwood/tarot/releases/tag/v0.1.31</id>
-    <updated>2026-12-02T21:55:25Z</updated>
-    <content type="text"># Tarot 0.1.31
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Birding 1.7.50</title>
-    <link href="https://github.com/wanderwildwood/tancho/releases/tag/v1.7.50"/>
-    <id>https://github.com/wanderwildwood/tancho/releases/tag/v1.7.50</id>
-    <updated>2026-12-02T21:55:09Z</updated>
-    <content type="text"># Birding 1.7.50
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Cabinet 0.9.30</title>
-    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.30"/>
-    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.30</id>
-    <updated>2026-12-02T21:54:41Z</updated>
-    <content type="text"># Cabinet 0.9.30
-
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
   </entry>
