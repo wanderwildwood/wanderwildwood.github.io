@@ -90,6 +90,8 @@
   .woodgap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .9rem; background: var(--floor); border-radius: 4px; }
   .woodgap img, .woodgap .oldman { position: absolute; bottom: calc(.9rem - 3px); image-rendering: pixelated; z-index: 1; }
   .woodgap .oldman { width: 14px; height: 37px; background: url(shots/wander-peek.png) 0 0 / 196px 37px no-repeat; }
+  .woodgap .oldman.walk { background-position: -56px 0; }                                  /* a step of his walk */
+  .woodgap .oldman.pipe { width: 15px; background: url(shots/wander-pipe.png) -540px 0 / 615px 37px no-repeat; }   /* sat, the pipe at his mouth */
   @media (max-width: 40rem) { .woodgap img:nth-child(3), .woodgap img:nth-child(5) { display: none; } }
   .shelfcard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
     padding: 1.3rem 1.5rem 1.5rem; margin: 0 0 1.6rem; }
@@ -626,15 +628,14 @@
 <script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames.png?2');</script>
 
 
-<!-- The same stretch of floor between Settle's card and the shelf (his ask 12-12) -->
+<!-- A stretch of Wander's floor between Settle's card and the shelf: the old man sat with his pipe (his ask 12-12) -->
 <div class="woodgap" aria-hidden="true">
-  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 6%">
-  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 13%">
-  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 16.5%">
-  <span class="oldman" style="left: 38%"></span>
-  <img src="shots/wood-slug.png" width="33" height="12" alt="" style="left: 58%">
-  <img src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="left: 74%">
-  <img src="shots/wood-deer.png" width="48" height="42" alt="" style="left: 86%">
+  <img src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="left: 9%">
+  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 14%">
+  <span class="oldman pipe" style="left: 44%"></span>
+  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 49%">
+  <img class="wren" src="shots/wander-wren.png" width="25" height="20" alt="" style="left: 72%">
+  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 90%">
 </div>
 
 <section class="shelf" id="apps">
@@ -1566,15 +1567,14 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 </div>
 </section>
 
-<!-- A stretch of Wander's forest floor between the shelf and Stop Motion (his ask 12-12) -->
+<!-- A stretch of Wander's floor between the shelf and Stop Motion: the old man walking, the heron ahead (his ask 12-12) -->
 <div class="woodgap" aria-hidden="true">
-  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 6%">
-  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 13%">
-  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 16.5%">
-  <span class="oldman" style="left: 38%"></span>
-  <img src="shots/wood-slug.png" width="33" height="12" alt="" style="left: 58%">
-  <img src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="left: 74%">
-  <img src="shots/wood-deer.png" width="48" height="42" alt="" style="left: 86%">
+  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 5%">
+  <span class="oldman walk" style="left: 24%"></span>
+  <img src="shots/wood-slug.png" width="33" height="12" alt="" style="left: 47%">
+  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 66%">
+  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 69.5%">
+  <img src="heron.gif" width="39" height="37" alt="" style="left: 85%">
 </div>
 
 
