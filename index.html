@@ -82,10 +82,15 @@
   .jump a { padding: 0.15rem 0.7rem; border: 2px solid transparent; text-decoration: none; color: var(--ink); }
   .jump a:hover { border-color: var(--ink); }
   .jump a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  /* "Apps for the Mudita Kompakt" as one big drawer around its whole part, closed at first (his pick 11-26) */
+  /* "Apps for E Ink devices" as one big drawer around its whole part, closed at first (his pick 11-26) */
   details.bigdrawer > summary { list-style: none; cursor: pointer; }
   details.bigdrawer > summary::-webkit-details-marker { display: none; }
   details.bigdrawer > summary h2 { display: flex; align-items: baseline; gap: .7rem; }
+  details.bigdrawer > summary h2 .jp { white-space: nowrap; }   /* 電子ペーパー breaks as one word */
+  @media (max-width: 40rem) {   /* on a phone the Japanese goes under the title, in line with it, so the title keeps the width */
+    details.bigdrawer > summary h2 { flex-wrap: wrap; row-gap: .2rem; }
+    details.bigdrawer > summary h2 .t { flex: 1 1 0; min-width: 0; }
+    details.bigdrawer > summary h2 .jp { flex-basis: 100%; padding-left: 1.8rem; } }
   details.bigdrawer > summary h2::before { content: "+"; font-size: .8em; width: 1.1rem; }
   details.bigdrawer[open] > summary h2::before { content: "\2212"; }
   details.bigdrawer { scroll-margin-top: 1rem; }
@@ -100,11 +105,11 @@
     font-family: var(--pixel); white-space: nowrap; }
   details.bigdrawer[open] > summary.appcard .openhint { display: none; }
   details.bigdrawer > summary.appcard:hover .openhint { background: var(--ink); color: var(--paper); }   /* the whole card opens the shelf, so its button flips with it */
-  /* the card's face: the words at the left, a pixel Kompakt at the right, and a pixel Nomad beside it */
+  /* the card's face: the words at the left, a pixel Kompakt at the right, in the page's ink */
   .kmark { display: block; width: 111px; height: 192px; image-rendering: pixelated;   /* drawn in true proportion; shown as tall as the Nomad on its card */
     background: url(shots/kompakt-face.png) center / contain no-repeat; }
   @media (max-width: 36rem) { .kmark { width: 56px; height: 96px; } }
-  /* the Kompakt and the Nomad side by side at the right: the same box, the same inset, each drawing centred in it */
+  /* the Kompakt at the right of the shelf's card, its floor around it */
   .kbox { width: 154px; display: flex; justify-content: center; }
   .kbox { position: relative; padding-bottom: 2px; }
   .kbox img.front { z-index: 2; }
@@ -117,14 +122,20 @@
   @media (max-width: 40rem) { .kbox { width: auto; } .kbox img { transform: scale(.6); transform-origin: bottom; } .kbox img.wren { left: 18px; } }
   details.bigdrawer > summary.appcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto 1fr; column-gap: 2rem; }
   details.bigdrawer > summary.appcard > h2 { grid-row: 1; align-self: end; } details.bigdrawer > summary.appcard > .applead { grid-row: 2; }
-  details.bigdrawer:not([open]) > summary.appcard > h2, details.bigdrawer:not([open]) > summary.appcard > .applead { margin-left: 3.2rem; }   /* in as far as the drawings are from the right */
+  details.bigdrawer:not([open]) > summary.appcard > h2, details.bigdrawer:not([open]) > summary.appcard > .applead { margin-left: 3.2rem; }   /* in as far as the Kompakt is from the right */
   @media (max-width: 40rem) { details.bigdrawer:not([open]) > summary.appcard > h2, details.bigdrawer:not([open]) > summary.appcard > .applead { margin-left: .4rem; } }
   details.bigdrawer > summary.appcard > h2, details.bigdrawer > summary.appcard > .applead { grid-column: 1; }
-  /* the Kompakt, then the Nomad: the shelf is for both */
-  .devices { display: flex; align-items: flex-end; gap: 3rem; }
-  .kbox .tablet { display: block; width: 154px; height: 192px; image-rendering: pixelated;   /* the Nomad in its own colors: white faceplate, E Ink screen, the pen */
+  .devices { display: flex; flex-direction: column; align-items: center; }
+  /* a small name under each drawing, in the pixel font */
+  .devlabel { display: block; margin-top: .55rem; font-family: var(--pixel); font-size: .8rem; color: var(--quiet); white-space: nowrap; }
+  .devices .devlabel { margin-left: -24px; }   /* under the phone, which sits a touch left of the column's centre */
+  .snfig { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; }
+  /* Supernote's small card at the top of the shelf: the Nomad at its own size, and what its mark means */
+  .sncard { display: flex; align-items: center; gap: 1.4rem; max-width: 42rem; margin: 0 0 1.8rem;
+    background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 4px 4px 0 var(--hard); padding: 1rem 1.3rem; scroll-margin-top: 1.5rem; }
+  .sncard .tablet { width: 77px; height: 96px; image-rendering: pixelated;   /* the Nomad in its own colors: white faceplate, E Ink screen, the pen */
     background: url(shots/supernote-face.png) center / contain no-repeat; }
-  @media (max-width: 36rem) { .kbox .tablet { width: 77px; height: 96px; } .devices { gap: 2rem; } }
+  .sncard h4 { margin: 0 0 .35rem; } .sncard p { margin: 0; }
   details.bigdrawer > summary.appcard > .devices { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin-right: 3.2rem; }
   details.bigdrawer[open] > summary.appcard > .devices { display: none; }
   details.bigdrawer[open] > summary.appcard { display: block; }
@@ -145,7 +156,6 @@
   details.drawer > summary .count { color: var(--quiet); font-size: .9rem; order: 3; }
   details.drawer > .apps { margin-top: 1rem; }
   .catbox { display: flex; flex-direction: column; }
-  .catbox > .app.home { margin-top: 0; }   /* the row's own space is enough above Home's card */
   /* The row's copy: once the row itself has gone off the top of the screen, the copy rides the foot of the
      screen and is left under the grid; scrolled back up past the row, it hides and the row is back in place. */
   .catbox > .jump.follow { order: 1; position: sticky; bottom: 0; z-index: 5; margin: 1.5rem 0 0; padding: 0.6rem 0; background: var(--paper); border-top: 2px solid var(--ink); visibility: hidden; }
@@ -304,51 +314,6 @@
   .gobtn:active { transform: translate(3px, 3px); box-shadow: none; }
   .gobtn span[hidden] { display: none; }
 
-  /* Home, the launcher: the piece that ties the apps together, so its card is a little more than the
-     others: the full row, on a slightly raised ground, its screen beside what it adds. Under the
-     Kompakt's intro, above the grid. On a phone, the words under the screen. */
-  .app.home {
-    display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.2rem 2.25rem; align-items: start;
-    margin: 2rem 0 2.2rem; padding: 1.5rem 1.6rem 1.2rem;
-    background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
-  }
-  .app.home .shot { margin: 0; max-width: none; }
-  /* The name with Source and Release notes far right on its line, the words, then two columns that
-     each simply stack: the buttons and two of the things Home adds on the left, three on the right.
-     One column on a narrow card. */
-  .app.home .home-text { min-width: 0; max-width: 44rem; }
-  .app.home .titlebar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 0.55rem; }
-  .app.home .titlebar h4 { margin-bottom: 0; }
-  .app.home .links.top { margin: 0; font-size: 0.92rem; }
-  .app.home .links.top a:last-of-type:not([hidden]) { margin-right: 0; }
-  .app.home ul.adds { display: block; margin: 0; max-width: none; }
-  .app.home ul.adds[hidden] { display: none; }   /* the other language's list stays out */
-  .app.home ul.adds li { margin-bottom: 0.85rem; line-height: 1.5; break-inside: avoid; }
-  .app.home .actions .links.go { padding-top: 0.3rem; margin: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 0.9rem; }   /* the buttons at the bottom of the right column, centred in it */
-  .app.home .actions .gobtn { margin-right: 0; }
-  .app.home .home-text > p.en { max-width: none; margin-bottom: 1.1rem; }   /* the words as wide as the columns under them, so their right edges meet */
-  @media (min-width: 64rem) {
-    /* the picture exactly as wide as the app cards' pictures below: one of the grid's four columns
-       (the page is min(70rem, the window less 2.5rem) wide, with three gaps of 1.75rem) */
-    .app.home { grid-template-columns: calc((min(70rem, 100vw - 2.5rem) - 3 * 1.75rem) / 4) minmax(0, 1fr); gap: 1rem 2rem; }
-    .app.home .cols { column-count: 2; column-gap: 2rem; }
-    .app.home ul.adds li:nth-child(4) { break-before: column; }   /* the right column: which app opens what, today, then the buttons */
-  }
-  .app.home h4 { font-size: 1.3rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.4rem; margin-bottom: 0.5rem; }
-  .app.home h4 .mark { width: 1.7em; height: 1.4em; align-self: center; color: var(--ink); margin-right: 0.15rem; }
-  .app.home p { max-width: 40rem; margin-bottom: 0.7rem; }
-  ul.adds { margin: 0.2rem 0 0.4rem; padding: 0; list-style: none; max-width: 44rem;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.55rem 2rem; }
-  ul.adds[hidden] { display: none; }
-  ul.adds li { padding-left: 1rem; position: relative; line-height: 1.5; }
-  ul.adds li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.38rem; height: 1px; background: var(--quiet); }
-  ul.adds b { font-weight: 600; }
-  .app.home .links.go { padding-top: 0.9rem; margin-bottom: 0.1rem; }
-  .app.home .links { margin-top: 0; }
-  @media (max-width: 40rem) {
-    .app.home { grid-template-columns: 1fr; padding: 1.1rem 1rem 0.9rem; margin-left: -0.25rem; margin-right: -0.25rem; }
-    .app.home .shot { max-width: 13.5rem; }
-  }
   /* Two marks after an app's name. The hut, drawn from Home's launcher icon (the ring left off, the
      line made heavier to hold at this size): a core app, one of Home's set. Nextcloud's logo, in one
      colour (the path from core/img/logo/logo.svg in nextcloud/server, nothing else kept): the app can sign in with Home's Nextcloud account. A card can have either, both or neither. */
@@ -357,12 +322,10 @@
   .mk svg { display: inline-block; height: 0.9em; vertical-align: -0.12em; }   /* a little larger than the romaji beside them, so they read at a glance */
   .mk.hut svg { width: 1.08em; }
   .mk.nc svg { width: 1.63em; }
-  .mk.sn svg { width: 0.73em; }   /* Supernote's tablet and pen: the app also installs on the Nomad and Manta */
+  .mk.sn svg { width: 0.78em; }   /* the pixel Nomad (shots/supernote-face.png) cut down to 13x15: the app also installs on the Nomad and Manta */
   .hut + .nc, .mk + .sn { margin-left: 0.25em; }
-  .sn-inline { width: 0.73em; height: 0.9em; vertical-align: -0.12em; }
+  .sn-inline { width: 0.78em; height: 0.9em; vertical-align: -0.12em; }
   .app h4 .tail { white-space: nowrap; }   /* the romaji and its marks stay together: if the title is long, they go to the next line as one */
-  p .hut-inline, li .hut-inline { width: 0.96em; height: 0.8em; vertical-align: -0.06em; color: var(--quiet); }
-  li .nc-inline { width: 1.97em; height: 0.8em; vertical-align: -0.06em; color: var(--quiet); }
 
   footer.kumo { text-align: center; padding: 3rem 0 3rem; }
   footer.kumo a { display: inline-block; padding: 0 3.5rem; border-bottom: 6px solid var(--floor); }   /* Kumo grazing on a strip of the game's forest floor */
@@ -410,9 +373,8 @@
   .apps .group { font-size: 1.05rem; }
   .apps .group::after { background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px); }
   .app h4 { font-size: 0.92rem; }
-  .app.home h4 { font-size: 1.25rem; }
   .shot { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
-  #sanpo, .app.home { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
+  #sanpo { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
   #sanpo .floor { border-radius: 0; }
   #sanpo .peeknote { border-radius: 0; border-width: 2px; box-shadow: 2px 2px 0 var(--hard), 4px 4px 0 var(--hard); }
   .feedlink, .gobtn { box-shadow: var(--step); }
@@ -421,7 +383,7 @@
   /* the plain links on a card: a small arrow, no underline, filled with ink under the pointer */
   .links a:not([href$=".apk"]):not(.gobtn) { text-decoration: none; }
   .links a:not([href$=".apk"]):not(.gobtn):hover, .app .links:not(.go):not(.top) a[href$=".apk"]:hover { background: var(--ink); color: var(--paper); }
-  .app .links:not(.go):not(.top), .app.home .links.top { font-size: 11px; gap: 0.4rem 0.75rem; }
+  .app .links:not(.go):not(.top) { font-size: 11px; gap: 0.4rem 0.75rem; }
   .app .links:not(.go):not(.top) a[href$=".apk"] { padding: 0.1rem 0.45rem; margin-right: 0; }
   .links a:not([href$=".apk"]):not(.gobtn):hover { box-shadow: 0 0 0 0.15rem var(--ink); }   /* the fill reaches a little past the word, without taking room in the row */
   @media (max-width: 40rem) { .jump { gap: 0.3rem 1rem; } }   /* on a phone the categories wrap close, from the left */
@@ -457,7 +419,7 @@
 </head>
 <body>
 <button type="button" class="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="llama" viewBox="0 0 96 96"><path fill="currentColor" d="M67.86,20.15L67.86,35.75L35.93,35.75L4.0,35.75L4.0,43.92L4.0,52.08L8.08,52.08L12.17,52.08L12.17,60.25L12.17,68.42L16.25,68.42L20.34,68.42L20.34,79.93L20.34,91.44L24.42,91.44L28.51,91.44L28.51,76.22L28.51,61.0L32.22,61.0L35.93,61.0L35.93,64.71L35.93,68.42L40.02,68.42L44.1,68.42L44.1,72.14L44.1,75.85L51.9,75.85L59.7,75.85L59.7,83.65L59.7,91.44L63.78,91.44L67.86,91.44L67.86,79.93L67.86,68.5L72.17,68.27L76.41,68.05L76.48,66.94L76.55,65.82L76.63,63.0L76.78,60.25L80.49,60.25L84.2,60.25L84.2,40.65L84.2,20.97L88.14,20.75L92.0,20.52L92.0,16.44L92.0,12.35L84.05,12.13L76.03,11.91L76.03,8.27L76.03,4.56L71.95,4.56L67.86,4.56L67.86,20.15Z"/></symbol><symbol id="hut" viewBox="18 21.5 45 37.5"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M20.69,44.88C24.81,39.50 30.44,31.69 36.44,25.38C38.25,24.00 42.00,23.88 43.94,25.12C50.12,31.38 55.75,39.19 60.31,44.38M24.44,44.75C34.81,44.12 46.06,44.19 56.81,44.62M28.31,44.88C28.12,48.56 28.19,52.31 28.50,56.00M52.81,44.75C53.06,48.56 52.94,52.31 52.62,56.12M37.06,56.00C36.88,53.56 36.94,51.38 37.25,49.25C39.50,49.00 42.00,49.00 44.19,49.31C44.44,51.50 44.38,53.75 44.12,56.00M22.69,56.50C34.19,55.88 47.31,56.00 58.81,56.62"/></symbol><symbol id="nc" viewBox="3 7 250 114"><path fill="currentColor" d="m128 7c-25.871 0-47.817 17.485-54.713 41.209-5.9795-12.461-18.642-21.209-33.287-21.209-20.304 0-37 16.696-37 37s16.696 37 37 37c14.645 0 27.308-8.7481 33.287-21.209 6.8957 23.724 28.842 41.209 54.713 41.209s47.817-17.485 54.713-41.209c5.9795 12.461 18.642 21.209 33.287 21.209 20.304 0 37-16.696 37-37s-16.696-37-37-37c-14.645 0-27.308 8.7481-33.287 21.209-6.8957-23.724-28.842-41.209-54.713-41.209zm0 22c19.46 0 35 15.54 35 35s-15.54 35-35 35-35-15.54-35-35 15.54-35 35-35zm-88 20c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15zm176 0c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15z"/></symbol><symbol id="sn" viewBox="0 0 34 42"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M5.5,3.5H21.5A2,2 0 0 1 23.5,5.5V36.5A2,2 0 0 1 21.5,38.5H5.5A2,2 0 0 1 3.5,36.5V5.5A2,2 0 0 1 5.5,3.5ZM9,12H18M9,18H18M9,24H15M30,5V31L30,37"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="llama" viewBox="0 0 96 96"><path fill="currentColor" d="M67.86,20.15L67.86,35.75L35.93,35.75L4.0,35.75L4.0,43.92L4.0,52.08L8.08,52.08L12.17,52.08L12.17,60.25L12.17,68.42L16.25,68.42L20.34,68.42L20.34,79.93L20.34,91.44L24.42,91.44L28.51,91.44L28.51,76.22L28.51,61.0L32.22,61.0L35.93,61.0L35.93,64.71L35.93,68.42L40.02,68.42L44.1,68.42L44.1,72.14L44.1,75.85L51.9,75.85L59.7,75.85L59.7,83.65L59.7,91.44L63.78,91.44L67.86,91.44L67.86,79.93L67.86,68.5L72.17,68.27L76.41,68.05L76.48,66.94L76.55,65.82L76.63,63.0L76.78,60.25L80.49,60.25L84.2,60.25L84.2,40.65L84.2,20.97L88.14,20.75L92.0,20.52L92.0,16.44L92.0,12.35L84.05,12.13L76.03,11.91L76.03,8.27L76.03,4.56L71.95,4.56L67.86,4.56L67.86,20.15Z"/></symbol><symbol id="hut" viewBox="18 21.5 45 37.5"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M20.69,44.88C24.81,39.50 30.44,31.69 36.44,25.38C38.25,24.00 42.00,23.88 43.94,25.12C50.12,31.38 55.75,39.19 60.31,44.38M24.44,44.75C34.81,44.12 46.06,44.19 56.81,44.62M28.31,44.88C28.12,48.56 28.19,52.31 28.50,56.00M52.81,44.75C53.06,48.56 52.94,52.31 52.62,56.12M37.06,56.00C36.88,53.56 36.94,51.38 37.25,49.25C39.50,49.00 42.00,49.00 44.19,49.31C44.44,51.50 44.38,53.75 44.12,56.00M22.69,56.50C34.19,55.88 47.31,56.00 58.81,56.62"/></symbol><symbol id="nc" viewBox="3 7 250 114"><path fill="currentColor" d="m128 7c-25.871 0-47.817 17.485-54.713 41.209-5.9795-12.461-18.642-21.209-33.287-21.209-20.304 0-37 16.696-37 37s16.696 37 37 37c14.645 0 27.308-8.7481 33.287-21.209 6.8957 23.724 28.842 41.209 54.713 41.209s47.817-17.485 54.713-41.209c5.9795 12.461 18.642 21.209 33.287 21.209 20.304 0 37-16.696 37-37s-16.696-37-37-37c-14.645 0-27.308 8.7481-33.287 21.209-6.8957-23.724-28.842-41.209-54.713-41.209zm0 22c19.46 0 35 15.54 35 35s-15.54 35-35 35-35-15.54-35-35 15.54-35 35-35zm-88 20c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15zm176 0c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15z"/></symbol><symbol id="sn" viewBox="0 0 13 15"><path fill="currentColor" shape-rendering="crispEdges" d="M1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM0,1h1v1h-1zM10,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM2,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM2,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM2,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM0,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM0,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM10,12h1v1h-1zM0,13h1v1h-1zM10,13h1v1h-1zM1,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1z"/></symbol></svg>
 <main>
 
 <div class="intro">
@@ -683,11 +645,9 @@
 
 
 <details class="bigdrawer" id="apps">
-<summary class="appcard"><h2 class="perch">Apps for the Mudita Kompakt <span class="jp">/ ムディタ</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
+<summary class="appcard"><h2 class="perch"><span class="t">Apps for E&nbsp;Ink devices</span> <span class="jp">/ 電子ペーパー</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
   <p class="applead">56 apps for the Kompakt's E Ink screen: everyday tools, reading and listening, the outdoors,
-  instruments and games, each doing only its own thing. Every one runs on the Kompakt; the ones with the
-  Supernote mark <svg class="sn-inline" aria-hidden="true"><use href="#sn"/></svg> also install on Supernote's
-  Nomad and Manta, E Ink tablets that run Android 11. <span class="openhint">Open the shelf</span></p>
+  instruments and games, each doing only its own thing. <span class="openhint">Open the shelf</span></p>
   <div class="devices" aria-hidden="true">
   <div class="kbox">
     <span class="kmark"></span>
@@ -695,11 +655,7 @@
     <img src="shots/wood-tuft.png" width="42" height="30" alt="" style="left: -28px">
     <img class="front" src="shots/wood-slug.png" width="66" height="24" alt="" style="right: -14px">
   </div>
-  <div class="kbox tabletbox">
-    <span class="tablet"></span>
-    <img src="shots/wood-agaric.png" width="42" height="48" alt="" style="left: -38px">
-    <img src="shots/wood-bolete.png" width="30" height="24" alt="" style="left: -4px">
-  </div>
+  <span class="devlabel">Mudita Kompakt</span>
   </div>
 </summary>
 
@@ -714,49 +670,39 @@ or <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.pdf">PDF</a>.</p>
 can keep them updated. If it says "rate limit exceeded", give it a free GitHub token in its settings
 (no permissions needed). A newer APK installs over the old one and keeps your data.</p>
 
+<!-- Supernote: a small card at the top of the shelf, the pixel Nomad and what its mark means -->
+<div class="sncard" id="supernote">
+  <div class="snfig" aria-hidden="true"><span class="tablet"></span><span class="devlabel">Supernote</span></div>
+  <div>
+  <h4>Also on Supernote</h4>
+  <p class="en">Every app here is for the Kompakt. The ones marked <svg class="sn-inline" role="img" aria-label="with the Supernote mark"><use href="#sn"/></svg>
+  also run on Supernote's Nomad and Manta, E Ink tablets on Android 11: the same download installs on them.</p>
+  </div>
+</div>
+
 <!-- The categories row, Home's card and the grid share a box (the row above Home, his choice 11-23), so the row's copy (made in the script at the foot) can
      ride the foot of the screen while the grid passes and be left under the last card, before Stop motion. -->
 <div class="catbox">
 
-<!-- Home, the launcher that ties the apps together: a card of its own under the Kompakt's intro, wider
-     than the others, its screen beside what it adds. -->
-<div class="app home" id="iori">
-  <a class="page" href="home/"><img class="shot" src="shots/iori.png" data-dark="shots/dark/iori.png" width="400" height="627" loading="eager"
+<!-- Each app card's description (p.en) is 40 to 45 words, counted with the tags stripped. Write a new card, or edit one, to that length. Wander, the game card at the top, is the one exception and runs longer. -->
+<details class="drawer" name="appcats" id="everyday">
+<summary class="group">Everyday <span class="count">22</span></summary>
+<div class="apps">
+
+<div class="app" id="iori">
+  <a class="page" href="home/"><img class="shot" src="shots/iori.png" data-dark="shots/dark/iori.png" width="400" height="627" loading="lazy"
        alt="Home's home screen, top to bottom: 09:41; the date, battery and notifications; three lines from Glance (10:00 Library, the weather, the pinned note Return the library books); six home apps by name (Messaging, Handset, Connections, Datebook, Mailbox, Pictures), Messaging and Mailbox each marked with an asterisk and their newest message under them (Ada Whitlock: Found you. Two minutes. and Hazel Finch: Book club: Thursday at seven); the music strip with its controls while Music Box plays the made-up song Morning Mist; and at the foot the line Carry only what you need."></a>
-  <div class="home-text">
-  <div class="titlebar">
-  <h4><svg class="mark" aria-hidden="true"><use href="#hut"/></svg>Home <span class="jp">/ 庵 iori</span></h4>
-  <p class="links top">
+  <h4><a href="home/">Home</a> <span class="tail"><span class="jp">/ 庵 iori</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a></span></h4>
+  <p class="en">What you see when you unlock the phone: the apps you use, by name, with the time, today's
+  events and the weather above them. It installs and updates the apps here, keeps one Nextcloud account
+  for them, and turns on their dark mode.</p>
+  <p class="links">
+    <a href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk">Download</a>
     <a href="https://github.com/wanderwildwood/iori">Source</a>
     <a href="https://github.com/wanderwildwood/iori/releases/latest">Release notes</a>
     <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/iori" hidden>Obtainium</a>
   </p>
-  </div>
-  <p class="en">Home is what you see when you unlock the phone: instead of a grid of icons, the apps
-  you use, listed by name in plain words, with the time, today's events and the weather above them.
-  It is also what ties the apps on this page together. It runs on the Kompakt (MuditaOS K or
-  KompaktOS) and on other Android phones from Android 10 on, and is built on gezimos's
-  <a href="https://github.com/gezimos/inkos">inkOS</a>. It also:</p>
-  <div class="cols">
-  <ul class="adds en">
-    <li><b>Installs the apps here</b> and keeps them up to date, from Settings → Your apps. The core apps, <span class="nw">marked <svg class="hut-inline" aria-hidden="true"><use href="#hut"/></svg>,</span> come first.</li>
-    <li><b>One Nextcloud account for the phone.</b> Sign in once in Home, and the apps marked <svg class="nc-inline" aria-hidden="true"><use href="#nc"/></svg> can use it, with nothing more to type.</li>
-    <li><b>Dark mode for the apps here</b>, from one switch on MuditaOS.</li>
-    <li><b>Which app opens what</b>: calls, texts, contacts, maps, pictures and more, chosen in one place.</li>
-    <li><b>Today on the home screen</b>: up to three lines from <a href="#hitome">Glance</a> under your apps, such as events, the weather and what is unread.</li>
-  </ul>
-  <div class="actions">
-  <p class="links go"><a class="gobtn" href="home/"><span class="en">How Home works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/iori/releases/latest/download/iori.apk"><span class="en">Download</span></a></p>
-  </div>
-  </div>
-  </div>
 </div>
-
-
-<!-- Each app card's description (p.en) is 40 to 45 words, counted with the tags stripped. Write a new card, or edit one, to that length. Wander, the game card at the top, is the one exception and runs longer. -->
-<details class="drawer" name="appcats" id="everyday">
-<summary class="group">Everyday <span class="count">21</span></summary>
-<div class="apps">
 
 <div class="app" id="kotozute">
   <a class="page" href="messaging/"><img class="shot" src="shots/kotozute.png" data-dark="shots/dark/kotozute.png" width="400" height="627" loading="lazy"
@@ -1158,7 +1104,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="oboegaki">
   <a class="page" href="memo/"><img class="shot" src="shots/oboegaki.png" data-dark="shots/dark/oboegaki.png" width="400" height="627" loading="lazy"
        alt="Memo&#x27;s note list, newest first: a to-do for today at the top, then a pinned Groceries list and notes filed in Home and Trips folders, with the new-note button"></a>
-  <h4><a href="memo/">Memo</a> <span class="tail"><span class="jp">/ 覚書 oboegaki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4><a href="memo/">Memo</a> <span class="tail"><span class="jp">/ 覚書 oboegaki</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p class="en">Notes, lists and scanned pages, as plain Markdown on your own Nextcloud or the phone. A shared
   list can be ticked on one phone while added to on another. Voice notes are written down on the
   phone; Desktop Sync opens it all on your computer.</p>
@@ -1173,7 +1119,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kondate">
   <img class="shot" src="shots/kondate.png" data-dark="shots/dark/kondate.png" width="400" height="627" loading="lazy"
        alt="Recipes: Lemon Barley Soup scaled to serve 6, the first two ingredients ticked off">
-  <h4>Recipes <span class="tail"><span class="jp">/ 献立 kondate</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Recipes <span class="tail"><span class="jp">/ 献立 kondate</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p class="en">A recipe book that keeps a recipe page's words, not the life story above them. Send what you
   lack to <a href="#oboegaki">Memo</a> as a shopping list, and cook a step to a screen with <a href="#tokei">Time</a> timers. Your Nextcloud keeps a copy.</p>
   <p class="links">
@@ -1343,7 +1289,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="soramoyo">
   <img class="shot" src="shots/soramoyo.png" data-dark="shots/dark/soramoyo.png" width="400" height="627" loading="lazy"
        alt="Sky&#x27;s Today page: 50°F, mostly cloudy, ENE wind 13 mph with gusts to 29, the high and low, no rain likely in the next 12 hours, and a strip of hourly temperatures">
-  <h4>Sky <span class="tail"><span class="jp">/ 空模様 soramoyō</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Sky <span class="tail"><span class="jp">/ 空模様 soramoyō</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p class="en">The days ahead, the rain radar, the moon and the sun's hours, and your own weather station if
   you have one. Weather alerts in the US and about 150 other countries, and wildfire alerts in
   the US. Air quality too, modeled rather than
@@ -1426,7 +1372,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="utahon">
   <img class="shot" src="shots/utahon.png" data-dark="shots/dark/utahon.png" width="400" height="627" loading="lazy"
        alt="Songbook showing a song called Paper Boats, its chords set over the words of the first verse, with buttons for auto scroll and chords below">
-  <h4>Songbook <span class="tail"><span class="jp">/ 歌本 utahon</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Songbook <span class="tail"><span class="jp">/ 歌本 utahon</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p class="en">Chords, words and tab saved from the page they were found on or typed in, to play
   from offline. Press a chord for its box, move the key with − and +, and let the sheet step on.
   Folders by artist, setlists and ChordPro files.</p>
@@ -1524,7 +1470,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="kuroban">
   <img class="shot" src="shots/kuroban.png" data-dark="shots/dark/kuroban.png" width="400" height="627" loading="lazy"
        alt="Go, a game in progress on a nine by nine board">
-  <h4>Go <span class="tail"><span class="jp">/ 九路盤 kuroban</span> <a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Go <span class="tail"><span class="jp">/ 九路盤 kuroban</span> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p class="en">A game of Go on a 9×9 board, against GNU Go or the person opposite, with handicaps,
   a hint when you want one, and the board counted at the end. Set up a position from a book and play
   it out.</p>
@@ -1539,7 +1485,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="chess">
   <img class="shot" src="shots/MuditaOS-K-Chess-opensource.png" data-dark="shots/dark/MuditaOS-K-Chess-opensource.png" width="400" height="627" loading="lazy"
        alt="A two-player game of Chess+: Black&#x27;s name at the top, White&#x27;s turn boxed below the board. White has castled and has picked up the d-pawn, with the squares it can reach marked and Black&#x27;s last move framed">
-  <h4>Chess+ <span class="tail"><a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Chess+ <span class="tail"><a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p>The phone's own chess app, with a second player added: two people on one board, passing the
   phone back and forth between moves. Or play the computer at twelve strengths. A move waits until
   you confirm it, and can be taken back even after checkmate.</p>
@@ -1569,7 +1515,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="solitaire">
   <img class="shot" src="shots/solitaire.png" data-dark="shots/dark/solitaire.png" width="400" height="627" loading="lazy"
        alt="Klondike under way, drawing three: a fan of three cards on the waste, the ace of hearts on its foundation, and the ten of diamonds built on the jack of spades">
-  <h4>Solitaire <span class="tail"><a class="mk sn" href="#apps" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
+  <h4>Solitaire <span class="tail"><a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a></span></h4>
   <p>Klondike, FreeCell and Spider. Tap a card and it goes to the best place it can; tap again for
   the next. Nothing moves on its own. FreeCell deals are numbered as Microsoft's are, and a game
   under way survives a restart. No timer, no score.</p>
