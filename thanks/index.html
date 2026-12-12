@@ -65,12 +65,10 @@
   body { font: 15px/1.7 "Geist Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
   h1 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; font-size: 33px; line-height: 1.15; }   /* sharpest at 11, 22 and 33px */
   button.theme { border-radius: 0; border-width: 2px; }
-  @keyframes px-fill { 0% { background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 4px 4px; color: var(--ink); } }
   main { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
   main p:last-child a { font-family: var(--pixel); box-shadow: var(--step); }
   main p:last-child a:active { transform: translate(4px, 4px); }
   main p:last-child a:hover { background: var(--ink); color: var(--paper); }
-  @media (prefers-reduced-motion: no-preference) { main p:last-child a:hover { animation: px-fill .12s step-end both; } }
 </style>
 </head>
 <body>

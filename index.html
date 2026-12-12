@@ -99,6 +99,7 @@
   details.bigdrawer > summary.appcard .openhint { display: table; margin: 1.1rem 0 0; padding: .1rem .6rem; border: 2px solid var(--ink);
     font-family: var(--pixel); white-space: nowrap; }
   details.bigdrawer[open] > summary.appcard .openhint { display: none; }
+  details.bigdrawer > summary.appcard:hover .openhint { background: var(--ink); color: var(--paper); }   /* the whole card opens the shelf, so its button flips with it */
   /* the card's face: the words at the left, a pixel Kompakt at the right, in the page's ink (as the Supernote) */
   .kmark { display: block; width: 111px; height: 192px; image-rendering: pixelated;   /* drawn in true proportion; shown as tall as the Nomad on its card */
     background: url(shots/kompakt-face.png) center / contain no-repeat; }
@@ -418,11 +419,7 @@
   .links a:not([href$=".apk"]):not(.gobtn):hover { box-shadow: 0 0 0 0.15rem var(--ink); }   /* the fill reaches a little past the word, without taking room in the row */
   @media (max-width: 40rem) { .jump { gap: 0.3rem 1rem; } }   /* on a phone the categories wrap close, from the left */
   .gobtn:hover, .feedlink:hover { background: var(--ink); color: var(--paper); }
-  /* a hover fills in two hard steps, first a checker of ink, as a sprite's dither would */
-  @keyframes px-fill { 0% { background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 4px 4px; color: var(--ink); } }
-  @media (prefers-reduced-motion: no-preference) {
-    .jump a:not(.on):hover, .links a:hover, .gobtn:hover, .feedlink:hover { animation: px-fill .12s step-end both; }
-  }
+  /* a hover flips ink and paper at once, as an e-ink pixel does: no in-between */
   button.theme { border-radius: 0; border-width: 2px; }
   .nw { white-space: nowrap; }
   /* E Ink is not white: the Kompakt's screen is a soft grey with ink a little short of black. Each

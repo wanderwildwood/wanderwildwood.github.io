@@ -75,8 +75,6 @@ a.btn:active { transform: translate(4px, 4px); box-shadow: none; }
 a.btn.plain { background: none; box-shadow: none; border-color: var(--rule); }
 a.btn.plain:active { transform: none; }
 .back a:hover, a.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: none; }
-@keyframes px-fill { 0% { background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 4px 4px; color: var(--ink); } }
-@media (prefers-reduced-motion: no-preference) { .back a:hover, a.btn:hover { animation: px-fill .12s step-end both; } }
 .toc { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; font-size: 0.92rem; color: var(--quiet); max-width: 34rem; }
 
 /* The plain facts, at the foot: a name and what it is, a row each. */

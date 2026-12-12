@@ -139,7 +139,6 @@
   body { font: 15px/1.7 "Geist Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
   h1 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; font-size: 33px; line-height: 1.15; }   /* sharpest at 11, 22 and 33px */
   button.theme { border-radius: 0; border-width: 2px; }
-  @keyframes px-fill { 0% { background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 4px 4px; color: var(--ink); } }
   h2, .back { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
   h2 { font-size: 22px; color: var(--ink); border-bottom: 0; padding-bottom: 0.6rem;
     background: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 4px) left bottom / 100% 2px no-repeat; }
@@ -148,7 +147,6 @@
   button.act, input[type=file]::file-selector-button { font-family: var(--pixel); box-shadow: var(--step); }
   button.act:active:not(:disabled), input[type=file]:not(:disabled)::file-selector-button:active { transform: translate(4px, 4px); }
   button.act:hover:not(:disabled), input[type=file]:not(:disabled)::file-selector-button:hover, .back a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  @media (prefers-reduced-motion: no-preference) { button.act:hover:not(:disabled), .back a:hover { animation: px-fill .12s step-end both; } }
   .drop { border-radius: 0; }
   .drop.over { box-shadow: var(--step-soft); }
 </style>
