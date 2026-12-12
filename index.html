@@ -36,7 +36,7 @@
     --edge: #b3b1aa;
     --lift: 0 1px 1px rgba(40, 40, 38, .10), 0 10px 22px -14px rgba(40, 40, 38, .45);
     --hard: rgba(30, 30, 28, .2);   /* a hard shadow, as the game's page has: the light from one side, no blur */
-    --floor: #7a7a7a;    /* the game's forest floor, under Wander's card and under Kumo at the foot */
+    --floor: #7a7a7a;    /* the game's forest floor, in the strips between sections and under Kumo at the foot */
     color-scheme: light;
   }
   /* Dark follows the computer or phone, unless the button in the corner has been pressed (theme.js). (11-20, his pick: an
@@ -85,7 +85,7 @@
   /* "Apps for E Ink devices": no drawer now (his pick 12-12), the closed card's look and the open shelf's
      words in one card: the text at the left, a card for each device at the right, the drawers below it */
   .shelf { margin: 0; scroll-margin-top: 1rem; }
-  /* the forest floor between the shelf and Stop Motion: Wander's card's ground, with the old man standing on it */
+  /* the game's forest floor between the sections: a strip of ground with the old man on it */
   .woodgap { position: relative; height: 3.6rem; max-width: 40rem; margin: 2.6rem auto 2.4rem; }
   .woodgap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .9rem; background: var(--floor); border-radius: 4px; }
   .woodgap img, .woodgap .oldman { position: absolute; bottom: calc(.9rem - 3px); image-rendering: pixelated; z-index: 1; }
@@ -216,12 +216,7 @@
   #sanpo { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
     padding: 1.3rem 1.4rem 1.5rem; }
   @media (max-width: 40rem) { #sanpo { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
-  /* a strip of the game's forest floor along the card's foot, with a few of its mushrooms and creatures on it,
-     drawn from the game's own pixel tables, 3 to a pixel */
-  #sanpo { position: relative; padding-bottom: 3.6rem; }
-  #sanpo .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1rem; background: var(--floor); border-radius: 0 0 7px 7px; }
-  #sanpo .floor img { position: absolute; bottom: calc(1.1rem - 3px); image-rendering: pixelated; }
-  @media (max-width: 40rem) { #sanpo .floor img:nth-child(3), #sanpo .floor img:nth-child(5) { display: none; } }   /* fewer on a phone */
+  #sanpo { position: relative; }
   /* The note that says what his peeks mean, as a small card he looks out over, as he does over the app
      pictures below: the top of him above its edge, the rest behind it. */
   /* the words on the left and the note beside them, the two buttons under both; on a phone, one after another */
@@ -358,7 +353,6 @@
   .app h4 { font-size: 0.92rem; }
   .shot { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
   #sanpo { border-radius: 0; border-width: 2px; box-shadow: var(--step-soft); }
-  #sanpo .floor { border-radius: 0; }
   #sanpo .peeknote { border-radius: 0; border-width: 2px; box-shadow: 2px 2px 0 var(--hard), 4px 4px 0 var(--hard); }
   .feedlink, .gobtn { box-shadow: var(--step); }
   .feedlink:active, .gobtn:active { transform: translate(4px, 4px); }
@@ -449,14 +443,6 @@
   </div>
   <p class="links go foot"><span class="under-desc"><a class="gobtn" href="wanderthegame/"><span class="en">Walk through the game's page</span></a></span><span class="under-side"><a class="gobtn" href="wanderthegame/#soon"><svg class="mail" viewBox="0 0 13 10" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM0,1h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM3,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM4,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM6,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1z"/></svg><span class="en">Tell me when it's out</span></a></span></p>
 
-  <div class="floor" aria-hidden="true">
-    <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 4%">
-    <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 9%">
-    <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 11.5%">
-    <img src="shots/wood-slug.png" width="33" height="12" alt="" style="left: 47%">
-    <img src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="left: 78%">
-    <img src="shots/wood-deer.png" width="48" height="42" alt="" style="left: 86%">
-  </div>
 </div>
 </div>
 
