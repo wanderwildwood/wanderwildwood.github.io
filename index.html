@@ -489,31 +489,42 @@
 
 <script>
 /* The log on the home page alive: the game's own loops for its day 250 (slug, millipede, salamander,
-   wren, springtails...), each at its frame times, for as long as the log is in view. It moves the same for
-   everyone. */
+   wren, jay, springtails, a needle turning down...), each at the game's own frame times and each on its own
+   clock, so one or another is usually moving and seldom many at once. It steps about 8 times a second, only while
+   the log is on screen and the tab is in front; with reduced motion the still stays. It moves the same for everyone. */
 (function () {
   var cv = document.getElementById('logcv'), still = document.getElementById('logstill');
-  if (!cv || !window.fetch) return;
+  if (!cv || !window.fetch || !window.IntersectionObserver) return;
+  var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  if (calm.matches) return;                                              // the still, as it is
   var ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   fetch('shots/log/log-loops.json').then(function (r) { return r.json(); }).then(function (m) {
     var base = new Image(); base.src = 'shots/log/log-day250.png?2';
-    var loops = m.loops.map(function (l) { var im = new Image(); im.src = l.file; l.im = im;
-      l.cycle = l.ms.reduce(function (a, b) { return a + b; }, 0); return l; });
-    var t0 = performance.now(), last = {}, visible = true, raf = 0;
-    function frameAt(l, t) { var k = t % l.cycle; for (var i = 0; i < l.n; i++) { k -= l.ms[i]; if (k < 0) return i; } return 0; }
+    var loops = m.loops.map(function (l, i) { var im = new Image(); im.src = l.file; l.im = im;
+      l.cycle = l.ms.reduce(function (a, b) { return a + b; }, 0);
+      l.at = (i * 4919) % l.cycle;                                       // each its own clock: their turns fall apart
+      return l; });
+    var t0 = performance.now(), last = {}, visible = false, raf = 0, timer = 0;
+    function frameAt(l, t) { var k = (t + l.at) % l.cycle; for (var i = 0; i < l.n; i++) { k -= l.ms[i]; if (k < 0) return i; } return 0; }
     function draw(t) {
       var changed = false;
       loops.forEach(function (l) { var f = frameAt(l, t); if (last[l.id] !== f) { last[l.id] = f; changed = true; } });
       var tick = Math.floor(t / 120);                       // the page's own movements step in whole pixels, 8 a second
       if (tick !== last.__tick) { last.__tick = tick; changed = true; }
-      if (changed) {
-        ctx.clearRect(0, 0, m.w, m.h);
-        swayBase(t);                                          // the sprouts and ferns on its back rock in a breeze
-        loops.forEach(function (l) { if (l.im.complete) ctx.drawImage(l.im, last[l.id] * l.w, 0, l.w, l.h, l.x, l.y, l.w, l.h); });
-        shrooms(t); bugs(t); slug(t); needles(t);
-      }
-      if (visible) raf = requestAnimationFrame(function () { draw(performance.now() - t0); });
+      if (!changed) return;
+      ctx.clearRect(0, 0, m.w, m.h);
+      swayBase(t);                                          // the sprouts and ferns on its back rock in a breeze
+      flecks(t);                                            // sunflecks drifting over it, as on the game's page
+      loops.forEach(function (l) { if (l.im.complete) ctx.drawImage(l.im, last[l.id] * l.w, 0, l.w, l.h, l.x, l.y, l.w, l.h); });
+      shrooms(t); bugs(t); slug(t); needles(t);
     }
+    function step() {                                       // one frame, then sleep to the next eighth of a second
+      raf = 0; if (!running()) return;
+      var t = performance.now() - t0; draw(t);
+      timer = setTimeout(function () { timer = 0; raf = requestAnimationFrame(step); }, 120 - (t % 120) + 1);
+    }
+    var loaded = false;
+    function running() { return loaded && visible && !document.hidden && !calm.matches; }
     // ---- the home page's own small life: a slug, sprouts swaying, needles falling ----
     var topY = null, BACK = 0;                              // the log's top edge per column, from the picture itself
     function edges() {
@@ -531,11 +542,25 @@
     function swayBase(t) {
       if (!topY) edges();
       ctx.drawImage(base, 0, BACK, m.w, m.h - BACK, 0, BACK, m.w, m.h - BACK);         // the log's body stays still
-      for (var y = 0; y < BACK; y += 3) {                                                // what stands on its back rocks, tips most
-        var k = (BACK - y) / BACK, dx = Math.round(Math.sin(t / 900 + y * 0.09) * 1.4 * k + Math.sin(t / 2300) * k);
+      // what stands on its back rocks, tips most; now and then a gust leans it all a pixel further, then lets go
+      var g = (t % 21000) / 21000, gust = g < 0.12 ? Math.sin(g / 0.12 * Math.PI) : 0;
+      for (var y = 0; y < BACK; y += 3) {
+        var k = (BACK - y) / BACK, dx = Math.round(Math.sin(t / 900 + y * 0.09) * 1.4 * k + Math.sin(t / 2300) * k + gust * 1.6 * k);
         ctx.drawImage(base, 0, y, ROOT, 3, dx, y, ROOT, 3);
         ctx.drawImage(base, ROOT, y, m.w - ROOT, 3, ROOT, y, m.w - ROOT, 3);   // the root plate stands still
       }
+    }
+    function flecks(t) {                                    // the game's page's sunflecks: stepped rings, no blur, on the wood only
+      ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = '#ffffff';
+      [[70, 70, 22, 0.010], [380, 56, 18, 0.007], [560, 44, 16, 0.012]].forEach(function (f, i) {
+        var w = f[1], h = f[2], x = Math.round((f[0] + t * f[3]) % (m.w + w)) - w, y = Math.round(BACK - 2 + 8 * Math.sin(t / 5000 + i) + 10 * i);
+        for (var r = 0; r < 3; r++) {
+          ctx.globalAlpha = 0.07 + r * 0.05;
+          var pw = Math.round(w * (1 - r * 0.28) / 2), ph = Math.round(h * (1 - r * 0.28) / 2);
+          for (var yy = -ph; yy <= ph; yy++) { var half = Math.round(pw * Math.sqrt(1 - (yy * yy) / (ph * ph))); ctx.fillRect((x + w / 2 - half) | 0, y + yy, half * 2, 1); }
+        }
+      });
+      ctx.restore();
     }
     var slugIm = new Image(); slugIm.src = 'shots/log/beings_l_slug.png';
     function slug(t) {
@@ -563,24 +588,30 @@
         ctx.drawImage(sh.im, 0, sh.h - rows, sh.w, rows, sh.x, sh.y + sh.h - rows, sh.w, rows);
       });
     }
-    // bugs walking the log: the yellow-spotted millipede along its flank, and a small dark beetle that stops and goes
+    // bugs walking the log: the yellow-spotted millipede along its flank, and small dark beetles that stop and go
     var mil = m.bugs && m.bugs.millipede; if (mil) { mil.im = new Image(); mil.im.src = mil.file; }
+    function beetle(t, B, x0, run, y, back) {               // 3 x 2 px dark, legs flicking, walking in spurts
+      var k = (t % B) / B, go = Math.floor(t / 1100) % 3 !== 2, bx = back ? x0 + run - Math.round(k * run) : x0 + Math.round(k * run);
+      ctx.fillStyle = '#2b2520'; ctx.fillRect(bx, y, 3, 2); ctx.fillStyle = '#3a322b';
+      if (go && Math.floor(t / 150) % 2) { ctx.fillRect(bx - 1, y + 2, 1, 1); ctx.fillRect(bx + 3, y, 1, 1); }
+      else { ctx.fillRect(bx - 1, y, 1, 1); ctx.fillRect(bx + 3, y + 2, 1, 1); }
+    }
     function bugs(t) {
       if (!body) return;
       if (mil && mil.im.complete) {
         var span = m.w - 300, x = 70 + Math.round((t / 420) % span), f = Math.floor(t / 200) % mil.n;
         ctx.drawImage(mil.im, f * mil.w, 0, mil.w, mil.h, m.w - 230 - (x - 70), Math.round(body[100] + 38 + 3 * Math.sin(x / 40)), mil.w, mil.h);
       }
-      // the beetle: 3 x 2 px dark, legs flicking, walking in spurts across the top
-      var B = 16000, k = (t % B) / B, go = Math.floor(t / 1100) % 3 !== 2, bx = 140 + Math.round(k * 420), by = BACK + 2;
-      ctx.fillStyle = '#2b2520'; ctx.fillRect(bx, by, 3, 2); ctx.fillStyle = '#3a322b';
-      if (go && Math.floor(t / 150) % 2) { ctx.fillRect(bx - 1, by + 2, 1, 1); ctx.fillRect(bx + 3, by, 1, 1); }
-      else { ctx.fillRect(bx - 1, by, 1, 1); ctx.fillRect(bx + 3, by + 2, 1, 1); }
+      beetle(t, 16000, 140, 420, BACK + 2, false);            // across the top
+      beetle(t + 5300, 23000, 120, 330, BACK + 22, true);     // a second one lower on the flank, the other way, slower
     }
-    function wake() { t0 = performance.now(); last = {}; cancelAnimationFrame(raf); draw(0); }
-    base.onload = function () { cv.hidden = false; still.hidden = true; wake(); };
-    new IntersectionObserver(function (es) { es.forEach(function (e) {
-      var was = visible; visible = e.isIntersecting; if (visible && !was) wake(); }); }).observe(cv);
+    function wake() { if (raf || timer || !running()) return; step(); }
+    function sleep() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; }
+    base.onload = function () { loaded = true; cv.hidden = false; still.hidden = true; wake(); };
+    new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; visible ? wake() : sleep(); }); }).observe(cv.parentNode);
+    document.addEventListener('visibilitychange', function () { document.hidden ? sleep() : wake(); });
+    if (calm.addEventListener) calm.addEventListener('change', function () {       // motion turned off: back to the still
+      if (calm.matches) { sleep(); cv.hidden = true; still.hidden = false; } else if (loaded) { cv.hidden = false; still.hidden = true; wake(); } });
   });
 })();
 </script>
