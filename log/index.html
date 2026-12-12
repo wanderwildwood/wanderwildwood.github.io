@@ -75,7 +75,7 @@
 
   /* ---- the label: the words on the page itself under the log, like a museum label beside a specimen (the pick,
      11-26); one piece at a time, a plain cut to the next as the year goes on ---- */
-  .label { position: fixed; z-index: 2; left: 0; top: 0; }
+  .label { position: fixed; z-index: 2; left: 0; top: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }   /* a piece taller than the room under the log scrolls inside, never off the screen */
   .leaf { position: relative; }
   .leaf .when { margin: 0 0 0.45rem; font: 11px/1.2 var(--pixel); letter-spacing: .06em; color: var(--soft); text-transform: lowercase; }
   .leaf h1 { margin: 0 0 0.5rem; font: italic 400 31px/1.05 var(--serif); letter-spacing: -0.01em; }
@@ -541,11 +541,11 @@ function fit() {
   // its room below). On a phone the nearest to the width, the window cropped (never under seven tenths of the log) and
   // panning to what the label is about, rather than shrinking the pixels.
   const roomW = phone ? W : W - 120;
-  const want = Math.min(roomW * dpr / CROP.w, (phone ? H * 0.3 : H * 0.42) * dpr / roomH);
+  const want = Math.min((phone ? roomW : roomW / 0.8) * dpr / CROP.w, (phone ? H * 0.3 : H * 0.6) * dpr / roomH);   // a desktop may take more height, and crop a little of the width, for whole pixels twice the size
   K = Math.max(1, phone ? Math.round(want) : Math.floor(want)); VIEW.w = CROP.w;
   if (CROP.w * K / dpr > roomW) {
     const vw = Math.floor(roomW * dpr / K);
-    if (phone && vw >= 0.7 * CROP.w) VIEW.w = vw;
+    if (vw >= (phone ? 0.7 : 0.8) * CROP.w) VIEW.w = vw;
     else { K = Math.max(1, K - 1); VIEW.w = Math.min(CROP.w, Math.floor(roomW * dpr / K)); }
   }
   VIEW.x = Math.max(CROP.x, Math.min(CROP.x + CROP.w - VIEW.w, Math.round(panTo - VIEW.w / 2)));
@@ -567,6 +567,7 @@ function fit() {
   labelBox.top = under + (phone ? 40 : 48);
   labelEl.style.width = labelBox.w + "px";
   labelEl.style.transform = `translate(${labelBox.left}px, ${labelBox.top}px)`;
+  labelEl.style.maxHeight = Math.max(120, H - labelBox.top - 12) + "px";
 }
 const toScreen = (x, y) => [box.left + (x - VIEW.x) * S, box.top + (y - CROP.y) * S];
 function pan() {                 // the phone's window drifts toward what the label is about, a whole art pixel at a time
