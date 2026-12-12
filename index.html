@@ -99,7 +99,9 @@
   .shelftext .applead { color: var(--ink); }
   .shelftext p:last-child { margin-bottom: 0; }
   /* the devices in one card, a toggle between them: the drawing beside its words */
-  .devcard { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1.2rem 1.3rem; width: 34rem; max-width: 100%; }
+  .devcard { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1.2rem 1.3rem; width: auto; max-width: 100%; }
+  .shelfrow { grid-template-columns: minmax(0, 1fr) !important; }   /* the device card alone, across the width */
+  .devtext p { max-width: 40rem; }
   @media (max-width: 64rem) { .devcard { width: auto; } }   /* stacked under the text, as wide as it */
   .devtabs { display: flex; gap: .5rem; margin: 0 0 1.1rem; }
   .devtabs button { font: inherit; font-family: var(--pixel); font-size: .9rem; color: var(--ink); background: none; cursor: pointer;
@@ -123,6 +125,7 @@
   .tablet { display: block; width: 154px; height: 192px; image-rendering: pixelated;   /* the Nomad in its own colors: white faceplate, E Ink screen, the pen */
     background: url(shots/supernote-face.png) center / contain no-repeat; }
   .kbox { width: 154px; display: flex; justify-content: center; position: relative; padding-bottom: 2px; }
+  @media (min-width: 36rem) { .kbox { zoom: 2; } .devfig { padding: 2.4rem 0 0 2.4rem; } }   /* the pixel figures at twice their size, still whole pixels */
   .kbox img.front { z-index: 2; }
   .kbox .kmark { position: relative; left: -12px; }                               /* the phone a touch left of the column's centre (his eye) */
   .kbox img { position: absolute; bottom: 0; image-rendering: pixelated; }
