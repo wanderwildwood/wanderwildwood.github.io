@@ -108,9 +108,9 @@
   .shelftext p:last-child { margin-bottom: 0; }
   /* the two devices, each a small card: its drawing on the forest floor, its name, what it means here */
   .devcards { display: flex; gap: 1.2rem; align-items: stretch; }
-  .devcard { width: 15rem; display: flex; flex-direction: column; align-items: center; background: var(--paper);
+  .devcard { width: 18rem; display: flex; flex-direction: column; align-items: center; background: var(--paper);
     border: 1px solid var(--rule); border-radius: 6px; padding: 1.7rem 1.1rem 1.1rem; scroll-margin-top: 1.5rem; }
-  .devcard h4 { align-self: stretch; margin: .9rem 0 .35rem; } .devcard p { margin: 0; }
+  .devcard h4 { align-self: stretch; margin: .9rem 0 .35rem; } .devcard p { margin: 0; font-size: .92rem; } .devcard p + p { margin-top: .7rem; }
   @media (max-width: 36rem) { .devcards { flex-direction: column; } .devcard { width: auto; } }
   .devlabel { display: block; margin-top: .55rem; font-family: var(--pixel); font-size: .8rem; color: var(--quiet); white-space: nowrap; }
   #kompakt .devlabel { margin-left: -24px; }   /* under the phone, which sits a touch left of the column's centre */
@@ -632,11 +632,6 @@
 <p class="applead">56 apps for E Ink screens: everyday tools, reading and listening, the outdoors,
 instruments and games, each doing only its own thing.</p>
 
-<p class="lede">Settings the Kompakt hides, like the browser and default apps, can be changed from a computer
-on <a href="mktweaks/">Kompakt tweaks</a>. Mudita's how-to guides are here as one book:
-<a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.epub">EPUB</a>
-or <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.pdf">PDF</a>.</p>
-
 <p class="lede">Each app has a download link, and <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>
 can keep them updated. If it says "rate limit exceeded", give it a free GitHub token in its settings
 (no permissions needed). A newer APK installs over the old one and keeps your data.</p>
@@ -654,6 +649,10 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
   <h4>Made for the Kompakt</h4>
   <p class="en">Every app here is drawn for the Kompakt's E Ink screen, and works on Mudita's own system
   and on <a href="https://github.com/gezimos/KompaktOS">KompaktOS</a>.</p>
+  <p class="en">Settings the phone hides, like the browser and default apps, can be changed from a computer
+  on <a href="mktweaks/">Kompakt tweaks</a>. Mudita's how-to guides are here as one book:
+  <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.epub">EPUB</a>
+  or <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.pdf">PDF</a>.</p>
 </div>
 <div class="devcard" id="supernote">
   <div class="kbox" aria-hidden="true">
