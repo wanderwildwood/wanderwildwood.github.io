@@ -105,6 +105,9 @@
   .devtabs button { font: inherit; font-family: var(--pixel); font-size: .9rem; color: var(--ink); background: none; cursor: pointer;
     padding: .15rem .7rem; border: 2px solid transparent; }
   .devtabs button:hover { border-color: var(--ink); }
+  .devtabs { align-items: center; flex-wrap: wrap; }
+  .devtabs .devlabel { font-size: .9rem; color: var(--quiet); margin-right: .2rem; }
+  .devtabs button { border: 2px solid var(--ink) !important; }   /* both drawn as buttons, so the unpicked one reads as a switch too */
   .devtabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .devpanes { display: grid; }
   .devpane { grid-area: 1 / 1; display: flex; gap: 1.6rem; align-items: center; scroll-margin-top: 4rem; }
@@ -619,17 +622,10 @@
 <div class="shelfcard">
 <h2 class="perch"><span class="t">Apps for E&nbsp;Ink devices</span> <span class="jp">/ 電子ペーパー</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
 <div class="shelfrow">
-<div class="shelftext">
-<p class="applead">56 apps for E Ink screens: everyday tools, reading and listening, the outdoors,
-instruments and games, each doing only its own thing.</p>
-
-<p class="lede">Each app has a download link, and <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>
-can keep them updated. If it says "rate limit exceeded", give it a free GitHub token in its settings
-(no permissions needed). A newer APK installs over the old one and keeps your data.</p>
-</div>
 
 <div class="devcard">
-  <p class="devtabs" role="tablist" aria-label="Devices">
+  <p class="devtabs" role="tablist" aria-label="Show the apps for">
+    <span class="devlabel" aria-hidden="true">Show the apps for</span>
     <button type="button" role="tab" id="tab-kompakt" aria-controls="kompakt" aria-selected="true">Mudita Kompakt</button>
     <button type="button" role="tab" id="tab-supernote" aria-controls="supernote" aria-selected="false">Supernote</button>
   </p>
@@ -849,7 +845,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="tana">
   <a class="page" href="cabinet/"><img class="shot" src="shots/tana.png" data-dark="shots/dark/tana.png" width="400" height="627" loading="lazy"
        alt="Cabinet with two files chosen in the Shared folder on a home server, with Copy, Move, Delete and More along the foot"></a>
-  <h4><a href="cabinet/">Cabinet</a> <span class="tail"><span class="jp">/ 棚 tana</span> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4><a href="cabinet/">Cabinet</a> <span class="tail"><span class="jp">/ 棚 tana</span> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a> <a class="mk hut" href="home/#your-apps" title="Core app: part of Home's set" aria-label="Core app: part of Home's set"><svg aria-hidden="true"><use href="#hut"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">A file manager, with the shared drives on your own servers as places like any other, and other
   apps open and save through it. A copy is written whole or not at all. PDFs open and print here;
   a track (.gpx) opens in <a href="#chikei">Topo</a>.</p>
@@ -1140,7 +1136,7 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 <div class="app" id="shoka">
   <img class="shot" src="shots/shoka.png" data-dark="shots/dark/shoka.png" width="400" height="627" loading="lazy"
        alt="Shelf&#x27;s Shelf order tab in Sections: Fiction (3) and Crime &amp; mystery (2) with numbered books, a search-the-catalog field, and a &#x27;Try again&#x27; button for the one book not found">
-  <h4>Shelf <span class="tail"><span class="jp">/ 書架 shoka</span> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
+  <h4>Shelf <span class="tail"><span class="jp">/ 書架 shoka</span> <a class="mk sn" href="#supernote" title="Also runs on Supernote's Nomad and Manta" aria-label="Also runs on Supernote's Nomad and Manta"><svg aria-hidden="true"><use href="#sn"/></svg></a> <a class="mk nc" href="home/#nextcloud" title="Signs in with Home's Nextcloud account" aria-label="Signs in with Home's Nextcloud account"><svg aria-hidden="true"><use href="#nc"/></svg></a></span></h4>
   <p class="en">Scan a book's barcode and Shelf finds its Dewey number and its place on your
   shelves, by number or in broad sections with Fiction first. Shared through Nextcloud, or saved as
   a spreadsheet. With <a href="#mimidoku">Audio Reader</a>, Listen opens a book you have a recording
