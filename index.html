@@ -1566,6 +1566,18 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
       t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
+    // the drawers below follow the toggle: on Supernote only the apps with the Supernote mark, each count recounted
+    var sn = id === 'supernote';
+    [].forEach.call(document.querySelectorAll('.catbox details.drawer'), function (d) {
+      var n = 0;
+      [].forEach.call(d.querySelectorAll('.app'), function (card) {
+        var keep = !sn || !!card.querySelector('use[href="#sn"]');
+        card.hidden = !keep; if (keep) n++;
+      });
+      var c = d.querySelector('summary .count'); if (c) { if (!c.dataset.all) c.dataset.all = c.textContent; c.textContent = sn ? n : c.dataset.all; }
+      d.hidden = sn && n === 0;
+      [].forEach.call(document.querySelectorAll('.jump a[href="#' + d.id + '"]'), function (a) { a.hidden = d.hidden; });   // and the categories row
+    });
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
