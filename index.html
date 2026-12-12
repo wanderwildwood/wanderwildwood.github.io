@@ -36,7 +36,7 @@
     --edge: #b3b1aa;
     --lift: 0 1px 1px rgba(40, 40, 38, .10), 0 10px 22px -14px rgba(40, 40, 38, .45);
     --hard: rgba(30, 30, 28, .2);   /* a hard shadow, as the game's page has: the light from one side, no blur */
-    --floor: #7a7a7a;    /* the game's forest floor, in the strips between sections and under Kumo at the foot */
+    --floor: #7a7a7a;    /* the game's forest floor, under Kumo at the foot */
     color-scheme: light;
   }
   /* Dark follows the computer or phone, unless the button in the corner has been pressed (theme.js). (11-20, his pick: an
@@ -84,15 +84,7 @@
   .jump a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   /* "Apps for E Ink devices": no drawer now (his pick 12-12), the closed card's look and the open shelf's
      words in one card: the text at the left, a card for each device at the right, the drawers below it */
-  .shelf { margin: 0; scroll-margin-top: 1rem; }
-  /* the game's forest floor between the sections: a strip of ground with the old man on it */
-  .woodgap { position: relative; height: 3.6rem; max-width: 40rem; margin: 2.6rem auto 2.4rem; }
-  .woodgap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .9rem; background: var(--floor); border-radius: 4px; }
-  .woodgap img, .woodgap .oldman { position: absolute; bottom: calc(.9rem - 3px); image-rendering: pixelated; z-index: 1; }
-  .woodgap .oldman { width: 14px; height: 37px; background: url(shots/wander-peek.png) 0 0 / 196px 37px no-repeat; }
-  .woodgap .oldman.walk { background-position: -56px 0; }                                  /* a step of his walk */
-  .woodgap .oldman.pipe { width: 15px; background: url(shots/wander-pipe.png) -540px 0 / 615px 37px no-repeat; }   /* sat, the pipe at his mouth */
-  @media (max-width: 40rem) { .woodgap img:nth-child(3), .woodgap img:nth-child(5) { display: none; } }
+  .shelf { margin: 2.2rem 0 2.6rem; scroll-margin-top: 1rem; }
   .shelfcard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
     padding: 1.3rem 1.5rem 1.5rem; margin: 0 0 1.6rem; }
   .shelfcard h2 { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 1.1rem; }
@@ -102,16 +94,27 @@
     .shelfcard h2 .t { flex: 1 1 0; min-width: 0; }
     .shelfcard h2 .jp { flex-basis: 100%; } }
   .shelfrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2rem; align-items: start; }
-  @media (max-width: 64rem) { .shelfrow { grid-template-columns: 1fr; } }
+  @media (max-width: 64rem) { .shelfrow { grid-template-columns: minmax(0, 1fr); } }
   .shelftext p { max-width: 36rem; }
   .shelftext .applead { color: var(--ink); }
   .shelftext p:last-child { margin-bottom: 0; }
-  /* the two devices, each a small card: its drawing on the forest floor, its name, what it means here */
-  .devcards { display: flex; gap: 1.2rem; align-items: stretch; }
-  .devcard { width: 18rem; display: flex; flex-direction: column; align-items: center; background: var(--paper);
-    border: 1px solid var(--rule); border-radius: 6px; padding: 1.7rem 1.1rem 1.1rem; scroll-margin-top: 1.5rem; }
-  .devcard h4 { align-self: stretch; margin: .9rem 0 .35rem; } .devcard p { margin: 0; font-size: .92rem; } .devcard p + p { margin-top: .7rem; }
-  @media (max-width: 36rem) { .devcards { flex-direction: column; } .devcard { width: auto; } }
+  /* the devices in one card, a toggle between them: the drawing beside its words */
+  .devcard { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1.2rem 1.3rem; width: 34rem; max-width: 100%; }
+  @media (max-width: 64rem) { .devcard { width: auto; } }   /* stacked under the text, as wide as it */
+  .devtabs { display: flex; gap: .5rem; margin: 0 0 1.1rem; }
+  .devtabs button { font: inherit; font-family: var(--pixel); font-size: .9rem; color: var(--ink); background: none; cursor: pointer;
+    padding: .15rem .7rem; border: 2px solid transparent; }
+  .devtabs button:hover { border-color: var(--ink); }
+  .devtabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .devpanes { display: grid; }
+  .devpane { grid-area: 1 / 1; display: flex; gap: 1.6rem; align-items: center; scroll-margin-top: 4rem; }
+  .devpane[hidden] { display: flex; visibility: hidden; }   /* both panes keep their place, so the card is as tall as the taller and does not jump */
+  .devfig { flex: none; display: flex; flex-direction: column; align-items: center; padding: 1.2rem 0 0 .9rem; }   /* in a little, so the floor at its left stays on the card */
+  .devtext { min-width: 0; }
+  .devtext h4 { margin: 0 0 .35rem; } .devtext p { margin: 0; font-size: .92rem; } .devtext p + p { margin-top: .7rem; }
+  @media (max-width: 36rem) { .devpane { flex-direction: column; align-items: stretch; gap: .9rem; } .devfig { align-self: center; } }
+  .shelfcard .catbox { margin-top: 1.8rem; }
+  @media (max-width: 40rem) { .shelfcard { padding: 1rem .9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
   .devlabel { display: block; margin-top: .55rem; font-family: var(--pixel); font-size: .8rem; color: var(--quiet); white-space: nowrap; }
   #kompakt .devlabel { margin-left: -24px; }   /* under the phone, which sits a touch left of the column's centre */
   .kmark { display: block; width: 111px; height: 192px; image-rendering: pixelated;   /* drawn in true proportion, as tall as the Nomad */
@@ -614,16 +617,6 @@
 <script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames.png?2');</script>
 
 
-<!-- A stretch of Wander's floor between Settle's card and the shelf: the old man sat with his pipe (his ask 12-12) -->
-<div class="woodgap" aria-hidden="true">
-  <img src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="left: 9%">
-  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 14%">
-  <span class="oldman pipe" style="left: 44%"></span>
-  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 49%">
-  <img class="wren" src="shots/wander-wren.png" width="25" height="20" alt="" style="left: 72%">
-  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 90%">
-</div>
-
 <section class="shelf" id="apps">
 <div class="shelfcard">
 <h2 class="perch"><span class="t">Apps for E&nbsp;Ink devices</span> <span class="jp">/ 電子ペーパー</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
@@ -637,35 +630,48 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 (no permissions needed). A newer APK installs over the old one and keeps your data.</p>
 </div>
 
-<div class="devcards">
-<div class="devcard" id="kompakt">
-  <div class="kbox" aria-hidden="true">
-    <span class="kmark"></span>
-    <img class="wren" src="shots/wander-wren.png" width="25" height="20" alt="">
-    <img src="shots/wood-tuft.png" width="42" height="30" alt="" style="left: -28px">
-    <img class="front" src="shots/wood-slug.png" width="66" height="24" alt="" style="right: -14px">
+<div class="devcard">
+  <p class="devtabs" role="tablist" aria-label="Devices">
+    <button type="button" role="tab" id="tab-kompakt" aria-controls="kompakt" aria-selected="true">Mudita Kompakt</button>
+    <button type="button" role="tab" id="tab-supernote" aria-controls="supernote" aria-selected="false">Supernote</button>
+  </p>
+  <div class="devpanes">
+  <div class="devpane" id="kompakt" role="tabpanel" aria-labelledby="tab-kompakt">
+  <div class="devfig">
+    <div class="kbox" aria-hidden="true">
+      <span class="kmark"></span>
+      <img class="wren" src="shots/wander-wren.png" width="25" height="20" alt="">
+      <img src="shots/wood-tuft.png" width="42" height="30" alt="" style="left: -28px">
+      <img class="front" src="shots/wood-slug.png" width="66" height="24" alt="" style="right: -14px">
+    </div>
+    <span class="devlabel" aria-hidden="true">Mudita Kompakt</span>
   </div>
-  <span class="devlabel" aria-hidden="true">Mudita Kompakt</span>
-  <h4>Made for the Kompakt</h4>
-  <p class="en">Every app here is drawn for the Kompakt's E Ink screen, and works on Mudita's own system
-  and on <a href="https://github.com/gezimos/KompaktOS">KompaktOS</a>.</p>
-  <p class="en">Settings the phone hides, like the browser and default apps, can be changed from a computer
-  on <a href="mktweaks/">Kompakt tweaks</a>. Mudita's how-to guides are here as one book:
-  <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.epub">EPUB</a>
-  or <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.pdf">PDF</a>.</p>
-</div>
-<div class="devcard" id="supernote">
-  <div class="kbox" aria-hidden="true">
-    <span class="tablet"></span>
-    <img src="shots/wood-agaric.png" width="42" height="48" alt="" style="left: -22px">
-    <img src="shots/wood-bolete.png" width="30" height="24" alt="" style="left: 12px">
+  <div class="devtext">
+    <h4>Made for the Kompakt</h4>
+    <p class="en">Every app here is drawn for the Kompakt's E Ink screen, and works on Mudita's own system
+    and on <a href="https://github.com/gezimos/KompaktOS">KompaktOS</a>.</p>
+    <p class="en">Settings the phone hides, like the browser and default apps, can be changed from a computer
+    on <a href="mktweaks/">Kompakt tweaks</a>. Mudita's how-to guides are here as one book:
+    <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.epub">EPUB</a>
+    or <a href="kompakt-guide/Mudita-Kompakt-How-to-Guides.pdf">PDF</a>.</p>
   </div>
-  <span class="devlabel" aria-hidden="true">Supernote</span>
-  <h4>Also on Supernote</h4>
-  <p class="en">The ones marked <svg class="sn-inline" role="img" aria-label="with the Supernote mark"><use href="#sn"/></svg> also run on Supernote's Nomad and Manta, E Ink tablets on
-  Android 11: the same download installs on them.</p>
-</div>
-</div>
+  </div>
+  <div class="devpane" id="supernote" role="tabpanel" aria-labelledby="tab-supernote">
+  <div class="devfig">
+    <div class="kbox" aria-hidden="true">
+      <span class="tablet"></span>
+      <img src="shots/wood-agaric.png" width="42" height="48" alt="" style="left: -22px">
+      <img src="shots/wood-bolete.png" width="30" height="24" alt="" style="left: 12px">
+    </div>
+    <span class="devlabel" aria-hidden="true">Supernote</span>
+  </div>
+  <div class="devtext">
+    <h4>Also on Supernote</h4>
+    <p class="en">The ones marked <svg class="sn-inline" role="img" aria-label="with the Supernote mark"><use href="#sn"/></svg> also run on Supernote's Nomad and Manta, E Ink tablets on
+    Android 11: the same download installs on them.</p>
+  </div>
+  </div>
+  </div>
 </div>
 </div>
 
@@ -1550,19 +1556,34 @@ can keep them updated. If it says "rate limit exceeded", give it a free GitHub t
 </details>
 
 </div>
+</div>
 </section>
 
-<!-- A stretch of Wander's floor between the shelf and Stop Motion: the old man walking, the heron ahead (his ask 12-12) -->
-<div class="woodgap" aria-hidden="true">
-  <img src="shots/wood-tuft.png" width="21" height="15" alt="" style="left: 5%">
-  <span class="oldman walk" style="left: 24%"></span>
-  <img src="shots/wood-slug.png" width="33" height="12" alt="" style="left: 47%">
-  <img src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 66%">
-  <img src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 69.5%">
-  <img src="heron.gif" width="39" height="37" alt="" style="left: 85%">
-</div>
 
-
+<script>
+/* The device card's toggle: Kompakt first; a link to #supernote or #kompakt (the marks) turns to that side first. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.devtabs button'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n.getAttribute('aria-controls')); n.focus();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#supernote"], a[href="#kompakt"]'); if (a) show(a.getAttribute('href').slice(1));
+  }, true);
+  show(location.hash === '#supernote' ? 'supernote' : 'kompakt');
+})();
+</script>
 <script>
 /* A category link (in the row, or a #hash on arrival) opens its drawer first, then goes there. */
 document.querySelectorAll('details.drawer').forEach(function (d) {     // one drawer open at a time (his ask 11-26)
