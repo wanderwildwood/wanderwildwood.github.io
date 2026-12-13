@@ -382,7 +382,7 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --eink: contrast(0.82); } }   /* at night the dark shots' black lifted to the screen's charcoal */
   :root[data-theme="dark"] { --eink: contrast(0.82); }
   .shot { filter: var(--eink); }
-  /* Komadori, alone in "Other things", one card the width of the page as Home's is: the capture screen beside the words */
+  /* komadori, alone in "Other things", one card the width of the page as Home's is: the capture screen beside the words */
   #komadori { grid-column: 1 / -1; background: var(--raise); border: 1px solid var(--rule); border-radius: 8px;
     box-shadow: 6px 6px 0 var(--hard); padding: 1.4rem 1.5rem 1.5rem; }
   #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
@@ -1654,7 +1654,7 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   if (location.hash) go(location.hash.slice(1), false);
   // once the reader reaches the bottom of the page, or goes back up past the shelf's heading, the open category drawer
   // closes, so the categories are all folded when they come back (the shelf itself stays open); the page is held still while it folds (his ask 11-26)
-  var busy = false;                                  // (this script runs before Komadori's card is on the page)
+  var busy = false;                                  // (this script runs before komadori's card is on the page)
   addEventListener('scroll', function () {
     if (busy) return;
     // a drawer just opened: the one above folding can drop the page to its bottom, which must not fold the new one
@@ -1684,15 +1684,15 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
 <div class="app full lymicard" id="komadori">
   <div class="lymirow">
   <a class="lymishot" href="stop-motion/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
-       alt="Komadori's capture screen over a movement study: a felted figure on a cutting mat leans in toward the lens and settles into a crouch, the last frame showing faintly over each new one."></a>
+       alt="komadori's capture screen over a movement study: a felted figure on a cutting mat leans in toward the lens and settles into a crouch, the last frame showing faintly over each new one."></a>
   <div class="lymitext">
-  <h4><a href="stop-motion/">Komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
+  <h4><a href="stop-motion/">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
   <p class="en">Frame-by-frame capture for stop motion. On a phone with several rear lenses it looks for
   every one the phone will let it open, even those Android leaves off its list.</p>
   <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
   Onion skin shows the last frame faintly over the next; drawn guides mark where things were; an interval
   timer shoots on its own; and any lens that offers RAW can save it.</p>
-  <p class="links go"><a class="gobtn" href="stop-motion/"><span class="en">How Komadori works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
+  <p class="links go"><a class="gobtn" href="stop-motion/"><span class="en">How komadori works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
     <a href="https://github.com/wanderwildwood/komadori">Source</a>
     <a href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a>
     <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
