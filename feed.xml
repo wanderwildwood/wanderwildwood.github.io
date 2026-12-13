@@ -4,8 +4,44 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-12T16:12:49Z</updated>
+  <updated>2026-12-12T23:25:26Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Stop Motion 0.27.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0</id>
+    <updated>2026-12-12T23:25:26Z</updated>
+    <content type="text">A large update: Stop Motion now works on most Android phones, and it can do much more of the job on the phone itself.
+
+**Shooting**
+- A bar at the bottom of the viewfinder: the last frame and Review, the shutter, Settings, and chips for Undo, Compare and Play.
+- Play shows the last frames over the live view, once through or back and forth.
+- Pinch to zoom the live view (only the preview, not the picture taken).
+- A reference picture can be held faintly over the live view.
+- Before an interval run, the app estimates how long the battery and the storage will last.
+- On phones with several cameras, a lens chooser; the status line says when the phone may switch sensors by itself.
+- A short first-run guide and a card for an empty film.
+
+**Films and Review**
+- A Films page of cards: open, rename, duplicate or delete a film.
+- Review has labeled buttons: Delete (with Undo), Move, Reshoot, Insert, and More for the rest.
+- Drag a frame along the strip to move it, or Move to a frame number.
+- Title cards, and Adjust picture (brightness, contrast, color) for a frame or a run. The photographs themselves are never changed.
+- A flicker report that finds frames brighter or darker than their neighbors and can even them out.
+- A sound track, and a dope sheet that lays the frames against its waveform, with labels such as mouth shapes, including for frames not shot yet.
+- Review works sideways, with the controls beside the picture.
+
+**Export**
+- Make the video on the phone as an MP4, with the sound track, and share it.
+- Or write the ffmpeg recipe for a computer, and share or copy it.
+
+**Settings** is one page in sections, each row showing its current value.
+
+Under the surface: moving, inserting and deleting frames can no longer leave a film out of order if the app is stopped part way. A film reopens where you left it. The app is smaller, and also installs on 32-bit phones.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.26.30...v0.27.0</content>
+  </entry>
   <entry>
     <title>Sky 0.13.22</title>
     <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.22"/>
@@ -548,17 +584,6 @@ About has a Credits page: who made the pictures, sounds and program, where the t
     <content type="text"># Time 0.2.34
 
 - Listing icon on solid white, like the other apps
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Car Check 0.1.28</title>
-    <link href="https://github.com/wanderwildwood/tenken/releases/tag/v0.1.28"/>
-    <id>https://github.com/wanderwildwood/tenken/releases/tag/v0.1.28</id>
-    <updated>2026-12-02T21:56:16Z</updated>
-    <content type="text"># Car Check 0.1.28
-
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
