@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-13T20:12:23Z</updated>
+  <updated>2026-12-14T16:50:22Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Handset 0.1.46</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46</id>
+    <updated>2026-12-14T16:50:22Z</updated>
+    <content type="text"># Handset 0.1.46
+
+- The voicemail icon sits under the 1 again at all times, and a dot beside the 1 shows while a voicemail is waiting</content>
+  </entry>
   <entry>
     <title>Handset 0.1.45</title>
     <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.45"/>
@@ -25,7 +34,7 @@
 - Signal&#x27;s log now writes one short line, not a long error trace, when a request over the connection times out or fails in an expected way</content>
   </entry>
   <entry>
-    <title>Stop Motion 0.28.0</title>
+    <title>komadori 0.28.0</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0"/>
     <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0</id>
     <updated>2026-12-13T13:13:07Z</updated>
@@ -59,7 +68,7 @@ Also: the manual controls stay open, Rename works with the keyboard up, lengths 
 **Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.27.0...v0.28.0</content>
   </entry>
   <entry>
-    <title>Stop Motion 0.27.0</title>
+    <title>komadori 0.27.0</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0"/>
     <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0</id>
     <updated>2026-12-12T23:25:26Z</updated>
@@ -594,17 +603,6 @@ About has a Credits page: who made the pictures, sounds and program, where the t
     <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.33</id>
     <updated>2026-12-02T21:57:09Z</updated>
     <content type="text"># Detour 0.1.33
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.16</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.16"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.16</id>
-    <updated>2026-12-02T21:56:58Z</updated>
-    <content type="text"># Songbook 0.1.16
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
