@@ -4,8 +4,60 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-12T23:25:26Z</updated>
+  <updated>2026-12-13T20:12:23Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Handset 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.45</id>
+    <updated>2026-12-13T20:12:23Z</updated>
+    <content type="text"># Handset 0.1.45
+
+- The voicemail icon under the 1 is a little larger, and shows only while a voicemail is waiting</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.69</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.69"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.69</id>
+    <updated>2026-12-13T16:21:11Z</updated>
+    <content type="text"># Messaging 1.35.69
+
+- Signal&#x27;s log now writes one short line, not a long error trace, when a request over the connection times out or fails in an expected way</content>
+  </entry>
+  <entry>
+    <title>Stop Motion 0.28.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0</id>
+    <updated>2026-12-13T13:13:07Z</updated>
+    <content type="text">A new look, and everything a film needs is now where you reach for it.
+
+**The camera**
+- The picture fills the screen. Only the shutter, a Controls button and the frame count sit on it; Controls brings up the rest.
+- The camera hole never covers a control, and turning the phone from one side to the other no longer leaves the picture upside down.
+- An interval now starts with the shutter, and a bar with Stop shows while it runs.
+
+**Tools, Film and Settings**
+- Tools, one tap from the camera&#x27;s controls: self-timer, interval, guides, level, histogram, focus aids, reference picture, marks.
+- A Film page, opened by tapping the film&#x27;s name: name, note, sound, import, delivery aspect, green screen and the list of films.
+- Settings is now a short page of app preferences.
+- Rows that only matter when something is on (such as Calibrate level) appear only then.
+
+**Editing**
+- Undo and Redo for every edit, at the top of Review: shots, deletes, moves, holds, adjustments, title cards. The history is kept with the film, 50 steps deep.
+- Deleted films go to Recently deleted for 30 days and can be restored.
+
+**Export**
+- GIF export, 480 pixels wide and looping.
+- Fade in and fade out, to black or white, for the movie and the GIF.
+
+**Look**
+- A quiet earth palette and the Zen Kaku Gothic New typeface, chosen to read well on E Ink too.
+
+Also: the manual controls stay open, Rename works with the keyboard up, lengths are written the same way everywhere.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.27.0...v0.28.0</content>
+  </entry>
   <entry>
     <title>Stop Motion 0.27.0</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0"/>
@@ -417,13 +469,6 @@ Keeps server playlists and recently played songs on the phone. Downloaded songs 
     <content type="text">- Private: the screen keeps still while the passcode is asked, so turning the phone meanwhile no longer loses the move.</content>
   </entry>
   <entry>
-    <title>Messaging 1.35.64</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.64"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.64</id>
-    <updated>2026-12-03T19:59:32Z</updated>
-    <content type="text">- A Signal message longer than about 2,000 characters now really arrives whole. 1.35.63 meant to fix this, but on the phone it still kept only the first part.</content>
-  </entry>
-  <entry>
     <title>Atlas 0.1.20</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20"/>
     <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20</id>
@@ -561,29 +606,6 @@ About has a Credits page: who made the pictures, sounds and program, where the t
     <updated>2026-12-02T21:56:58Z</updated>
     <content type="text"># Songbook 0.1.16
 
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Translate 0.9.30</title>
-    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.30"/>
-    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.30</id>
-    <updated>2026-12-02T21:56:42Z</updated>
-    <content type="text"># Translate 0.9.30
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Time 0.2.34</title>
-    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.34"/>
-    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.34</id>
-    <updated>2026-12-02T21:56:28Z</updated>
-    <content type="text"># Time 0.2.34
-
-- Listing icon on solid white, like the other apps
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
 - Lists: a turn back opens the page you came from</content>
