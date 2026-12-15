@@ -82,7 +82,10 @@ def cards():
     out = {}
     for m in re.finditer(r'<div class="app" id="([^"]+)">(.*?)</div>', text, re.S):
         repo, body = m.group(1), m.group(2)
-        name = re.search(r"<h4>(.*?)<", body, re.S)
+        # The shown name is the text before the h4's first <span>; an app with its own page wraps
+        # that name in a link (<h4><a href="messaging/">Messaging</a> <span ...), so tags are dropped.
+        h4 = re.search(r"<h4>(.*?)(?:<span|</h4>)", body, re.S)
+        name = html.unescape(re.sub(r"<[^>]+>", "", h4.group(1))).strip() if h4 else ""
         en = re.search(r'<p class="en">(.*?)</p>', body, re.S)
         if not name:
             continue
@@ -90,7 +93,7 @@ def cards():
         if en:
             words = " ".join(html.unescape(re.sub(r"<[^>]+>", "", en.group(1))).split())
             summary = re.split(r"(?<=[.!?])\s", words, maxsplit=1)[0]
-        out[html.unescape(name.group(1)).strip()] = (repo, summary)
+        out[name] = (repo, summary)
     return out
 
 
