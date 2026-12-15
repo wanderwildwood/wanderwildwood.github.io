@@ -4,8 +4,106 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-14T16:50:22Z</updated>
+  <updated>2026-12-15T15:24:06Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>komadori 0.31.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.31.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.31.0</id>
+    <updated>2026-12-15T15:24:06Z</updated>
+    <content type="text">Stop Motion now works with Dragonframe&#x27;s Bluetooth keypad.
+
+Pair the keypad with your phone, open a film, and its keys do what they do in Dragonframe:
+
+- **1 and 2** step back and forward through the film, shown over the live picture; **3** jumps back to live.
+- **5** shows the last frame for as long as you hold it; **4** keeps toggling on its own, and 1 and 2 change its speed.
+- **0** plays, **6** switches Play between the last few frames and the whole film, **8** chooses once or loop (hold it for back and forth), **7** adds black at the end of each pass.
+- **+ and −** make the onion skin stronger or fainter.
+- **9** cuts back to the frame you stepped to, after you confirm with Enter.
+- **Delete**, pressed twice, deletes the frame. The first press only says what the second will do.
+- **/** switches the shutter click on and off.
+- **Enter** takes the frame.
+
+In Review the same keys step through the frames, and 3 closes Review onto the live picture.
+
+The keys keep working if the keypad&#x27;s Num Lock button gets pressed by accident.</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.73</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.73"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.73</id>
+    <updated>2026-12-15T13:49:11Z</updated>
+    <content type="text"># Mailbox 0.1.73
+
+- In the combined inbox, each row now shows the name you gave the account, so two accounts on the same mail domain no longer look alike</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.58</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.58"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.58</id>
+    <updated>2026-12-15T12:05:03Z</updated>
+    <content type="text"># Music Box 2.18.58
+
+- Hold an album and choose Heart album to heart every song on it that is not hearted yet, so they show on the Hearted list</content>
+  </entry>
+  <entry>
+    <title>komadori 0.30.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.30.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.30.0</id>
+    <updated>2026-12-15T11:46:22Z</updated>
+    <content type="text">Four new tools for working a shot, and a handful of fixes.
+
+- **Shoot on twos.** Tools › New frames hold sets how long each new frame is held, from ones to fours. It&#x27;s kept with the film, and Play on the camera screen steps at the same pace.
+- **Cut back.** In Review, Cut back sets every frame after the one on screen aside as a kept cut, so you can try the move again from there. A **Cuts** button then appears in the Film group: bring a cut back (it swaps places with anything shot since) or drop it, and it waits in Recently deleted as a film of its own for 30 days. Undo takes back a cut back or a bring back.
+- **Reverse a run.** Pick two or more frames in the Frames view, or mark a run in Review&#x27;s Range menu, then Flip in place or Add reversed copy. The copy goes in after the run and travels back to its start without repeating the turning frame (1 2 3 4, then 3 2 1).
+- **Bash light.** Tools › Bash light keeps the flashlight on the set while you animate and turns it off for each shot. It goes out on its own after two quiet minutes; a touch or the next shot lights it again.
+
+Also:
+- Play on the camera screen runs each pass into the live picture, so you see the next frame where it will land.
+- Auto shoot frames are held for their real time in the film, and the frames-left estimate is no longer thrown off by them.
+- Opening another film brings the frames-left figure and an open Review up to date.
+- Review&#x27;s status line names the frame it means, the paste header no longer runs under Cancel, and moving frames to the very end no longer says the rest move along.</content>
+  </entry>
+  <entry>
+    <title>komadori 0.29.1</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.29.1"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.29.1</id>
+    <updated>2026-12-14T21:31:03Z</updated>
+    <content type="text">Taking a frame is quieter: the round shutter darkens for a moment, as a pressed button does, and the picture no longer flashes white. The click still sounds if sound is on, and a shot the app can&#x27;t take still says so in clay.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.29.0...v0.29.1
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.29.0...v0.29.1</content>
+  </entry>
+  <entry>
+    <title>komadori 0.29.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.29.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.29.0</id>
+    <updated>2026-12-14T21:07:30Z</updated>
+    <content type="text">Stop Motion is now called komadori (駒撮り), the Japanese word for stop motion and also the Japanese robin, which is the new icon. Your films, folders and settings stay as they were.
+
+**Auto shoot**
+- A new tool for a puppet holding a pose while the world around it moves: choose a rate (8 to 30 a second) and a length, or run until Stop. The shutter starts it.
+- Frames come from the camera&#x27;s video stream at the film&#x27;s shape, a little softer than a full still. A run joins the film as one step for Undo.
+
+**Review and the Frames view**
+- Review is laid out in groups: Prev, Play and Next, then the frame&#x27;s buttons (Reshoot, Insert, Move, Delete), then the film&#x27;s (Timing, Frames, Export, More).
+- Timing: rate chips, a frame&#x27;s hold as beats to tap, and a ruler of the whole film.
+- Frames shows every frame at once. Hold one to select, tap more, even far apart, then copy, cut, move, delete or hold them together, and paste here or into another film.
+
+**The camera**
+- Tools opens as a sheet over the live picture.
+- Play loops until you stop it; the shutter stops it and takes the frame with the same press.
+- Onion sits right above its slider, and with Lock on the lens picker shows only the lens in use.
+- Fine-line icons beside the words.
+
+Also: dialogs where you type open above the keyboard and bring it up themselves.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.28.0...v0.29.0</content>
+  </entry>
   <entry>
     <title>Handset 0.1.46</title>
     <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46"/>
@@ -66,42 +164,6 @@ Also: the manual controls stay open, Rename works with the keyboard up, lengths 
 
 
 **Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.27.0...v0.28.0</content>
-  </entry>
-  <entry>
-    <title>komadori 0.27.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.27.0</id>
-    <updated>2026-12-12T23:25:26Z</updated>
-    <content type="text">A large update: Stop Motion now works on most Android phones, and it can do much more of the job on the phone itself.
-
-**Shooting**
-- A bar at the bottom of the viewfinder: the last frame and Review, the shutter, Settings, and chips for Undo, Compare and Play.
-- Play shows the last frames over the live view, once through or back and forth.
-- Pinch to zoom the live view (only the preview, not the picture taken).
-- A reference picture can be held faintly over the live view.
-- Before an interval run, the app estimates how long the battery and the storage will last.
-- On phones with several cameras, a lens chooser; the status line says when the phone may switch sensors by itself.
-- A short first-run guide and a card for an empty film.
-
-**Films and Review**
-- A Films page of cards: open, rename, duplicate or delete a film.
-- Review has labeled buttons: Delete (with Undo), Move, Reshoot, Insert, and More for the rest.
-- Drag a frame along the strip to move it, or Move to a frame number.
-- Title cards, and Adjust picture (brightness, contrast, color) for a frame or a run. The photographs themselves are never changed.
-- A flicker report that finds frames brighter or darker than their neighbors and can even them out.
-- A sound track, and a dope sheet that lays the frames against its waveform, with labels such as mouth shapes, including for frames not shot yet.
-- Review works sideways, with the controls beside the picture.
-
-**Export**
-- Make the video on the phone as an MP4, with the sound track, and share it.
-- Or write the ffmpeg recipe for a computer, and share or copy it.
-
-**Settings** is one page in sections, each row showing its current value.
-
-Under the surface: moving, inserting and deleting frames can no longer leave a film out of order if the app is stopped part way. A film reopens where you left it. The app is smaller, and also installs on 32-bit phones.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.26.30...v0.27.0</content>
   </entry>
   <entry>
     <title>Sky 0.13.22</title>
@@ -381,15 +443,6 @@ The screen now redraws only when a number you can see changes, so it refreshes f
 Takes out the guard against the Kalm launcher stopping playback. It did not help: the stop comes from Kalm itself when it has notification access (#12). Until Kalm is fixed, revoke its notification access or use the Standard launcher.</content>
   </entry>
   <entry>
-    <title>Music Box 2.18.53</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.53"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.53</id>
-    <updated>2026-12-05T17:16:56Z</updated>
-    <content type="text">Music Box 2.18.53
-
-Keeps server playlists and recently played songs on the phone. Downloaded songs stay on their server playlists. Privacy policy updated to reflect data kept.</content>
-  </entry>
-  <entry>
     <title>Feeds 0.6.31</title>
     <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31"/>
     <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31</id>
@@ -559,50 +612,6 @@ About has a Credits page: who made the pictures, sounds and program, where the t
     <id>https://github.com/wanderwildwood/zeni/releases/tag/v0.1.21</id>
     <updated>2026-12-02T21:58:27Z</updated>
     <content type="text"># Bitcoin 0.1.21
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Field Kit 0.1.34</title>
-    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.34"/>
-    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.34</id>
-    <updated>2026-12-02T21:57:58Z</updated>
-    <content type="text"># Field Kit 0.1.34
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Dream Log 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.44</id>
-    <updated>2026-12-02T21:57:41Z</updated>
-    <content type="text"># Dream Log 0.1.44
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Herbal 0.1.3</title>
-    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.3"/>
-    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.3</id>
-    <updated>2026-12-02T21:57:20Z</updated>
-    <content type="text"># Herbal 0.1.3
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Detour 0.1.33</title>
-    <link href="https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.33"/>
-    <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.33</id>
-    <updated>2026-12-02T21:57:09Z</updated>
-    <content type="text"># Detour 0.1.33
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
