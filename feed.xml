@@ -4,8 +4,43 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-15T15:24:06Z</updated>
+  <updated>2026-12-16T01:53:29Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>komadori 0.32.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.0</id>
+    <updated>2026-12-16T01:53:29Z</updated>
+    <content type="text">- **Reference video.** Choose a video in Tools and it steps along with your frame numbers, at its real speed. It shows in a small box at the top of the screen, or laid over the picture at a strength you set; one tap switches between them. A copy is kept with the film. Review shows it too, next to the frame you&#x27;re stepping through or playing.
+- **A clean picture on a monitor.** Plug in a USB-C monitor and it shows the frame as it will be taken, with nothing over it, or Review&#x27;s frame while Review is open. Tap the monitor to go back to mirroring the phone, so a touch monitor can still work the controls; the Clean monitor chip brings the clean picture back.
+- **Takes.** In Review, More, Retake sets a frame or a marked stretch aside and you shoot it again. Every take is kept, and More, Takes swaps one back in. Undo takes any of it back.
+- **More aspect shapes:** 1.85:1, 4:5 and 9:16. The last shape you chose is remembered.
+- **Exposure passes.** Tools, Shooting, Exposure passes: with the exposure locked, each press also takes a picture 1 or 2 stops darker and one brighter. They stay with their frame through every edit. Export can save the darker and brighter passes as their own movies, to lay over the film in an editor.
+- **Review:** Delete now sits alone in the bottom-right corner. Compare lays the last frame over the whole live picture.
+- **Onion skin across lenses.** When you switch lenses, a ghost shot on another lens is drawn faintly and the status line says which lens it came from, so the new lens&#x27;s picture is easy to see.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.31.0...v0.32.0</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.70</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.70"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.70</id>
+    <updated>2026-12-15T20:05:46Z</updated>
+    <content type="text"># Messaging 1.35.70
+
+- Signal notifications and the pinned bar now say Photo, Voice message, Video or File instead of only Attachment
+- A voice note sent together with pictures can be played in the conversation
+- A reply sent from a notification reads the conversation as it is at that moment</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.22</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.22"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.22</id>
+    <updated>2026-12-15T16:12:13Z</updated>
+    <content type="text">- Bus and train connections, online from Transitous: with the online switch on in Settings, the subway button lists connections with times, changes and each bus or train in words
+- Choose a later time to leave, see later connections, and show a connection on the map</content>
+  </entry>
   <entry>
     <title>komadori 0.31.0</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.31.0"/>
@@ -26,7 +61,10 @@ Pair the keypad with your phone, open a film, and its keys do what they do in Dr
 
 In Review the same keys step through the frames, and 3 closes Review onto the live picture.
 
-The keys keep working if the keypad&#x27;s Num Lock button gets pressed by accident.</content>
+The keys keep working if the keypad&#x27;s Num Lock button gets pressed by accident.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.30.0...v0.31.0</content>
   </entry>
   <entry>
     <title>Mailbox 0.1.73</title>
@@ -130,40 +168,6 @@ Also: dialogs where you type open above the keyboard and bring it up themselves.
     <content type="text"># Messaging 1.35.69
 
 - Signal&#x27;s log now writes one short line, not a long error trace, when a request over the connection times out or fails in an expected way</content>
-  </entry>
-  <entry>
-    <title>komadori 0.28.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.28.0</id>
-    <updated>2026-12-13T13:13:07Z</updated>
-    <content type="text">A new look, and everything a film needs is now where you reach for it.
-
-**The camera**
-- The picture fills the screen. Only the shutter, a Controls button and the frame count sit on it; Controls brings up the rest.
-- The camera hole never covers a control, and turning the phone from one side to the other no longer leaves the picture upside down.
-- An interval now starts with the shutter, and a bar with Stop shows while it runs.
-
-**Tools, Film and Settings**
-- Tools, one tap from the camera&#x27;s controls: self-timer, interval, guides, level, histogram, focus aids, reference picture, marks.
-- A Film page, opened by tapping the film&#x27;s name: name, note, sound, import, delivery aspect, green screen and the list of films.
-- Settings is now a short page of app preferences.
-- Rows that only matter when something is on (such as Calibrate level) appear only then.
-
-**Editing**
-- Undo and Redo for every edit, at the top of Review: shots, deletes, moves, holds, adjustments, title cards. The history is kept with the film, 50 steps deep.
-- Deleted films go to Recently deleted for 30 days and can be restored.
-
-**Export**
-- GIF export, 480 pixels wide and looping.
-- Fade in and fade out, to black or white, for the movie and the GIF.
-
-**Look**
-- A quiet earth palette and the Zen Kaku Gothic New typeface, chosen to read well on E Ink too.
-
-Also: the manual controls stay open, Rename works with the keyboard up, lengths are written the same way everywhere.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.27.0...v0.28.0</content>
   </entry>
   <entry>
     <title>Sky 0.13.22</title>
@@ -466,13 +470,6 @@ Takes out the guard against the Kalm launcher stopping playback. It did not help
     <content type="text">- Signal: the app again sends small keepalive pings on its Signal connection, as Signal&#x27;s own app does again, and opens a fresh connection when one goes unanswered. Messages keep arriving after the phone has been locked a while.</content>
   </entry>
   <entry>
-    <title>Messaging 1.35.65</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.65"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.65</id>
-    <updated>2026-12-05T01:20:40Z</updated>
-    <content type="text">- In Desktop Sync, a picture you click now opens big enough to see. Small pictures (group picture messages often arrive shrunk) used to open tiny; they now grow up to twice their size, and large photos fit the window.</content>
-  </entry>
-  <entry>
     <title>Feeds 0.6.29</title>
     <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29"/>
     <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29</id>
@@ -601,17 +598,6 @@ About has a Credits page: who made the pictures, sounds and program, where the t
     <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.42</id>
     <updated>2026-12-02T21:59:13Z</updated>
     <content type="text"># Level 0.1.42
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
-  </entry>
-  <entry>
-    <title>Bitcoin 0.1.21</title>
-    <link href="https://github.com/wanderwildwood/zeni/releases/tag/v0.1.21"/>
-    <id>https://github.com/wanderwildwood/zeni/releases/tag/v0.1.21</id>
-    <updated>2026-12-02T21:58:27Z</updated>
-    <content type="text"># Bitcoin 0.1.21
 
 - Dialogs: never taller than their window, so dark mode keeps the whole rim
 - Lists: the last page of a long list opens on a whole row, with the blank left under the end
