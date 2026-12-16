@@ -19,13 +19,13 @@
    "name": "Messaging",
    "summary": "SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer so you can text from a keyboard.",
    "core": true,
-   "versionName": "1.35.70",
-   "versionCode": 10350070,
-   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.70/kotozute.apk",
-   "sha256": "840f66482106d4d956d2a8760f562bc81a22ce26feeb70427c771484f44b0538",
+   "versionName": "1.35.71",
+   "versionCode": 10350071,
+   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.71/kotozute.apk",
+   "sha256": "95e56fd242c3a64e50236d68f6a751a1a0871e6b964e94946e578ef5ff463cc6",
    "certSha256": "f4adf9a4ba3644c7ee15e0fb3619bd9c6f25073acd36d69d3bad9cd7f1a2fbcf",
    "minSdk": 26,
-   "size": 60296837
+   "size": 60296925
   },
   {
    "package": "com.wanderwildwood.enishi",
