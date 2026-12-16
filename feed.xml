@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-16T01:53:29Z</updated>
+  <updated>2026-12-16T12:39:01Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.71</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.71"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.71</id>
+    <updated>2026-12-16T12:39:01Z</updated>
+    <content type="text"># Messaging 1.35.71
+
+- Settings &gt; Signal: the Connection row only shows a status, so it no longer has an arrow that suggests it opens something</content>
+  </entry>
   <entry>
     <title>komadori 0.32.0</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.0"/>
@@ -461,13 +470,6 @@ Takes out the guard against the Kalm launcher stopping playback. It did not help
     <updated>2026-12-05T05:31:29Z</updated>
     <content type="text">- Show notes written as plain text keep their paragraphs instead of running together in one block.
 - Long show notes now start right under the episode&#x27;s title, so the first page is no longer nearly empty.</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.66</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.66"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.66</id>
-    <updated>2026-12-05T01:57:20Z</updated>
-    <content type="text">- Signal: the app again sends small keepalive pings on its Signal connection, as Signal&#x27;s own app does again, and opens a fresh connection when one goes unanswered. Messages keep arriving after the phone has been locked a while.</content>
   </entry>
   <entry>
     <title>Feeds 0.6.29</title>
