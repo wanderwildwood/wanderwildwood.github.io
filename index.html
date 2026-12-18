@@ -388,6 +388,9 @@
   #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
   #komadori .lymishot img { width: 100%; height: auto; max-width: none; display: block; }
   #komadori h4 { margin: 0 0 .6rem; font-size: 1.35rem; } #komadori h4 .sub { color: var(--quiet); font-size: .9em; }
+  /* the app's own icon, the robin, in its round launcher shape, to the left of the name; on a narrow card the Japanese name goes under the name as one, beside the icon */
+  #komadori h4 { position: relative; min-height: 36px; padding-left: 46px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .55em; }
+  #komadori h4 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; }
   #komadori p { max-width: none; }
   #komadori .links.go { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: 1.2rem 0 0; }
   #komadori .links.go .gobtn { margin: 0; }
@@ -1684,7 +1687,7 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   <a class="lymishot" href="stop-motion/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
        alt="komadori's capture screen over a film of a felted figure on a cutting mat, shot one frame at a time: the figure leans in toward the lens and settles into a crouch, at each press the round shutter darkens for a moment and the frame count at the right climbs by one, from 1 to 44, the last frame showing faintly over each new one."></a>
   <div class="lymitext">
-  <h4><a href="stop-motion/">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
+  <h4><a href="stop-motion/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
   <p class="en">Frame-by-frame capture for stop motion. On a phone with several rear lenses it looks for
   every one the phone will let it open, even those Android leaves off its list.</p>
   <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
