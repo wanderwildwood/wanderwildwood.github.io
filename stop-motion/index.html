@@ -24,6 +24,10 @@
   h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; font-weight: 400; color: var(--quiet); }   /* the pixel face has no kana */
   .flow figure.wide.lead { margin-top: 2rem; }
   @media (max-width: 52rem) { h1 { font-size: 22px; } }
+  /* the app's icon, the robin, in its round launcher shape, to the left of the name; on a narrow page the Japanese name goes under the name as one */
+  h1 { position: relative; min-height: 72px; padding-left: 90px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .5em; }
+  h1 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border-radius: 50%; }
+  @media (max-width: 52rem) { h1 { min-height: 54px; padding-left: 68px; } h1 .appicon { width: 54px; height: 54px; } }
 
   .flow figure figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--quiet); }
 
@@ -69,7 +73,7 @@
 <p class="back"><a href="../" aria-label="Back to wander">&larr; wander</a></p>
 <div class="flow">
 <header class="hero">
-<h1>komadori <span class="jp">/ 駒撮り · stop motion</span></h1>
+<h1><img class="appicon" src="../shots/komadori-icon.png" width="72" height="72" alt="">komadori <span class="jp">/ 駒撮り · stop motion</span></h1>
 <p class="lede en">A camera for films made one frame at a time, made for our stop-motion practice,
 <a href="https://lyminalkin.com">Lyminalkin</a>. Phones change their minds about every picture; komadori
 makes the camera decide once and hold to it, so frames shot days apart still match.</p>
