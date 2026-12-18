@@ -97,13 +97,13 @@
    "name": "Lens",
    "summary": "Photos and video laid out as Mudita's own camera is, with HDR, Night and QR codes read as you point.",
    "core": true,
-   "versionName": "0.1.52",
-   "versionCode": 54,
-   "apk": "https://github.com/wanderwildwood/shashinki/releases/download/v0.1.52/shashinki.apk",
-   "sha256": "8320409cd55d87a7bc017112c8e5ded8912ba597c30003f3351cda1b73c96076",
+   "versionName": "0.1.53",
+   "versionCode": 55,
+   "apk": "https://github.com/wanderwildwood/shashinki/releases/download/v0.1.53/shashinki.apk",
+   "sha256": "cefc1144d8f510367003444cae2baf303a240e94876314f6992ee8c2e882df9b",
    "certSha256": "b0cf20d891f0c95455293f3a0c6b8e615835bd16e120aae14921854dffed2273",
    "minSdk": 31,
-   "size": 27690923
+   "size": 27694883
   },
   {
    "package": "com.wanderwildwood.tana",
