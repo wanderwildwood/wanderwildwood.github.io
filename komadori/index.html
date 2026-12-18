@@ -97,6 +97,7 @@
   .cards b { display: block; font-family: var(--pixel); font-weight: 400; margin-bottom: 0.35rem; }
   .cards p { font-size: 0.9rem; color: var(--quiet); }
   @media (max-width: 46rem) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 46.01rem) { .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Numbers measured on a phone: the figure large, what it means under it. */
   .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.8rem; margin: 1.4rem 0 0; }
@@ -226,7 +227,7 @@ stays out of the way until then.</p>
 <li><b>Drawn paths</b> with a tick for each frame's step, the next one lit.</li>
 <li><b>Masks</b> for 16:9, 1.85, 2.39:1, 4:3, 4:5, 9:16 and square.</li>
 <li><b>A level</b>, a <b>histogram</b>, and a live <b>green screen</b> key.</li>
-<li><b>Reference</b>: a still, or a video that steps along with the frame numbers.</li>
+<li><b>Reference</b>: up to three stills, each at its own strength, or a video that steps along with the frame numbers.</li>
 <li><b>Self-timer</b> and <b>test shots</b> kept out of the film.</li>
 </ul>
 </div>
@@ -246,7 +247,9 @@ way to judge sharpness.</p>
 <li><b>Takes</b>: retake a frame or a stretch, keep every take, swap them back.</li>
 <li><b>Cut back</b> to an earlier frame and carry on; <b>reverse</b> a run.</li>
 <li><b>Timing</b>: one rate for the film and a hold for each frame, in a panel that stays open while it plays.</li>
-<li><b>Sound and a dope sheet</b>, with beats and labels such as mouth shapes.</li>
+<li><b>Sound and a dope sheet</b>, with beats and notes such as mouth shapes. The camera counts down to the next note.</li>
+<li><b>Scenes</b>: name the frame each one starts at, then move a scene, join it to the one before, or export it alone.</li>
+<li><b>Narration</b>: record a line while the film plays. It stays with its frame and is mixed with the film's sound in the movie.</li>
 <li><b>Flicker report</b>, <b>adjust picture</b> and <b>title cards</b>, applied at export; the photographs are never changed.</li>
 </ul>
 </div>
@@ -271,10 +274,11 @@ thirty days before it is gone.</p>
 
 <section id="rig" class="rv">
 <h2><span class="no">07</span>On the rig</h2>
-<div class="cards">
+<div class="cards two">
 <div><b>Any shutter</b><p>The screen, the volume keys, a Bluetooth remote, or the Dragonframe Bluetooth keypad, so the phone is never touched.</p></div>
 <div><b>A clean monitor</b><p>Plug in a USB-C monitor and it shows the picture with nothing over it, or mirrors the phone at a tap.</p></div>
 <div><b>A bash light</b><p>The phone's own light lights the set while you work, and goes dark for each shot.</p></div>
+<div><b>A quiet phone</b><p>Do Not Disturb holds calls and notifications back while komadori is in front, and puts the phone back as it was on the way out.</p></div>
 </div>
 </section>
 
@@ -298,8 +302,8 @@ The full account is in <a href="https://github.com/wanderwildwood/komadori/blob/
 <div>
 <p>Make the movie on the phone, as an MP4 with its sound or a GIF small enough to send, or take the folder to
 a computer with the ffmpeg recipe komadori writes beside it.</p>
-<p>A film is a folder of ordinary files, readable by anything. komadori needs only the camera: no internet,
-no account, no tracking.</p>
+<p>A film is a folder of ordinary files, readable by anything. komadori needs only the camera, and the microphone
+if you record narration: no internet, no account, no tracking.</p>
 </div>
 <pre class="tree">projects/&lt;date and name&gt;/
   frame_0001.jpg ...   <i>the frames, in order</i>
