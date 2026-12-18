@@ -4,8 +4,46 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-18T02:19:10Z</updated>
+  <updated>2026-12-18T12:05:39Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.72</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.72"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.72</id>
+    <updated>2026-12-18T12:05:39Z</updated>
+    <content type="text"># Messaging 1.35.72
+
+- Larger text is now a clear step between Large and Super: bigger messages, names, top bar and tabs (#15)
+- The filter tabs shrink a little at Larger so they all still fit</content>
+  </entry>
+  <entry>
+    <title>Topo 0.2.27</title>
+    <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.27"/>
+    <id>https://github.com/wanderwildwood/chikei/releases/tag/v0.2.27</id>
+    <updated>2026-12-18T11:55:28Z</updated>
+    <content type="text"># Topo 0.2.27
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Passwords 0.1.35</title>
+    <link href="https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.35"/>
+    <id>https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.35</id>
+    <updated>2026-12-18T11:45:43Z</updated>
+    <content type="text"># Passwords 0.1.35
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.42</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.42"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.42</id>
+    <updated>2026-12-18T11:42:48Z</updated>
+    <content type="text"># Memo 0.3.42
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato
+- The desktop page uses the computer&#x27;s own font too</content>
+  </entry>
   <entry>
     <title>Car Check 0.1.29</title>
     <link href="https://github.com/wanderwildwood/tenken/releases/tag/v0.1.29"/>
@@ -545,41 +583,5 @@ The keys keep working if the keypad&#x27;s Num Lock button gets pressed by accid
 
 
 **Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.30.0...v0.31.0</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.73</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.73"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.73</id>
-    <updated>2026-12-15T13:49:11Z</updated>
-    <content type="text"># Mailbox 0.1.73
-
-- In the combined inbox, each row now shows the name you gave the account, so two accounts on the same mail domain no longer look alike</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.58</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.58"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.58</id>
-    <updated>2026-12-15T12:05:03Z</updated>
-    <content type="text"># Music Box 2.18.58
-
-- Hold an album and choose Heart album to heart every song on it that is not hearted yet, so they show on the Hearted list</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46</id>
-    <updated>2026-12-14T16:50:22Z</updated>
-    <content type="text"># Handset 0.1.46
-
-- The voicemail icon sits under the 1 again at all times, and a dot beside the 1 shows while a voicemail is waiting</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.45</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.45"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.45</id>
-    <updated>2026-12-13T20:12:23Z</updated>
-    <content type="text"># Handset 0.1.45
-
-- The voicemail icon under the 1 is a little larger, and shows only while a voicemail is waiting</content>
   </entry>
 </feed>
