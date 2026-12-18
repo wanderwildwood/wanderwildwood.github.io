@@ -20,9 +20,9 @@
 <script>document.documentElement.className = 'js'; try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="../app-page.css">
 <style>
-  /* komadori's page is also its press page: what it is, what it does, the numbers behind it, and at the
-     foot, everything a writer or a festival needs to show it. No drawn Kompakt: the app is for a camera
-     phone and its pictures are wide. Words keep their 34rem measure; pictures and grids take the column. */
+  /* komadori's page, laid out like a good pamphlet for other animators: what it is, why, the screens, everything
+     it does, the numbers behind it, and how to get it. No drawn Kompakt: the app is for a camera phone and its
+     pictures are wide. Words keep their 34rem measure; pictures and grids take the column. */
   .flow { max-width: 60rem; }
   h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; font-weight: 400; color: var(--quiet); }
   h1 { position: relative; min-height: 72px; padding-left: 90px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .5em; margin-bottom: 0.4rem; }
@@ -102,21 +102,6 @@
   pre.tree { font: inherit; font-size: 0.88rem; line-height: 1.6; background: var(--raise); border: 2px solid var(--rule); padding: 0.8rem 1rem; max-width: 34rem; overflow-x: auto; margin: 0 0 1.2rem; }
   pre.tree i { font-style: normal; color: var(--quiet); }
 
-  /* The press kit: boxes of words to copy, and the files. */
-  .blurb { border: 2px solid var(--rule); background: var(--raise); padding: 0.9rem 1rem 0.2rem; margin: 0 0 1rem; max-width: 40rem; }
-  .blurb h3 { margin: 0 0 0.5rem; display: flex; align-items: baseline; gap: 1rem; }
-  .blurb h3 span { margin-right: auto; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--quiet); }
-  .blurb button.copy { font: inherit; font-family: var(--pixel); font-size: 0.8rem; color: var(--ink); background: none; cursor: pointer; border: 2px solid var(--rule); padding: 0 0.5rem; }
-  .blurb button.copy:hover { border-color: var(--ink); }
-  .assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-  .assets a { display: block; text-decoration: none; border: 2px solid var(--rule); background: var(--raise); padding: 0.6rem; }
-  .assets a:hover { border-color: var(--ink); }
-  .assets img { display: block; width: 100%; height: 6.5rem; object-fit: contain; background: #1b1b1a; margin-bottom: 0.5rem; }
-  .assets img.px { image-rendering: pixelated; background: none; width: auto; aspect-ratio: 1; margin-left: auto; margin-right: auto; border-radius: 50%; }
-  @media (max-width: 46rem) { .assets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .assets span { display: block; font-size: 0.82rem; color: var(--quiet); }
-  .assets b { font-family: var(--pixel); font-weight: 400; font-size: 0.9rem; }
-  dl.facts { max-width: 40rem; }
 </style>
 </head>
 <body>
@@ -133,12 +118,12 @@ camera decide once and hold to it, so frames shot days apart still match. It rea
 will open, keeps your film as ordinary files, and puts the tools of a studio rig one tap behind a quiet screen.
 We made it for our own stop-motion practice, <a href="https://lyminalkin.com">Lyminalkin</a>, and it is free for
 anyone who animates.</p>
-<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk">Download komadori.apk</a><a class="btn plain" href="https://github.com/wanderwildwood/komadori">Source</a><a class="btn plain" href="#press">Press kit</a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
+<p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk">Download komadori.apk</a><a class="btn plain" href="https://github.com/wanderwildwood/komadori">Source</a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
 <p class="meta"><span>Free</span><span>Open source, GPL-3.0</span><span>Android 12 or later</span><span>No ads, no account, no internet permission</span></p>
 <figure class="wide lead"><img src="spoon.gif" width="640" height="294"
   alt="komadori's capture screen over a film of a felted bear in a jacket: he holds up a small carved wooden spoon, turns it, and holds it out, the last frame showing faintly over each new one. Down the left edge, a Lock button reading Lock · on, an Onion 1 button and the onion slider; down the right, the Hide button, the round shutter, Review with the frame count 24, then Play, Compare, Undo shot and Tools. At the foot, the line 36mm · 1/226 · ISO 100 · focus 5cm · 13 stages pinned.">
 <figcaption>The capture screen, locked, with onion skin on.</figcaption></figure>
-<nav class="toc" aria-label="On this page"><a href="#why">Why komadori</a><a href="#lock">The lock</a><a href="#onion">Onion skin</a><a href="#screens">Screens</a><a href="#features">Everything it does</a><a href="#measured">Measured</a><a href="#files">Your films</a><a href="#get">Get it</a><a href="#press">Press kit</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#why">Why komadori</a><a href="#lock">The lock</a><a href="#onion">Onion skin</a><a href="#screens">Screens</a><a href="#features">Everything it does</a><a href="#measured">Measured</a><a href="#files">Your films</a><a href="#get">Get it</a></nav>
 </header>
 
 <section id="why" class="rv">
@@ -303,50 +288,6 @@ write to <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or find u
 <a href="https://opencamera.org.uk/">Open Camera</a>.</p>
 </section>
 
-<section id="press" class="rv">
-<h2>Press kit</h2>
-<p>For writers, festivals, teachers and anyone showing komadori to others: words to copy, the facts, and
-pictures to use. All of it may be used freely to write about the app.</p>
-<p class="go"><a class="btn" href="press/komadori-press-kit.zip" download>Download the press kit (zip)</a></p>
-
-<h3>/ About komadori, in three lengths</h3>
-<div class="blurb"><h3>Short <span>one line</span><button type="button" class="copy" hidden>Copy</button></h3>
-<p class="txt">komadori is a free, open-source stop-motion camera for Android phones that holds one exposure for the whole film.</p></div>
-<div class="blurb"><h3>Medium <span>a paragraph</span><button type="button" class="copy" hidden>Copy</button></h3>
-<p class="txt">komadori is a free, open-source stop-motion camera for Android phones. Phones decide every picture afresh, which shows in a film as flicker; komadori has the camera decide exposure, focus and color once and hold them for the whole film, so frames shot days apart still match. It reaches every rear lens the phone will open, keeps each film as a folder of ordinary files, and has onion skin, drawn guides, takes, timing, a dope sheet and export on the phone.</p></div>
-<div class="blurb"><h3>Long <span>for an article</span><button type="button" class="copy" hidden>Copy</button></h3>
-<p class="txt">komadori is a free, open-source stop-motion camera for Android, made by the independent developer wander wildwood for Lyminalkin, a stop-motion practice that shoots puppet films outside, on a phone. A phone camera decides every picture afresh, and across a film that shows as flicker. komadori lets the camera find the exposure once, reads back the exact values the sensor used, and shoots every later frame with them; the lock is saved with the film, so a shoot can run over days. It also finds rear lenses that many phones leave off their own list, and names each by its focal length. On top, the screen shows only the picture and the shutter; one tap away are onion skin, drawn path guides with a tick for each frame, a reference video that steps with the frames, interval and real-time shooting, and support for Bluetooth remotes, the Dragonframe keypad and a clean picture on a USB-C monitor. Review offers takes, cut back, fifty steps of undo, per-frame timing, a dope sheet with sound, a flicker report, and export to MP4, GIF or an ffmpeg recipe. Each film stays a folder of numbered photographs, with RAW if wanted. The app needs no account and has no internet permission. It is licensed under the GPL, version 3.</p></div>
-
-<h3>/ Facts</h3>
-<dl class="facts">
-<dt>Name</dt><dd>komadori, always in lowercase. Japanese 駒撮り (koma-dori, "frame-by-frame filming"), said ko-ma-do-ri. Said the same way, 駒鳥 is the Japanese robin, the bird on the icon.</dd>
-<dt>What it is</dt><dd>A stop-motion camera app</dd>
-<dt>Platform</dt><dd>Android 12 or later, phones and tablets with a camera</dd>
-<dt>Price</dt><dd>Free, with no ads, purchases or account</dd>
-<dt>Licence</dt><dd>GPL-3.0-only, source on <a href="https://github.com/wanderwildwood/komadori">GitHub</a></dd>
-<dt>Privacy</dt><dd>Asks only for the camera; no internet permission</dd>
-<dt>Made by</dt><dd>wander wildwood, for <a href="https://lyminalkin.com">Lyminalkin</a></dd>
-<dt>First release</dt><dd>September 2026</dd>
-<dt>Language</dt><dd>English</dd>
-<dt>Get it</dt><dd>APK from <a href="https://github.com/wanderwildwood/komadori/releases/latest">GitHub releases</a>, or with Obtainium</dd>
-<dt>Web</dt><dd>wanderthe.dev/komadori</dd>
-<dt>Contact</dt><dd><a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a></dd>
-</dl>
-
-<h3>/ Pictures</h3>
-<p>Full-size originals. The screenshots are from a phone held on its side; the film behind them is Lyminalkin's.
-Please show the icon round, and scale it in whole steps so its pixels stay square.</p>
-<div class="assets">
-<a href="press/komadori-icon-512.png" download><img class="px" src="press/komadori-icon-512.png" alt="komadori's icon: a pixel-art Japanese robin with an orange face, facing left, on a round ground." loading="lazy"><b>Icon</b><span>PNG, 512 &times; 512</span></a>
-<a href="press/komadori-capture.png" download><img src="capture.webp" alt="" loading="lazy"><b>Shooting</b><span>PNG, 1170 &times; 540</span></a>
-<a href="press/komadori-review.png" download><img src="review.webp" alt="" loading="lazy"><b>Review</b><span>PNG, 1170 &times; 540</span></a>
-<a href="press/komadori-frames.png" download><img src="frames.webp" alt="" loading="lazy"><b>Frames</b><span>PNG, 1170 &times; 540</span></a>
-<a href="press/komadori-tools.png" download><img src="tools.webp" alt="" loading="lazy"><b>Tools</b><span>PNG, 1170 &times; 540</span></a>
-<a href="spoon.gif" download="komadori-capture.gif"><img src="onion-still.webp" alt="" loading="lazy"><b>Capture, moving</b><span>GIF, 640 &times; 294</span></a>
-</div>
-<p>For an interview, or a picture that is not here, write to
-<a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>.</p>
-</section>
 
 </div>
 </main>
@@ -401,21 +342,6 @@ Please show the icon round, and scale it in whole steps so its pixels stay squar
     new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }).observe(fig);
   } else { inView = true; }
   paint(); sync();
-})();
-</script>
-<script>
-// The press kit's Copy buttons: shown only where the browser lets a page write to the clipboard.
-(function () {
-  if (!navigator.clipboard) return;
-  document.querySelectorAll('.blurb').forEach(function (box) {
-    var b = box.querySelector('button.copy'), t = box.querySelector('.txt');
-    b.hidden = false;
-    b.addEventListener('click', function () {
-      navigator.clipboard.writeText(t.textContent.replace(/\s+/g, ' ').trim()).then(function () {
-        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600);
-      });
-    });
-  });
 })();
 </script>
 <script src="../theme.js"></script>
