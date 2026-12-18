@@ -4,8 +4,479 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-16T12:39:01Z</updated>
+  <updated>2026-12-18T02:19:10Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Car Check 0.1.29</title>
+    <link href="https://github.com/wanderwildwood/tenken/releases/tag/v0.1.29"/>
+    <id>https://github.com/wanderwildwood/tenken/releases/tag/v0.1.29</id>
+    <updated>2026-12-18T02:19:10Z</updated>
+    <content type="text"># Car Check 0.1.29
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato
+- Connecting: a car that answers NO DATA while the adapter is being set up no longer leaves Car Check waiting for good</content>
+  </entry>
+  <entry>
+    <title>Time 0.2.35</title>
+    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.35"/>
+    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.35</id>
+    <updated>2026-12-18T02:17:05Z</updated>
+    <content type="text"># Time 0.2.35
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.74</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.74"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.74</id>
+    <updated>2026-12-18T02:14:08Z</updated>
+    <content type="text"># Mailbox 0.1.74
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Wallet 0.1.34</title>
+    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.34"/>
+    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.34</id>
+    <updated>2026-12-18T02:10:19Z</updated>
+    <content type="text"># Wallet 0.1.34
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Datebook 0.1.84</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.84"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.84</id>
+    <updated>2026-12-18T02:07:20Z</updated>
+    <content type="text"># Datebook 0.1.84
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.34</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.34"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.34</id>
+    <updated>2026-12-18T02:04:04Z</updated>
+    <content type="text"># Feeds 0.6.34
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Handset 0.1.47</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.47"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.47</id>
+    <updated>2026-12-18T01:59:22Z</updated>
+    <content type="text"># Handset 0.1.47
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Medicine 0.1.43</title>
+    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.43"/>
+    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.43</id>
+    <updated>2026-12-18T01:56:39Z</updated>
+    <content type="text"># Medicine 0.1.43
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.23</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.23"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.23</id>
+    <updated>2026-12-18T01:54:27Z</updated>
+    <content type="text">Atlas 0.1.23: text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato.</content>
+  </entry>
+  <entry>
+    <title>Connections 0.2.45</title>
+    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.45"/>
+    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.45</id>
+    <updated>2026-12-18T01:53:55Z</updated>
+    <content type="text"># Connections 0.2.45
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Mesh 0.3.28</title>
+    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.28"/>
+    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.28</id>
+    <updated>2026-12-18T01:50:46Z</updated>
+    <content type="text"># Mesh 0.3.28
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>komadori 0.32.3</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.3"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.3</id>
+    <updated>2026-12-18T01:45:34Z</updated>
+    <content type="text">- **Ready for F-Droid.** The source now carries its store listing, and the APK no longer has Google&#x27;s dependency block. Nothing in the app changes.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.2...v0.32.3
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.2...v0.32.3</content>
+  </entry>
+  <entry>
+    <title>Torrents 0.1.32</title>
+    <link href="https://github.com/wanderwildwood/honryu/releases/tag/v0.1.32"/>
+    <id>https://github.com/wanderwildwood/honryu/releases/tag/v0.1.32</id>
+    <updated>2026-12-18T01:34:46Z</updated>
+    <content type="text"># Torrents 0.1.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.59</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.59"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.59</id>
+    <updated>2026-12-18T00:59:33Z</updated>
+    <content type="text"># Music Box 2.18.59
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Solitaire 0.1.28</title>
+    <link href="https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.28"/>
+    <id>https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.28</id>
+    <updated>2026-12-18T00:56:27Z</updated>
+    <content type="text"># Solitaire 0.1.28
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Speedometer 0.1.39</title>
+    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.39"/>
+    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.39</id>
+    <updated>2026-12-18T00:53:41Z</updated>
+    <content type="text"># Speedometer 0.1.39
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.46</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.46"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.46</id>
+    <updated>2026-12-18T00:51:08Z</updated>
+    <content type="text"># Shelf 0.1.46
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Star Chart 0.5.27</title>
+    <link href="https://github.com/wanderwildwood/seizu/releases/tag/v0.5.27"/>
+    <id>https://github.com/wanderwildwood/seizu/releases/tag/v0.5.27</id>
+    <updated>2026-12-18T00:48:14Z</updated>
+    <content type="text"># Star Chart 0.5.27
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Tuner 0.1.58</title>
+    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.58"/>
+    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.58</id>
+    <updated>2026-12-18T00:45:13Z</updated>
+    <content type="text"># Tuner 0.1.58
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Parked 0.2.23</title>
+    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.23"/>
+    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.23</id>
+    <updated>2026-12-18T00:39:11Z</updated>
+    <content type="text"># Parked 0.2.23
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>komadori 0.32.2</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.2"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.2</id>
+    <updated>2026-12-18T00:38:21Z</updated>
+    <content type="text">- **A new icon.** The robin, komadori, drawn in pixels.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.1...v0.32.2
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.1...v0.32.2</content>
+  </entry>
+  <entry>
+    <title>Practice 0.2.15</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.15"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.15</id>
+    <updated>2026-12-18T00:36:12Z</updated>
+    <content type="text"># Practice 0.2.15
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Mudita Kompakt 0.1.6</title>
+    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.6"/>
+    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.6</id>
+    <updated>2026-12-18T00:32:46Z</updated>
+    <content type="text"># Settle 0.1.6
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Level 0.1.43</title>
+    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.43"/>
+    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.43</id>
+    <updated>2026-12-18T00:29:37Z</updated>
+    <content type="text"># Level 0.1.43
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Audio Reader 1.3.78</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.78"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.78</id>
+    <updated>2026-12-18T00:26:22Z</updated>
+    <content type="text"># Audio Reader 1.3.78
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Go 1.2.32</title>
+    <link href="https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.32"/>
+    <id>https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.32</id>
+    <updated>2026-12-18T00:22:58Z</updated>
+    <content type="text"># Go 1.2.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Translate 0.9.32</title>
+    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.32"/>
+    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.32</id>
+    <updated>2026-12-18T00:09:44Z</updated>
+    <content type="text"># Translate 0.9.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Dream Log 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.45</id>
+    <updated>2026-12-18T00:02:29Z</updated>
+    <content type="text"># Dream Log 0.1.45
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Birding 1.7.51</title>
+    <link href="https://github.com/wanderwildwood/tancho/releases/tag/v1.7.51"/>
+    <id>https://github.com/wanderwildwood/tancho/releases/tag/v1.7.51</id>
+    <updated>2026-12-17T23:59:21Z</updated>
+    <content type="text"># Birding 1.7.51
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Handheld Games 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.45</id>
+    <updated>2026-12-17T23:56:23Z</updated>
+    <content type="text"># Handheld Games 0.1.45
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Cycle 0.3.21</title>
+    <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.21"/>
+    <id>https://github.com/wanderwildwood/cycle/releases/tag/v0.3.21</id>
+    <updated>2026-12-17T23:52:02Z</updated>
+    <content type="text"># Cycle 0.3.21
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Lens 0.1.52</title>
+    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.52"/>
+    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.52</id>
+    <updated>2026-12-17T23:49:08Z</updated>
+    <content type="text"># Lens 0.1.52
+
+- Codes are read on a new Code tab beside Photo and Video instead of by a setting, so a photo no longer finds codes in carpets or street views
+- A code opens once it reads the same twice in a row
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>komadori 0.32.1</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.1"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.1</id>
+    <updated>2026-12-17T23:46:37Z</updated>
+    <content type="text"># Stop Motion 0.32.1
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.0...v0.32.1</content>
+  </entry>
+  <entry>
+    <title>Field Kit 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.36</id>
+    <updated>2026-12-17T23:43:45Z</updated>
+    <content type="text"># Field Kit 0.1.36
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Herbal 0.1.4</title>
+    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.4"/>
+    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.4</id>
+    <updated>2026-12-17T23:38:43Z</updated>
+    <content type="text"># Herbal 0.1.4
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Detour 0.1.34</title>
+    <link href="https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.34"/>
+    <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.34</id>
+    <updated>2026-12-17T23:35:37Z</updated>
+    <content type="text"># Detour 0.1.34
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.19</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.19"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.19</id>
+    <updated>2026-12-17T23:32:56Z</updated>
+    <content type="text"># Songbook 0.1.19
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Tarot 0.1.32</title>
+    <link href="https://github.com/wanderwildwood/tarot/releases/tag/v0.1.32"/>
+    <id>https://github.com/wanderwildwood/tarot/releases/tag/v0.1.32</id>
+    <updated>2026-12-17T23:28:44Z</updated>
+    <content type="text"># Tarot 0.1.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Abacus 0.2.38</title>
+    <link href="https://github.com/wanderwildwood/soroban/releases/tag/v0.2.38"/>
+    <id>https://github.com/wanderwildwood/soroban/releases/tag/v0.2.38</id>
+    <updated>2026-12-17T23:26:01Z</updated>
+    <content type="text"># Abacus 0.2.38
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Sky 0.13.23</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.23"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.23</id>
+    <updated>2026-12-17T23:23:07Z</updated>
+    <content type="text"># Sky 0.13.23
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Recipes 0.2.32</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.32"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.32</id>
+    <updated>2026-12-17T23:16:52Z</updated>
+    <content type="text"># Recipes 0.2.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Mushroom Journal 0.3.48</title>
+    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.48"/>
+    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.48</id>
+    <updated>2026-12-17T23:13:26Z</updated>
+    <content type="text"># Mushroom Journal 0.3.48
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Engraver 0.0.21</title>
+    <link href="https://github.com/wanderwildwood/josho/releases/tag/v0.0.21"/>
+    <id>https://github.com/wanderwildwood/josho/releases/tag/v0.0.21</id>
+    <updated>2026-12-17T23:09:47Z</updated>
+    <content type="text"># Engraver 0.0.21
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Dictionary 0.1.34</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.34"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.34</id>
+    <updated>2026-12-17T23:06:04Z</updated>
+    <content type="text"># Dictionary 0.1.34
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Glance 0.1.65</title>
+    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.65"/>
+    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.65</id>
+    <updated>2026-12-17T22:58:32Z</updated>
+    <content type="text"># Glance 0.1.65
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Hum 0.1.31</title>
+    <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.31"/>
+    <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.31</id>
+    <updated>2026-12-17T22:55:41Z</updated>
+    <content type="text"># Hum 0.1.31
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Pictures 0.8.35</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.35"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.35</id>
+    <updated>2026-12-17T22:52:43Z</updated>
+    <content type="text"># Pictures 0.8.35
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Remote 0.2.34</title>
+    <link href="https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.34"/>
+    <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.34</id>
+    <updated>2026-12-17T22:49:33Z</updated>
+    <content type="text"># Remote 0.2.34
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>I Ching 0.1.15</title>
+    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.15"/>
+    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.15</id>
+    <updated>2026-12-17T22:46:26Z</updated>
+    <content type="text"># I Ching 0.1.15
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Typewriter 0.1.53</title>
+    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.53"/>
+    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.53</id>
+    <updated>2026-12-17T22:43:34Z</updated>
+    <content type="text"># Typewriter 0.1.53
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
+  <entry>
+    <title>Cabinet 0.9.32</title>
+    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.32"/>
+    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.32</id>
+    <updated>2026-12-17T22:38:03Z</updated>
+    <content type="text"># Cabinet 0.9.32
+
+- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.71</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.71"/>
@@ -94,64 +565,6 @@ The keys keep working if the keypad&#x27;s Num Lock button gets pressed by accid
 - Hold an album and choose Heart album to heart every song on it that is not hearted yet, so they show on the Hearted list</content>
   </entry>
   <entry>
-    <title>komadori 0.30.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.30.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.30.0</id>
-    <updated>2026-12-15T11:46:22Z</updated>
-    <content type="text">Four new tools for working a shot, and a handful of fixes.
-
-- **Shoot on twos.** Tools › New frames hold sets how long each new frame is held, from ones to fours. It&#x27;s kept with the film, and Play on the camera screen steps at the same pace.
-- **Cut back.** In Review, Cut back sets every frame after the one on screen aside as a kept cut, so you can try the move again from there. A **Cuts** button then appears in the Film group: bring a cut back (it swaps places with anything shot since) or drop it, and it waits in Recently deleted as a film of its own for 30 days. Undo takes back a cut back or a bring back.
-- **Reverse a run.** Pick two or more frames in the Frames view, or mark a run in Review&#x27;s Range menu, then Flip in place or Add reversed copy. The copy goes in after the run and travels back to its start without repeating the turning frame (1 2 3 4, then 3 2 1).
-- **Bash light.** Tools › Bash light keeps the flashlight on the set while you animate and turns it off for each shot. It goes out on its own after two quiet minutes; a touch or the next shot lights it again.
-
-Also:
-- Play on the camera screen runs each pass into the live picture, so you see the next frame where it will land.
-- Auto shoot frames are held for their real time in the film, and the frames-left estimate is no longer thrown off by them.
-- Opening another film brings the frames-left figure and an open Review up to date.
-- Review&#x27;s status line names the frame it means, the paste header no longer runs under Cancel, and moving frames to the very end no longer says the rest move along.</content>
-  </entry>
-  <entry>
-    <title>komadori 0.29.1</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.29.1"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.29.1</id>
-    <updated>2026-12-14T21:31:03Z</updated>
-    <content type="text">Taking a frame is quieter: the round shutter darkens for a moment, as a pressed button does, and the picture no longer flashes white. The click still sounds if sound is on, and a shot the app can&#x27;t take still says so in clay.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.29.0...v0.29.1
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.29.0...v0.29.1</content>
-  </entry>
-  <entry>
-    <title>komadori 0.29.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.29.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.29.0</id>
-    <updated>2026-12-14T21:07:30Z</updated>
-    <content type="text">Stop Motion is now called komadori (駒撮り), the Japanese word for stop motion and also the Japanese robin, which is the new icon. Your films, folders and settings stay as they were.
-
-**Auto shoot**
-- A new tool for a puppet holding a pose while the world around it moves: choose a rate (8 to 30 a second) and a length, or run until Stop. The shutter starts it.
-- Frames come from the camera&#x27;s video stream at the film&#x27;s shape, a little softer than a full still. A run joins the film as one step for Undo.
-
-**Review and the Frames view**
-- Review is laid out in groups: Prev, Play and Next, then the frame&#x27;s buttons (Reshoot, Insert, Move, Delete), then the film&#x27;s (Timing, Frames, Export, More).
-- Timing: rate chips, a frame&#x27;s hold as beats to tap, and a ruler of the whole film.
-- Frames shows every frame at once. Hold one to select, tap more, even far apart, then copy, cut, move, delete or hold them together, and paste here or into another film.
-
-**The camera**
-- Tools opens as a sheet over the live picture.
-- Play loops until you stop it; the shutter stops it and takes the frame with the same press.
-- Onion sits right above its slider, and with Lock on the lens picker shows only the lens in use.
-- Fine-line icons beside the words.
-
-Also: dialogs where you type open above the keyboard and bring it up themselves.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.28.0...v0.29.0</content>
-  </entry>
-  <entry>
     <title>Handset 0.1.46</title>
     <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46"/>
     <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.46</id>
@@ -168,441 +581,5 @@ Also: dialogs where you type open above the keyboard and bring it up themselves.
     <content type="text"># Handset 0.1.45
 
 - The voicemail icon under the 1 is a little larger, and shows only while a voicemail is waiting</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.69</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.69"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.69</id>
-    <updated>2026-12-13T16:21:11Z</updated>
-    <content type="text"># Messaging 1.35.69
-
-- Signal&#x27;s log now writes one short line, not a long error trace, when a request over the connection times out or fails in an expected way</content>
-  </entry>
-  <entry>
-    <title>Sky 0.13.22</title>
-    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.22"/>
-    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.22</id>
-    <updated>2026-12-12T16:12:49Z</updated>
-    <content type="text"># Sky 0.13.22
-
-- Log, the redwood game, can ask for today&#x27;s weather the same way Wander does, so the weather at its log follows the real one</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.33</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.33"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.33</id>
-    <updated>2026-12-12T11:13:13Z</updated>
-    <content type="text"># Feeds 0.6.33
-
-- Sync is much faster, most of all the first sync after an update or after a few days away
-- A sync runs in the foreground with a notice while it works, four feeds at a time, and large podcast feeds are read with far less memory
-- OPML import opens the usual file picker</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.68</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.68"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.68</id>
-    <updated>2026-12-11T22:31:29Z</updated>
-    <content type="text"># Messaging 1.35.68
-
-- Signal groups: when a group&#x27;s send permissions have run out, a message goes to each member one by one instead of being refused
-- Signal: the PIN backup check asks the server the way it now expects</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.51</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.51"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.51</id>
-    <updated>2026-12-11T21:57:42Z</updated>
-    <content type="text"># Lens 0.1.51
-
-- Save to the SD card: a new setting, shown while a card is in the phone. With no card, or a full one, photos and videos go to the phone and the viewfinder says so
-- Preview for printers: each photo carries a small 160 x 120 copy, which photo printers such as the Selphy show before printing. On to begin with; it can be turned off in settings</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.33</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.33"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.33</id>
-    <updated>2026-12-11T21:52:48Z</updated>
-    <content type="text"># Dictionary 0.1.33
-
-- Words the dictionary did not have, such as misprision and petrichor, now come from the English Wiktionary: about 557,000 words in all, up from 136,000. The app is larger (about 30 MB) and unpacks its word list once more after the update</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.57</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.57"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.57</id>
-    <updated>2026-12-11T19:03:15Z</updated>
-    <content type="text"># Music Box 2.18.57
-
-- Music keeps playing when a launcher such as Kalm clears its notifications. Stopping from the notification still works when the music is paused</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.44</id>
-    <updated>2026-12-11T16:27:45Z</updated>
-    <content type="text"># Handset 0.1.44
-
-- Keypad: a reel-to-reel voicemail icon now sits beneath the 1 key</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.72</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.72"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.72</id>
-    <updated>2026-12-11T16:08:18Z</updated>
-    <content type="text"># Mailbox 0.1.72
-
-- Opening Drafts, or another folder the server lists differently, no longer crashes the app
-- The folder opens from the details already saved on your phone
-- Mailbox no longer crashes when a notification channel goes missing; it sets the channel up again. Accounts without a name show their address in notifications, and silent notifications stay silent</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.56</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.56"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.56</id>
-    <updated>2026-12-11T16:04:39Z</updated>
-    <content type="text"># Music Box 2.18.56
-
-- A YouTube link plays the video&#x27;s own audio. A dubbed track (another language laid over it by YouTube) is used only when there is no original one</content>
-  </entry>
-  <entry>
-    <title>Field Kit 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.35</id>
-    <updated>2026-12-11T10:44:21Z</updated>
-    <content type="text"># Field Kit 0.1.35
-
-- Compass screen now scrolls vertically so buttons are reachable on small screens</content>
-  </entry>
-  <entry>
-    <title>Cabinet 0.9.31</title>
-    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.31"/>
-    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.31</id>
-    <updated>2026-12-11T10:42:34Z</updated>
-    <content type="text"># Cabinet 0.9.31
-
-- Updates the JSON library to fix a security issue</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.34</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.34"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.34</id>
-    <updated>2026-12-11T01:57:15Z</updated>
-    <content type="text"># Pictures 0.8.34
-
-- no code change; the report was about Cabinet and Messaging, not Pictures</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.55</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.55"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.55</id>
-    <updated>2026-12-10T12:56:46Z</updated>
-    <content type="text"># Music Box 2.18.55
-
-A playlist read from an .m3u file kept in a subfolder of your music folder, such as Music/Christmas Music/Christmas Music.m3u8, opens again instead of crashing the app (#18).</content>
-  </entry>
-  <entry>
-    <title>I Ching 0.1.14</title>
-    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.14"/>
-    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.14</id>
-    <updated>2026-12-10T03:02:12Z</updated>
-    <content type="text"># I Ching 0.1.14
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Speedometer 0.1.38</title>
-    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.38"/>
-    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.38</id>
-    <updated>2026-12-10T01:45:20Z</updated>
-    <content type="text"># Speedometer 0.1.38
-
-- Position shows its degrees again, and the accuracy line names the source</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.50</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.50"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.50</id>
-    <updated>2026-12-10T01:43:31Z</updated>
-    <content type="text"># Lens 0.1.50
-
-- Night now says 2 MP when the dark makes it save 2 MP</content>
-  </entry>
-  <entry>
-    <title>Go 1.2.31</title>
-    <link href="https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.31"/>
-    <id>https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.31</id>
-    <updated>2026-12-10T01:41:39Z</updated>
-    <content type="text"># Go 1.2.31
-
-- In dark mode the stones above the board now look like the ones on it</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.67</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.67"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.67</id>
-    <updated>2026-12-09T23:37:39Z</updated>
-    <content type="text"># Messaging 1.35.67
-
-- Signal: a chat&#x27;s attach choices now stand above the + button, the way an SMS chat&#x27;s do, each only as wide as its name.
-- Signal: Picture or video has its own button and opens on your camera folder with the newest photos first, as it does in an SMS chat. Other files are under File.</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.32</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.32"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.32</id>
-    <updated>2026-12-09T20:02:05Z</updated>
-    <content type="text"># Dictionary 0.1.32
-
-- A word typed in capitals or with an accent opens that spelling first again</content>
-  </entry>
-  <entry>
-    <title>Mudita Kompakt 0.1.5</title>
-    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.5"/>
-    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.5</id>
-    <updated>2026-12-09T07:51:53Z</updated>
-    <content type="text"># Settle 0.1.5
-
-- No longer stops when you leave the app and come back</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.33</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.33"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.33</id>
-    <updated>2026-12-09T06:14:47Z</updated>
-    <content type="text"># Pictures 0.8.33
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.18</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.18"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.18</id>
-    <updated>2026-12-09T02:08:27Z</updated>
-    <content type="text"># Songbook 0.1.18
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Shelf 0.1.45</title>
-    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.45"/>
-    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.45</id>
-    <updated>2026-12-09T01:59:19Z</updated>
-    <content type="text"># Shelf 0.1.45
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Medicine 0.1.42</title>
-    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.42"/>
-    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.42</id>
-    <updated>2026-12-09T01:50:14Z</updated>
-    <content type="text"># Medicine 0.1.42
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Recipes 0.2.31</title>
-    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.31"/>
-    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.31</id>
-    <updated>2026-12-09T01:41:28Z</updated>
-    <content type="text"># Recipes 0.2.31
-
-- Updates the JSON library to fix a security issue that could let a malformed file slow the app down</content>
-  </entry>
-  <entry>
-    <title>Mesh 0.3.27</title>
-    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.27"/>
-    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.27</id>
-    <updated>2026-12-09T01:32:39Z</updated>
-    <content type="text">Mesh 0.3.27
-
-Negative transmit power from the radio now shows correctly instead of as a huge number.</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.83</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.83"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.83</id>
-    <updated>2026-12-09T01:01:50Z</updated>
-    <content type="text">Datebook 0.1.83
-
-The Check for updates row is gone from Settings; updates come through the store.</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.31</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.31"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.31</id>
-    <updated>2026-12-08T20:09:42Z</updated>
-    <content type="text">Dictionary 0.1.31
-
-Looking up ice now shows ice before ICE: the exact match comes first, other capitalizations after.</content>
-  </entry>
-  <entry>
-    <title>Speedometer 0.1.36</title>
-    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.36"/>
-    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.36</id>
-    <updated>2026-12-08T20:08:00Z</updated>
-    <content type="text">Speedometer 0.1.36
-
-The screen now redraws only when a number you can see changes, so it refreshes far less while you stand still.</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.54</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.54"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.54</id>
-    <updated>2026-12-06T12:28:30Z</updated>
-    <content type="text">Music Box 2.18.54
-
-Takes out the guard against the Kalm launcher stopping playback. It did not help: the stop comes from Kalm itself when it has notification access (#12). Until Kalm is fixed, revoke its notification access or use the Standard launcher.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.31</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.31</id>
-    <updated>2026-12-05T16:23:57Z</updated>
-    <content type="text">- In a show&#x27;s episode list, an episode you have started now shows how far in you are, the same as on the main page under Continue.
-- When a row&#x27;s date, place and &quot;On phone&quot; do not fit on one line, the last of them moves whole to the next line instead of being cut short.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.30</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.30"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.30</id>
-    <updated>2026-12-05T05:31:29Z</updated>
-    <content type="text">- Show notes written as plain text keep their paragraphs instead of running together in one block.
-- Long show notes now start right under the episode&#x27;s title, so the first page is no longer nearly empty.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.29</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.29</id>
-    <updated>2026-12-04T23:10:50Z</updated>
-    <content type="text">- Episodes show the full show notes: many podcasts keep them in a field Feeds did not read, so only a short teaser came through.
-- A progress bar under the episode&#x27;s time: tap it to jump there, or drag and let go.
-- Tapping a chapter or a transcript line while an episode plays now jumps there.</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.21</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.21"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.21</id>
-    <updated>2026-12-04T12:31:54Z</updated>
-    <content type="text">- Spoken directions with a natural voice, downloaded once when you switch voice instructions on.
-- 59 voices in 23 languages to choose from; listen to a few seconds of each before downloading.</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.82</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.82"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.82</id>
-    <updated>2026-12-03T23:19:35Z</updated>
-    <content type="text"># Datebook 0.1.82
-
-- Settings: the phone&#x27;s own PC Sync calendar is hidden while empty on more phones; when it holds events it is named &quot;The phone&#x27;s own calendar (PC Sync)&quot;, so it never looks like your other phone calendar (#7)</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.41</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.41"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.41</id>
-    <updated>2026-12-03T22:21:25Z</updated>
-    <content type="text"># Memo 0.3.41
-
-- Tasks: a task with a due date can repeat every so many days, weeks, months or years, set on its own page
-- Tasks: ticking Done on a repeating task&#x27;s page moves it on to its next time, as the tick in the list does
-- Checklists: &quot;Add an item&quot; stays on screen as a long list grows</content>
-  </entry>
-  <entry>
-    <title>Mushroom Journal 0.3.47</title>
-    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.47"/>
-    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.47</id>
-    <updated>2026-12-03T21:04:58Z</updated>
-    <content type="text">- The camera works again on MuditaOS 2.0: the phone&#x27;s own camera there takes no photo for other apps, so Lens or another installed camera app is asked by name.</content>
-  </entry>
-  <entry>
-    <title>Translate 0.9.31</title>
-    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.31"/>
-    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.31</id>
-    <updated>2026-12-03T21:04:48Z</updated>
-    <content type="text">- The camera works again on MuditaOS 2.0: the phone&#x27;s own camera there takes no photo for other apps, so Lens or another installed camera app is asked by name.</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.32</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.32"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.32</id>
-    <updated>2026-12-03T20:36:21Z</updated>
-    <content type="text">- Private: the screen keeps still while the passcode is asked, so turning the phone meanwhile no longer loses the move.</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.20</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.20</id>
-    <updated>2026-12-03T16:05:20Z</updated>
-    <content type="text">- The map-update count on the menu button shows whole.
-- Lists: a turn back opens the page you came from.
-- Dialogs keep their rim in dark mode.</content>
-  </entry>
-  <entry>
-    <title>Mudita Kompakt 0.1.4</title>
-    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.4"/>
-    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.4</id>
-    <updated>2026-12-03T15:58:03Z</updated>
-    <content type="text">Settle 0.1.4
-
-About has a Credits page: who made the pictures, sounds and program, where the tide comes from, and the font and icons. In About&#x27;s list, a turn back opens the page you came from.</content>
-  </entry>
-  <entry>
-    <title>Chess+ 1.3.32-chessplus</title>
-    <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus"/>
-    <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.32-chessplus</id>
-    <updated>2026-12-03T15:57:42Z</updated>
-    <content type="text"># Chess+ 1.3.32
-
-- Lists: a turn back opens the page you came from
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Dialogs: never taller than their window, so dark mode keeps the whole rim</content>
-  </entry>
-  <entry>
-    <title>Recipes 0.2.30</title>
-    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.30"/>
-    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.30</id>
-    <updated>2026-12-03T15:57:12Z</updated>
-    <content type="text"># Recipes 0.2.30
-
-- Nextcloud: sync and sign-in go over https only. An http:// address is refused, at home too, and nothing is sent to it. If your Nextcloud was signed in at an http:// address, sign in again with its https address.</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.17</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.17</id>
-    <updated>2026-12-03T15:47:59Z</updated>
-    <content type="text">- Tuner&#x27;s tuning fork on a song&#x27;s top bar opens Tuner; Back comes back to the song.
-- Without Tuner on the phone, the fork says what Tuner is and offers its page.</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.28</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.28"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.28</id>
-    <updated>2026-12-03T15:47:51Z</updated>
-    <content type="text">- Play the next episode: a setting; when an episode ends, the next unplayed one of the show starts.
-- Where episodes are saved: the phone or an SD card, when one is in.
-- Episodes whose links pass through many redirects now download.
-- A failed download says so, and a tap tries again.</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.31</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.31"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.31</id>
-    <updated>2026-12-03T15:47:41Z</updated>
-    <content type="text">- After an edit is saved, the viewer shows the edited copy, wherever it was saved.
-- The save screen starts beside the original.
-- Private: a locked album, opened with the phone&#x27;s screen lock. Pictures moved there are kept sealed inside the app, never backed up, and deleted if Pictures is uninstalled.</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.42</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.42"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.42</id>
-    <updated>2026-12-02T21:59:13Z</updated>
-    <content type="text"># Level 0.1.42
-
-- Dialogs: never taller than their window, so dark mode keeps the whole rim
-- Lists: the last page of a long list opens on a whole row, with the blank left under the end
-- Lists: a turn back opens the page you came from</content>
   </entry>
 </feed>
