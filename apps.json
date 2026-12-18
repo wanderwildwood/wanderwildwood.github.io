@@ -58,13 +58,13 @@
    "name": "Memo",
    "summary": "Notes, lists and scanned pages, as plain Markdown on your own Nextcloud or the phone.",
    "core": true,
-   "versionName": "0.3.41",
-   "versionCode": 66,
-   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.41/oboegaki.apk",
-   "sha256": "bd98e0fd621675e45298c187a372ba686b849a9846d535d6c3b96d601f0547b8",
+   "versionName": "0.3.42",
+   "versionCode": 67,
+   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.42/oboegaki.apk",
+   "sha256": "8f668e657bd003150f3f2f142b58188b176e78c027f9f51d9c190834a66ea5d7",
    "certSha256": "20e289f7dcdd22e11dc4dfdb46ecd1b883615f3350904c7575afc1849632514e",
    "minSdk": 30,
-   "size": 66841777
+   "size": 66841701
   },
   {
    "package": "com.wanderwildwood.tayori",
@@ -123,10 +123,10 @@
    "name": "Passwords",
    "summary": "Sign-ins and their two-step codes in a KeePass file, the same one KeePassXC opens on a computer.",
    "core": true,
-   "versionName": "0.1.34",
-   "versionCode": 35,
-   "apk": "https://github.com/wanderwildwood/aikotoba/releases/download/v0.1.34/aikotoba.apk",
-   "sha256": "948ce9aff44e3b5656908ea55ac6061dd721d6b0922d12887297a39de5d6db12",
+   "versionName": "0.1.35",
+   "versionCode": 36,
+   "apk": "https://github.com/wanderwildwood/aikotoba/releases/download/v0.1.35/aikotoba.apk",
+   "sha256": "3b8eaf8c30d379341133fd2dda946b930fc60011029b88fac08943f95590acfe",
    "certSha256": "9b9fbd10920e2c8a94609f3aa9a1bb11213e36d5d21b53c973de11033fba25e1",
    "minSdk": 31,
    "size": 4524101
@@ -331,13 +331,13 @@
    "name": "Topo",
    "summary": "Maps for walking off the road: contours, trails and forest roads, offline once an area is downloaded.",
    "core": false,
-   "versionName": "0.2.26",
-   "versionCode": 41,
-   "apk": "https://github.com/wanderwildwood/chikei/releases/download/v0.2.26/chikei.apk",
-   "sha256": "916195bcb736c8c48a5b95403bf95899bf2ba13ee3faeb4e45bfc9afaa14cfab",
+   "versionName": "0.2.27",
+   "versionCode": 42,
+   "apk": "https://github.com/wanderwildwood/chikei/releases/download/v0.2.27/chikei.apk",
+   "sha256": "1cedb5951cae682b239c28e4ad7bc02323f7f91f28ac3fabd87bab463019a80b",
    "certSha256": "a8571008cc56ed3e64bdcf7de0fe999bdd85babe8dfc4fb6c1077e72bd5e6ced",
    "minSdk": 24,
-   "size": 12512667
+   "size": 12512927
   },
   {
    "package": "com.wanderwildwood.yorimichi",
