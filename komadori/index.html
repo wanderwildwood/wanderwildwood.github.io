@@ -20,35 +20,53 @@
 <script>document.documentElement.className = 'js'; try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <link rel="stylesheet" href="../app-page.css">
 <style>
-  /* komadori's page, laid out like a good pamphlet for other animators: what it is, why, the screens, everything
-     it does, the numbers behind it, and how to get it. No drawn Kompakt: the app is for a camera phone and its
-     pictures are wide. Words keep their 34rem measure; pictures and grids take the column. */
-  .flow { max-width: 60rem; }
-  h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6em; font-weight: 400; color: var(--quiet); }
-  h1 { position: relative; min-height: 72px; padding-left: 90px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .5em; margin-bottom: 0.4rem; }
-  h1 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border-radius: 50%; image-rendering: pixelated; }
-  @media (max-width: 52rem) { h1 { font-size: 22px; min-height: 54px; padding-left: 68px; } h1 .appicon { width: 54px; height: 54px; } }
-  .tagline { font-family: var(--pixel); font-size: 1.15rem; margin: 0 0 1.2rem; }
-  .lede { max-width: 40rem; }
-  p.meta { font-size: 0.88rem; color: var(--quiet); max-width: none; margin-top: -0.4rem; }
-  p.meta span + span::before { content: " · "; }
-  .toc { margin: 0.4rem 0 0; }
-  .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline dotted; }
-  .flow figure figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--quiet); }
-  .flow figure.wide.lead { margin-top: 2rem; }
-  .flow figure.wide.lead img { max-width: 46rem; }
-  h3 { font-family: var(--pixel); font-weight: 400; font-size: 1rem; margin: 2rem 0 0.7rem; }
+  /* komadori's page, laid out like a good pamphlet for other animators: a cover, then one idea to a spread,
+     each screen beside the words about it, the numbers, and a back cover with the way to get it. No drawn
+     Kompakt: the app is for a camera phone and its pictures are wide. */
+  .flow { max-width: 62rem; }
+  .flow p, .flow ul { max-width: 34rem; }
+  .flow figure figcaption { margin-top: 0.7rem; font-size: 0.88rem; color: var(--quiet); }
+  .shot { display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: var(--step); background: #1b1b1a; }
 
-  /* Six reasons, as small cards: the name, a line, and nothing else. */
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.4rem 0 1rem; }
-  .pillars div { border: 2px solid var(--rule); background: var(--raise); padding: 0.9rem 1rem 0.4rem; }
-  .pillars b { display: block; font-family: var(--pixel); font-weight: 400; margin-bottom: 0.35rem; }
-  .pillars p { font-size: 0.92rem; color: var(--quiet); }
-  @media (max-width: 52rem) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 34rem) { .pillars { grid-template-columns: minmax(0, 1fr); } }
+  /* The cover: the name and what it is on the left, the camera at work on the right. */
+  .cover { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem 3rem; align-items: center; margin: 0.5rem 0 1rem; }
+  .cover > * { min-width: 0; }
+  .cover figure { margin: 0; }
+  h1 { position: relative; min-height: 72px; padding-left: 90px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .5em; margin: 0 0 1.4rem; }
+  h1 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border-radius: 50%; image-rendering: pixelated; }
+  h1 .jp { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.5em; font-weight: 400; color: var(--quiet); flex-basis: 100%; }
+  .tagline { font-family: var(--pixel); font-size: 22px; line-height: 1.35; margin: 0 0 1rem; }
+  .cover .lede { font-size: 1rem; }
+  p.meta { font-size: 0.82rem; color: var(--quiet); margin: 0; }
+  p.meta span + span::before { content: " · "; }
+  @media (max-width: 52rem) {
+    .cover { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 22px; min-height: 54px; padding-left: 68px; } h1 .appicon { width: 54px; height: 54px; }
+    .tagline { font-size: 18px; }
+  }
+
+  /* Each section is numbered, like the pages of a pamphlet. */
+  section { margin-top: 4.5rem; }
+  h2 { margin-top: 0; }
+  h2 .no { color: var(--quiet); font-size: 0.6em; margin-right: 0.9rem; vertical-align: 0.25em; }
+
+  /* A spread: the words on one side, the screen on the other, sides taking turns down the page. */
+  .spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.4rem 2.8rem; align-items: start; }
+  .spread.flip { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .spread.flip > figure { order: -1; }
+  .spread > * { min-width: 0; }
+  .spread figure { margin: 0.3rem 0 0; }
+  .spread p:last-child, .spread ul:last-child { margin-bottom: 0; }
+  @media (max-width: 52rem) {
+    .spread, .spread.flip { grid-template-columns: minmax(0, 1fr); }
+    .spread > figure { order: -1; }
+  }
+  ul.feats { list-style: none; padding: 0; font-size: 0.92rem; }
+  ul.feats li { margin: 0 0 0.45rem; padding-left: 1rem; text-indent: -1rem; }
+  ul.feats li::before { content: "· "; color: var(--quiet); }
 
   /* The lock, drawn: the same thirty frames twice, once left to the phone and once locked. */
-  figure.flick { max-width: 46rem; margin: 1.6rem 0 1.8rem; padding: 1.1rem 1.1rem 0.9rem; border: 2px solid var(--ink); box-shadow: var(--step); background: var(--raise); }
+  figure.flick { max-width: 46rem; margin: 1.8rem 0 0; padding: 1.1rem 1.1rem 0.9rem; border: 2px solid var(--ink); box-shadow: var(--step); background: var(--raise); }
   .flick .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
   .flick .col { min-width: 0; }
   .flick .name { font-family: var(--pixel); font-size: 0.95rem; display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem; }
@@ -69,39 +87,43 @@
   .flick button.play:hover { border-color: var(--ink); }
   @media (max-width: 30rem) { figure.flick { padding: 0.8rem 0.8rem 0.7rem; } .flick .pair { gap: 0.8rem; } }
 
-  /* Onion skin: one moment of the picture at the top, held still, with what to look at. */
-  .onion { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 1.4rem; align-items: start; margin: 1.4rem 0 1.6rem; max-width: 46rem; }
-  .onion img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: var(--step); }
-  .onion figcaption { margin: 0; font-size: 0.92rem; color: var(--quiet); }
-  .onion figcaption p { margin: 0 0 0.7rem; }
-  @media (max-width: 40rem) { .onion { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .onion img { max-width: 20rem; } }
+  /* Onion skin's still is square-ish: it sits narrower than a screen. */
+  .spread.onion { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+  .spread.onion figure { max-width: 22rem; }
 
-  /* The app's own screens, two across: each a phone on its side. */
-  .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.4rem; margin: 1.4rem 0; }
-  .screens figure { margin: 0; }
-  .screens img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: var(--step); background: #1b1b1a; }
-  .screens figcaption { margin-top: 0.7rem; font-size: 0.88rem; color: var(--quiet); }
-  @media (max-width: 40rem) { .screens { grid-template-columns: minmax(0, 1fr); } }
-
-  /* Feature lists, two columns of them on a wide page. */
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; }
-  .cols > div { min-width: 0; }
-  @media (max-width: 46rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
-  ul.feats { list-style: none; padding: 0; max-width: 34rem; }
-  ul.feats li { margin: 0 0 0.55rem; padding-left: 1rem; text-indent: -1rem; }
-  ul.feats li::before { content: "· "; color: var(--quiet); }
+  /* The rig, as three small cards. */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0.4rem 0 0; }
+  .cards div { border: 2px solid var(--rule); background: var(--raise); padding: 0.9rem 1rem 0.2rem; }
+  .cards b { display: block; font-family: var(--pixel); font-weight: 400; margin-bottom: 0.35rem; }
+  .cards p { font-size: 0.9rem; color: var(--quiet); }
+  @media (max-width: 46rem) { .cards { grid-template-columns: minmax(0, 1fr); } }
 
   /* Numbers measured on a phone: the figure large, what it means under it. */
-  .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem; margin: 1.4rem 0 1.2rem; }
+  .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.8rem; margin: 1.4rem 0 0; }
   .numbers div { border-top: 2px solid var(--ink); padding-top: 0.6rem; }
-  .numbers b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 22px; line-height: 1.2; margin-bottom: 0.3rem; }
+  .numbers b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 33px; line-height: 1.15; margin-bottom: 0.35rem; }
   .numbers p { font-size: 0.88rem; color: var(--quiet); margin: 0; }
-  @media (max-width: 46rem) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 46rem) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers b { font-size: 22px; } }
   @media (max-width: 30rem) { .numbers { grid-template-columns: minmax(0, 1fr); } }
 
-  pre.tree { font: inherit; font-size: 0.88rem; line-height: 1.6; background: var(--raise); border: 2px solid var(--rule); padding: 0.8rem 1rem; max-width: 34rem; overflow-x: auto; margin: 0 0 1.2rem; }
+  pre.tree { font: inherit; font-size: 0.85rem; line-height: 1.6; background: var(--raise); border: 2px solid var(--rule); padding: 0.8rem 1rem; overflow-x: auto; margin: 0.3rem 0 0; }
   pre.tree i { font-style: normal; color: var(--quiet); }
 
+  /* The back cover: the icon, the name, one line, and the way to get it. */
+  .backcover { margin-top: 5rem; border: 2px solid var(--ink); box-shadow: var(--step); background: var(--raise); padding: 2.2rem 1.6rem 1.6rem; text-align: center; }
+  .backcover img { width: 72px; height: 72px; border-radius: 50%; image-rendering: pixelated; display: block; margin: 0 auto 0.8rem; }
+  .backcover .name { font-family: var(--pixel); font-size: 33px; line-height: 1.1; margin: 0 auto 0.6rem; }
+  .backcover p { margin-left: auto; margin-right: auto; }
+  .flow .backcover .go { justify-content: center; max-width: none; margin: 1.4rem auto 1.4rem; }
+  .backcover .small { font-size: 0.85rem; color: var(--quiet); max-width: 38rem; }
+  .backcover .small:last-child { margin-bottom: 0; }
+  @media (max-width: 32rem) { .backcover { padding: 1.6rem 1rem 1.2rem; } .backcover .name { font-size: 22px; } }
+
+  /* The column is the page here, and the light/dark button sits just out from it, an inch down, as on the home page. */
+  main { max-width: 62rem; }
+  @media (min-width: calc(992px + 8rem)) {
+    button.theme { top: 6rem; right: calc((100vw - 992px) * 7 / 16 - 2.6875rem); }
+  }
 </style>
 </head>
 <body>
@@ -110,41 +132,35 @@
 
 <p class="back"><a href="../" aria-label="Back to wander">&larr; wander</a></p>
 <div class="flow">
-<header class="hero">
-<h1><img class="appicon" src="../shots/komadori-icon.png" width="72" height="72" alt="">komadori <span class="jp">/ 駒撮り · stop motion</span></h1>
+
+<header class="cover">
+<div>
+<h1><img class="appicon" src="../shots/komadori-icon.png" width="72" height="72" alt="">komadori <span class="jp">駒撮り · stop motion</span></h1>
 <p class="tagline">A stop-motion camera for Android phones.</p>
 <p class="lede">Phones decide every picture afresh, and in a film that shows as flicker. komadori makes the
-camera decide once and hold to it, so frames shot days apart still match. It reaches every rear lens the phone
-will open, keeps your film as ordinary files, and puts the tools of a studio rig one tap behind a quiet screen.
-We made it for our own stop-motion practice, <a href="https://lyminalkin.com">Lyminalkin</a>, and it is free for
-anyone who animates.</p>
+camera decide once and hold to it, so frames shot days apart still match. We made it for our own
+stop-motion practice, <a href="https://lyminalkin.com">Lyminalkin</a>, and it is free for anyone who animates.</p>
 <p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk">Download komadori.apk</a><a class="btn plain" href="https://github.com/wanderwildwood/komadori">Source</a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
-<p class="meta"><span>Free</span><span>Open source, GPL-3.0</span><span>Android 12 or later</span><span>No ads, no account, no internet permission</span></p>
-<figure class="wide lead"><img src="spoon.gif" width="640" height="294"
+<p class="meta"><span>Free and open source</span><span>Android 12 or later</span><span>No ads, no account, no internet</span></p>
+</div>
+<figure><img class="shot" src="spoon.gif" width="640" height="294"
   alt="komadori's capture screen over a film of a felted bear in a jacket: he holds up a small carved wooden spoon, turns it, and holds it out, the last frame showing faintly over each new one. Down the left edge, a Lock button reading Lock · on, an Onion 1 button and the onion slider; down the right, the Hide button, the round shutter, Review with the frame count 24, then Play, Compare, Undo shot and Tools. At the foot, the line 36mm · 1/226 · ISO 100 · focus 5cm · 13 stages pinned.">
 <figcaption>The capture screen, locked, with onion skin on.</figcaption></figure>
-<nav class="toc" aria-label="On this page"><a href="#why">Why komadori</a><a href="#lock">The lock</a><a href="#onion">Onion skin</a><a href="#screens">Screens</a><a href="#features">Everything it does</a><a href="#measured">Measured</a><a href="#files">Your films</a><a href="#get">Get it</a></nav>
 </header>
 
-<section id="why" class="rv">
-<h2>Why komadori</h2>
-<p>komadori was made for a phone on a clamp, outside, where the light moves and a shoot runs over days.</p>
-<div class="pillars">
-<div><b>One exposure</b><p>Exposure, focus and color are decided once and held for the whole film, saved with it, and restored when it opens again.</p></div>
-<div><b>Every lens</b><p>Many phones list only some of their rear lenses. komadori looks for the rest, and names each by its focal length: 14mm, 23mm, 75mm.</p></div>
-<div><b>Quiet on top</b><p>The picture, the shutter and a frame count. Onion skin, guides, timing and the rest are one tap away, and stay out of the way until then.</p></div>
-<div><b>A real rig</b><p>Volume keys, a Bluetooth remote or the Dragonframe keypad for the shutter; a clean picture on a USB-C monitor; the phone's light as a bash light.</p></div>
-<div><b>Nothing lost</b><p>Fifty steps of Undo kept with the film, every take kept, and a deleted film waits thirty days. Edits that renumber frames can finish or roll back after a crash.</p></div>
-<div><b>Your files</b><p>A film is a folder of numbered JPEGs, with RAW beside them if you like. Export on the phone, or take the folder to any editor.</p></div>
-</div>
-</section>
-
 <section id="lock" class="rv">
-<h2>The lock</h2>
-<p>Lock lets the phone decide exposure, focus and color once, reads back what the sensor
-actually used, and shoots every later frame with those exact numbers. The lock is saved with the film,
-so closing the app loses nothing. Light can still change, so after each frame the app says if the
-brightness drifted, and shutter, ISO and warmth can be nudged on top of the lock.</p>
+<h2><span class="no">01</span>One exposure for the whole film</h2>
+<div class="spread">
+<div>
+<p>Lock lets the phone find exposure, focus and color once, reads back what the sensor actually used, and
+shoots every later frame with those exact numbers. The lock is saved with the film, so closing the app,
+or coming back the next day, loses nothing.</p>
+</div>
+<div>
+<p>Light still moves outside. After each frame the app says if the brightness drifted, and shutter, ISO
+and warmth can be nudged on top of the lock without giving it up.</p>
+</div>
+</div>
 <figure class="flick" aria-labelledby="flick-cap">
 <div class="pair" aria-hidden="true">
 <div class="col"><div class="name"><b>Auto</b><span class="n" data-row="auto">1/30</span></div>
@@ -166,128 +182,147 @@ the frames in turn; the strip under it is all thirty side by side.</span></p>
 </section>
 
 <section id="onion" class="rv">
-<h2>Onion skin</h2>
-<p>The last frame shows faintly over the live picture, so each move is made against the one
-before. Up to three frames can show, the older fainter, and a slider on the left edge sets how strongly.
-A difference view turns whatever has not moved black, and holding Compare flips to the last frame at
-full strength. A frame shot on another lens is drawn fainter and named, so a ghost never misleads.</p>
-<figure class="onion">
-<img src="onion-still.webp" width="320" height="294" loading="lazy"
+<h2><span class="no">02</span>Onion skin</h2>
+<div class="spread onion">
+<div>
+<p>The last frame shows faintly over the live picture, so each move is made against the one before. Up to
+three frames can show, the older fainter, with a slider on the edge for how strongly.</p>
+<p>A difference view turns whatever has not moved black, and holding Compare flips to the last frame at full
+strength. A frame shot on another lens is drawn fainter and named, so a ghost never misleads.</p>
+</div>
+<figure><img class="shot" src="onion-still.webp" width="320" height="294" loading="lazy"
   alt="One moment from the picture at the top, held still and cropped to the bear: his face shows twice, the live picture and, fainter and slightly offset, the earlier frame.">
-<figcaption><p>The picture at the top, held still: the face shows twice, the live picture and,
-fainter and a little to one side, the frame before. The gap between them is the move.</p></figcaption>
-</figure>
-</section>
-
-<section id="screens" class="rv">
-<h2>Screens</h2>
-<div class="screens">
-<figure><img src="capture.webp" width="1170" height="540" loading="lazy" alt="The capture screen over a film of a felted bear holding a small carved wooden spoon: exposure locked, onion skin on, the round shutter and the Review, Play, Compare, Undo shot and Tools buttons on the right.">
-<figcaption><b>Shooting.</b> Locked, onion skin on, the controls shown. Hide them and only the picture, the shutter and the count are left.</figcaption></figure>
-<figure><img src="review.webp" width="1170" height="540" loading="lazy" alt="Review for a film of 130 frames and 5.4 seconds: the current frame on the left, a strip of thumbnails, Prev, Play and Next, then Reshoot, Insert, Move and Delete, and Timing, Frames, Export and More.">
-<figcaption><b>Review.</b> A strip of frames under a fixed marker; the frame on screen and the film each get one row of actions.</figcaption></figure>
-<figure><img src="frames.webp" width="1170" height="540" loading="lazy" alt="The Frames view, a grid of numbered frames with five selected, and Copy, Cut, Move, Delete and Hold along the bottom.">
-<figcaption><b>Frames.</b> The whole film as a sheet. Select any frames, together or scattered, and copy, cut, move or hold them, even into another film.</figcaption></figure>
-<figure><img src="tools.webp" width="1170" height="540" loading="lazy" alt="The Tools sheet open over the capture screen: Self-timer, Interval and Test shots, then Manual controls, Focus lock, Focus peaking, Histogram and Focus pull, then Guides, Level and Reference picture.">
-<figcaption><b>Tools.</b> A sheet over the live picture, so a guide or the level shows the moment it is switched on.</figcaption></figure>
+<figcaption>The face shows twice: the live picture and, fainter, the frame before. The gap is the move.</figcaption></figure>
 </div>
 </section>
 
-<section id="features" class="rv">
-<h2>Everything it does</h2>
-<div class="cols">
+<section id="shooting" class="rv">
+<h2><span class="no">03</span>Shooting</h2>
+<div class="spread">
 <div>
-<h3>/ Shooting</h3>
+<p>The screen holds only the picture, the shutter and the frame count. Everything else is one tap away, and
+stays out of the way until then.</p>
 <ul class="feats">
-<li><b>Lens picker</b> by focal length, with RAW (DNG) from every lens that offers it.</li>
-<li><b>Exposure lock</b> for the film, with shutter, ISO and warmth nudged on top of it.</li>
-<li><b>Focus</b>: tap, or press and hold to lock; focus peaking; a focus pull between two set distances, one step a frame.</li>
-<li><b>Onion skin</b> of up to three frames, or a difference view.</li>
-<li><b>Play</b> loops the last frames over the live view at the film's speed, ending on the live picture.</li>
-<li><b>Shoot on twos</b>, threes or fours: new frames hold as many beats as you choose.</li>
-<li><b>Guides</b>: drawn paths with a tick for each frame, masks for 16:9, 1.85, 2.39:1, 4:3, 4:5, 9:16 and square, a level, a histogram.</li>
-<li><b>Reference</b>: a still or a video laid over the picture; a video steps with the frame numbers.</li>
-<li><b>Interval</b> from 0.3 seconds to a minute, a self-timer, and <b>Auto shoot</b> at 8 to 30 frames a second for a held pose in a moving world.</li>
-<li><b>Exposure passes</b>: a darker and a brighter picture with each frame, if wanted.</li>
-<li><b>Green screen</b> keyed live, to judge it at the rig.</li>
-<li><b>Warnings</b> when the brightness drifts, the camera is knocked, the phone runs hot, or the battery or card will run out during a run.</li>
-</ul>
-<h3>/ The rig</h3>
-<ul class="feats">
-<li><b>Shutter</b> on the screen, the volume keys, a Bluetooth remote, or the Dragonframe Bluetooth keypad.</li>
-<li><b>Clean monitor</b>: a USB-C monitor shows the picture with nothing over it, or mirrors the phone at a tap.</li>
-<li><b>Bash light</b>: the phone's own light lights the set and goes dark for each shot.</li>
-<li><b>Test shots</b> kept out of the film.</li>
+<li><b>Every lens.</b> Many phones list only some of their rear lenses; komadori finds the rest and names each by its focal length, with RAW from any that offers it.</li>
+<li><b>Focus</b> by a tap, locked with a long press, with peaking and a pull between two distances.</li>
+<li><b>Play</b> loops the last frames over the live view at the film's speed.</li>
+<li><b>Shoot on twos</b>, threes or fours.</li>
+<li><b>Interval</b> from 0.3 seconds to a minute, and <b>Auto shoot</b> at 8 to 30 frames a second for a held pose in a moving world.</li>
+<li><b>Exposure passes</b>: a darker and a brighter picture with each frame.</li>
+<li><b>Warnings</b> when the light drifts, the camera is knocked, or the battery or card will run out.</li>
 </ul>
 </div>
+<figure><img class="shot" src="capture.webp" width="1170" height="540" loading="lazy" alt="The capture screen over a film of a felted bear holding a small carved wooden spoon: exposure locked, onion skin on, the round shutter and the Review, Play, Compare, Undo shot and Tools buttons on the right.">
+<figcaption>Locked, onion skin on, the controls shown.</figcaption></figure>
+</div>
+</section>
+
+<section id="tools" class="rv">
+<h2><span class="no">04</span>Tools</h2>
+<div class="spread flip">
 <div>
-<h3>/ Review and editing</h3>
+<p>Tools open as a sheet over the live picture, so a guide or the level shows the moment it is switched on.</p>
 <ul class="feats">
-<li><b>Reshoot, insert, move, delete, hold</b>, or drag a frame along the strip; tap for a full-size look at sharpness.</li>
-<li><b>Frames view</b> for any selection: copy, cut, move, hold, paste into another film.</li>
+<li><b>Drawn paths</b> with a tick for each frame's step, the next one lit.</li>
+<li><b>Masks</b> for 16:9, 1.85, 2.39:1, 4:3, 4:5, 9:16 and square.</li>
+<li><b>A level</b>, a <b>histogram</b>, and a live <b>green screen</b> key.</li>
+<li><b>Reference</b>: a still, or a video that steps along with the frame numbers.</li>
+<li><b>Self-timer</b> and <b>test shots</b> kept out of the film.</li>
+</ul>
+</div>
+<figure><img class="shot" src="tools.webp" width="1170" height="540" loading="lazy" alt="The Tools sheet open over the capture screen: Self-timer, Interval and Test shots, then Manual controls, Focus lock, Focus peaking, Histogram and Focus pull, then Guides, Level and Reference picture.">
+<figcaption>The Tools sheet, over the picture.</figcaption></figure>
+</div>
+</section>
+
+<section id="review" class="rv">
+<h2><span class="no">05</span>Review</h2>
+<div class="spread">
+<div>
+<p>A strip of frames slides under a fixed marker. Tap the picture to see it at full size, the only honest
+way to judge sharpness.</p>
+<ul class="feats">
+<li><b>Reshoot, insert, move, delete</b> or <b>hold</b> a frame, or drag it along the strip.</li>
 <li><b>Takes</b>: retake a frame or a stretch, keep every take, swap them back.</li>
-<li><b>Cut back</b> to an earlier frame and carry on, with the rest kept aside.</li>
-<li><b>Reverse</b> a run in place, or add a reversed copy.</li>
-<li><b>Undo and Redo</b>, fifty deep, kept with the film.</li>
+<li><b>Cut back</b> to an earlier frame and carry on; <b>reverse</b> a run.</li>
 <li><b>Timing</b>: one rate for the film and a hold for each frame, in a panel that stays open while it plays.</li>
-<li><b>Sound and a dope sheet</b>: the film against its waveform, with beats and labels such as mouth shapes.</li>
-<li><b>Flicker report</b>: finds the frames that stand out and matches them to their neighbors.</li>
-<li><b>Adjust picture</b> and <b>title cards</b>, applied at export; the photographs are never changed.</li>
-</ul>
-<h3>/ Finishing</h3>
-<ul class="feats">
-<li><b>MP4</b> made on the phone, with the sound, ready to share.</li>
-<li><b>GIF</b> small enough to send in a message.</li>
-<li><b>An ffmpeg recipe</b> to build the film on a computer, at full size, with the green screen keyed.</li>
-<li><b>Recently deleted</b> keeps a film for thirty days.</li>
+<li><b>Sound and a dope sheet</b>, with beats and labels such as mouth shapes.</li>
+<li><b>Flicker report</b>, <b>adjust picture</b> and <b>title cards</b>, applied at export; the photographs are never changed.</li>
 </ul>
 </div>
+<figure><img class="shot" src="review.webp" width="1170" height="540" loading="lazy" alt="Review for a film of 130 frames and 5.4 seconds: the current frame on the left, a strip of thumbnails, Prev, Play and Next, then Reshoot, Insert, Move and Delete, and Timing, Frames, Export and More.">
+<figcaption>Review: the frame, the strip, and one row each for the frame and the film.</figcaption></figure>
+</div>
+</section>
+
+<section id="frames" class="rv">
+<h2><span class="no">06</span>The whole film at once</h2>
+<div class="spread flip">
+<div>
+<p>Frames lays the film out as a sheet of numbered thumbnails. Select any of them, together or scattered,
+and copy, cut, move or hold them, within the film or into another.</p>
+<p>Every edit can be undone, fifty steps deep, and the history is kept with the film. A deleted film waits
+thirty days before it is gone.</p>
+</div>
+<figure><img class="shot" src="frames.webp" width="1170" height="540" loading="lazy" alt="The Frames view, a grid of numbered frames with five selected, and Copy, Cut, Move, Delete and Hold along the bottom.">
+<figcaption>Five frames picked, ready to move.</figcaption></figure>
+</div>
+</section>
+
+<section id="rig" class="rv">
+<h2><span class="no">07</span>On the rig</h2>
+<div class="cards">
+<div><b>Any shutter</b><p>The screen, the volume keys, a Bluetooth remote, or the Dragonframe Bluetooth keypad, so the phone is never touched.</p></div>
+<div><b>A clean monitor</b><p>Plug in a USB-C monitor and it shows the picture with nothing over it, or mirrors the phone at a tap.</p></div>
+<div><b>A bash light</b><p>The phone's own light lights the set while you work, and goes dark for each shot.</p></div>
 </div>
 </section>
 
 <section id="measured" class="rv">
-<h2>Measured, not guessed</h2>
-<p>Every number komadori is built on was measured on a phone (a Xiaomi 17 Ultra), not taken from a spec sheet.
+<h2><span class="no">08</span>Measured, not guessed</h2>
+<p>Every number komadori is built on was measured on a phone, not taken from a spec sheet.
 The full account is in <a href="https://github.com/wanderwildwood/komadori/blob/main/docs/NOTES.md">the notes</a>.</p>
 <div class="numbers">
-<div><b>6&ndash;18&times;</b><p>less wander in brightness over thirty frames, locked against auto.</p></div>
-<div><b>3 lenses</b><p>the phone leaves off its own list, all opened by komadori, at full size, with RAW and manual control.</p></div>
-<div><b>3.4 fps</b><p>the ceiling for full stills, at any size. Hence an interval down to 0.3 s, and Auto shoot from the video stream.</p></div>
+<div><b>6&ndash;18&times;</b><p>steadier brightness over thirty frames, locked against auto.</p></div>
+<div><b>3 lenses</b><p>that one phone leaves off its own list, all opened by komadori, with RAW and manual control.</p></div>
+<div><b>3.4 fps</b><p>the ceiling for full stills at any size; Auto shoot takes its frames from the video stream instead.</p></div>
 <div><b>0.3&ndash;3 px</b><p>how far a settled rig moves between frames. The knocked-camera warning is set at about 5.</p></div>
-<div><b>4.6 MB</b><p>a 4096&times;3072 RAW frame. RAW is cheap enough to leave on.</p></div>
-<div><b>0.016 px</b><p>what turning stabilization off changed on a steady rig: nothing. It stays off anyway.</p></div>
+<div><b>4.6 MB</b><p>a 4096&times;3072 RAW frame: cheap enough to leave on.</p></div>
+<div><b>0.016 px</b><p>what turning stabilization off changed on a steady rig. It stays off anyway.</p></div>
 </div>
 </section>
 
 <section id="files" class="rv">
-<h2>Your films</h2>
-<p>komadori needs only the camera: no internet, no account, no tracking. Each film is a folder
-of ordinary files, readable by anything, and every edit that renumbers frames writes its plan down first,
-so a phone that dies halfway leaves a film that can be finished or put back exactly.</p>
+<h2><span class="no">09</span>The film stays yours</h2>
+<div class="spread">
+<div>
+<p>Make the movie on the phone, as an MP4 with its sound or a GIF small enough to send, or take the folder to
+a computer with the ffmpeg recipe komadori writes beside it.</p>
+<p>A film is a folder of ordinary files, readable by anything. komadori needs only the camera: no internet,
+no account, no tracking.</p>
+</div>
 <pre class="tree">projects/&lt;date and name&gt;/
   frame_0001.jpg ...   <i>the frames, in order</i>
   frame_0001.dng ...   <i>when RAW is on</i>
-  timing.txt           <i>the rate, the lock, each frame's hold</i>
+  timing.txt           <i>the rate, the lock, each hold</i>
   marks.txt            <i>the drawn guides</i>
   applied.log          <i>what each frame was shot with</i>
   export.txt           <i>the list ffmpeg reads</i></pre>
+</div>
 </section>
 
-<section id="get" class="rv">
-<h2>Get it</h2>
-<p>komadori runs on Android 12 or later, on any phone with a camera; it is happiest on one with several rear
-lenses and a clamp. It is tested on the Xiaomi 17 Ultra, the Pixel 4a and the Mudita Kompakt. It is not
-in the Play Store: download the APK and open it on the phone. Every release has a checksum beside the APK, and
-<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> can keep it up to date.</p>
+<section id="get" class="backcover rv">
+<img src="../shots/komadori-icon.png" width="72" height="72" alt="">
+<p class="name">komadori</p>
+<p>Free, for Android 12 or later. Tested on the Xiaomi 17 Ultra, the Pixel 4a and the Mudita Kompakt.</p>
 <p class="go"><a class="btn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk">Download komadori.apk</a><a class="btn plain" href="https://github.com/wanderwildwood/komadori">Source</a><a class="btn plain" href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a><a class="btn plain obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
-<p>Bugs and ideas are welcome: <a href="https://github.com/wanderwildwood/komadori/issues">open an issue</a>,
-write to <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or find us on the
-<a href="https://discord.gg/UMW8yJg7dQ">Discord</a>.</p>
-<p>Free software under the GNU General Public License, version 3. Its chroma key comes from
-<a href="https://obsproject.com/">OBS Studio</a>, and two details of its focus handling from
-<a href="https://opencamera.org.uk/">Open Camera</a>.</p>
+<p class="small">Not in the Play Store: open the APK on the phone. Every release has a checksum beside it, and
+<a href="https://github.com/ImranR98/Obtainium">Obtainium</a> can keep it up to date. Bugs and ideas:
+<a href="https://github.com/wanderwildwood/komadori/issues">open an issue</a>,
+<a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or the <a href="https://discord.gg/UMW8yJg7dQ">Discord</a>.</p>
+<p class="small">GPL-3.0. The chroma key comes from <a href="https://obsproject.com/">OBS Studio</a>, and two details of
+the focus handling from <a href="https://opencamera.org.uk/">Open Camera</a>.</p>
 </section>
-
 
 </div>
 </main>
