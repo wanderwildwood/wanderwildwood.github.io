@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-18T21:56:58Z</updated>
+  <updated>2026-12-19T04:47:24Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Connections 0.2.46</title>
+    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.46"/>
+    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.46</id>
+    <updated>2026-12-19T04:47:24Z</updated>
+    <content type="text"># Connections 0.2.46
+
+- Groups can now be made in the app: New group is the first row of the Groups tab. On a group page, + adds people, the pencil renames or deletes the group, and a long press chooses people to take out. Nobody is deleted with a group</content>
+  </entry>
   <entry>
     <title>Lens 0.1.53</title>
     <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.53"/>
@@ -557,15 +566,6 @@
     <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.53</id>
     <updated>2026-12-17T22:43:34Z</updated>
     <content type="text"># Typewriter 0.1.53
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Cabinet 0.9.32</title>
-    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.32"/>
-    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.32</id>
-    <updated>2026-12-17T22:38:03Z</updated>
-    <content type="text"># Cabinet 0.9.32
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
