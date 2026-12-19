@@ -32,13 +32,13 @@
    "name": "Connections",
    "summary": "Everyone you know, under tabs for all, favorites and groups.",
    "core": true,
-   "versionName": "0.2.45",
-   "versionCode": 73,
-   "apk": "https://github.com/wanderwildwood/enishi/releases/download/v0.2.45/enishi.apk",
-   "sha256": "5d03e3d40e10ee66542d9badf98e2f1ae0965d5d0a2277163bb95574a7956722",
+   "versionName": "0.2.46",
+   "versionCode": 74,
+   "apk": "https://github.com/wanderwildwood/enishi/releases/download/v0.2.46/enishi.apk",
+   "sha256": "bb9488314812237a3f8fbd6df5f6a47d61e13af743593e2abf20181ba8aa87aa",
    "certSha256": "def146af0a169328cee14b3cb40db62f8d352fadf1e20371dbcf68018c8a5c5b",
    "minSdk": 25,
-   "size": 3961401
+   "size": 3984669
   },
   {
    "package": "com.wanderwildwood.koyomi",
