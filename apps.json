@@ -175,13 +175,13 @@
    "name": "Music Box",
    "summary": "A music player for a folder of your own music, a music server you run, internet radio and YouTube Music.",
    "core": true,
-   "versionName": "2.18.60",
-   "versionCode": 134,
-   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.60/jimeikin.apk",
-   "sha256": "2699ecc29d4651eb04a168a0260af48854169b6080976ee243cd5df59365bf3c",
+   "versionName": "2.18.61",
+   "versionCode": 135,
+   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.61/jimeikin.apk",
+   "sha256": "f26cb27209007e4264411056b496388c1251f640252444452c3501e1de884751",
    "certSha256": "1c65d9181220aa301ee081d172afad194763712ae9e0da634f6596ae1e20764f",
    "minSdk": 28,
-   "size": 10319401
+   "size": 10320589
   },
   {
    "package": "com.wanderwildwood.kirinuki",
