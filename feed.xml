@@ -4,8 +4,35 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-18T14:00:08Z</updated>
+  <updated>2026-12-18T21:56:58Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Lens 0.1.53</title>
+    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.53"/>
+    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.53</id>
+    <updated>2026-12-18T21:56:58Z</updated>
+    <content type="text"># Lens 0.1.53
+
+- One Mode button names the mode in use and opens a list of them all: Photo, Shadows, HDR, Night, Video and Code, each with a sentence saying what it does
+- A mode is picked with one press, instead of pressing through Shadows and HDR
+- Nothing on the camera screen runs off the edge any more</content>
+  </entry>
+  <entry>
+    <title>komadori 0.33.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.33.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.33.0</id>
+    <updated>2026-12-18T20:54:39Z</updated>
+    <content type="text">- **Narration.** In Review, record a line while the film plays from a frame. Each line stays with its frame, is heard in Review, and is mixed with the film&#x27;s sound in the movie, each at its own loudness. The phone asks for the microphone before the first line; it is used for nothing else.
+- **Scenes.** Name the frame a scene starts at. Review&#x27;s More lists the scenes to go to, rename, move earlier or later, join, or export alone as a movie or a GIF with its part of the sound.
+- **Three reference pictures.** A film holds up to three, each with its own strength and its own shown or hidden.
+- **Frame notes.** The dope sheet opens for a film with no sound, its labels grow into notes, and the camera counts down to the next one.
+- **Do Not Disturb while shooting.** A switch in Tools keeps the phone quiet while komadori is in front and puts it back as it was on the way out.
+- On the Mudita Kompakt, the words inside dialogs can now be read.
+- Fixed: Undo shot from the camera left the frame count stale.
+
+
+**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.3...v0.33.0</content>
+  </entry>
   <entry>
     <title>Chess+ 1.3.33-chessplus</title>
     <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.33-chessplus"/>
@@ -541,30 +568,5 @@
     <content type="text"># Cabinet 0.9.32
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.71</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.71"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.71</id>
-    <updated>2026-12-16T12:39:01Z</updated>
-    <content type="text"># Messaging 1.35.71
-
-- Settings &gt; Signal: the Connection row only shows a status, so it no longer has an arrow that suggests it opens something</content>
-  </entry>
-  <entry>
-    <title>komadori 0.32.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.0</id>
-    <updated>2026-12-16T01:53:29Z</updated>
-    <content type="text">- **Reference video.** Choose a video in Tools and it steps along with your frame numbers, at its real speed. It shows in a small box at the top of the screen, or laid over the picture at a strength you set; one tap switches between them. A copy is kept with the film. Review shows it too, next to the frame you&#x27;re stepping through or playing.
-- **A clean picture on a monitor.** Plug in a USB-C monitor and it shows the frame as it will be taken, with nothing over it, or Review&#x27;s frame while Review is open. Tap the monitor to go back to mirroring the phone, so a touch monitor can still work the controls; the Clean monitor chip brings the clean picture back.
-- **Takes.** In Review, More, Retake sets a frame or a marked stretch aside and you shoot it again. Every take is kept, and More, Takes swaps one back in. Undo takes any of it back.
-- **More aspect shapes:** 1.85:1, 4:5 and 9:16. The last shape you chose is remembered.
-- **Exposure passes.** Tools, Shooting, Exposure passes: with the exposure locked, each press also takes a picture 1 or 2 stops darker and one brighter. They stay with their frame through every edit. Export can save the darker and brighter passes as their own movies, to lay over the film in an editor.
-- **Review:** Delete now sits alone in the bottom-right corner. Compare lays the last frame over the whole live picture.
-- **Onion skin across lenses.** When you switch lenses, a ghost shot on another lens is drawn faintly and the status line says which lens it came from, so the new lens&#x27;s picture is easy to see.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.31.0...v0.32.0</content>
   </entry>
 </feed>
