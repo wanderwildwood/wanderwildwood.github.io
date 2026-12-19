@@ -4,8 +4,26 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-19T04:47:24Z</updated>
+  <updated>2026-12-19T13:47:40Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.61</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.61"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.61</id>
+    <updated>2026-12-19T13:47:40Z</updated>
+    <content type="text"># Music Box 2.18.61
+
+- Artists can sort past a leading “The”: turn on Sort artists past “The” in Settings, and The Beatles sorts with the Bs while still showing as written. It is off to begin with, so the list stays as it was until you turn it on</content>
+  </entry>
+  <entry>
+    <title>Tuner 0.1.59</title>
+    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59"/>
+    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59</id>
+    <updated>2026-12-19T13:20:24Z</updated>
+    <content type="text"># Tuner 0.1.59
+
+- 78 more tunings: the guitar has 58 in seven families, plus mandolin and lap steel. Chromatic can read in B flat, E flat or F for transposing instruments. Hold a note to hear it. The tuner no longer names the hum of a quiet room; a reading kept after the note has gone says last heard; a string last heard in tune carries a tick</content>
+  </entry>
   <entry>
     <title>Connections 0.2.46</title>
     <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.46"/>
@@ -548,24 +566,6 @@
     <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.34</id>
     <updated>2026-12-17T22:49:33Z</updated>
     <content type="text"># Remote 0.2.34
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>I Ching 0.1.15</title>
-    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.15"/>
-    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.15</id>
-    <updated>2026-12-17T22:46:26Z</updated>
-    <content type="text"># I Ching 0.1.15
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Typewriter 0.1.53</title>
-    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.53"/>
-    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.53</id>
-    <updated>2026-12-17T22:43:34Z</updated>
-    <content type="text"># Typewriter 0.1.53
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
