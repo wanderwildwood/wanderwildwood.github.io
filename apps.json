@@ -409,13 +409,13 @@
    "name": "Tuner",
    "summary": "A tuner, chromatic or by instrument, with a pitch plot, a cents readout and temperaments well past equal, and a metronome a tap away.",
    "core": false,
-   "versionName": "0.1.58",
-   "versionCode": 59,
-   "apk": "https://github.com/wanderwildwood/onsa/releases/download/v0.1.58/onsa.apk",
-   "sha256": "faf2f89058e8ae9de5955b7e1d73514bf9b9329b533791228da600869ccff9da",
+   "versionName": "0.1.59",
+   "versionCode": 60,
+   "apk": "https://github.com/wanderwildwood/onsa/releases/download/v0.1.59/onsa.apk",
+   "sha256": "098eece417ac40e67b00679eb3169b350ff20aa27ba537da25fe3774ef6cae10",
    "certSha256": "9576fa799934795c26d036b2af8a774d69a9c22190cd44e4190ec6d31e0cf3db",
    "minSdk": 23,
-   "size": 3602244
+   "size": 3663951
   },
   {
    "package": "com.wanderwildwood.dajiki",
