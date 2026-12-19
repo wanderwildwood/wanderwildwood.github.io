@@ -4,8 +4,15 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-19T13:47:40Z</updated>
+  <updated>2026-12-19T23:20:09Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>komadori 0.34.0</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.0"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.0</id>
+    <updated>2026-12-19T23:20:09Z</updated>
+    <content type="text">Many fixes from a full review of the app. Review plays at the film&#x27;s own speed, and copy, cut, paste, reorder, import, Undo and Redo run in the background, so a long film no longer freezes the screen. Do Not Disturb uses a rule of komadori&#x27;s own and never changes yours. Whole-film scans can be stopped, a film held by an edit that could not be saved can be released, a lens without manual exposure lets the camera hold its own, and a new font size keeps Review open.</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.61</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.61"/>
@@ -557,15 +564,6 @@
     <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.35</id>
     <updated>2026-12-17T22:52:43Z</updated>
     <content type="text"># Pictures 0.8.35
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Remote 0.2.34</title>
-    <link href="https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.34"/>
-    <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.34</id>
-    <updated>2026-12-17T22:49:33Z</updated>
-    <content type="text"># Remote 0.2.34
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
