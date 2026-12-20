@@ -305,13 +305,13 @@
    "name": "Practice",
    "summary": "A meditation timer and a habit tracker.",
    "core": false,
-   "versionName": "0.2.16",
-   "versionCode": 32,
-   "apk": "https://github.com/wanderwildwood/nikka/releases/download/v0.2.16/nikka.apk",
-   "sha256": "5101be6830c010e93039afbf5b87895edadd620d8892203fb15bacf65aa11d30",
+   "versionName": "0.2.17",
+   "versionCode": 33,
+   "apk": "https://github.com/wanderwildwood/nikka/releases/download/v0.2.17/nikka.apk",
+   "sha256": "840ff1f238dd22d1b44e083515fcef3b2ecf8c0f9444ed2463ff0c26ed31e9b5",
    "certSha256": "66398e8b68313da337a60da303433e2cc7d4a88143fc2a9c3b0a1f57ed3630dc",
    "minSdk": 31,
-   "size": 3007111
+   "size": 3008531
   },
   {
    "package": "com.wanderwildwood.ibasho",
