@@ -231,6 +231,7 @@ footer p{max-width:70ch;opacity:.85}
 <blockquote>“Pretty funny actually.”<cite>Allygirl, founder of the thread (<a href="https://forum.mudita.com/t/16884/19">19</a>)</cite></blockquote>
 <blockquote>“Finally, Mudita community got its own inside joke.”<cite>buiosu (<a href="https://forum.mudita.com/t/16884/24">24</a>)</cite></blockquote>
 <blockquote>“I read none of it.”<cite>c-boogie (<a href="https://forum.mudita.com/t/16884/35">35</a>)</cite></blockquote>
+<blockquote>“I stand behind the turtle.”<cite>janlo (<a href="https://forum.mudita.com/t/16884/39">39</a>)</cite></blockquote>
 <blockquote>“Well, now I definitely have to install Level.”<cite>GP1 (<a href="https://forum.mudita.com/t/16884/36">36</a>)</cite></blockquote>
 </div>
 </div></section>
@@ -297,7 +298,9 @@ const log=[
 [34,'20 Dec','wander','The withdrawn reply','A reply is posted and removed again within minutes, for calm. Its contents are classified.'],
 [35,'20 Dec','c-boogie','The cursory glance','Both 100% calm and the furthest thing from calm. Read none of it, giving only cursory glances to the material furthest from the source.'],
 [36,'20 Dec','GP1','The first new citizen','Will install Level for the holiday DIY.'],
-[37,'20 Dec','wander','The Ministry','The Ministry of Calm is founded, and its first honour is awarded. This article follows soon after, and is not read.']];
+[37,'20 Dec','wander','The Ministry','The Ministry of Calm is founded, and its first honour is awarded. This article follows soon after, and is not read.'],
+[38,'20 Dec','Sharaz','The call for kindness','A member of the Mudita team asks everyone to keep the thread on topic and kind, to Allygirl and to each other: no mocking, no pile-ons. The Ministry enters it into the record as the first official guidance it has received, and agrees with it.'],
+[39,'20 Dec','janlo','The first citizen without translation','Without understanding the tribe’s language, janlo stands behind the turtle. No translation was required.']];
 document.getElementById('log').innerHTML=log.map(([n,d,who,t,x])=>`<li id="p${n}"><div class="when"><a href="${F}${n}">#${n}</a><span>${d}</span></div><div><h3>${t}</h3><p>${x}</p><p class="by">${who}</p></div></li>`).join('');
 
 const gallery=[
