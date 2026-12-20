@@ -253,13 +253,13 @@
    "name": "Audio Reader",
    "summary": "An audiobook player.",
    "core": false,
-   "versionName": "1.3.78",
-   "versionCode": 208,
-   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.78/mimidoku.apk",
-   "sha256": "16e3cec9f1f28a198e98d7c2cfc6ae99c9004a2440476be82beaa5ff153149cb",
+   "versionName": "1.3.79",
+   "versionCode": 209,
+   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.79/mimidoku.apk",
+   "sha256": "29a1ca75439bd4731c2ea3b9c25f756ff6076098afd6cd6954f400b6c347cc78",
    "certSha256": "dd932da2650dfc58b52ac6897648eb2a2e9ee8ae67d750c3869ddd3ca0d83f0e",
    "minSdk": 28,
-   "size": 5706260
+   "size": 5750912
   },
   {
    "package": "com.wanderwildwood.yumecho",
