@@ -474,13 +474,13 @@
    "name": "Level",
    "summary": "A spirit level that knows whether it is lying flat or standing on an edge, and shows the right vial for each.",
    "core": false,
-   "versionName": "0.1.44",
-   "versionCode": 45,
-   "apk": "https://github.com/wanderwildwood/mizumori/releases/download/v0.1.44/mizumori.apk",
-   "sha256": "489468b6cc013453a3d39fcf6f5b58cfcb549e36dabb8360714b483e047b75cb",
+   "versionName": "0.1.45",
+   "versionCode": 46,
+   "apk": "https://github.com/wanderwildwood/mizumori/releases/download/v0.1.45/mizumori.apk",
+   "sha256": "5996b3df16b6b35bb63dd967712c3d5eede93f6261ec4300b7699b1a09c4b54e",
    "certSha256": "0ba1a47376e5fd3b33c3ea1a7fce5997287de12abd51774f76f6d7e0e69cf276",
    "minSdk": 31,
-   "size": 2327103
+   "size": 2368367
   },
   {
    "package": "com.wanderwildwood.sokudokei",
