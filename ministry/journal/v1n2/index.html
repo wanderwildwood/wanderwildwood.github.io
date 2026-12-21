@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asking Twice — Journal of Calm Studies 1(2)</title>
+<meta name="description" content="A census of 27 forum topics about an app store on a calm phone: 956 posts, when owners asked to remove it, how the company answered, and how fast. With open data and peer review by a turtle.">
+<meta property="og:title" content="Asking Twice: Removal Requests and Company Replies in a Phone Forum">
+<meta property="og:description" content="Journal of Calm Studies 1(2). 956 posts, 27 topics, open data, and a reviewer who is still on page 1 of the previous issue.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/journal/v1n2/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../../calm.css">
+<style>
+.chart{border:1px solid var(--line);background:var(--paper);padding:14px 14px 8px;margin:18px 0}
+.chart h3{margin:0 0 10px;font-size:15px}
+.cols{display:flex;align-items:flex-end;gap:4px;height:200px;border-bottom:2px solid var(--ink);padding-top:16px}
+.cols .w{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;min-width:0}
+.cols .w i{display:block}
+.cols .p{background:var(--line)}
+.cols .c{background:var(--green)}
+.cols .r{background:#b3261e}
+.cols .door{position:absolute;top:-16px;bottom:0;left:-3px;border-left:2px dashed #b3261e}
+.xl{display:flex;gap:4px;font:11px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin-top:4px}
+.xl span{flex:1;text-align:center;min-width:0;overflow:hidden}
+.key{font-size:14px;color:var(--mute);margin:8px 0 0}
+.key i{display:inline-block;width:11px;height:11px;margin:0 4px 0 12px;vertical-align:middle}
+td.n,th.n{text-align:right;padding-right:10px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">Ministry of Calm</a><span><a href="../">Journal 1(1)</a> · <a href="../../inquiry/">Turtle Inquiry</a> · <a href="../../timeline/">Timeline</a></span></header>
+<main>
+<div class="crest"><span>Journal of Calm Studies · Volume 1, Number 2</span><span>Received 21 December 2026 · Accepted the same day, which the editor regrets</span></div>
+<h1>Asking Twice: Removal Requests and Company Replies in a Phone Forum, September–December 2026</h1>
+<p class="kw">Office of Investigations, Ministry of Calm · Data: <a href="census.json">census.json</a> · Impact factor: one turtle</p>
+
+<div class="box">
+<p><b>Abstract.</b> When a calm phone gained an app store by software update, some owners asked to be able to remove it. We assembled every forum topic about the store from its preview in September 2026 to December 2026 (27 topics, 956 posts, 184 people, 25,468 views) and measured when removal was requested, when the company posted, and how quickly requests were answered. The first request came two months before release and was answered the same day. Requests peaked in the fortnight after release, when the company also posted most. The company answered most requesters directly, with a median wait of about 22 hours for a direct reply. Requests did not stop after answers were given, because the answers did not include the thing asked for. We conclude that this was not a failure of listening but of resolution, and that a forum is a poor proxy for owners as a whole. Data are open.</p>
+<p class="kw">Keywords: app stores; consent; customer support; E Ink; forums; one-way doors; turtles</p>
+</div>
+
+<h2>1. Introduction</h2>
+<p>The previous issue of this journal studied one thread and found two kinds of owner who want the same phone with the friction in different places.<sup><a href="#r1">1</a></sup> It recommended no design. Readers asked a narrower question: when owners asked for a way to remove the store, what happened? This paper answers with counts.</p>
+
+<h2>2. Data and method</h2>
+<p>We collected 27 topics from the public forum that discuss the store, found by searching for its name and for words about removing it, and fetched every post from the forum’s public data on 21 December 2026. Company posts are those by accounts in the company’s staff group (four accounts). A post counts as a removal request if, outside quoted text, it uses words such as <i>remove, uninstall, disable, get rid of</i> or <i>opt out</i> near the store’s name. This finds 50 posts by 32 people. It misses at least one request made inside a quotation, the first one, on 14 September, which is answered in the record by the company’s reply. We therefore report at least 33 requesters. A requester counts as answered if a company account replied to one of their posts or mentioned them by name. Reply time is measured from a request to the first company post in the same topic that replies to it or names its author.</p>
+
+<h2>3. Results</h2>
+<div class="chart"><h3>Figure 1. Posts per week in the 27 topics, with company posts and removal requests</h3>
+<div class="cols" id="f1" role="img" aria-label="Weekly posts from 31 August to 21 December 2026. Activity is low until mid-November, peaks at 279 posts in the week of 16 November when the update rolled out, and 242 the week after, then falls. Removal requests peak at 24 in the week of 23 November."></div>
+<div class="xl" id="f1x" aria-hidden="true"></div>
+<p class="key"><i style="background:var(--line)"></i>all posts<i style="background:var(--green)"></i>company posts<i style="background:#b3261e"></i>removal requests · dashed line: the update begins (18 November)</p></div>
+
+<p><b>3.1 Timing.</b> The first request came on 14 September, during the preview, and was answered the same day with a promise to ask the team. Requests then appear in late October, when the company confirmed the store could be hidden but not uninstalled, and peak in the two weeks after the update began: 31 of the 50 requests came in the fortnight from 16 November, alongside 521 of the 956 posts.</p>
+<p><b>3.2 The company posted most when owners did.</b> Company accounts wrote 201 posts, 92 of them in the same fortnight. One account, the community manager’s, wrote 176.</p>
+<p><b>3.3 Most requesters were answered, and quickly.</b> Of the 32 requesters found by keyword, 25 received a direct reply or mention; with the September requester, at least 26 of 33. Where a request received a direct reply, the median wait was about 22 hours.</p>
+<p><b>3.4 Requests continued after answers.</b> Requests did not fall to zero after the company’s answers on 29 October and 3 December. Fourteen came in December. The answers acknowledged the request and promised to consider it; none offered removal.</p>
+<p><b>3.5 Owners are not one group.</b> About 26 people wrote warmly about the store. Seven of them also asked to be able to remove it.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Topic</th><th class="n">Views</th><th class="n">Posts</th><th class="n">Company</th><th class="n">Requests</th></tr></thead>
+<tbody id="t1"></tbody></table></div>
+<p class="key">Table 1. The 27 topics, in order of creation. Requests are keyword-found removal posts and undercount.</p>
+
+<h2>4. Discussion</h2>
+<p>The record does not support the view that the company ignored owners. It posted often, answered most requesters by name, usually within a day, and conceded points, including a mistake about the music player. It also does not support the view that owners were satisfied by those answers. Requests continued because the answers were about the request, not the thing requested.</p>
+<p>The pattern is familiar from customer support: a high response rate with a low resolution rate. It matters more here because of what the Turtle Inquiry calls the one-way door. Owners who had installed the update could not undo it, and owners who had not could not be sure of future security updates if they waited.<sup><a href="#r2">2</a></sup> A request repeated under those conditions is not impatience. It is the only option left.</p>
+<p>The founder notes that far more people own the phone than post on the forum.<sup><a href="#r3">3</a></sup> That is true, and it limits this paper. It also cuts both ways: the people who never post cannot be counted as content, any more than as discontented. The investigation makes the same point, and proposes the same remedy: if the store could be removed, the company would learn how many owners want it.<sup><a href="#r4">4</a></sup></p>
+
+<h2>5. Limitations</h2>
+<p>Keyword counts are crude and undercount. Topic selection depends on search. Forum posters are a self-selected minority of owners. Reply times measure the first company response, not its quality. The paper was written by an office of a parody ministry, about a thread in which that ministry is itself a participant; the data are open so that anyone can check.</p>
+
+<h2>Data availability</h2>
+<p><a href="census.json">census.json</a>: weekly counts and the topic table, with no usernames. The underlying posts are public on the forum.</p>
+
+<h2 id="review">Peer review</h2>
+<div class="review"><h3>Reviewer 1</h3>
+<p>A careful, modest paper. The keyword method is weak, and the authors say so twice. I would add that a median reply time says nothing about whether replies were satisfying; the authors make this point in §4 but should put it in the abstract. Recommendation: minor revisions.</p></div>
+<div class="review"><h3>Reviewer 2</h3>
+<p>I am still on page 1 of the previous issue. I have been asked to review this one as well. I have read its title. It is a good title.</p>
+<p>Figure 1 has a tall part in November. I have looked at it for some time. It reminds me of a hill, which I would go around.</p>
+<p>Recommendation: major revisions. Slower. Also, please send the previous issue again; I have lost my place.</p></div>
+<div class="review"><h3>Response from the authors</h3>
+<p>We thank Reviewer 1 and have added the point to the abstract (“not a failure of listening but of resolution”). We thank Reviewer 2 and have sent the previous issue again, with a bookmark at page 1.</p></div>
+<p class="stamp">ACCEPTED<br><small style="font-size:12px">AT THE MOMENT</small></p>
+
+<h2>References</h2>
+<ol class="refs">
+<li id="r1">Journal of Calm Studies (2026). <a href="../">Where the Friction Lives</a>. 1(1).</li>
+<li id="r2">Ministry of Calm (2026). <a href="../../inquiry/">The Turtle Inquiry</a>, Part I(D).</li>
+<li id="r3">Founder’s forum post, 30 November 2026, <a href="https://forum.mudita.com/t/16138/21">t/16138/21</a>.</li>
+<li id="r4">Allygirl (2026). <a href="https://mudita.review/#optionality">Mudita: Big Tech, but Make It Calm</a>, section “What ‘optional’ means”.</li>
+</ol>
+<p class="notes" style="margin-top:28px">The Journal of Calm Studies is published by a parody ministry and is not affiliated with Mudita or with anyone in the thread. Its counts are real.</p>
+</main>
+<script>
+{
+const W=[["31 Aug",22,2,0],["7 Sep",30,8,0],["14 Sep",40,10,0],["21 Sep",10,4,0],["28 Sep",0,0,0],["5 Oct",16,4,0],["12 Oct",11,5,0],["19 Oct",16,4,0],["26 Oct",26,9,4],["2 Nov",39,15,0],["9 Nov",43,9,1],["16 Nov",279,44,7],["23 Nov",242,48,24],["30 Nov",81,26,4],["7 Dec",24,4,6],["14 Dec",73,7,4],["21 Dec",4,2,0]];
+const max=279,f1=document.getElementById('f1'),x=document.getElementById('f1x');
+f1.innerHTML=W.map(([w,p,c,r])=>{const h=v=>(v/max*100)+'%';return `<div class="w" title="Week of ${w}: ${p} posts, ${c} by the company, ${r} removal requests" style="height:100%">${w==='16 Nov'?'<span class="door"></span>':''}<i class="r" style="height:${h(r)}"></i><i class="c" style="height:${h(c)}"></i><i class="p" style="height:${h(p-c-r)}"></i></div>`}).join('');
+x.innerHTML=W.map(([w],i)=>`<span>${i%2===0?w:''}</span>`).join('');
+const T=[[15333,"Teaser for upcoming MuditaOS K 2.0",3778,95,29,0],[15477,"With InkApps store coming in K OS 2.0, what apps do you want to see?",1356,40,2,0],[15488,"Blog: MuditaOS K 2.0 at IFA 2026: A First Look",2040,52,19,0],[16074,"InkApps Brings More choice for your Mudita Kompakt",1120,29,10,4],[16138,"Two years of Mudita Kompakt",1021,23,9,0],[16198,"Blog: Meet InkApps",657,19,8,0],[16287,"“Could” phones and “can’t” phones",655,20,4,3],[16362,"Inkapps is coming",1180,45,7,1],[16382,"The MuditaOS K 2.0 rollout has begun",2910,154,32,4],[16385,"MuditaOS K 2.0 initial feedback",3155,154,25,9],[16408,"How to disable InkApps with ADB",149,3,1,1],[16412,"Ink apps w/o login",523,16,7,0],[16428,"Mudita Is A Relatively Tiny Company",177,8,1,0],[16434,"InkApps on KompaktOS",210,5,2,0],[16506,"MuditaOS K 2.0 update fully released",723,36,11,0],[16531,"Move InkApps to Mudita Center",462,22,4,3],[16548,"How To Remove InkApps / KalmLauncher",342,9,2,3],[16561,"Can’t Login to InkApps",129,5,2,1],[16572,"MuditaOS K 2.0: A Different Product for a Different Customer",2228,100,16,13],[16617,"The google section on settings",765,39,3,1],[16637,"Mudita software development relying on LLMs?",410,13,1,0],[16718,"InkApps “ai assisted” tag for apps",443,11,1,0],[16749,"Is InkApps “curated”?",225,8,0,3],[16757,"Psychology and the 2.0 update",387,6,2,1],[16879,"Please make InkApps usable without a Mudita account",78,2,1,0],[16881,"App Organization in InkApps",68,3,1,0],[16884,"Mudita: Big Tech, but Make It Calm",277,39,1,3]];
+document.getElementById('t1').innerHTML=T.map(([id,t,v,p,c,r])=>`<tr><td><a href="https://forum.mudita.com/t/${id}">${t}</a></td><td class="n">${v.toLocaleString('en')}</td><td class="n">${p}</td><td class="n">${c}</td><td class="n">${r}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

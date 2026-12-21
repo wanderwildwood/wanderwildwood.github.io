@@ -1,0 +1,366 @@
+{
+ "captured": "2026-12-21",
+ "source": "forum.mudita.com public JSON, 27 topics",
+ "notes": "No usernames. Removal posts found by keyword; undercounts (e.g. requests inside quotations). Company = accounts in the MuditaTeam group.",
+ "weekly": [
+  {
+   "week_of": "2026-08-31",
+   "posts": 22,
+   "company_posts": 2,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-09-07",
+   "posts": 30,
+   "company_posts": 8,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-09-14",
+   "posts": 40,
+   "company_posts": 10,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-09-21",
+   "posts": 10,
+   "company_posts": 4,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-09-28",
+   "posts": 0,
+   "company_posts": 0,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-10-05",
+   "posts": 16,
+   "company_posts": 4,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-10-12",
+   "posts": 11,
+   "company_posts": 5,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-10-19",
+   "posts": 16,
+   "company_posts": 4,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-10-26",
+   "posts": 26,
+   "company_posts": 9,
+   "removal_posts": 4
+  },
+  {
+   "week_of": "2026-11-02",
+   "posts": 39,
+   "company_posts": 15,
+   "removal_posts": 0
+  },
+  {
+   "week_of": "2026-11-09",
+   "posts": 43,
+   "company_posts": 9,
+   "removal_posts": 1
+  },
+  {
+   "week_of": "2026-11-16",
+   "posts": 279,
+   "company_posts": 44,
+   "removal_posts": 7
+  },
+  {
+   "week_of": "2026-11-23",
+   "posts": 242,
+   "company_posts": 48,
+   "removal_posts": 24
+  },
+  {
+   "week_of": "2026-11-30",
+   "posts": 81,
+   "company_posts": 26,
+   "removal_posts": 4
+  },
+  {
+   "week_of": "2026-12-07",
+   "posts": 24,
+   "company_posts": 4,
+   "removal_posts": 6
+  },
+  {
+   "week_of": "2026-12-14",
+   "posts": 73,
+   "company_posts": 7,
+   "removal_posts": 4
+  },
+  {
+   "week_of": "2026-12-21",
+   "posts": 4,
+   "company_posts": 2,
+   "removal_posts": 0
+  }
+ ],
+ "topics": [
+  {
+   "id": 15333,
+   "title": "Teaser for upcoming MuditaOS K 2.0",
+   "created": "2026-09-04",
+   "views": 3778,
+   "posts": 95,
+   "company_posts": 29,
+   "removal_posts": 0
+  },
+  {
+   "id": 15477,
+   "title": "With InkApps store coming in K OS 2.0, what apps do you want to see?",
+   "created": "2026-09-12",
+   "views": 1356,
+   "posts": 40,
+   "company_posts": 2,
+   "removal_posts": 0
+  },
+  {
+   "id": 15488,
+   "title": "Blog: MuditaOS K 2.0 at IFA 2026: A First Look at What’s Coming",
+   "created": "2026-09-13",
+   "views": 2040,
+   "posts": 52,
+   "company_posts": 19,
+   "removal_posts": 0
+  },
+  {
+   "id": 16074,
+   "title": "InkApps Brings More choice for your Mudita Kompakt",
+   "created": "2026-10-22",
+   "views": 1120,
+   "posts": 29,
+   "company_posts": 10,
+   "removal_posts": 4
+  },
+  {
+   "id": 16138,
+   "title": "Two years of Mudita Kompakt. And the best is yet to come! 🎉",
+   "created": "2026-10-29",
+   "views": 1021,
+   "posts": 23,
+   "company_posts": 9,
+   "removal_posts": 0
+  },
+  {
+   "id": 16198,
+   "title": "Blog: Meet InkApps: More Choice for Your Mudita Kompakt",
+   "created": "2026-11-03",
+   "views": 657,
+   "posts": 19,
+   "company_posts": 8,
+   "removal_posts": 0
+  },
+  {
+   "id": 16287,
+   "title": "\"Could\" phones and \"can't\" phones: what the InkApps conversation is really about",
+   "created": "2026-11-09",
+   "views": 655,
+   "posts": 20,
+   "company_posts": 4,
+   "removal_posts": 3
+  },
+  {
+   "id": 16362,
+   "title": "Inkapps is coming",
+   "created": "2026-11-16",
+   "views": 1180,
+   "posts": 45,
+   "company_posts": 7,
+   "removal_posts": 1
+  },
+  {
+   "id": 16382,
+   "title": "The MuditaOS K 2.0 rollout has begun :)",
+   "created": "2026-11-18",
+   "views": 2910,
+   "posts": 154,
+   "company_posts": 32,
+   "removal_posts": 4
+  },
+  {
+   "id": 16385,
+   "title": "MuditaOS K 2.0 initial feedback",
+   "created": "2026-11-18",
+   "views": 3155,
+   "posts": 154,
+   "company_posts": 25,
+   "removal_posts": 9
+  },
+  {
+   "id": 16408,
+   "title": "How to disable InkApps on the Mudita Kompakt with ADB",
+   "created": "2026-11-19",
+   "views": 149,
+   "posts": 3,
+   "company_posts": 1,
+   "removal_posts": 1
+  },
+  {
+   "id": 16412,
+   "title": "Ink apps w/o login",
+   "created": "2026-11-19",
+   "views": 523,
+   "posts": 16,
+   "company_posts": 7,
+   "removal_posts": 0
+  },
+  {
+   "id": 16428,
+   "title": "Mudita Is A Relatively *Tiny* Company - A Community Note",
+   "created": "2026-11-20",
+   "views": 177,
+   "posts": 8,
+   "company_posts": 1,
+   "removal_posts": 0
+  },
+  {
+   "id": 16434,
+   "title": "InkApps on KompaktOS",
+   "created": "2026-11-20",
+   "views": 210,
+   "posts": 5,
+   "company_posts": 2,
+   "removal_posts": 0
+  },
+  {
+   "id": 16506,
+   "title": "MuditaOS K 2.0 update fully released to all users!",
+   "created": "2026-11-23",
+   "views": 723,
+   "posts": 36,
+   "company_posts": 11,
+   "removal_posts": 0
+  },
+  {
+   "id": 16531,
+   "title": "Move InkApps to Mudita Center",
+   "created": "2026-11-23",
+   "views": 462,
+   "posts": 22,
+   "company_posts": 4,
+   "removal_posts": 3
+  },
+  {
+   "id": 16548,
+   "title": "How To Remove InkApps / KalmLauncher",
+   "created": "2026-11-24",
+   "views": 342,
+   "posts": 9,
+   "company_posts": 2,
+   "removal_posts": 3
+  },
+  {
+   "id": 16561,
+   "title": "Can't Login to InkApps",
+   "created": "2026-11-24",
+   "views": 129,
+   "posts": 5,
+   "company_posts": 2,
+   "removal_posts": 1
+  },
+  {
+   "id": 16572,
+   "title": "MuditaOS K 2.0: A Different Product for a Different Customer, At the Expense of Existing Customers",
+   "created": "2026-11-25",
+   "views": 2228,
+   "posts": 100,
+   "company_posts": 16,
+   "removal_posts": 13
+  },
+  {
+   "id": 16617,
+   "title": "Anybody else find the google section on settings a little concerning?",
+   "created": "2026-11-27",
+   "views": 765,
+   "posts": 39,
+   "company_posts": 3,
+   "removal_posts": 1
+  },
+  {
+   "id": 16637,
+   "title": "Mudita software development relying on LLMs?",
+   "created": "2026-11-29",
+   "views": 410,
+   "posts": 13,
+   "company_posts": 1,
+   "removal_posts": 0
+  },
+  {
+   "id": 16718,
+   "title": "Inkapps - \"ai assisted\" or \"vibe coded\" tag for apps",
+   "created": "2026-12-04",
+   "views": 443,
+   "posts": 11,
+   "company_posts": 1,
+   "removal_posts": 0
+  },
+  {
+   "id": 16749,
+   "title": "Is InkApps \"curated\"?",
+   "created": "2026-12-07",
+   "views": 225,
+   "posts": 8,
+   "company_posts": 0,
+   "removal_posts": 3
+  },
+  {
+   "id": 16757,
+   "title": "Psychology and the 2.0 update",
+   "created": "2026-12-08",
+   "views": 387,
+   "posts": 6,
+   "company_posts": 2,
+   "removal_posts": 1
+  },
+  {
+   "id": 16879,
+   "title": "Please make InkApps usable without a Mudita account",
+   "created": "2026-12-19",
+   "views": 78,
+   "posts": 2,
+   "company_posts": 1,
+   "removal_posts": 0
+  },
+  {
+   "id": 16881,
+   "title": "App Organization in InkApps",
+   "created": "2026-12-19",
+   "views": 68,
+   "posts": 3,
+   "company_posts": 1,
+   "removal_posts": 0
+  },
+  {
+   "id": 16884,
+   "title": "Mudita: Big Tech, but Make It Calm — An Independent Investigation",
+   "created": "2026-12-19",
+   "views": 277,
+   "posts": 39,
+   "company_posts": 1,
+   "removal_posts": 3
+  }
+ ],
+ "totals": {
+  "posts": 956,
+  "people": 184,
+  "views": 25468,
+  "removal_posts": 50,
+  "removal_people_min": 33,
+  "warm_people_approx": 26,
+  "both": 7,
+  "company_posts": 201,
+  "requesters_answered": "25 of 32 keyword-found, plus the September requester",
+  "median_hours_to_direct_reply": 21.9
+ }
+}

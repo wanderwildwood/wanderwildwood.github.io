@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Line: A Timeline of the App Store on a Calm Phone — Ministry of Calm</title>
+<meta name="description" content="Every dated fact from the Turtle Inquiry on one line, from the December 2023 tender to today, with the one-way door marked and the turtle’s progress shown to scale.">
+<meta property="og:title" content="The Long Line">
+<meta property="og:description" content="From a 2023 tender to a 2026 thread, every dated fact on one line. With a one-way door.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/timeline/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.filters label{font:14px "Departure Mono",ui-monospace,monospace;border:1px solid var(--line);padding:8px 12px;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--paper)}
+ol.line{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--ink);position:relative}
+ol.line>li{position:relative;margin:0 0 18px;padding-left:14px}
+ol.line>li::before{content:"";position:absolute;left:-35px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+ol.line>li.co::before{background:var(--green)}
+ol.line>li.own::before{background:#b3261e;border-color:#b3261e}
+ol.line>li.th::before{background:var(--yel)}
+.d{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);display:block}
+.tag{font:12px "Departure Mono",ui-monospace,monospace;border:1px solid var(--line);padding:0 6px;margin-left:6px;color:var(--mute)}
+li.door{margin:28px 0 28px -26px;padding:14px 16px 14px 40px;border:3px solid #b3261e;background:var(--paper)}
+li.door::before{display:none}
+li.door b{font:18px "Departure Mono",ui-monospace,monospace;font-weight:400;color:#b3261e;display:block}
+li.year{margin:30px 0 14px -26px;padding-left:0;font:22px "Departure Mono",ui-monospace,monospace}
+li.year::before{display:none}
+li.future{opacity:.75}
+li.future::before{border-style:dashed}
+.legend{font-size:15px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;margin:0 4px 0 10px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../inquiry/">Turtle Inquiry</a> · <a href="../start/">Don’t start here</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · The Turtle Inquiry, Annex D</span><span>21 December 2026</span></div>
+<h1>The Long Line</h1>
+<p class="sub">a line the turtle drew, very slowly, so nobody would have to read the Inquiry. (It is the Inquiry, in order.)</p>
+
+<div class="box">
+<p>Both reviews tell this story as a sequence, and their sequences differ. This is the Inquiry’s, built only from dated sources it could check. Where a date could not be confirmed, it says so. The one-way door is marked where owners met it.</p>
+<p class="legend">Key:<i style="background:var(--green)"></i>the company<i style="background:#b3261e;border-color:#b3261e"></i>owners<i style="background:var(--yel)"></i>the thread and its responses<i></i>others</p>
+</div>
+
+<div class="filters" role="group" aria-label="Show">
+<label><input type="checkbox" data-f="co" checked> The company</label>
+<label><input type="checkbox" data-f="own" checked> Owners</label>
+<label><input type="checkbox" data-f="th" checked> The thread</label>
+<label><input type="checkbox" data-f="ot" checked> Others</label>
+</div>
+
+<ol class="line" id="line">
+<li class="year">2023</li>
+<li class="ot"><span class="d">Feb–May 2023</span>A Polish government funding round for SMEs runs; the company’s project, an E Ink app toolkit with a distribution platform, is later listed among those approved, with a grant of about PLN 6.2 million. <a href="https://mudita.review/record.html#exhibit-parp-grant-award-list">record</a></li>
+<li class="co"><span class="d">19 Dec 2023</span>The company publicly tenders the project’s first task, a design system for E Ink apps, with work to begin in January 2024. Public, as the rules require. <a href="https://mudita.review/record.html#exhibit-december-2023-procurement-notice">record</a></li>
+
+<li class="year">2024</li>
+<li class="ot"><span class="d">Jan 2024</span>The company later recalls announcing the platform project publicly this month. <span class="tag">not confirmed</span> <a href="https://forum.mudita.com/t/16884">see Inquiry 1.15</a></li>
+<li class="co"><span class="d">29 Oct 2024</span>The Kompakt’s Kickstarter campaign launches. <a href="https://mudita.review/record.html#exhibit-kickstarter-launch-announcement">record</a></li>
+<li class="co"><span class="d">31 Oct 2024</span>The campaign FAQ: “at the moment, there is no app store available on the device”; sideloading needs a computer; 3 years of software and security updates. <a href="https://mudita.review/record.html#exhibit-kickstarter-faq-apps-and-support">record</a></li>
+<li class="own"><span class="d">2 Dec 2024</span>The campaign closes: 1,078 backers, €353,751, against a €150,000 goal. <a href="https://mudita.review/#the-promise">investigation</a></li>
+
+<li class="year">2025</li>
+<li class="co"><span class="d">by 15 Jul 2025</span>The company’s web page describing the funded project, including “a distribution platform for Android”, is online: its earliest archived copy. <a href="https://mudita.com/pl/projekty-ue/">page</a></li>
+<li class="ot"><span class="d">Sep–Oct 2025</span>The Calm Tech Institute certifies the Kompakt Platinum (89.86); its announcement describes Android 12 “without an app store”. <a href="https://www.calmtech.institute/post/announcing-the-first-wave-of-calm-tech-certified-awardees-for-2025">announcement</a></li>
+<li class="co"><span class="d">13 Oct 2025</span>Bids close for Task 3, the platform’s commercial architecture: accounts, purchases, subscriptions, commissions. The same specification says no changes are planned on owners’ devices without their consent. <a href="https://mudita.review/record.html#exhibit-task-3-commercial-marketplace-architecture">record</a> · <a href="https://mudita-review-review.vercel.app/">audit</a></li>
+
+<li class="year">2026</li>
+<li class="co"><span class="d">Feb 2026</span>A company article on flexibility: nothing added by default or pushed; owners decide what stays. <a href="https://mudita.review/record.html#exhibit-flexibility-article-archived-version">record</a></li>
+<li class="co"><span class="d">13 Jun 2026</span>The company’s support article, as archived: “At the moment, there is no app store available on the device.” <a href="https://support.mudita.com/en/support/solutions/articles/77000577356">article</a></li>
+<li class="ot"><span class="d">Jul 2026</span>Just over 10,000 Kompakts are reported in use. <a href="https://mudita-review-review.vercel.app/">audit</a></li>
+<li class="co"><span class="d">Sep 2026</span>MuditaOS K 2.0 is previewed at IFA, with InkApps; the press reports a platform for E Ink apps, to be opened to other makers. <a href="https://forum.mudita.com/t/15488">t/15488</a></li>
+<li class="own"><span class="d">14 Sep 2026</span>An owner asks for the option to uninstall InkApps. The community manager replies the same day: the point is valid; she will ask whether it can be optional or removable. <a href="https://forum.mudita.com/t/15488/12">t/15488/12</a></li>
+<li class="co"><span class="d">22 Sep 2026</span>The roadmap: “Coming this autumn: MuditaOS K 2.0 and InkApps”. <a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/">roadmap</a></li>
+<li class="co"><span class="d">22 Oct 2026</span>InkApps is announced, as “an idea that grew with the community”. <a href="https://forum.mudita.com/t/16074">t/16074</a></li>
+<li class="co"><span class="d">29 Oct 2026</span>At launch InkApps can be hidden, not uninstalled; removal “still being discussed”. <a href="https://forum.mudita.com/t/16074/25">t/16074/25</a></li>
+<li class="co"><span class="d">30 Oct 2026</span>“You’re not obligated to update.” <a href="https://forum.mudita.com/t/16074/27">t/16074/27</a></li>
+<li class="co"><span class="d">2 Nov 2026</span>No way to roll back once updated; on the radar, no decision. <a href="https://forum.mudita.com/t/16074/29">t/16074/29</a></li>
+<li class="door"><b>18 Nov 2026 · the one-way door</b>MuditaOS K 2.0 begins rolling out to phones already owned. An owner may decline it. An owner who installs it cannot go back, and cannot remove the store in settings. No statement has been found on security updates for owners who decline. <a href="https://forum.mudita.com/t/16382">t/16382</a> · <a href="../inquiry/#tracker">Inquiry, Part I(D)</a></li>
+<li class="own"><span class="d">16–29 Nov 2026</span>The busiest fortnight in the forum’s record of the store: 521 posts in two weeks; 31 posts asking for removal. <a href="../journal/v1n2/">Journal 1(2)</a></li>
+<li class="co"><span class="d">23 Nov 2026</span>2.0 fully released to all users. <a href="https://forum.mudita.com/t/16506">t/16506</a></li>
+<li class="co"><span class="d">26 Nov 2026</span>Apps removed with developer tools “will return with future updates”. <a href="https://forum.mudita.com/t/16548/2">t/16548/2</a></li>
+<li class="own"><span class="d">28 Nov 2026</span>Four retail listings are captured within two minutes; bundle FAQs still say there is no app store. <a href="https://mudita.review/record.html#exhibit-north-american-kompakt-and-bell-2-bundle">record</a></li>
+<li class="co"><span class="d">30 Nov 2026</span>The founder sets out the reasons for InkApps: useful tools without a computer, de-bundled built-in apps, reach for community developers. <a href="https://forum.mudita.com/t/16138/21">t/16138/21</a></li>
+<li class="co"><span class="d">3 Dec 2026</span>The founder: built-in apps deletable step by step; removing the store “a bigger discussion”; “cannot promise here anything concrete”. Also: the music player delay “was a mistake”. <a href="https://forum.mudita.com/t/16572/64">t/16572/64</a> · <a href="https://forum.mudita.com/t/16385/152">t/16385/152</a></li>
+<li class="co"><span class="d">4 Dec 2026</span>The founder: “we can consider adding some extra friction to accessing InkApps.” <a href="https://forum.mudita.com/t/16572/68">t/16572/68</a></li>
+<li class="co"><span class="d">7 Dec 2026</span>The support article is updated for InkApps; it does not say the store can be removed. <a href="https://support.mudita.com/en/support/solutions/articles/77000577356">article</a></li>
+<li class="co"><span class="d">18 Dec 2026</span>The community manager places the platform project’s origin in the 2024 grant programme, “almost 3 years” earlier. <a href="https://mudita.review/#the-parallel-project">investigation</a></li>
+<li class="th"><span class="d">19 Dec 2026</span>An owner publishes <a href="https://mudita.review/">the investigation</a> and opens the thread. <a href="https://forum.mudita.com/t/16884/1">t/16884/1</a></li>
+<li class="th"><span class="d">20 Dec 2026</span><a href="https://mudita-review-review.vercel.app/">The audit</a> and <a href="https://inkreviews.vercel.app/">the InkReviews Store</a> appear. The Ministry of Calm is founded. The turtle has already been reading for four days.</li>
+<li class="th"><span class="d">21 Dec 2026</span>The thread is placed in slow mode. Two bundle listings on the company’s shop still say “does not include an app store”. The <a href="../inquiry/">Turtle Inquiry</a> reports.</li>
+
+<li class="year">2027</li>
+<li class="th future"><span class="d">4 Jan 2027</span>The turtle finishes reading the record. The <a href="../conference/">First International Conference on Calm</a> opens.</li>
+<li class="co future"><span class="d">Q1 2027</span>MuditaOS K 2.1 is planned, with music player improvements. <a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/">roadmap</a></li>
+<li class="co future"><span class="d">2027</span>“On our radar”: uninstalling built-in apps, “as long as they aren’t essential to the operating system”. Whether the store counts: not said. <a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/">roadmap</a></li>
+<li class="co future"><span class="d">not yet dated</span>A public, point-by-point reply. <a href="../inquiry/#reply">Right of reply</a></li>
+</ol>
+<p class="notes" style="margin-top:28px">Sources as linked. Dates from the record are the record’s; forum dates are the forum’s, in UTC. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
+</main>
+<script>
+{
+const boxes=document.querySelectorAll('.filters input');
+const apply=()=>{const on=new Set([...boxes].filter(b=>b.checked).map(b=>b.dataset.f));
+  document.querySelectorAll('#line>li').forEach(li=>{const k=['co','own','th','ot'].find(c=>li.classList.contains(c));if(k)li.hidden=!on.has(k)})};
+boxes.forEach(b=>b.addEventListener('change',apply));
+}
+</script>
+</body>
+</html>
