@@ -22,7 +22,9 @@
 .board{display:block;width:100%;max-width:640px;height:auto;margin:10px auto;border:3px solid var(--ink);background:var(--paper)}
 .board text{font-family:"Departure Mono",ui-monospace,monospace;fill:var(--ink)}
 .board .tok{transition:transform .45s ease-in-out}
-@media (prefers-reduced-motion:reduce){.board .tok{transition:none}}
+.board .lad{opacity:.55;transition:opacity .3s}
+.board .lad:hover,.board .lad.hl{opacity:1}
+@media (prefers-reduced-motion:reduce){.board .tok,.board .lad{transition:none}}
 .desk{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;border:2px solid var(--ink);background:var(--paper);padding:14px;margin:12px 0}
 .desk svg{width:84px;height:84px}
 .desk button,.ctl button{font:15px "Departure Mono",ui-monospace,monospace;background:var(--deep);color:#f4f1dc;border:2px solid var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
@@ -72,7 +74,7 @@ td.id,th.id{white-space:nowrap}
 <button type="button" id="newgame">New game</button>
 </div>
 
-<svg class="board" id="board" viewBox="0 0 640 640" role="img" aria-label="An eight by eight snakes and ladders board numbered 1 to 64, with eight ladders, six snakes and three turtle squares. The key below the board lists every one.">
+<svg class="board" id="board" viewBox="-24 -24 688 688" role="img" aria-label="An eight by eight snakes and ladders board numbered 1 to 64, with eight ladders, six snakes and three turtle squares. The key below the board lists every one.">
 </svg>
 
 <div class="desk">
@@ -141,37 +143,50 @@ const pos=n=>{const i=n-1,r=Math.floor(i/8),c=r%2?7-i%8:i%8;return{x:c*80+40,y:(
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||bd).appendChild(e);return e};
 const bd=document.getElementById('board');
 const sp={};L.forEach(l=>sp[l.a]=l);S.forEach(s=>sp[s.a]=s);T.forEach(t=>sp[t.a]=t);
-// squares
+// squares (fills only)
 for(let n=1;n<=64;n++){const p=pos(n),sq=sp[n];
  let f=(Math.floor((n-1)/8)+(n-1)%8)%2?'var(--bg)':'var(--paper)';
- const r=el('rect',{x:p.x-40,y:p.y-40,width:80,height:80,fill:f,stroke:'var(--line)','stroke-width':1.5});
+ el('rect',{x:p.x-40,y:p.y-40,width:80,height:80,fill:f,stroke:'var(--line)','stroke-width':1.5});
  if(sq){const k=sq.id[0];el('rect',{x:p.x-40,y:p.y-40,width:80,height:80,fill:k==='L'?'#2f7a1c':k==='S'?'#b3261e':'#fcd50e',opacity:.22})}
- const tn=el('text',{x:p.x-35,y:p.y-22,'font-size':19});tn.textContent=n;
- if(sq){const tt=el('text',{x:p.x+36,y:p.y+34,'font-size':22,'text-anchor':'end','font-weight':'bold'});tt.textContent=sq.id;}
 }
-const st=el('text',{x:5,y:628,'font-size':18,fill:'var(--mute)'});st.textContent='START';
-const hm=el('text',{x:3,y:78+0,'font-size':0});
-const p64=pos(64);const th=el('text',{x:p64.x,y:p64.y+14,'font-size':20,'text-anchor':'middle'});th.textContent='HOME';
-const home=el('text',{x:p64.x,y:p64.y+34,'font-size':13,'text-anchor':'middle'});home.textContent='reply: no date';
-T.forEach(t=>{const p=pos(t.a);const g=el('g',{transform:`translate(${p.x+4} ${p.y+4})`});el('ellipse',{cx:0,cy:0,rx:20,ry:13,fill:'#2f7a1c',stroke:'var(--ink)','stroke-width':2},g);el('circle',{cx:22,cy:-3,r:7,fill:'#6fb04f',stroke:'var(--ink)','stroke-width':2},g)});
-// ladders
-L.forEach(l=>{const A=pos(l.a),B=pos(l.b),dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy*9,py=ux*9;
- const g=el('g',{});
- [-1,1].forEach(s=>el('line',{x1:A.x+s*px,y1:A.y+s*py,x2:B.x+s*px,y2:B.y+s*py,stroke:'#8a5a2b','stroke-width':6,'stroke-linecap':'round'},g));
- for(let d=20;d<len-10;d+=24){const cx=A.x+ux*d,cy=A.y+uy*d;el('line',{x1:cx-px,y1:cy-py,x2:cx+px,y2:cy+py,stroke:'#8a5a2b','stroke-width':4,'stroke-linecap':'round'},g)}
+T.forEach(t=>{const p=pos(t.a);const g=el('g',{transform:`translate(${p.x+4} ${p.y+4})`,opacity:.8});el('ellipse',{cx:0,cy:0,rx:20,ry:13,fill:'#2f7a1c',stroke:'var(--ink)','stroke-width':2},g);el('circle',{cx:22,cy:-3,r:7,fill:'#6fb04f',stroke:'var(--ink)','stroke-width':2},g)});
+// ladders: thin, translucent, below the numbers
+const gro={};
+L.forEach(l=>{const A=pos(l.a),B=pos(l.b),dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy*7,py=ux*7;
+ const g=el('g',{class:'lad'});gro[l.id]=g;
+ el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:'transparent','stroke-width':22},g);
+ [-1,1].forEach(s=>el('line',{x1:A.x+s*px,y1:A.y+s*py,x2:B.x+s*px,y2:B.y+s*py,stroke:'#8a5a2b','stroke-width':3,'stroke-linecap':'round'},g));
+ for(let d=30;d<len-15;d+=34){const cx=A.x+ux*d,cy=A.y+uy*d;el('line',{x1:cx-px,y1:cy-py,x2:cx+px,y2:cy+py,stroke:'#8a5a2b','stroke-width':2.5,'stroke-linecap':'round'},g)}
 });
-// snakes
-S.forEach((s,i)=>{const H=pos(s.a),Tl=pos(s.b),dx=Tl.x-H.x,dy=Tl.y-H.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux,N=40,amp=16;
- const pts=[];for(let k=0;k<=N;k++){const f=k/N,w=Math.sin(f*Math.PI*4+i)*amp*(1-f*.7);pts.push([H.x+dx*f+px*w,H.y+dy*f+py*w])}
- const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
- const g=el('g',{});
- el('path',{d,fill:'none',stroke:'#b3261e','stroke-width':13,'stroke-linecap':'round','stroke-linejoin':'round'},g);
- el('path',{d,fill:'none',stroke:'var(--yel)','stroke-width':3,'stroke-dasharray':'2 12','stroke-linecap':'round'},g);
- el('circle',{cx:H.x,cy:H.y,r:15,fill:'#b3261e',stroke:'#14200f','stroke-width':2},g);
- el('circle',{cx:H.x-5,cy:H.y-4,r:3.6,fill:'#fff'},g);el('circle',{cx:H.x+5,cy:H.y-4,r:3.6,fill:'#fff'},g);
- el('circle',{cx:H.x-5,cy:H.y-4,r:1.6,fill:'#000'},g);el('circle',{cx:H.x+5,cy:H.y-4,r:1.6,fill:'#000'},g);
- el('path',{d:`M${H.x-5} ${H.y+5}q5 4 10 0`,stroke:'#fff','stroke-width':2,fill:'none'},g);
+// snakes: one gentle bend, translucent, cute head and a small tail
+S.forEach((s,i)=>{const H=pos(s.a),Tl=pos(s.b),dx=Tl.x-H.x,dy=Tl.y-H.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,sg=i%2?1:-1,off=sg*len*.16;
+ const cx=H.x+dx/2-uy*off,cy=H.y+dy/2+ux*off;
+ const d=`M${H.x} ${H.y}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${Tl.x} ${Tl.y}`;
+ const g=el('g',{class:'lad'});gro[s.id]=g;
+ el('path',{d,fill:'none',stroke:'transparent','stroke-width':22},g);
+ el('path',{d,fill:'none',stroke:'#b3261e','stroke-width':6,'stroke-linecap':'round'},g);
+ el('circle',{cx:Tl.x,cy:Tl.y,r:3.5,fill:'#b3261e'},g);
+ el('circle',{cx:H.x,cy:H.y,r:11,fill:'#b3261e',stroke:'#14200f','stroke-width':1.5},g);
+ el('circle',{cx:H.x-4,cy:H.y-3,r:3,fill:'#fff'},g);el('circle',{cx:H.x+4,cy:H.y-3,r:3,fill:'#fff'},g);
+ el('circle',{cx:H.x-4,cy:H.y-3,r:1.3,fill:'#000'},g);el('circle',{cx:H.x+4,cy:H.y-3,r:1.3,fill:'#000'},g);
+ el('path',{d:`M${H.x-4} ${H.y+4}q4 3 8 0`,stroke:'#fff','stroke-width':1.5,fill:'none'},g);
 });
+let hlT;
+const flash=id=>{const g=gro[id];if(!g)return;g.classList.add('hl');clearTimeout(hlT);hlT=setTimeout(()=>g.classList.remove('hl'),1800)};
+// numbers on top, each on a small paper patch; badge only at the start square
+for(let n=1;n<=64;n++){const p=pos(n),sq=sp[n];
+ el('rect',{x:p.x-38,y:p.y-39,width:32,height:23,rx:3,fill:'var(--paper)',opacity:.85});
+ const tn=el('text',{x:p.x-35,y:p.y-22,'font-size':19});tn.textContent=n;
+ if(sq){el('rect',{x:p.x+2,y:p.y+19,width:36,height:19,rx:4,fill:'var(--paper)',stroke:sq.id[0]==='L'?'#2f7a1c':sq.id[0]==='S'?'#b3261e':'#8a7a00','stroke-width':1.5});
+  const tt=el('text',{x:p.x+20,y:p.y+34,'font-size':14,'text-anchor':'middle','font-weight':'bold'});tt.textContent=sq.id;}
+}
+const st=el('text',{x:5,y:628,'font-size':16,fill:'var(--mute)'});st.textContent='START';
+const p64=pos(64);const th=el('text',{x:p64.x,y:p64.y+10,'font-size':20,'text-anchor':'middle'});th.textContent='HOME';
+const home=el('text',{x:p64.x,y:p64.y+26,'font-size':11,'text-anchor':'middle'});home.textContent='reply: no date';
+// frame with tiny lettuces in the corners (outside the squares)
+el('rect',{x:-9,y:-9,width:658,height:658,fill:'none',stroke:'var(--ink)','stroke-width':2});
+el('rect',{x:-15,y:-15,width:670,height:670,fill:'none',stroke:'var(--line)','stroke-width':1.5,'stroke-dasharray':'3 5'});
+[[-14,-14],[654,-14],[-14,654],[654,654]].forEach(([x,y])=>{const g=el('g',{transform:`translate(${x} ${y})`});el('circle',{r:10,fill:'#8cc761',stroke:'#14200f','stroke-width':1.5},g);el('path',{d:'M-6-1q6 9 12 0M0-8V7',stroke:'#14200f','stroke-width':1.2,fill:'none'},g)});
 // tokens
 const toks=[{n:'Turtle',x:-12},{n:'Lettuce',x:12}].map((o,i)=>{
  const g=el('g',{class:'tok'});const in_=el('g',{},g);
@@ -200,7 +215,7 @@ const roll=()=>{if(over)return;const p=players[cur],nm=two?p.name:'The turtle';
   else if(sq.id[0]==='S'){card=sq.t;cls='down';log(nm+': '+msg+' '+sq.id+' down to '+sq.b+'.');to=sq.b;msg+=' Snake '+sq.id+': down to '+sq.b+'.'}
   else{card=sq.t;p.skip=true;log(nm+': '+msg+' '+sq.id+': skip next turn.');msg+=' Turtle square: next turn is skipped.'}
  }else log(nm+': '+msg);
- p.pos=to;place();
+ p.pos=to;place();if(sq&&to!==64&&sq.id[0]!=='T')flash(sq.id);
  $('res').textContent=msg;$('card').className=cls;$('card').textContent=card||(to===64?'':'A plain square. Nothing happened. The Ministry approves.');
  if(to===64){over=true;$('roll').disabled=true;$('win').classList.add('on');
   $('wintext').textContent=(two?p.name:'The turtle')+' has reached the reply that is not yet dated. It is waiting there with a lettuce. Both reviews agree that it would be a good one to receive.';
@@ -217,7 +232,7 @@ rows.forEach(([x,k,c,d])=>{const tr=document.createElement('tr');
  const t2=document.createElement('td');t2.textContent=x.e;
  const t3=document.createElement('td');t3.textContent=x.w;
  const t4=document.createElement('td');const a=document.createElement('a');a.href=x.h;a.textContent=x.s;t4.appendChild(a);
- tr.append(t1,t2,t3,t4);tb.appendChild(tr)});
+ tr.append(t1,t2,t3,t4);tr.tabIndex=0;['mouseenter','focus'].forEach(v=>tr.addEventListener(v,()=>flash(x.id)));tb.appendChild(tr)});
 const tr=document.createElement('tr');const c1=document.createElement('td');c1.className='id';c1.textContent='T1 · T2 · T3';const c2=document.createElement('td');c2.textContent='Turtle squares (7, 34, 50): you skip a turn, calmly. They are not an event. They are advice.';const c3=document.createElement('td');c3.textContent='Everyone';const c4=document.createElement('td');const a4=document.createElement('a');a4.href='../tone/';a4.textContent='Tone Audit, the recommendation';c4.appendChild(a4);tr.append(c1,c2,c3,c4);tb.appendChild(tr);
 reset();
 }
