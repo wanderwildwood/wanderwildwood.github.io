@@ -24,3 +24,32 @@
     if(v.indexOf(p)<0){v.push(p);localStorage.setItem('ministryVisited',JSON.stringify(v.slice(-100)))}
   }catch(e){}
 })();
+/* Ministry 2.0: the Department Store shelf. Hidden or removed from /ministry/update/; every page keeps working either way. */
+(function(){
+  document.addEventListener('DOMContentLoaded',function(){
+    try{
+      var gone=false,st='';
+      try{gone=localStorage.getItem('ministry-removed')==='1';st=localStorage.getItem('ministry-store')||''}catch(e){}
+      if(gone||st==='hidden'||st==='removed')return;
+      if(/\/ministry\/update\/?(index\.html)?$/.test(location.pathname))return;
+      var base=(function(){var s=document.querySelector('script[src$="remove.js"]');return s?s.getAttribute('src').replace(/remove\.js$/,''):'/ministry/'})();
+      var css=document.createElement('style');
+      css.textContent='#dept-store{position:fixed;right:12px;bottom:12px;z-index:50;max-width:340px;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid var(--ink,#111);padding:8px 10px;font:12px/1.5 "Departure Mono",ui-monospace,monospace}'+
+      '#dept-store b{font-weight:400;display:block;color:var(--mute,#666)}#dept-store a{color:var(--green,#2a6);white-space:nowrap}#dept-store .ds-l{display:flex;flex-wrap:wrap;gap:2px 10px}'+
+      '#dept-store .ds-b{margin-top:6px}#dept-store button{font:12px "Departure Mono",ui-monospace,monospace;min-height:32px;padding:4px 10px;margin-right:6px;cursor:pointer;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid var(--ink,#111)}'+
+      '@media(max-width:600px){#dept-store{left:0;right:0;bottom:0;max-width:none;border-width:2px 0 0;padding:4px 10px;font-size:11px;display:flex;align-items:center;gap:8px}#dept-store b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dept-store .ds-l{display:none}#dept-store .ds-b{margin-top:0;white-space:nowrap}#dept-store button{min-height:30px;padding:2px 8px;margin-right:4px}}';
+      document.head.appendChild(css);
+      var d=[['design-bureau','Design Bureau'],['pm','PM'],['forecast','Forecast'],['museum','Museum'],['pet','Pet'],['ladders','Ladders'],['budget','Budget'],['peace-talks','Peace talks']];
+      var n=document.createElement('nav');n.id='dept-store';n.setAttribute('aria-label','Department Store');
+      n.innerHTML='<b>Department Store (preinstalled, for your convenience)</b><div class="ds-l">'+d.map(function(x){return '<a href="'+base+x[0]+'/">'+x[1]+'</a>'}).join('')+'</div>'+
+        '<div class="ds-b"><button type="button" id="ds-hide">Hide</button><button type="button" id="ds-rm">Remove</button><a href="'+base+'update/">About</a></div>';
+      document.body.appendChild(n);
+      var pad=document.body.style.paddingBottom;
+      function fit(){document.body.style.paddingBottom=window.matchMedia('(max-width:600px)').matches?n.offsetHeight+'px':pad}
+      fit();window.addEventListener('resize',fit);
+      function done(v){try{localStorage.setItem('ministry-store',v)}catch(e){}n.parentNode&&n.parentNode.removeChild(n);document.body.style.paddingBottom=pad;window.removeEventListener('resize',fit)}
+      document.getElementById('ds-hide').onclick=function(){done('hidden')};
+      document.getElementById('ds-rm').onclick=function(){done('removed')};
+    }catch(e){}
+  });
+})();
