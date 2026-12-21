@@ -22,6 +22,13 @@ ol.notesl h3{margin:0 0 2px}
 .locked .wait{display:block}
 .wait{display:none;color:var(--mute);font-style:italic}
 .tnote{border-left:4px solid var(--yel);padding-left:12px}
+.sd{border:1px dashed var(--line);background:var(--paper);padding:8px 14px;margin:10px 0;font-size:16px}
+.sd p{margin:0 0 6px}.sd p:last-child{margin:0}
+.sd b{font:13px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute);text-transform:uppercase;margin-right:4px}
+.fig{border:1px solid var(--line);background:var(--paper);padding:12px 10px 8px;margin:16px 0}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink);font-family:"Departure Mono",ui-monospace,monospace}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.groups td:first-child,.groups th:first-child{font-family:"Departure Mono",ui-monospace,monospace;font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -37,52 +44,74 @@ ol.notesl h3{margin:0 0 2px}
 <p id="progress" class="mono" style="margin-bottom:0">The turtle is reading.</p>
 </div>
 
+
+<h2>How the turtle reads an exhibit</h2>
+<p>The method has four steps, and the turtle does them in the same order every day, at the same speed. First, read the exhibit, and write down its date. Second, write what it shows, in one sentence, using only what is on the page. Third, write what it does not show, which the investigation’s own record does for each exhibit, and which is the most useful sentence in the whole exercise. Fourth, lie down. The notes below follow that order, with the turtle’s own remark between steps two and four.</p>
+<p>Each note therefore has two small labelled paragraphs: <b>the record shows</b> and <b>it does not show</b>. The second is not a criticism. It is how a careful record protects its reader from over-reading, and how the Ministry tries to avoid doing the same. Several exhibits only matter alongside others, so the groups below say which belong together.</p>
+<figure class="fig"><svg viewBox="0 0 380 96" role="img" aria-label="The nineteen exhibits in six groups: 1 to 4 money and procurement, 5 to 8 the campaign, 9 to 12 the shop, 13 to 16 the store, choice and accounts, 17 to 18 the company’s statements, 19 the certification." id="exmap"></svg><figcaption>Figure 1. Nineteen exhibits, six groups. Filled boxes are done; hollow ones are still to come.</figcaption></figure>
+<div class="scroll"><table class="groups"><thead><tr><th>Exhibits</th><th>Group</th><th>What they are for</th></tr></thead><tbody>
+<tr><td>1 to 4</td><td>Money and procurement</td><td>When the platform project was public and what the specification described. The case for “the plan existed before the campaign”, and its limits.</td></tr>
+<tr><td>5 to 8</td><td>The campaign</td><td>What backers were told in 2024, and what it raised. The case for “what was said”.</td></tr>
+<tr><td>9 to 12</td><td>The shop</td><td>Four listings captured on 28 November 2026, and, in the Inquiry, the check a month later. The case for “what a buyer read”.</td></tr>
+<tr><td>13 to 16</td><td>The store, choice and accounts</td><td>How the store rates apps, what the company said about choice before and after the update, and the shared sign-in.</td></tr>
+<tr><td>17 and 18</td><td>The company’s statements</td><td>The company’s reasons, and its answers on removal, in its own words.</td></tr>
+<tr><td>19</td><td>The certification</td><td>The certifier’s description of the phone as “without an app store”.</td></tr>
+</tbody></table></div>
+
 <ol class="notesl" id="notes">
 <li data-n="1"><h3>Exhibit 1. The grant award list</h3><p class="meta">Government of Poland, PARP · finished 17 December</p>
 <div class="body"><p>A government list of grants. On page 4, entry 30, a grant to the company of about 6.2 million złoty for its E Ink project. The record takes care to say that the date on the list is when the updated list was approved, not necessarily when the grant was decided.</p>
 <p class="tnote">The turtle appreciated that distinction. It found entry 30 on its first attempt, which took most of the day.</p>
+<div class="sd"><p><b>The record shows.</b> A public body listed a grant of about 6.2 million złoty to the company for an E Ink project. The Inquiry reads it alongside the project’s two parts: a toolkit and an app distribution platform.</p><p><b>It does not show.</b> When the grant was decided (the record says so itself), what the money bought, or anything about how the phone would treat a store. The share not covered by the grant is a co-financing requirement, not a gap.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-parp-grant-award-list">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="2"><h3>Exhibit 2. The December 2023 procurement notice</h3><p class="meta">Polish procurement portal · finished 18 December</p>
 <div class="body"><p>A notice for the first task of the project, dated 19 December 2023, with work due to begin in January 2024: about ten months before the crowdfunding campaign. The record is careful again: this covers Task 1, not the marketplace.</p>
 <p class="tnote">The turtle looked at the two dates for a long time. It is good at looking at things for a long time.</p>
+<div class="sd"><p><b>The record shows.</b> That the project’s first task was tendered in public, in December 2023, with work due the next month. The plan was public where the law required it to be.</p><p><b>It does not show.</b> Anything about the marketplace, which is Task 3. It also does not show that the plan was in front of backers: the Inquiry could not find that it was.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-december-2023-procurement-notice">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="3"><h3>Exhibit 3. The company’s EU project disclosure</h3><p class="meta">The company’s own website, in Polish · finished 19 December</p>
 <div class="body"><p>The company’s own description of the funded project: a toolkit for adapting apps to E Ink, a distribution platform, and the amounts involved. The record’s supplement adds that the research included the slowness of electronic paper and ways to reduce cognitive load.</p>
 <p class="tnote">The turtle was moved to learn that someone had funded research into slowness. It has been doing that research for many years, unfunded.</p>
+<div class="sd"><p><b>The record shows.</b> What the company itself says it is building, and the amounts. The company’s page describing the project, with “a distribution platform for Android”, is online by 15 July 2025, its earliest archived copy.</p><p><b>It does not show.</b> When the page first appeared (that archived copy is after the campaign), or what an owner would see on the phone. The Inquiry could not confirm a recollection, made on the forum, of a public announcement in January 2024.</p></div>
 <p><a href="https://mudita.review/record.html">Read the exhibit</a> (in the record, under Procurement and funding)</p></div>
 <p class="wait"></p></li>
 
 <li data-n="4"><h3>Exhibit 4. Task 3: the commercial marketplace</h3><p class="meta">Tender specification, deadline 13 October 2025 · finished 20 December</p>
 <div class="body"><p>The specification for the project’s third task: a catalogue, accounts, purchases, subscriptions, refunds, commissions, and distribution to other makers’ devices. This is the exhibit the investigation leans on most, because it describes a larger system than a small collection of useful tools.</p>
 <p class="tnote">The turtle read the word “subscriptions” and had to lie down. It was already lying down, so this was easy.</p>
+<div class="sd"><p><b>The record shows.</b> The largest system on the list: accounts, purchases, subscriptions, refunds, commissions, and distribution to other makers’ devices. Bids closed on 13 October 2025, a year before the update. The same specification says no changes are planned on end-user devices without user consent, which the Inquiry calls the most important sentence in either review.</p><p><b>It does not show.</b> That the store as it shipped is that system. The audit translates this specification for its own purposes, and the Inquiry cites the translation. A specification is a plan, not a product.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-task-3-commercial-marketplace-architecture">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="5"><h3>Exhibit 5. The campaign: essential applications</h3><p class="meta">Kickstarter campaign page · finished 21 December</p>
 <div class="body"><p>The campaign that asked backers to support a phone of essential applications. The record warns that the page has since been updated, so this is not a capture from 2024.</p>
 <p class="tnote">The turtle respects a source that tells you what it isn’t. It would like the same respect: it is not a tortoise, whatever the Ministry’s footnotes say.</p>
+<div class="sd"><p><b>The record shows.</b> What the campaign asked backers to support: a phone of essential applications. It is the context for every later quotation.</p><p><b>It does not show.</b> What backers saw in 2024. The record warns that the page has since been updated, and a page that has changed is evidence of the page today, not of the promise then.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-kickstarter-campaign-essential-applications">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="6"><h3>Exhibit 6. The campaign FAQ</h3><p class="meta">Answers dated 31 October 2024 · finished 22 December</p>
 <div class="body"><p>A qualified statement that there would be no app store, guidance on installing apps by hand, and three years of software and security updates. The investigation calls the statement qualified, and says so plainly rather than overstating it.</p>
 <p class="tnote">The turtle reread the qualification several times. It had the time.</p>
+<div class="sd"><p><b>The record shows.</b> A qualified statement dated 31 October 2024, “at the moment, there is no app store available on the device”, that sideloading needed a computer, a two-year warranty and three years of software and security updates. The Inquiry agrees with both reviews: it was a qualified statement, and it was also the one a reasonable buyer would remember.</p><p><b>It does not show.</b> A promise that there would never be a store. It is also not a legal finding. Whether public statements create an expectation is a question for a lawyer or a court, and the Inquiry says only that it is the right question.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-kickstarter-faq-apps-and-support">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="7"><h3>Exhibit 7. The launch announcement</h3><p class="meta">29 October 2024 · finished 23 December</p>
 <div class="body"><p>The campaign’s launch message. A crowdfunding campaign is a promise made before the thing exists, and the investigation’s argument begins here: backers paid for a vision, months before they could hold it.</p>
 <p class="tnote">The turtle plans everything this way. It has not yet arrived at most of its plans.</p>
+<div class="sd"><p><b>The record shows.</b> The first public promise, made on 29 October 2024 before the phone existed. Backers paid for a described future.</p><p><b>It does not show.</b> Anything about the store. A launch message is the beginning of the argument, not the argument; the rest comes from later exhibits.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-kickstarter-launch-announcement">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="8"><h3>Exhibit 8. The success announcement</h3><p class="meta">6 December 2024 · finished 24 December</p>
 <div class="body"><p>The campaign’s success: 1,078 backers and more than twice its goal, according to the investigation. The company thanked them for making the phone possible.</p>
 <p class="tnote">The turtle was not a backer. It was moved anyway, and finished this note on Christmas Eve, which it considers fitting.</p>
+<div class="sd"><p><b>The record shows.</b> The scale of the thing that was promised to: 1,078 backers and €353,751 against a €150,000 goal, as the investigation records. The campaign closed on 2 December 2024.</p><p><b>It does not show.</b> What any backer understood. A large number of buyers is not evidence of a shared belief, and the record does not claim it is.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-kickstarter-success-announcement">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
@@ -90,69 +119,87 @@ ol.notesl h3{margin:0 0 2px}
 <div class="body"><p>A bundle on sale the day after Black Friday 2026, with an FAQ saying the device has no app store, after the update that brought one.</p>
 <p class="tnote">The turtle checked the date twice, then had Christmas lunch. Lettuce.</p>
 <p class="tnote" style="border-color:#b3261e">Update, 21 December: the turtle checked the shop again. Two bundle pages still said “does not include an app store”, a month after the store shipped. See <a href="../inquiry/#retail">the Turtle Inquiry</a>, 1.4.</p>
+<div class="sd"><p><b>The record shows.</b> A bundle listed on 28 November 2026, five days after 2.0 was fully released to all users, whose FAQ says the device has no app store. The Inquiry checked again on 21 December: two bundle pages on the company’s own shop still say so, and their menus link to InkApps.</p><p><b>It does not show.</b> Intent. The Inquiry reads these as out-of-date answers rather than anyone’s plan. They are still wrong, and they are what a buyer reads today. The standalone Kompakt listings now describe InkApps correctly.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-north-american-kompakt-and-bell-2-bundle">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="10"><h3>Exhibit 10. The global bundle</h3><p class="meta">Captured 28 November 2026 · finished 26 December</p>
 <div class="body"><p>The same statement on the global shop, captured within minutes of the first.</p>
 <p class="tnote">The turtle notes that the record captured four listings in about two minutes. The turtle has never done anything four times in two minutes, and has great respect for it.</p>
+<div class="sd"><p><b>The record shows.</b> The same statement on the global shop, within minutes of the first. Two shop pages also disagree about updates: one promises three years of software and security updates, the other five.</p><p><b>It does not show.</b> That every listing said so. Of four captured, two are product listings and two are bundles, and the Inquiry’s later check found the bundles are the ones that remain uncorrected.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-global-kompakt-and-harmony-2-bundle">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="11"><h3>Exhibit 11. The North American listing</h3><p class="meta">Captured 28 November 2026 · finished 27 December</p>
 <div class="body"><p>The main product listing, in the same two minutes: the app store disclosed, alongside digital-detox marketing, the awards, and claims of continuity. The investigation’s point is that a buyer could meet two descriptions of the same phone on the same shop.</p>
 <p class="tnote">The turtle has only ever had one description. It is “turtle”.</p>
+<div class="sd"><p><b>The record shows.</b> A product listing which discloses the app store, in the same minutes, beside digital-detox marketing, awards and claims of continuity. The investigation’s point is that a buyer could meet two descriptions of one phone on one shop.</p><p><b>It does not show.</b> That anyone was misled. That is where the Inquiry points to the EU rule that a buyer may expect the qualities that a seller’s public statements describe, and then leaves the question to a lawyer or a court.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-north-american-kompakt-retail-listing">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="12"><h3>Exhibit 12. The global listing</h3><p class="meta">Captured 28 November 2026 · finished 28 December</p>
 <div class="body"><p>The same listing, on the global shop.</p>
 <p class="tnote">The turtle read it exactly as carefully as the last one, which is the only way it knows how to read.</p>
+<div class="sd"><p><b>The record shows.</b> The same listing on the global shop. The pair of listings, with the pair of bundles, make four captures in about two minutes, which is a strong method for showing a moment and none for showing a trend.</p><p><b>It does not show.</b> How long any of this lasted. The Inquiry’s own check on 21 December is the only record of change over time.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-global-kompakt-retail-listing">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="13"><h3>Exhibit 13. The app rating system</h3><p class="meta">The store’s rating scheme · finished 29 December</p>
 <div class="body"><p>The store’s rating for how calm an app is. The record is precise: the score describes apps; it is not a way to remove the store.</p>
 <p class="tnote">The turtle has rated itself. 0.0°.</p>
+<div class="sd"><p><b>The record shows.</b> How the store scores apps for calm. Features such as addictive designs must be declared and lower an app’s score, but do not block it. (The Inquiry corrected itself on this: the store does not say it is curated against such designs. It says it discloses them rather than decide for you.)</p><p><b>It does not show.</b> A way to remove the store. The score is a property of apps. It does not tell an owner what to do about the store itself.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-inkapps-application-rating-system">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="14"><h3>Exhibit 14. An article on choice, before</h3><p class="meta">Archived 11 March 2026 · finished 30 December</p>
 <div class="body"><p>An article assuring customers of their choice, as archived in March 2026.</p>
 <p class="tnote">The turtle asks you to keep this one in mind until tomorrow. It will.</p>
+<div class="sd"><p><b>The record shows.</b> The February 2026 article, as archived on 11 March: nothing added by default or pushed, and owners decide what stays. This is the line owners relied on.</p><p><b>It does not show.</b> What happened afterward. The audit points out that the same article argues for flexibility over restriction. Both are true, and both are in the article.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-flexibility-article-archived-version">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="15"><h3>Exhibit 15. The same article, after</h3><p class="meta">Captured after the November 2026 update · finished 31 December</p>
 <div class="body"><p>The same assurances, after the update that brought the store. The investigation sets the two versions side by side and lets the reader look.</p>
 <p class="tnote">The turtle looked for a day, which is the recommended dose. It saw the new year in at 0.0°.</p>
+<div class="sd"><p><b>The record shows.</b> The same assurances after the November 2026 update that brought the store, placed beside the earlier version so a reader can compare them. The investigation does the comparing without telling the reader how to feel.</p><p><b>It does not show.</b> That the assurance was broken. It shows two versions, and a reader’s judgment, if they make one, has to be their own.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-flexibility-article-post-update-version">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="16"><h3>Exhibit 16. The shared account</h3><p class="meta">The company’s account page · finished 1 January</p>
 <div class="body"><p>One sign-in across the shop, the forum, the developer portal and the app collection. The record notes that this exhibit alone does not show an account is needed for every download; the article shows that elsewhere.</p>
 <p class="tnote">The turtle has no account. It has a shell, which it signs into every morning without a password.</p>
+<div class="sd"><p><b>The record shows.</b> One sign-in across the shop, the forum, the developer portal and the app collection.</p><p><b>It does not show.</b> That every download needs an account. The record is clear that this exhibit alone does not show that; the article shows that elsewhere.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-mudita-account-shared-sign-in">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="17"><h3>Exhibit 17. The founder’s statements</h3><p class="meta">Forum statements, captured 10 December 2026 · finished 2 January</p>
 <div class="body"><p>Statements about accounts, maintenance and development priorities. The investigation quotes them at length rather than paraphrasing, which is fair to everybody.</p>
 <p class="tnote">The turtle read every word. It would like this to be the custom.</p>
+<div class="sd"><p><b>The record shows.</b> The founder’s statements on accounts, maintenance and development priorities, quoted at length. The Inquiry’s best case for the company draws on statements of this kind: friction around useful tools, owners without computers, built-in apps separated so they can be removed and updated, and better reach for community developers.</p><p><b>It does not show.</b> A promise. Reasons are not commitments, and a company explaining itself is doing something the thread asked for. The Inquiry also records, from the same period, that the founder called the music player’s place in the list “a mistake”.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-founder-account-requirement-and-maintenance">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="18"><h3>Exhibit 18. Management on the store and on removal</h3><p class="meta">Forum statements, captured 16 December 2026 · finished 3 January</p>
 <div class="body"><p>Management’s reasons for the store, and its answers to people asking to remove it. This is where the investigation’s one request lives: a supported way to remove the store without giving up maintenance and security updates.</p>
 <p class="tnote">The turtle underlined it. It is the only thing the turtle has ever underlined.</p>
+<div class="sd"><p><b>The record shows.</b> The company’s answers on removal, as the Inquiry’s table records them: on 3 December the founder wrote “we hadn’t planned to make InkApps itself removable, but after reading your comments, we’ll definitely consider it”, then “cannot promise here anything concrete”, as the store will have a role in keeping the OS updated. The roadmap lists uninstalling built-in apps as “on our radar for 2027”.</p><p><b>It does not show.</b> A decision. Whether the store counts as a built-in app is not said, and the Inquiry’s status table lists the removal recommendation as open.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-management-inkapps-rationale-and-removal">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 
 <li data-n="19"><h3>Exhibit 19. The certification</h3><p class="meta">Calm Tech Institute announcement · finished 4 January</p>
 <div class="body"><p>The certification announcement, describing the phone as having no app store. The last exhibit.</p>
 <p class="tnote">The turtle has finished. Its findings: the record is careful, it says what each exhibit does not show, and the question it asks deserves an answer. Level: 0.0°. The turtle is now chewing.</p>
+<div class="sd"><p><b>The record shows.</b> The certifier’s announcement, last updated 1 December 2025, describes the phone as Android 12 “without an app store”.</p><p><b>It does not show.</b> Wrongdoing, and the Inquiry says so. It found no published policy on re-assessing a certificate after a major software change. That is a question for the certifier, and the Inquiry recommends that the certifier be asked to look again, not as a penalty.</p></div>
 <p><a href="https://mudita.review/record.html#exhibit-calm-tech-institute-kompakt-award-announcement">Read the exhibit</a></p></div>
 <p class="wait"></p></li>
 </ol>
+
+
+<h2>What the record as a whole shows</h2>
+<p>Read together, the nineteen exhibits do three things. They show that the platform project was public where the law required it to be, that the campaign told backers “at the moment, there is no app store”, and that, a month after release, two of the company’s own shop pages still say the phone has none. They also show a company that has answered the request personally and has not said no.</p>
+<p>They do not show intent. The Inquiry makes no finding of deliberate deception, and the turtle agrees, which is rarer than it looks, because the turtle agrees with almost everything slowly. What they do show is the shape of the problem: a store that cannot be removed in settings, an update that cannot be undone, and a request that is one sentence long. The shortest route through these notes is exhibit 6 (what was said), exhibit 18 (what the company has said since), and the <a href="../inquiry/">Turtle Inquiry</a> (what to do about it). The notes themselves are not evidence. The exhibits are.</p>
+<h3>Reading it yourself</h3>
+<p>If you read an exhibit a day, as the turtle does, you will finish on 4 January 2027, and you will not need these notes. If you read faster, the <a href="../ma/">MA in Calm Studies</a> offers the same record in nineteen seminar weeks, and the <a href="../collected-works/">Collected Works</a> has it as Volume III, at about 2,700 words and 14 minutes at human speed.</p>
 
 <p class="notes" style="margin-top:28px">The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread. The investigation and its record are the work of their author, published at <a href="https://mudita.review/">mudita.review</a>; the notes above are the Ministry’s own summaries, and any error in them is the turtle’s.</p>
 <p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
@@ -166,6 +213,11 @@ document.querySelectorAll('#notes>li').forEach(li=>{
   const n=+li.dataset.n;
   if(n>done){li.classList.add('locked');li.querySelector('.wait').textContent=n===done+1?`The turtle is reading this exhibit now. Its note will appear on ${fmt(START+n*DAY+1)}.`:`The turtle has not reached this exhibit yet. Its note will appear on ${fmt(START+n*DAY+1)}.`}
 });
+const G=[[1,4,'money','#1c4000'],[5,8,'campaign','#6b4a2b'],[9,12,'shop','#245a5a'],[13,16,'store','#8a1c14'],[17,18,'words','#2b3a6b'],[19,19,'cert','#b8860b']];
+{const svg=document.getElementById('exmap');let h='';const w=16,gap=1.2;let x=8;
+G.forEach(([a,b,l,c])=>{for(let n=a;n<=b;n++){const f=n<=done;h+=`<rect x="${x}" y="30" width="${w}" height="34" fill="${f?c:'none'}" stroke="${c}" stroke-width="2"/><text x="${x+w/2}" y="51" font-size="9" text-anchor="middle" fill="${f?'#f4f1dc':'currentColor'}">${n}</text>`;x+=w+gap}
+ const gx=x-((b-a+1)*(w+gap));h+=`<text x="${gx}" y="22" font-size="9" fill="currentColor">${l}</text>`;x+=5});
+ svg.innerHTML=h+'<text x="8" y="86" font-size="9" fill="currentColor">16 Dec</text><text x="372" y="86" font-size="9" text-anchor="end" fill="currentColor">4 Jan</text>'}
 document.getElementById('progress').textContent=done<=0?'The turtle has not finished an exhibit yet.':done>=19?'The turtle has finished all nineteen exhibits. Every note is open.':`The turtle has finished ${done} of 19 exhibits. ${19-done} notes are still to come.`;
 }
 </script>

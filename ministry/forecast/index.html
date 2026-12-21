@@ -41,6 +41,18 @@
 .warn svg{flex:0 0 54px;width:54px;height:54px}
 .warn b{font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;text-transform:uppercase}
 .quote{border-left:4px solid var(--green);padding:2px 14px;margin:14px 0;font-size:18px}
+.arch td,.arch th{vertical-align:top}
+.arch td.ico{width:64px;text-align:center}
+.arch td.ico svg{width:44px;height:44px;display:block;margin:0 auto 2px}
+.arch td.ico small{display:block;font:11px "Departure Mono",ui-monospace,monospace;color:var(--mute)}
+.scroll{overflow-x:auto}
+.clim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
+.clim>div{border:2px solid var(--ink);background:var(--paper);padding:10px 12px}
+.clim h3{margin:0 0 4px;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;text-transform:uppercase}
+.clim svg{display:block;width:100%;height:auto;margin:6px 0}
+.clim p{margin:4px 0 0;font-size:15px}
+.glos dt{font:15px "Departure Mono",ui-monospace,monospace;margin-top:12px}
+.glos dd{margin:2px 0 0}
 .stamp{display:inline-block;transform:rotate(-6deg);border:3px double var(--green);color:var(--green);font:14px "Departure Mono",ui-monospace,monospace;padding:4px 10px;text-transform:uppercase;margin:4px 0}
 </style>
 </head>
@@ -127,6 +139,56 @@
 </ul>
 <div class="scroll"><table><thead><tr><th>Weather</th><th>Real figure</th></tr></thead><tbody id="map"></tbody></table></div>
 <p>The post count is lower than the highest post number because three posts (#10, #34 and #42) were withdrawn or removed, one of them the Ministry’s own. The forecast says “posts” for what the forum counts, and “post number” for the numbers.</p>
+<h2 id="archive">Forecast archive</h2>
+<p>The thread is three days old, so the archive is short. Each day is read from the Ministry’s own pages: the <a href="../bombshell/">Bombshell</a>, the <a href="../wiki/">Calmipedia</a>, the <a href="../tone/">Tone Audit</a> and the <a href="../timeline/">timeline</a>. Where those pages do not give a figure for a day, the table says so rather than guessing.</p>
+<div class="scroll"><table class="arch"><thead><tr><th>Day</th><th>Sky</th><th>What the record says</th><th>Sharp words</th></tr></thead><tbody id="arch"></tbody></table></div>
+<p class="cap">Icons are the Office’s judgement, labelled as such. The figures in the third column are the record’s.</p>
+
+<h2 id="climate">Climate</h2>
+<p>Weather is today; climate is the long run. These are the longer patterns the <a href="../inquiry/">Turtle Inquiry</a> and the <a href="../journal/v1n3/">Journal</a> found, and what they say about how fast replies come and who gives them.</p>
+<div class="clim">
+<div><h3>Who replies</h3>
+<svg viewBox="0 0 240 40" role="img" aria-label="A bar showing the community manager wrote 176 of the company's 201 posts in these topics, about 88 percent."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="206.6" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+<p>The community manager wrote 176 of the company’s 201 posts in the topics the Inquiry read. Whatever else the record shows, it does not show a company that stopped listening.</p></div>
+<div><h3>How fast</h3>
+<svg viewBox="0 0 240 40" role="img" aria-label="A bar showing the company answered 25 of 32 removal requests directly."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="184.4" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+<p>25 of 32 removal requests were answered directly, and the first requester the same day. Where a request got a direct reply, the median wait was about 22 hours. The first request in the corpus (14 September) was answered the same day.</p></div>
+<div><h3>Mood of this thread</h3>
+<svg viewBox="0 0 240 40" role="img" aria-label="A bar of 45 posts: 34 calm and 11 with at least one sharp word."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="178.3" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/><rect x="180.3" y="8" width="57.7" height="24" fill="var(--yel)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+<p>34 of the first 45 posts had no sharp word; 8 of the 8 sharp posts outside the Ministry’s were about whether the investigation had been read. Calm posts later stood at 36 of 47.</p></div>
+<div><h3>The long fortnight</h3>
+<svg viewBox="0 0 240 40" role="img" aria-label="A small bar: 31 of 521 posts in the busiest fortnight asked for removal, about 6 percent."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="14" height="24" fill="#b3261e" stroke="var(--ink)" stroke-width="2.5"/></svg>
+<p>The forum’s busiest fortnight about the store, 16 to 29 November 2026, had 521 posts, and 31 of them asked for removal. The request itself has been the same since 14 September.</p></div>
+</div>
+<p>The long-run outlook, in plain words: the company is replying, the owners are asking one thing, and the next reply that matters is a public, point-by-point answer to the investigation. The Inquiry lists it as open and undated. The Office does not forecast dates. It forecasts that it will keep watching, under the <a href="../ladders/">ladders and snakes</a> and the <a href="../museum/">promises</a>.</p>
+
+<h2 id="glossary">Glossary of forecast terms</h2>
+<p>Every joke on this page is tied to one real measure. If a term is not here, it is decoration.</p>
+<dl class="glos">
+<dt>Tsk</dt><dd>A mild dismissive sound, said three times in one post in the whole thread. The Ministry then repeated it at least fifteen times. The weather uses it as the unit of fuss.</dd>
+<dt>Knots (wind)</dt><dd>Time since the last sharp post. “0 knots” means no sharp post since the last one flagged by the Tone Audit word list.</dd>
+<dt>Pollen count</dt><dd>Runs of exclamation marks. The Tone Audit’s word list counts them; a high pollen count is a high count of them.</dd>
+<dt>Visibility</dt><dd>Link clicks the forum publishes for links in the thread: the investigation, the audit, the reviews site and the Ministry. Good visibility means people are following the sources.</dd>
+<dt>UV index of shouting</dt><dd>The share of posts with sharp words: sharp posts out of the first 45.</dd>
+<dt>Thread pressure</dt><dd>Posts, participants, views and likes. A “fair front” means likes outnumber posts.</dd>
+<dt>Turtle cover</dt><dd>The Ministry’s own judgement, labelled as such, and the only entry here that is not a count.</dd>
+<dt>Clearing</dt><dd>A fall in sharp posts over consecutive posts, not a promise.</dd>
+<dt>Warning</dt><dd>Issued if a sharp post follows the last one; it names no one.</dd>
+<dt>Snapshot</dt><dd>A reading of the forum’s public data at a stated time. The page is not live.</dd>
+</dl>
+
+<h2 id="limits">Known limits of this forecast</h2>
+<ul>
+<li><b>It is a snapshot.</b> It was taken at a stated time, updated by hand, and can be out of date the moment it is read.</li>
+<li><b>It counts posts, not people.</b> One person posting often weighs more than several posting once. No names are used, on purpose.</li>
+<li><b>The word list is blunt.</b> It misses sarcasm and finds “conspiracy” in a sentence denying one. It was checked by eye, and eyes are not instruments.</li>
+<li><b>One thread only.</b> The wider forum, other sites and private messages are not read. The Inquiry’s longer record covers 956 posts in 27 topics, and the climate figures come from it.</li>
+<li><b>Post numbers and post counts differ.</b> Three posts were withdrawn or removed, so the count is lower than the highest number.</li>
+<li><b>Per-day detail is thin.</b> The forum’s public figures for each day are not all in the Ministry’s record, so the archive says “not recorded” where they are not.</li>
+<li><b>The Ministry has a stake.</b> It is in the thread, it counted its own posts, and the forecast is made by the party with the most to lose.</li>
+<li><b>Mood is not the request.</b> A calm day does not change what owners asked for, and a sharp day does not weaken it. The <a href="../inquiry/#tracker">tracker</a> says what has changed.</li>
+</ul>
+
 <p class="notes">Where the weather and the figures disagree, believe the figures. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread, and its meteorology has no accreditation of any kind.</p>
 <p class="notes" style="text-align:center;margin-top:30px">Other departments: <a href="../design-bureau/">Design Bureau</a> · <a href="../pm/">Product Manager</a> · <a href="../museum/">Museum</a> · <a href="../pet/">Turtle</a> · <a href="../ladders/">Snakes and Ladders</a> · <a href="../budget/">Budget</a> · <a href="../peace-talks/">Lettuce Accords</a></p>
 <p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
@@ -152,6 +214,12 @@ const panels=[["sun","Morning","bright start"],["cloud","Mid-morning","some thre
 document.getElementById('strip').innerHTML=panels.map(p=>'<div>'+svg(p[0])+'<b>'+p[1]+'</b><span>'+p[2]+'</span></div>').join('');
 const tp=[[40,160],[75,185],[190,170],[230,150],[110,60],[350,150],[270,180]];
 document.getElementById('mapTurtles').innerHTML=tp.map(p=>'<g transform="translate('+p[0]+','+p[1]+')"><ellipse cx="0" cy="0" rx="9" ry="6" fill="var(--green)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="11" cy="-2" r="3.5" fill="var(--green)" stroke="var(--ink)" stroke-width="1.5"/></g>').join('');
+const AR=[
+["cloud","Day 1","19 Dec","The investigation was published and the thread opened (#1). The first reply arrived 116 minutes later; the next two followed within seven minutes. By the end of the first day there were 32 replies.","No day figure; the audit counted the whole thread."],
+["rain","Day 2","20 Dec","The audit and the InkReviews Store appeared, and the Ministry of Calm was founded. The Calmipedia read the thread’s figures at 20:21 ET. The thread grew from 32 replies at the end of day one to 38 by the morning of the 21st.","No day figure. The word “tsk”, said once in one post, is not dated by the record."],
+["turtle","Day 3","21 Dec","Slow mode was imposed and lifted early after the Community Manager’s first, light reply. The Inquiry was delivered in #44; 40 replies at 09:20, then posts 46 to 50, and 47 posts at 12:35.","Posts 46–48 (10:44): an exchange about whether the investigation had been read. Posts 49–50 (12:23): none. A citizen liked turtles."]
+];
+document.getElementById('arch').innerHTML=AR.map(a=>'<tr><td><b>'+a[1]+'</b><br>'+a[2]+'</td><td class="ico">'+svg(a[0])+'</td><td>'+a[3]+'</td><td>'+a[4]+'</td></tr>').join('');
 const D=DATA, C=D.clicks, pct=(a,b)=>Math.round(100*a/b);
 const total=C.investigation+C.audit+C.ministry+C.reviews;
 const gi={

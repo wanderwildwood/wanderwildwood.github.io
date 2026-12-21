@@ -25,6 +25,19 @@
 .vol h3{margin:0 0 2px}
 .vmeta{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute)}
 .times{display:flex;flex-wrap:wrap;gap:6px 22px;font:14px "Departure Mono",ui-monospace,monospace;margin:6px 0}
+.grp{margin:34px 0 4px;border:3px solid var(--ink);background:var(--paper);padding:12px 18px 6px;border-left-width:12px}
+.grp h2{margin:0 0 2px;border:0;padding:0;font-size:20px}
+.grp .gv{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 8px}
+.grp p{margin:0 0 10px}
+.grp .ed{font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute);text-transform:uppercase}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:14px 0}
+.path{border:1px solid var(--line);border-top:5px solid var(--ink);background:var(--paper);padding:10px 16px 12px}
+.path h3{margin:0 0 2px}
+.path .pt{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 6px}
+.path ol{margin:0;padding-left:20px}.path li{margin:0 0 6px}
+.fig{border:1px solid var(--line);background:var(--paper);padding:12px 10px 8px;margin:16px 0}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink);font-family:"Departure Mono",ui-monospace,monospace}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 </style>
 </head>
 <body>
@@ -46,9 +59,18 @@
 
 <div id="vols"></div>
 
+<h2>How to read the set</h2>
+<p>The set is long on purpose and short on rules. There are three recommended ways in, according to how much time you have, and one way not to read it, which is out of order, in a hurry, with a review in hand. Each path ends at the same sentence, which is the request at the centre of the thread: let owners remove the store, and keep updating phones that do.</p>
+<figure class="fig"><svg viewBox="0 0 380 120" role="img" aria-label="Three horizontal bars comparing the three reading paths. The first, ten minutes, is a very short bar; the second, about an hour, is longer; the third, everything, runs off the page. The bars are not to scale." id="pathsvg"></svg><figcaption>Figure 1. The three paths, not to scale. The third would not fit on the page, and the turtle, who is on it, has not noticed.</figcaption></figure>
+<div class="paths" id="paths"></div>
+<h3>Reading in pairs</h3>
+<p>Some volumes are best read next to each other. Volume I and Volume V are the investigation and its audit, and the Inquiry (Volume XV) was written to read both. Volume III, the record, goes with Volume XII, the turtle’s notes on it. Volume XVI, the timeline, is the quickest cross-check on any date in the others. And Volume XIV, the Ministry’s investigation of itself, is best read after at least one of the others, so that the joke has something to be about.</p>
+<h3>On not reading</h3>
+<p>The <a href="../tone/">Tone Audit</a> (Volume XVIII) found that the thread’s sharp exchanges were about whether people had read what they were answering. The set is designed to make that easy to fix. Every volume is linked, every volume has a time, and the shortest path is under ten minutes. A reader who has done any of the three is entitled to reply. A reader who has done none is welcome, and may start with the first.</p>
+
 <h2>Editorial note</h2>
 <p>The first four volumes are the work of the investigation’s author, published at <a href="https://mudita.review/">mudita.review</a>, and appear here only as links: the Stationery Office has reprinted nothing, out of respect, and because it does not own a printer. Volumes V and VI are the work of kongeskog. Volume XIV investigates all the others. The rest are the Ministry’s. Word counts are approximate and were taken on 21 December 2026; volumes that grow will be recounted slowly.</p>
-<p>Volume XVI is left blank on purpose. The Ministry’s <a href="../white-paper/">white paper</a> asks for one thing above all: a public, point-by-point reply. When it is written, the Stationery Office will bind it in, at no charge, and the set will be complete.</p>
+<p>Volume XXI is left blank on purpose. The Ministry’s <a href="../white-paper/">white paper</a> asks for one thing above all: a public, point-by-point reply. When it is written, the Stationery Office will bind it in, at no charge, and the set will be complete.</p>
 <p class="notes" style="margin-top:28px">A parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
 <p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
 </main>
@@ -77,6 +99,21 @@ const V=[
  ['XX','The Departments','eight pamphlets, bound with string',7200,'../#departments','A design bureau, a game, a forecast, a museum, a turtle to adopt, a board game, a budget and a peace treaty. Silly on the outside.','#6b3a1c'],
  ['XXI','A Reply, Point by Point','forthcoming',0,null,'Blank pages, awaiting text. See the editorial note.',null]
 ];
+const GR=[
+ [0,'Book One. The Investigation','Vols. I to IV','The first four volumes are not the Ministry’s. They are the work that the thread, and everything else here, came from: an investigation, its documentary record, a timeline and an FAQ. The editor’s advice is to begin with II if you are in a hurry, and I if you are not, and to treat III as a reference you can dip into, because its nineteen exhibits are designed to be read one at a time. IV is where the objections are answered, and it is the volume most readers skip and most replies could have used.'],
+ [4,'Book Two. The Audit and the Store','Vols. V and VI','A sourced audit of the investigation, and a store for reviews. The audit disagrees with much of Volume I, and the set includes it in full because a collection that held only one side would be a pamphlet. The editor notes that the Ministry’s white paper finds the two documents agree more than they appear to, and that both are waiting for the same reply. The store is not counted in words. It is counted in stars.'],
+ [6,'Book Three. The Ministry Arrives','Vols. VII to IX','The founding page, the encyclopedia and the first white paper, all written in the first days. The tone is silly because the Ministry is, and the substance is serious because the Ministry has to be. IX has had three editions and is the only volume in the set that has been revised in public, twice, in the direction of saying less. The editor commends this.'],
+ [9,'Book Four. Institutions','Vols. X to XIII','A journal, a treaty, a set of reading notes and a prospectus. The institutional volumes are where a thread turns itself into a place with letterhead. Read them as satire about institutions, and also as a working record of what the Ministry thinks the evidence is: the Journal’s papers are carefully sourced, and the treaty is the kindest.'],
+ [13,'Book Five. The Inquiries','Vols. XIV to XVI','An investigation of the thread itself, the Turtle Inquiry, and the timeline drawn from it. This is the centre of the set. XV is the Ministry’s fullest report, with a status table of what has and has not been done. XVI is its Annex D, and the editor’s favourite way to check a date. XIV is there so that the Ministry has been investigated too.'],
+ [16,'Book Six. Papers and Audits','Vols. XVII to XIX','Three shorter studies: when owners asked and how fast the company answered, who was sharp in the thread, and what the roadmap and other phones suggest about the store’s future. They are the most numerical volumes in the set, and each states its method. They are also the ones to read if you want to know whether anything has changed, since the others describe a moment.'],
+ [19,'Book Seven. The Departments, and a Blank','Vols. XX and XXI','Eight pamphlets, bound with string, and a volume of blank pages. The departments are the Ministry at play: a design bureau, a game, a forecast, a museum, a turtle to adopt, a board game, a budget and a peace treaty. Each is silly on the outside and sourced on the inside. The last volume is for the company’s reply, and the editor has left it blank, with the lights on.']
+];
+const gmap={};GR.forEach(g=>gmap[g[0]]=g);
+const PATHS=[
+ ['The ten-minute path','under ten minutes',['II','A timeline in six minutes, the shortest way in.'],['XV','Only its summary box, at the top. It is five bullet points.']],
+ ['The one-hour path','about an hour',['I','The investigation itself, read, not listened to.'],['V','The audit of it, which disagrees. Read it second, to hear the other side.'],['XV','The Inquiry’s summary, to see where they meet.']],
+ ['The everything path','all of it',['I–XXI','In order, as shelved. The turtle took the most direct route and is expected to arrive in the new year, or the next one.']]
+];
 const hm=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;if(h<48)return h+' h'+(r?' '+r+' min':'');return Math.round(h/24)+' days'};
 const shelf=document.getElementById('shelf'),vols=document.getElementById('vols');
 let words=0;
@@ -90,11 +127,27 @@ V.forEach(([n,t,a,w,u,d,c],i)=>{
   s.innerHTML=`<span>${t}</span><b>${n}</b>`;
   s.title=`Vol. ${n}: ${t}`;
   shelf.appendChild(s);
+  if(gmap[i]){const g=gmap[i],gd=document.createElement('div');gd.className='grp';gd.innerHTML=`<p class="ed">Editor’s introduction</p><h2>${g[1]}</h2><p class="gv">${g[2]}</p><p>${g[3]}</p>`;vols.appendChild(gd)}
   const el=document.createElement('div');el.className='vol';el.id='v'+n;
   const times=w?`<div class="times"><span>${w.toLocaleString('en')} words</span><span>Human speed: ${hm(w/200)}</span><span>Turtle speed: ${hm(w/5)}</span></div>`:'';
   el.innerHTML=`<h3>Vol. ${n}. ${u?`<a href="${u}">${t}</a>`:t}</h3><div class="vmeta">${a} · catalogue no. MoC-${String(i+1).padStart(3,'0')}</div>${times}<p>${d}</p>`;
   vols.appendChild(el);
 });
+{const byN={};V.forEach(v=>byN[v[0]]=v[3]);
+ const mins=ns=>ns.reduce((a,n)=>a+(byN[n]||0),0)/200;
+ const t10=['II'];
+ const tH=['I','V'];
+ document.getElementById('paths').innerHTML=PATHS.map(([t,when,...steps],k)=>{
+  let tm='';
+  if(k===0)tm='about '+hm(mins(t10)+1)+' at human speed';
+  if(k===1)tm='about '+hm(mins(tH)+4)+' at human speed';
+  if(k===2)tm=hm(words/200)+' at human speed; '+hm(words/5)+' at turtle speed';
+  return `<div class="path"><h3>${t}</h3><p class="pt">${when} · ${tm}</p><ol>${steps.map(([v,d])=>`<li><b>${v==='I–XXI'?'All volumes':'<a href="#v'+v+'">Vol. '+v+'</a>'}.</b> ${d}</li>`).join('')}</ol></div>`}).join('');
+ const m1=mins(t10)+1,m2=mins(tH)+4,m3=words/200;
+ const sc=x=>Math.max(6,Math.round(Math.sqrt(x)/Math.sqrt(m3)*300));
+ const rows=[['10 min',m1,'#386b1a'],['1 hour',m2,'#245a5a'],['everything',m3,'#8a1c14']];
+ document.getElementById('pathsvg').innerHTML=rows.map(([l,m,c],i)=>`<text x="8" y="${24+i*34}" font-size="10" fill="currentColor">${l}</text><rect x="70" y="${12+i*34}" width="${i===2?300:sc(m)}" height="18" fill="${c}"/>${i===2?`<path d="M360 ${12+i*34}l8 9-8 9z" fill="currentColor"/>`:''}`).join('')+'<text x="70" y="114" font-size="9" fill="currentColor">bars not to scale (square-root scale; the last would not fit)</text>';
+}
 document.getElementById('total').textContent=`${V.length} volumes · about ${words.toLocaleString('en')} words · ${hm(words/200)} at human speed · ${hm(words/5)} at turtle speed`;
 }
 </script>

@@ -267,6 +267,154 @@
 <li>Every screen is black on white, big type, one decision at a time, and works without animation.</li>
 </ol>
 
+<h2>Prior art: how other doors work</h2>
+<p>Before drawing a door, the Bureau looked at the doors already built. Everything in this sheet is taken from the “Other Doors” paper in <a href="../journal/v1n3/">Journal 1(3)</a>, which read the official help pages, terms and announcements of ten comparable devices. Claims found only second-hand are marked there, and marked here too.</p>
+<div class="bp" role="img" aria-label="Prior art sheet. A row of five small doors in blueprint style. Light Phone III: tools optional, installed from a web dashboard. Minimal Phone: store can be removed. Wisephone II: off unless the owner turns it on. Bark Phone: parent switches the store off. Kompakt: store can be hidden, not removed as of now. Each door has a small label and a turtle stands by the last one.">
+<svg class="wide" viewBox="0 0 660 200" aria-hidden="true">
+<rect class="ln" x="6" y="6" width="648" height="188"/>
+<g class="ln">
+<rect x="22" y="40" width="84" height="110"/><path d="M22 150 L40 140 V50 L22 40" /><circle cx="94" cy="96" r="3"/>
+<rect x="148" y="40" width="84" height="110"/><path d="M148 150 L166 140 V50 L148 40"/><circle cx="220" cy="96" r="3"/>
+<rect x="274" y="40" width="84" height="110"/><path d="M274 150 L292 140 V50 L274 40"/><circle cx="346" cy="96" r="3"/>
+<rect x="400" y="40" width="84" height="110"/><path d="M400 150 L418 140 V50 L400 40"/><circle cx="472" cy="96" r="3"/>
+<rect x="526" y="40" width="84" height="110" stroke="#fcd50e"/><path d="M526 40 H610 M526 150 H610" stroke="#fcd50e"/><circle cx="598" cy="96" r="3" stroke="#fcd50e"/>
+</g>
+<g class="tx" style="font-size:13px;text-anchor:middle">
+<text x="64" y="30">LIGHT III</text><text x="190" y="30">MINIMAL</text><text x="316" y="30">WISEPHONE II</text><text x="442" y="30">BARK</text><text class="yl" x="568" y="30">KOMPAKT 2.0</text>
+<text x="64" y="172">tools optional</text><text x="190" y="172">removable</text><text x="316" y="172">off until asked</text><text x="442" y="172">parent’s switch</text><text class="yl" x="568" y="172">hide, not remove</text>
+</g>
+<use href="#turtle" x="575" y="104" width="50" height="30"/>
+</svg>
+<p class="note" style="margin-top:6px">Four ajar doors, one door that is only painted shut. The turtle stands next to the last one and is taking it very well.</p>
+</div>
+<p class="cap">Sheet P-1. Door positions summarise the Journal’s table; they are not engineering drawings of any phone.</p>
+<div class="scroll"><table><thead><tr><th>Phone</th><th>Its store</th><th>Can the owner remove or refuse it?</th><th>What the Bureau takes from it</th></tr></thead><tbody>
+<tr><td>Light Phone III</td><td>Curated Tool Library, added December 2026; non-commercial, open source</td><td>Yes. Tools are optional, installed from a web dashboard (“never pre-installed”, second-hand)</td><td>The closest precedent for adding a store years after launch. It came with written rules and every tool optional, and with a way around the store for developers</td></tr>
+<tr><td>Minimal Phone</td><td>Google Play in the standard build; an official de-Googled build too</td><td>Yes: “Use Google if you want it. Remove it if you don’t.”</td><td>A removable store is not exotic; it can even be a choice of build</td></tr>
+<tr><td>Wisephone II</td><td>Curated Tool Drawer, by subscription</td><td>Yes: off unless the owner turns it on</td><td>Off by default is one way to make “refuse” cost nothing</td></tr>
+<tr><td>Punkt MC02 / MC03</td><td>First-party store; Google Play only if the owner enables Google services</td><td>Google Play is opt-in; nothing found on removing the first-party store</td><td>Opt-in for the big store, and the one maker that publishes a firm update period in years (MC03: 5 years security, 3 years features)</td></tr>
+<tr><td>Bark Phone</td><td>Google Play, controlled by a parent</td><td>Yes: “Allow App Store” can be switched off</td><td>One plainly named switch, in one place</td></tr>
+<tr><td>Gabb Phone 4</td><td>Gabb App Store, reviewed apps</td><td>The parent decides</td><td>Who holds the switch can differ; on a child’s phone it is the parent</td></tr>
+<tr><td>Sunbeam F1 Pro, Mudita Pure</td><td>No store; features arrive by update</td><td>Not applicable</td><td>Nothing to remove, which is a design too</td></tr>
+<tr><td>Mudita Kompakt (2.0)</td><td>InkApps, curated, arrived with the update</td><td>Can be hidden; apps in it can be removed; the store itself, not as of now</td><td>The only store in the survey that arrives with an update and stays</td></tr>
+</tbody></table></div>
+<p><b>What the pattern says.</b> Every curated store on a comparable phone is either opt-in or can be switched off by the owner, or, on a child’s phone, by the parent. Almost no maker offers rollback of updates; the common design keeps the store separate from the update channel instead, so declining one never means losing the other. That is exactly the separation Drawing 3 draws. The Bureau adds only one caution of its own: Journal 1(3) could not find anything on <i>removing</i> Punkt’s first-party store, so “opt-in” and “removable” are not the same claim, and this page does not pretend they are.</p>
+
+<h2>Edge cases</h2>
+<p>A button is easy. The awkward part is the day after it is pressed. These are the situations the Bureau thinks a careful design must answer. They are proposals and questions, not descriptions of how the phone works, which the Bureau has not seen.</p>
+<div class="bp" role="img" aria-label="Edge case flow chart. Start: the owner removes the store. A branch asks, does a built-in app need an update. If the update path is separate, the update arrives anyway and nothing is asked. If the update path needs the store, the phone asks once, in plain words, whether to reinstall the store for that update, and Cancel leaves everything as it is.">
+<svg class="wide" viewBox="0 0 660 230" aria-hidden="true">
+<rect class="ln" x="6" y="6" width="648" height="218"/>
+<rect class="ln" x="24" y="90" width="120" height="50"/><text class="tx" x="84" y="112" style="font-size:13px;text-anchor:middle">OWNER REMOVES</text><text class="tx" x="84" y="130" style="font-size:13px;text-anchor:middle">THE STORE</text>
+<path class="ln" d="M144 115 H196"/><path class="dm" d="M196 115 l-9 -4 v8z"/>
+<path class="ln" d="M196 115 L262 70 L328 115 L262 160 Z" stroke="#fcd50e"/><text class="tx yl" x="262" y="108" style="font-size:12px;text-anchor:middle">A BUILT-IN APP</text><text class="tx yl" x="262" y="124" style="font-size:12px;text-anchor:middle">NEEDS AN UPDATE?</text>
+<path class="ln" d="M262 70 V40 H400"/><path class="dm" d="M400 40 l-9 -4 v8z"/>
+<rect class="ln" x="400" y="20" width="236" height="44"/><text class="tx" x="518" y="38" style="font-size:12px;text-anchor:middle">PATH IS SEPARATE: IT ARRIVES.</text><text class="tx" x="518" y="54" style="font-size:12px;text-anchor:middle">NOTHING IS ASKED.</text>
+<path class="ln" d="M262 160 V190 H400"/><path class="dm" d="M400 190 l-9 -4 v8z"/>
+<rect class="ln" x="400" y="150" width="236" height="64"/><text class="tx" x="518" y="168" style="font-size:12px;text-anchor:middle">PATH NEEDS THE STORE: ASK ONCE,</text><text class="tx" x="518" y="184" style="font-size:12px;text-anchor:middle">IN PLAIN WORDS. “REINSTALL</text><text class="tx" x="518" y="200" style="font-size:12px;text-anchor:middle">FOR THIS UPDATE?” CANCEL IS SAFE.</text>
+<text class="tx" x="270" y="32" style="font-size:12px">NO</text><text class="tx" x="270" y="186" style="font-size:12px">YES</text>
+</svg>
+<div class="tb"><div><b>DWG NO.</b>BUR-E-1</div><div><b>TITLE</b>Removed store, update due</div><div><b>SCALE</b>NONE (DIAGRAM)</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+</div>
+<p class="cap">Sheet E-1 of 1. The left branch is what Drawing 3 hopes for. The lower branch is what the company’s stated concern implies if the hope is wrong.</p>
+<div class="two">
+<div>
+<h3>1. The store is removed, then a built-in app needs an update</h3>
+<p>This is the company’s own scenario: the founder said the store will have a role in keeping the OS updated, and that built-in apps are being separated so they can be removed and updated on their own. If the update path is separate (Drawing 3), nothing happens, which is the best answer. If it is not, the Bureau proposes the lower branch of Sheet E-1: say once what is needed and why, let the owner reinstall for that update only, and leave the choice with the owner. The Inquiry’s recommendation says the same in a sentence: an owner can reinstall the store on the day they want those updates.</p>
+</div>
+<div>
+<h3>2. A shared or family phone</h3>
+<p>Journal 1(3) notes that on a child’s phone the parent holds the switch (Bark, Gabb). On a Kompakt the Bureau proposes the simplest thing: whoever holds the phone and its lock can use the row, and the confirmation screen shows what will go, so a second user is never surprised. Whether the phone should ever have a separate “grown-up” gate for this row is a question for the company, and the Bureau would test it before drawing it.</p>
+</div>
+<div>
+<h3>3. Factory reset</h3>
+<p>Journal 1(1) records that anything living on the phone can be undone from the phone, by resetting it or even by selling and re-buying it. The Bureau does not try to prevent that. The proposal is only that a reset returns the phone to the state the setup screen offers (Drawing 4, right), so the choice is asked again and never made silently.</p>
+</div>
+<div>
+<h3>4. Developers’ apps already installed</h3>
+<p>Drawing 2 defaults to keeping the apps an owner installed, because the apps are theirs and the store is only where they came from. The Journal notes that apps sideloaded by hand can now be removed on the phone, and the Inquiry records that apps removed with developer tools “will return with future updates”. So the Bureau asks for one more promise: an app that stays after the store goes keeps working, and its developer’s update route, whatever it is, is not broken by the removal. Developers’ own sites and sideloading are untouched.</p>
+</div>
+<div>
+<h3>5. Reading the confirm screen</h3>
+<p>The confirm screen is the one place an owner must read carefully, so it should work for everyone. Proposals: text large enough to read at arm’s length, black on white with no grey; one decision per screen; both buttons reachable by the phone’s own screen reader and by its ordinary scroll and select keys, with the label read out as “Cancel” or “Remove store”, not as a position; the safe button first in reading order as well as on the screen; no timers, so nobody is hurried. The Bureau has drawn the screen at 480 × 752 and has not tested it with a screen reader, and says so plainly.</p>
+</div>
+<div>
+<h3>6. The store is added again</h3>
+<p>Drawing 4 (left) puts “Add InkApps store” in the place the row was. After adding, the apps the owner kept appear in the store’s list as installed, and nothing is re-downloaded unless asked. This is the same as the way back, drawn for tidiness: the Bureau thinks the shape of the door matters less than that it opens from both sides.</p>
+</div>
+</div>
+
+<h2>Test plan</h2>
+<p>For each specification line, how a reviewer with no technical knowledge would check it, using only the phone. Written for a test phone with nothing personal on it, and ready for the day anyone builds this.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Step</th><th>Expected result, in plain words</th></tr></thead><tbody>
+<tr><td class="n">T1</td><td>Open Settings, then Apps, then InkApps. Look for the removal row.</td><td>A row called “Remove store” is there, one line below “Hide”. No computer, developer mode or guide was needed.</td></tr>
+<tr><td class="n">T2</td><td>Tap “Remove store”.</td><td>A screen opens that says what will go, what will stay and how to get it back. Nothing has been removed yet.</td></tr>
+<tr><td class="n">T3</td><td>Tap Cancel.</td><td>You are back where you were. The store and all your apps are exactly as they were.</td></tr>
+<tr><td class="n">T4</td><td>Tap “Remove store” again, leave the default, and confirm.</td><td>The store goes. The apps you installed from it are still there and still open.</td></tr>
+<tr><td class="n">T5</td><td>Look at the home screen, the app list and the notification shade.</td><td>No store icon, no store row in menus, no store notifications.</td></tr>
+<tr><td class="n">T6</td><td>Check for a system update.</td><td>An update is offered and installs as it did before the store was removed. If a built-in app needs the store, you are asked once, in plain words, and Cancel leaves things alone.</td></tr>
+<tr><td class="n">T7</td><td>After the update, look for the store.</td><td>It has not quietly come back.</td></tr>
+<tr><td class="n">T8</td><td>Go to Settings, Apps and tap “Add InkApps store”.</td><td>The store returns without a factory reset, and the apps you kept are listed as installed.</td></tr>
+<tr><td class="n">T9</td><td>Remove the store again, this time choosing “Remove them too”.</td><td>The store and the apps installed from it go together, and the screen said that before you confirmed.</td></tr>
+<tr><td class="n">T10</td><td>Reset a test phone and watch the setup screens.</td><td>You are asked whether to include the store or leave it out, and the screen says it can be changed later in Settings, Apps.</td></tr>
+<tr><td class="n">T11</td><td>Use the confirm screen with the phone’s screen reader on, and with the type size at its largest.</td><td>Every word is read or visible; the buttons are named “Cancel” and “Remove store”; nothing needs a timer or a gesture.</td></tr>
+<tr><td class="n">T12</td><td>Go through every screen above.</td><td>All are black on white, in big type, one decision at a time, and nothing moves.</td></tr>
+</tbody></table></div>
+<p class="cap">Table 1. Twelve checks. T1 to T5 cover specification lines 1 to 4, T6 and T7 lines 5 and 6, T8 line 7, T10 line 8 and T12 line 9. T9, T11 and the cancel step in T3 are the Bureau’s additions.</p>
+
+<h2>Objections and responses</h2>
+<p>A drawing that ignores the company’s reasons is a poster. These are the concerns the company has stated in public, as recorded in the <a href="../inquiry/">Turtle Inquiry</a> and <a href="../journal/v1n3/">Journal 1(3)</a>, each taken at its strongest, with the Bureau’s response and, in each case, what the Bureau cannot know.</p>
+<div class="two">
+<div>
+<h3>“The store will have a role in keeping the OS updated.”</h3>
+<p><b>Why it is serious.</b> It is the founder’s main reason for not promising (3 December). If it is true, removing the store could mean missing updates, which nobody wants.</p>
+<p><b>Response.</b> Drawing 3 separates the role from the shop: a small update component stays when the store goes. The Inquiry found no technical reason, in Android’s documentation, why a store could not be delivered as an ordinary app that can be uninstalled while the system keeps updating, and notes that a removed store could be reinstalled whenever an owner wants those updates.</p>
+<p><b>Cannot know.</b> How the phone is actually built.</p>
+</div>
+<div>
+<h3>“Built-in apps need to be removable and updatable on their own.”</h3>
+<p><b>Why it is serious.</b> Before the store, nothing on the phone could be uninstalled. The company’s plan is to make that possible, step by step.</p>
+<p><b>Response.</b> The Bureau agrees, and the design keeps it. A removable store does not take that away from the owners who want it; it only lets an owner choose.</p>
+<p><b>Cannot know.</b> Whether “essential to the operating system” covers the store (unsaid on the roadmap).</p>
+</div>
+<div>
+<h3>“Many owners have no computer; the store is how they get tools.”</h3>
+<p><b>Why it is serious.</b> For them the old route was a wall, not a speed bump.</p>
+<p><b>Response.</b> Nothing here touches that. An owner who wants the store keeps it. Drawing 4 even puts the question at setup, so the people who want it never have to hunt.</p>
+<p><b>Cannot know.</b> How many owners are in each group; the thread cannot count the quiet ones.</p>
+</div>
+<div>
+<h3>“It is a small team, and this is work.”</h3>
+<p><b>Why it is serious.</b> The Inquiry records a company of about 20 staff. Every line of this specification is an hour that is not going elsewhere.</p>
+<p><b>Response.</b> The Bureau knows “Uninstall Built-in Apps” is on the 2027 radar and that, on the company’s record (Journal 1(3)), the sign to watch is a date rather than the radar. It draws the door; it does not set the date, and says so on its own title block.</p>
+<p><b>Cannot know.</b> The cost. Only the company can say.</p>
+</div>
+<div>
+<h3>“Community developers need somewhere to reach owners.”</h3>
+<p><b>Why it is serious.</b> A store gives people who make small, e-ink-friendly apps an audience. A change should not hurt them.</p>
+<p><b>Response.</b> A removable store with an easy way back (Drawing 4) keeps developers’ reach for everyone who wants it. Edge case 4 asks that the removal never break an installed app. The Bureau draws nothing about the catalogue’s own rules, and notes again that its founder publishes apps there.</p>
+<p><b>Cannot know.</b> What developers would prefer; they have not been asked here.</p>
+</div>
+<div>
+<h3>“The store is calm: it is reviewed, free and honest about attention.”</h3>
+<p><b>Why it is serious.</b> It is true as far as the declarations go. Journal 1(3)’s snapshot found 43 apps, all free, none declaring ads, infinite scroll, an algorithmic feed or push notifications.</p>
+<p><b>Response.</b> The Bureau does not argue with the catalogue. The request was never that the store should not exist, but that each owner should be able to decide whether it stays on their phone.</p>
+<p><b>Cannot know.</b> Whether declarations stay accurate; they are the developers’ own.</p>
+</div>
+<div>
+<h3>“Perhaps add some extra friction instead.”</h3>
+<p><b>Why it is serious.</b> The founder said the company can consider extra friction to accessing InkApps (4 December). That is a real, smaller option.</p>
+<p><b>Response.</b> Drawing 2 already has friction: one tap to open and one to confirm, with the safe button first. Friction and removal fit together; the second one is what the owners keep asking for.</p>
+<p><b>Cannot know.</b> Whether friction alone would satisfy the owners who asked for removal.</p>
+</div>
+<div>
+<h3>“We cannot promise.”</h3>
+<p><b>Why it is serious.</b> It is honest. The founder said the company would “definitely consider it”, and did not say no.</p>
+<p><b>Response.</b> The Bureau takes that exactly as it was given. Nothing here is a demand. It is a drawing someone can hold up and say “this part, yes” or “this part, no, because the phone is not built that way”, which is more useful than a promise.</p>
+<p><b>Cannot know.</b> What the company will decide. The turtle is willing to wait.</p>
+</div>
+</div>
+
 <h2>What this design does not decide</h2>
 <p>The Bureau has drawn the door. It does not know what is behind the wall. Things that belong to the company, not the turtle:</p>
 <div class="two">

@@ -24,6 +24,7 @@ td.n,th.n{text-align:right;padding-right:10px}
 .hb{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:7px 12px;align-items:center;font-size:15px;margin-right:4.5em}
 .hb .b{height:18px;background:var(--green);position:relative;min-width:2px}
 .hb .b.r{background:#b3261e}.hb .b.y{background:repeating-linear-gradient(45deg,var(--green) 0 4px,transparent 4px 8px);outline:1px solid var(--green)}.hb .b.g{background:var(--line)}
+.hb .b span.in{left:auto;right:6px;color:#fff}
 .hb .b span{position:absolute;left:calc(100% + 6px);top:-1px;font:13px "Departure Mono",ui-monospace,monospace;white-space:nowrap;color:var(--ink)}
 .stack{display:flex;height:34px;border:2px solid var(--ink)}
 .stack i{display:block;height:100%}
@@ -68,11 +69,20 @@ td.n,th.n{text-align:right;padding-right:10px}
 <figcaption>The turtle has shipped 0 of 0 items, and considers this a perfect record.</figcaption></figure>
 <figure class="fig" role="img" aria-label="Median days from first listing to shipping: items given a month, quarter or season, 57 days; items on the radar, 106; items listed only for a year, 424.">
 <h3>Figure 2. Median days from first listing to release, by how the item was first labelled</h3>
-<div class="hb"><div>Month, quarter or season</div><div><div class="b " style="width:13.4%"><span>57 days</span></div></div><div>“On our radar”</div><div><div class="b y" style="width:25.0%"><span>106 days (3 items)</span></div></div><div>Year only</div><div><div class="b r" style="width:100.0%"><span>424 days (2 items)</span></div></div></div>
+<div class="hb"><div>Month, quarter or season</div><div><div class="b " style="width:13.4%"><span>57 days</span></div></div><div>“On our radar”</div><div><div class="b y" style="width:25.0%"><span>106 days (3 items)</span></div></div><div>Year only (2 items)</div><div><div class="b r" style="width:100.0%"><span class="in">424 days</span></div></div></div>
 <figcaption>Radar items shipped only after being given a date. A turtle crossing the same distance would take about the same time as “year only”, and would at least have arrived.</figcaption></figure>
 <p><b>Findings.</b> When the company gives an item a month or a quarter, it usually ships, typically within two months. When it lists an item only for a year, or “on our radar”, the item tends to drift: of seven things planned for 2026 in August 2025, two shipped in 2026. Nothing on this roadmap has ever gone straight from the radar to a release. Radar items ship by first being promoted to a dated slot.</p>
 <p><b>The item that matters.</b> “Uninstall Built-in Apps: remove selected preinstalled apps you don’t use, as long as they aren’t essential to the operating system” first appears on the roadmap captured on 28 November 2026, under “Also on our radar for 2027”. It was not there on 23 October. It appeared five days after the update finished rolling out, which is a sign that the company was listening. On 3 December the founder wrote that the company “hadn’t planned to make InkApps itself removable” and would “definitely consider it”, but could not promise, “as InkApps will have its own role in keeping the OS updates in future”.<sup><a href="#n1">1</a></sup> A related item, uninstalling sideloaded apps, went from radar to release in about 110 days, by way of a dated slot.</p>
 <p><b>Conclusion.</b> On the company’s own record, the useful sign to watch for is not the radar but the date. If “Uninstall Built-in Apps” moves into a numbered release, the record says it will probably arrive within a few months. Whether that would include the store itself is a separate question, and the founder’s answer to it so far is an honest “cannot promise”.</p>
+<p class="notes"><b>Checked again, 21 December 2026, 13:12 ET.</b> The live roadmap page still lists “Uninstall Built-in Apps” under “Also on our radar for 2027”, with no date and no release number; MuditaOS K 2.1 is still “Coming in Q1 2027”. The item has not moved into a dated slot, which is the sign this paper says to watch for. The company’s support article is also unchanged since its 7 December update.</p>
+<h3>Limitations of Paper 1</h3>
+<ul>
+<li>The archive has gaps: fifteen captures over about fourteen months. “First listed” means first seen, and an item may have been listed earlier. Where an item appeared between two captures, its time to ship is overstated.</li>
+<li>Forty-eight items is a small set, and the groups are smaller. The “year only” median (424 days) rests on two items; the radar figure (106 days) on three. Read them as a shape, not as measurements.</li>
+<li>“Shipped” is judged from release notes. A feature that shipped under another name, or in part, may be miscounted; one item is counted as partly shipped for that reason.</li>
+<li>Eight items first listed in November 2026 are too new to judge and are left out of the 75%.</li>
+<li>A company’s record on its roadmap says how it has behaved, not how it will. The paper predicts nothing about the store itself, and does not say the item will include it.</li>
+</ul>
 </section>
 
 <section class="paper" id="doors">
@@ -95,6 +105,15 @@ td.n,th.n{text-align:right;padding-right:10px}
 <figcaption>The turtle has one door, on its front, and it is always open. It recommends the arrangement.</figcaption></figure>
 <p><b>Findings.</b> Every curated store we found on a comparable phone is either opt-in or can be switched off by the owner (or, on a child’s phone, the parent). The Kompakt is the only one where the store arrives with an update and stays. Light is the closest precedent for adding a store years after launch, and it did so with written rules, with every tool optional, and with a way around the store for developers. Almost no maker offers rollback of updates; the common design instead keeps the store separate from the update channel, so declining one never means losing the other. Only Punkt publishes a firm update period in years.</p>
 <p><b>Conclusion.</b> “Removable store, updates continue” is not exotic. It is the usual arrangement among the Kompakt’s peers, reached by keeping the store off by default or off by choice. The company’s concern, that the store may come to deliver the phone’s own app updates, is real and particular to its plan to move built-in apps into it; the peers suggest it is a design problem with known answers, not a reason the door must stay shut.</p>
+<h3>Limitations of Paper 2</h3>
+<ul>
+<li>The peers are the ones we found. Other phones may handle stores differently, and a phone maker’s support page may not match what its software does.</li>
+<li>The evidence is public documentation, press and each maker’s own wording. The authors did not use the phones, so they cannot say how the switches feel in the hand.</li>
+<li>Policies change. Each entry describes a page as read in December 2026, and any of them may have moved since.</li>
+<li>“Only Punkt publishes a firm update period in years” means the authors found no other. It is not a claim that no other maker has one.</li>
+<li>Children’s phones are included for the way they handle stores, and are not like-for-like: a parent’s switch is not an owner’s switch.</li>
+<li>The paper does not weigh the company’s reasons. It shows what other designs exist, which is a smaller thing than showing one would work for the Kompakt.</li>
+</ul>
 </section>
 
 <section class="paper" id="labels">
@@ -121,6 +140,15 @@ td.n,th.n{text-align:right;padding-right:10px}
 <div class="hb"><div>Works fully offline</div><div><div class="b " style="width:90.7%"><span>39</span></div></div><div>Open source</div><div><div class="b " style="width:48.8%"><span>21</span></div></div><div>Collects user data</div><div><div class="b y" style="width:20.9%"><span>9</span></div></div><div>User-generated content</div><div><div class="b y" style="width:9.3%"><span>4</span></div></div><div>Autoplay</div><div><div class="b r" style="width:7.0%"><span>3</span></div></div><div>Gamification</div><div><div class="b r" style="width:2.3%"><span>1</span></div></div><div>Ads</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Infinite scroll</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Algorithmic feed</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Push notifications</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div></div>
 <figcaption>Self-declared, out of 43. The turtle declares: works offline, no ads, open shell.</figcaption></figure>
 <p>The store’s rules, in the company’s words: every app is reviewed; ads and paid features block publication; attention-holding designs such as infinite scroll or autoplay must be declared and lower an app’s score, but “we disclose these features rather than decide for you”. The declarations are the developers’ own, and the company has said it cannot read every app’s source code. As of today the catalogue is small, free and, by its own declarations, calm. Most of the objection in the thread was not to what is in it, but to not being able to remove it.</p>
+<h3>Limitations of Paper 3</h3>
+<ul>
+<li>The catalogue figures are one snapshot, 21 December 2026, taken from the store’s public pages. Apps are added and changed, so the counts are a day’s count and not a trend.</li>
+<li>Every declaration is the developer’s own, and the company has said it cannot read every app’s source code. “Zero ads” means zero declared ads.</li>
+<li>The paper counts apps and does not judge any of them. It has not tested them, and makes no claim about any developer.</li>
+<li>The founder publishes in the store, which is why the interest is declared. The figures are public counts that anyone can repeat, and none is a rating of any account.</li>
+<li>The reading of the six certificate categories is unofficial and is not a score. The certifier publishes no rubric, weights, thresholds or re-assessment policy, and the 89.86 often quoted has no source we could find.</li>
+<li>The paper does not say the certificate should change. It says only that its description of the phone is out of date.</li>
+</ul>
 </section>
 
 <p class="notes">Since publication: the promises in Paper 1 now have glass cases at <a href="../../museum/">the Museum of Promises</a>, and Paper 2’s removable door has been drawn by <a href="../../design-bureau/">the Design Bureau</a>.</p>

@@ -19,6 +19,22 @@ td .ex{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:0 0 22px}
 .facts div{border-top:3px solid var(--ink);padding-top:6px;font-size:15px}
 .facts b{display:block;font:22px "Departure Mono",ui-monospace,monospace;font-weight:400}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:14px 0}
+.mod{border:2px solid var(--ink);background:var(--paper);padding:12px 16px 14px;border-top-width:8px}
+.mod h3{margin:0 0 2px;font-size:18px}
+.mod .wks{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 8px}
+.mod h4{font:13px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute);margin:10px 0 2px;text-transform:uppercase}
+.mod ul{margin:0;padding-left:20px}.mod li{margin:0 0 4px}
+.m1{border-top-color:#1c4000}.m2{border-top-color:#6b4a2b}.m3{border-top-color:#245a5a}.m4{border-top-color:#8a1c14}.m5{border-top-color:#fcd50e}
+.fig{border:1px solid var(--line);background:var(--paper);padding:12px 10px 8px;margin:16px 0}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink);font-family:"Departure Mono",ui-monospace,monospace}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.rub td:first-child{font-family:"Departure Mono",ui-monospace,monospace;white-space:nowrap;font-size:14px}
+.qa{border:1px solid var(--line);border-left:6px solid var(--ink);background:var(--paper);padding:10px 16px;margin:14px 0}
+.qa .q{font:15px "Departure Mono",ui-monospace,monospace;margin:0 0 6px}
+.qa .a{margin:0 0 6px}
+.qa .mk{font-size:15px;color:var(--mute);margin:0}
+.dates td:first-child{font-family:"Departure Mono",ui-monospace,monospace;white-space:nowrap;font-size:14px}
 </style>
 </head>
 <body>
@@ -50,6 +66,67 @@ td .ex{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 <tbody id="syl"></tbody>
 </table></div>
 
+<h2>Modules</h2>
+<p>The syllabus above is nineteen weeks. In practice the School teaches it as five modules, each built around one skill. The skills are real; the Professor insists on this, slowly. The seminar questions stay serious, and so, underneath the turtle, do the learning outcomes.</p>
+<figure class="fig"><svg viewBox="0 0 380 100" role="img" aria-label="A strip of nineteen weeks in five modules: weeks 1 to 4 Reading the source, 5 to 8 Arrival and answers, 9 to 12 Choice and accounts, 13 to 16 Promises and the shop, 17 to 19 Reading week, response week and the examination."><rect x="8.0" y="30" width="17.4" height="34" fill="#1c4000"/><text x="16.7" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">1</text><rect x="27.2" y="30" width="17.4" height="34" fill="#1c4000"/><text x="35.9" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">2</text><rect x="46.4" y="30" width="17.4" height="34" fill="#1c4000"/><text x="55.1" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">3</text><rect x="65.6" y="30" width="17.4" height="34" fill="#1c4000"/><text x="74.3" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">4</text><rect x="84.8" y="30" width="17.4" height="34" fill="#6b4a2b"/><text x="93.5" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">5</text><rect x="104.0" y="30" width="17.4" height="34" fill="#6b4a2b"/><text x="112.7" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">6</text><rect x="123.2" y="30" width="17.4" height="34" fill="#6b4a2b"/><text x="131.9" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">7</text><rect x="142.4" y="30" width="17.4" height="34" fill="#6b4a2b"/><text x="151.1" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">8</text><rect x="161.6" y="30" width="17.4" height="34" fill="#245a5a"/><text x="170.3" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">9</text><rect x="180.8" y="30" width="17.4" height="34" fill="#245a5a"/><text x="189.5" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">10</text><rect x="200.0" y="30" width="17.4" height="34" fill="#245a5a"/><text x="208.7" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">11</text><rect x="219.2" y="30" width="17.4" height="34" fill="#245a5a"/><text x="227.9" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">12</text><rect x="238.4" y="30" width="17.4" height="34" fill="#8a1c14"/><text x="247.1" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">13</text><rect x="257.6" y="30" width="17.4" height="34" fill="#8a1c14"/><text x="266.3" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">14</text><rect x="276.8" y="30" width="17.4" height="34" fill="#8a1c14"/><text x="285.5" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">15</text><rect x="296.0" y="30" width="17.4" height="34" fill="#8a1c14"/><text x="304.7" y="52" font-size="9" text-anchor="middle" fill="#f4f1dc">16</text><rect x="315.2" y="30" width="17.4" height="34" fill="#fcd50e"/><text x="323.9" y="52" font-size="9" text-anchor="middle" fill="#14200f">17</text><rect x="334.4" y="30" width="17.4" height="34" fill="#fcd50e"/><text x="343.1" y="52" font-size="9" text-anchor="middle" fill="#14200f">18</text><rect x="353.6" y="30" width="17.4" height="34" fill="#fcd50e"/><text x="362.3" y="52" font-size="9" text-anchor="middle" fill="#14200f">19</text>
+<text x="8" y="22" font-size="9" fill="currentColor">M1 source</text><text x="85" y="22" font-size="9" fill="currentColor">M2 arrival</text><text x="162" y="22" font-size="9" fill="currentColor">M3 choice</text><text x="239" y="22" font-size="9" fill="currentColor">M4 promises</text><text x="316" y="22" font-size="9" fill="currentColor">M5 finish</text>
+<path d="M8 76H366" stroke="currentColor" stroke-width="1.5"/><path d="M366 72l6 4-6 4z" fill="currentColor"/><text x="8" y="92" font-size="9" fill="currentColor">start slowly</text><text x="372" y="92" font-size="9" text-anchor="end" fill="currentColor">level, at the moment</text></svg><figcaption>Figure 1. The nineteen weeks in five modules. A turtle is expected to take the whole line at its own pace.</figcaption></figure>
+<div class="mods">
+<div class="mod m1"><h3>Module 1. Reading the Source</h3><p class="wks">Weeks 1 to 4 · four sections of the investigation</p>
+<p>Four weeks on a document before an opinion of it. Students learn to tell the funded project from the marketplace specification, and the promise made to backers from the plan made for the platform. The practical exercises are all about waiting, which is the skill.</p>
+<h4>By the end, students can</h4><ul>
+<li>name the primary source behind a claim, and open it;</li>
+<li>say what a source shows, and, as the record does, what it does not;</li>
+<li>put two events on one line and say which came first (the public tender for the project’s first task was dated 19 December 2023; the campaign launched on 29 October 2024).</li></ul></div>
+<div class="mod m2"><h3>Module 2. Arrival and Answers</h3><p class="wks">Weeks 5 to 8 · priorities, the update, the explanations, maintenance</p>
+<p>What happens when a store arrives on a phone that was already in someone’s pocket, and what the company said about it. This is the module that teaches steelmanning: each student must state the company’s best case, from its own public words, well enough that the company would sign it.</p>
+<h4>By the end, students can</h4><ul>
+<li>steelman a position they do not hold, using only what its holder has said in public;</li>
+<li>separate a delay from a choice, and say what evidence would tell them apart;</li>
+<li>explain why removal and updates are one question, not two (the Inquiry calls this the one-way door).</li></ul></div>
+<div class="mod m3"><h3>Module 3. Choice and Accounts</h3><p class="wks">Weeks 9 to 12 · accounts, ‘optional’, curation, independence</p>
+<p>What a word like “optional” promises, and to whom. Students look at one feature that can be hidden and one that can be removed, and are asked which of the two a reasonable person means. There is a lettuce. It is a tool, or it is not.</p>
+<h4>By the end, students can</h4><ul>
+<li>read a quotation in its context and say what was claimed, no more;</li>
+<li>keep two questions apart, namely whether the request is reasonable and whether anyone intended anything (White Paper No. 1, finding 2.1);</li>
+<li>say what is lost, and what is gained, by a requirement, without choosing a side.</li></ul></div>
+<div class="mod m4"><h3>Module 4. Promises and the Shop</h3><p class="wks">Weeks 13 to 16 · certification, the shop today, the conclusion, accountability</p>
+<p>The module on dates. Students check what a certificate, a listing or a support article said on a given day, and what it says now, and write down both. The Ministry considers a date the most honest thing a document can carry.</p>
+<h4>By the end, students can</h4><ul>
+<li>record the date of a capture beside every quotation;</li>
+<li>re-check a claim after a month and report honestly what changed and what did not;</li>
+<li>make a request that its recipient could grant this year.</li></ul></div>
+<div class="mod m5"><h3>Module 5. Finishing</h3><p class="wks">Weeks 17 to 19 · reading week, response week, examination</p>
+<p>One exhibit a day, then the review of the review, the FAQ and the Inquiry side by side, then the examinations. Students are asked, once, to write what none of the documents settles, and who could settle it.</p>
+<h4>By the end, students can</h4><ul>
+<li>weigh a whole record, naming the exhibit that carries the most weight and saying what it does not show;</li>
+<li>read a critique of a critique without scoring points;</li>
+<li>write a conclusion its own subject would recognise as fair.</li></ul></div>
+</div>
+
+<h3>Worked example: checking dates (Module 4)</h3>
+<p>Every student does this exercise once, with a pencil. Take a claim, find the dated source, and write the date. The Ministry’s own page, <a href="../timeline/">The Long Line</a>, is the answer key, and the exercise is to build it first.</p>
+<div class="scroll"><table class="dates"><thead><tr><th>Date</th><th>What the document said, or did</th><th>What the date tells you</th></tr></thead><tbody>
+<tr><td>19 Dec 2023</td><td>The first task of the funded project is tendered publicly.</td><td>The plan was public where the law required it. It predates the campaign by about ten months.</td></tr>
+<tr><td>31 Oct 2024</td><td>Campaign FAQ: “at the moment, there is no app store available on the device”.</td><td>A qualified statement, and also the one a buyer would remember.</td></tr>
+<tr><td>13 Oct 2025</td><td>Bids close for Task 3, the platform’s commercial architecture.</td><td>The larger system was specified a year before the update.</td></tr>
+<tr><td>18 Nov 2026</td><td>MuditaOS K 2.0 begins rolling out to phones already owned.</td><td>The one-way door: an owner may decline, but cannot go back after installing.</td></tr>
+<tr><td>28 Nov 2026</td><td>Four retail listings are captured within two minutes; bundle FAQs still say there is no app store.</td><td>This is a date for the capture, not for the page. Hence the next row.</td></tr>
+<tr><td>21 Dec 2026</td><td>Two bundle listings on the shop still say “does not include an app store”.</td><td>A re-check a month later. Partly fixed, partly not, and reported as such.</td></tr>
+</tbody></table></div>
+
+<h2>Learning outcomes, all together</h2>
+<p>A graduate of the MA in Calm Studies will be able to:</p>
+<ol>
+<li>read a long document in order, and say what it claims in a paragraph its author would accept;</li>
+<li>distinguish what an exhibit shows from what is inferred from it;</li>
+<li>state the strongest case for a view they do not hold, using only its holder’s public words;</li>
+<li>check a date, and say what it does and does not prove;</li>
+<li>keep a request apart from the arguments around it;</li>
+<li>reply slower than they read, and read before replying (the Ministry’s <a href="../tone/">Tone Audit</a> counted 34 of 45 early posts with no sharp words, and finds that the sharp ones were about whether something had been read);</li>
+<li>sit at a table with a level on it, and wait.</li>
+</ol>
+
 <h2>Assessment</h2>
 <ol>
 <li><b>Seminar participation (20%).</b> Assessed on whether you let others finish. Students in slow mode receive full marks.</li>
@@ -57,6 +134,24 @@ td .ex{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 <li><b>Final essay (50%).</b> On a question of your choosing, at a length of 48 minutes read aloud, which is about 7,000 words. The Ministry regrets the length and considers it a tribute.</li>
 <li><b>Practical examination.</b> Level the phone on a table. The examiner will wait.</li>
 </ol>
+<h3>Marking criteria</h3>
+<p>All three written components are marked on the same four criteria. The Ministry publishes them so that nobody has to guess, which would be unkind, and quick.</p>
+<div class="scroll"><table class="rub"><thead><tr><th>Criterion</th><th>Level (distinction)</th><th>Nearly level (pass)</th><th>Tilted (read again)</th></tr></thead><tbody>
+<tr><td>Sources</td><td>Every claim has a linked primary source and a date.</td><td>Most claims are sourced; some rest on a summary.</td><td>Claims rest on the reviewer’s memory of a review.</td></tr>
+<tr><td>Shows / does not show</td><td>States what each exhibit proves and what it leaves open, unprompted.</td><td>States what an exhibit shows, but not its limits.</td><td>Treats an exhibit as proof of something it does not mention.</td></tr>
+<tr><td>Both cases</td><td>Gives the company’s best case and the owners’ request, each in words the other side would accept.</td><td>Gives both, one more warmly than the other.</td><td>Gives one.</td></tr>
+<tr><td>Dates and numbers</td><td>Every figure checks out, including the one the author would prefer to forget.</td><td>One slip, corrected in the margin.</td><td>Several slips, none noticed. See: the Inquiry’s three corrections, which it published itself.</td></tr>
+</tbody></table></div>
+<p>Marks are lost for tone only where tone replaces an argument. A joke that carries a footnote is not marked down. A footnote that carries no joke is not marked up, though the turtle respects it.</p>
+
+<h3>Sample examination</h3>
+<p>The written paper has one printed question and, in the interest of students who wish to prepare, four practice questions of the kind that may be set. The model answers below are drawn only from the Ministry’s own pages, and are given at the length the Professor would accept: about a paragraph, and no hurry.</p>
+<div class="qa"><p class="q">Q1. Have you read it?</p><p class="a"><b>Model answer.</b> Yes, in part, and I can say which part. (Answers are marked on their truth. “Yes, I read all of it, slowly, with the record open beside me” and “No, but I am about to” both score full marks. “Yes”, from someone who has not, is marked Tilted.)</p></div>
+<div class="qa"><p class="q">Q2. In two sentences, what is the request, and what does it not depend on?</p><p class="a"><b>Model answer.</b> The request is for a supported way to remove the store without giving up maintenance and security updates. It does not depend on the investigation’s wider claims being true: an owner may want a quiet phone whether or not anyone intended anything, and doubting the claims does not make the request unreasonable.</p><p class="mk">Marked against White Paper No. 1, 1.1 and 2.1; the Inquiry’s Part IV.</p></div>
+<div class="qa"><p class="q">Q3. State the company’s best case in four sentences, in words the company could sign.</p><p class="a"><b>Model answer.</b> The campaign said “at the moment”, so it never promised there would never be a store. The update was announced in advance and no one had to install it. The store is how built-in apps can be separated, updated and removed, step by step, and many owners have no computer through which to install tools by hand. The team is small, has replied to most who asked, has admitted at least one mistake, and has not said no. The Inquiry finds most of this true, and adds that none of it answers the request.</p><p class="mk">Marked against the Inquiry, Part II. Full marks require the last sentence, as the Inquiry has it.</p></div>
+<div class="qa"><p class="q">Q4. Exhibit 6 is the campaign FAQ. What does it show, and what does it not?</p><p class="a"><b>Model answer.</b> It shows a qualified statement dated 31 October 2024, that there was no app store “at the moment”, together with guidance on installing apps by hand, a two-year warranty and three years of software and security updates. It does not show a promise that there would never be one. It is also, the Inquiry notes, the statement a reasonable buyer would remember, which is a separate matter and a question for a lawyer, not for a turtle.</p><p class="mk">Marked against the Inquiry, 1.2 and 1.12; the <a href="../reading-notes/">Reading Notes</a>, Exhibit 6.</p></div>
+<div class="qa"><p class="q">Q5. A friend says the company “stopped listening”. Using the record, reply in one paragraph, kindly.</p><p class="a"><b>Model answer.</b> The first request in the Inquiry’s corpus came on 14 September 2026, two months before release, and the community manager replied the same day. Of 32 later requesters, the company answered 25 directly, with a median wait of about 22 hours, and wrote 176 of its 201 posts in these topics. That is not a company that stopped listening. What it has not done is commit: on 3 December the founder wrote that the company “cannot promise here anything concrete”. Both things are true, and the Inquiry reports both.</p><p class="mk">Marked against the Inquiry, 1.5 to 1.7 and its table of statements. Full marks for “kindly”; the Tone Audit applies.</p></div>
+<p><b>Practical.</b> Level the phone on a table. The examiner will wait. There is no model answer. The model answer is a table.</p>
 <p>The written examination has one question: <i>Have you read it?</i> Answers are marked on their truth, not their content.</p>
 <p>Grades: <b>Level</b> (distinction), <b>Nearly level</b> (pass), <b>Tilted</b> (please read it again, slower).</p>
 

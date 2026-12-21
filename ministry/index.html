@@ -117,6 +117,14 @@ footer p{max-width:70ch;opacity:.85}
 .shelf2 a{display:block;border:1px solid var(--line);background:var(--paper);padding:12px 14px;text-decoration:none;min-height:44px}
 .shelf2 a b{display:block;font:15px "Departure Mono",ui-monospace,monospace;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 .shelf2 a span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.mp svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
+.mp .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.mp .cols div{border-top:3px solid var(--ink);padding-top:10px}
+.mp .cols h3{margin:0 0 6px;font:15px "Departure Mono",ui-monospace,monospace}
+.mp .cols ul{margin:0;padding-left:1.1em;font-size:15px}
+.more{max-width:760px;margin:22px auto 0}.more h3{font:16px "Departure Mono",ui-monospace,monospace;margin:18px 0 6px}
+.more details{border-top:1px solid var(--line);padding:8px 0}.more summary{cursor:pointer;font-weight:600}
+.sub2{font-size:15px;color:var(--mute);max-width:60ch;margin:14px auto 0}
 </style>
 </head>
 <body>
@@ -131,7 +139,7 @@ footer p{max-width:70ch;opacity:.85}
 <svg viewBox="0 -80 922 590" aria-hidden="true"><use href="#tort" fill="#f4f1dc"/><rect x="365" y="-66" width="400" height="64" rx="32" fill="none" stroke="#fcd50e" stroke-width="22"/><circle cx="565" cy="-34" r="18" fill="#fcd50e"/></svg>
 <div><b>Ministry of Calm</b><span>Department of the Turtle Spirit Level</span></div>
 </div>
-<nav aria-label="Ministry"><a href="start/">Don’t start here</a><a href="bombshell/"><b>Bombshell report</b></a><a href="inquiry/"><b>The Turtle Inquiry</b></a><a href="tone/">Tone Audit</a><a href="timeline/">Timeline</a><a href="journal/v1n2/">Journal 1(2)</a><a href="journal/v1n3/">Journal 1(3)</a><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#reading">Reading</a><a href="reading-notes/">Reading notes</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="white-paper/">White paper</a><a href="journal/">Journal</a><a href="treaty/">Treaty</a><a href="collected-works/">Collected works</a><a href="ma/">MA in Calm Studies</a><a href="conference/">Conference</a><a href="#press">Press office</a><a href="#gazette">Gazette</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Ministry"><a href="start/">Don’t start here</a><a href="bombshell/"><b>Bombshell report</b></a><a href="inquiry/"><b>The Turtle Inquiry</b></a><a href="tone/">Tone Audit</a><a href="timeline/">Timeline</a><a href="journal/v1n2/">Journal 1(2)</a><a href="journal/v1n3/">Journal 1(3)</a><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#map">Map</a><a href="#reading">Reading</a><a href="reading-notes/">Reading notes</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="white-paper/">White paper</a><a href="journal/">Journal</a><a href="treaty/">Treaty</a><a href="collected-works/">Collected works</a><a href="ma/">MA in Calm Studies</a><a href="conference/">Conference</a><a href="#press">Press office</a><a href="#gazette">Gazette</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
 <div class="notice" role="note"><div class="wrap"><b>notice</b><span>The <a href="inquiry/">Turtle Inquiry</a> has reported. The <a href="bombshell/">Office of Investigations</a> has found the Ministry to be the distraction. The Ministry accepts both, and is chewing.</span></div></div>
@@ -172,6 +180,59 @@ footer p{max-width:70ch;opacity:.85}
 
 <section class="band" aria-label="Figures"><div class="wrap stats" id="stats"></div></section>
 
+<section class="band mp" id="map"><div class="wrap">
+<h2>Map of the Ministry</h2>
+<p style="max-width:62ch">The Ministry has grown quickly, and the turtle has not. This is how the pages fit together: a serious core that does the checking, a ring of jokes that point back at it, and the departments, which are jokes with a job. If you only follow one arrow, follow the one into the core.</p>
+<figure style="margin:0"><svg viewBox="0 0 360 330" role="img" aria-label="Map of the Ministry of Calm. The Ministry hub at the top points to three groups. The serious core: Turtle Inquiry, Tone Audit, Journals and Timeline. The jokes: Bombshell, Treaty, Conference, MA, Collected works, Reading notes. The departments: Design Bureau, Product Manager, Forecast, Museum, Pet, Ladders, Budget, Peace talks. Dashed arrows run from the jokes and departments back to the core, and Calmipedia records all of it.">
+<defs><marker id="mpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--ink)" font-family="Departure Mono,ui-monospace,monospace" font-size="9">
+<rect x="110" y="8" width="140" height="34" rx="4" fill="#1c4000" stroke="var(--ink)" stroke-width="2"/>
+<text x="180" y="29" text-anchor="middle" fill="#fcd50e" font-size="11">MINISTRY OF CALM</text>
+<path d="M150 42L65 76M180 42V76M210 42L295 76" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#mpa)"/>
+<g>
+<rect x="6" y="78" width="110" height="156" rx="4" fill="var(--paper)" stroke="#1c4000" stroke-width="3"/>
+<text x="61" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">SERIOUS CORE</text>
+<text x="61" y="122" text-anchor="middle" fill="currentColor">Turtle Inquiry</text>
+<text x="61" y="146" text-anchor="middle" fill="currentColor">Tone Audit</text>
+<text x="61" y="170" text-anchor="middle" fill="currentColor">Journals 1(1-3)</text>
+<text x="61" y="194" text-anchor="middle" fill="currentColor">Timeline</text>
+<text x="61" y="218" text-anchor="middle" fill="currentColor" font-size="8">sourced, checkable</text>
+</g>
+<g>
+<rect x="126" y="78" width="108" height="156" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="180" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">THE JOKES</text>
+<text x="180" y="116" text-anchor="middle" fill="currentColor">Bombshell</text>
+<text x="180" y="136" text-anchor="middle" fill="currentColor">Treaty</text>
+<text x="180" y="156" text-anchor="middle" fill="currentColor">Conference</text>
+<text x="180" y="176" text-anchor="middle" fill="currentColor">MA in Calm</text>
+<text x="180" y="196" text-anchor="middle" fill="currentColor">Collected works</text>
+<text x="180" y="216" text-anchor="middle" fill="currentColor">Reading notes</text>
+</g>
+<g>
+<rect x="244" y="78" width="110" height="156" rx="4" fill="var(--paper)" stroke="#b3261e" stroke-width="2"/>
+<text x="299" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">DEPARTMENTS</text>
+<text x="299" y="110" text-anchor="middle" fill="currentColor">Design Bureau</text>
+<text x="299" y="125" text-anchor="middle" fill="currentColor">Product Manager</text>
+<text x="299" y="140" text-anchor="middle" fill="currentColor">Calm Forecast</text>
+<text x="299" y="155" text-anchor="middle" fill="currentColor">Museum of Promises</text>
+<text x="299" y="170" text-anchor="middle" fill="currentColor">Turtle pet</text>
+<text x="299" y="185" text-anchor="middle" fill="currentColor">Snakes and Ladders</text>
+<text x="299" y="200" text-anchor="middle" fill="currentColor">Annual budget</text>
+<text x="299" y="215" text-anchor="middle" fill="currentColor">Peace talks</text>
+</g>
+<path d="M126 246Q95 250 70 238M244 246Q215 262 90 258Q70 256 62 238" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#mpa)"/>
+<text x="180" y="278" text-anchor="middle" fill="currentColor" font-size="9">every joke cites the core</text>
+<rect x="60" y="292" width="240" height="30" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+<text x="180" y="311" text-anchor="middle" fill="currentColor">CALMIPEDIA records all of it</text>
+</g></svg>
+<figcaption class="notes" style="text-align:center">Solid green: checked. Dashed: a joke. Red: a department, which is a joke with a job.</figcaption></figure>
+<div class="cols">
+<div><h3>Serious core</h3><ul><li><a href="inquiry/">The Turtle Inquiry</a>: findings, the company’s best case, one recommendation</li><li><a href="tone/">The Tone Audit</a>: who was sharp, counted</li><li><a href="journal/v1n2/">Journal 1(2)</a>, <a href="journal/">1(1)</a>, <a href="journal/v1n3/">1(3)</a></li><li><a href="timeline/">The Long Line</a>: every dated fact, in order</li><li><a href="white-paper/">White Paper No. 1</a>, <a href="start/">the one-breath summary</a></li></ul></div>
+<div><h3>The jokes</h3><ul><li><a href="bombshell/">Bombshell report</a></li><li><a href="treaty/">Treaty of Calm and Reviews</a></li><li><a href="conference/">Conference on Calm</a></li><li><a href="ma/">MA in Calm Studies</a></li><li><a href="collected-works/">Collected works</a>, <a href="reading-notes/">reading notes</a></li><li><a href="wiki/">Calmipedia</a> (the one that cites its sources)</li></ul></div>
+<div><h3>Departments</h3><ul><li><a href="design-bureau/">Design Bureau</a>: drawings of the missing button</li><li><a href="pm/">You Are the Product Manager</a></li><li><a href="forecast/">Calm Forecast</a>, <a href="museum/">Museum of Promises</a></li><li><a href="pet/">Turtle pet</a>, <a href="ladders/">Snakes and Ladders</a></li><li><a href="budget/">Annual budget</a>, <a href="peace-talks/">Lettuce Accords</a></li></ul></div>
+</div>
+</div></section>
+
 <section class="band" id="permits"><div class="wrap two">
 <div>
 <h2>Apply for a calm permit</h2>
@@ -195,6 +256,7 @@ footer p{max-width:70ch;opacity:.85}
 <div class="breath" id="breath" aria-hidden="true"><span></span></div>
 <p id="cue" aria-live="polite">Press begin when you are ready. There is no hurry. There has never been a hurry.</p>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button type="button" id="begin">Begin</button><button type="button" class="alt" id="stop" style="color:#f4f1dc;border-color:#f4f1dc">Rest</button></div>
+<p class="sub2" style="color:inherit;opacity:.85">Why a breathing exercise? Because the <a href="tone/" style="color:inherit">Tone Audit</a> found that every sharp exchange in the thread was about whether something had been read, and the one sound the thread could not stop repeating was the Ministry’s own. The recommendation it ended on, “Read, then reply. In that order,” is the Ministry’s breathing exercise. It is not medical advice, a mindfulness app, or a substitute for reading. It will, at the most, get you to the end of the next paragraph. For the paragraph itself, start at <a href="start/" style="color:inherit">the one-breath summary</a>.</p>
 </div></section>
 
 <section class="band" id="precepts"><div class="wrap">
@@ -282,6 +344,7 @@ footer p{max-width:70ch;opacity:.85}
 <tr><td>21 Dec, 11:41</td><td>A citizen, solv, declares: “I like turtles.” The founder replies: “This guy turtles.” The nation is, for the moment, level.</td></tr>
 <tr><td>21 Dec, 11:59</td><td>The Journal of Calm Studies publishes <a href="journal/v1n3/">Vol. 1, No. 3</a>: how often roadmap promises ship (watch for the date, not the radar), how other calm phones handle stores (mostly removable), and what the labels say. Reviewer 2 has not started. solv is awarded the Order of the Shortest Complete Position.</td></tr>
 <tr><td>21 Dec, 12:48</td><td>Eight new departments open: a Design Bureau, a game, a forecast, a museum, a turtle to adopt, a board game, a budget and a peace treaty. The turtle has been told not to hold back, and has not.</td></tr>
+<tr><td>21 Dec, 13:19</td><td>Every page made more thorough: briefing packs, curator’s notes, edge cases, a second day of peace talks, a map of the Ministry, an exam with model answers. The shop, the roadmap and the support article were checked again at 13:12: nothing has changed. The turtle has read none of the additions and approves of all of them.</td></tr>
 </tbody></table></div>
 </div>
 <div>
@@ -296,6 +359,12 @@ footer p{max-width:70ch;opacity:.85}
 <dt>Source</dt><dd><a href="https://github.com/wanderwildwood/wanderwildwood.github.io/tree/master/ministry">This Ministry, in full</a>. Corrections welcome.</dd>
 <dt>History</dt><dd><a href="wiki/">Calmipedia</a>, which cites its sources</dd>
 <dt>Policy</dt><dd><a href="white-paper/">White Paper No. 1</a>, third edition. Recommends no design.</dd>
+<dt>Conflicts of interest</dt><dd>The Ministry’s founder builds apps for this phone and publishes some in the store under inquiry. The turtle has no apps. Declared at the top of <a href="inquiry/">the Inquiry</a>.</dd>
+<dt>Method</dt><dd>Thread figures are taken from the forum’s public data and dated; quotations are short, attributed and linked. See <a href="wiki/#method">Sources and method</a>.</dd>
+<dt>Corrections</dt><dd>Published in public, in <a href="wiki/#method">Calmipedia</a>, with the date and what changed. The Ministry would rather be corrected than consistent.</dd>
+<dt>Right of reply</dt><dd>Open. A public, point-by-point reply from the company is still “not yet dated” on <a href="timeline/">the Long Line</a>, and a slot is held for it at <a href="conference/">the conference</a>.</dd>
+<dt>What is a joke</dt><dd>The Ministry, the turtle, the stamps and the departments. The request at the centre of the thread, and the findings, are not.</dd>
+<dt>Independence</dt><dd>Not affiliated with Mudita, any government, any crowdfunding platform, or anyone in the thread. Not sponsored by lettuce, though lettuce is on the <a href="budget/">budget</a>.</dd>
 </dl>
 </div>
 </div></section>
@@ -352,6 +421,10 @@ footer p{max-width:70ch;opacity:.85}
 <section class="band" id="tenders" style="background:var(--paper)"><div class="wrap">
 <h2>Public tenders</h2>
 <div class="scroll"><table><thead><tr><th>Ref.</th><th>Description</th><th>Status</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="more">
+<h3>How to read a tender</h3>
+<p>The Ministry’s tenders are jokes. The company’s were real, and public, which is why the Inquiry could read them. A design system for E Ink apps was tendered on 19 December 2023, work to begin in January 2024, as the rules require. Bids for a platform’s commercial architecture (accounts, purchases, subscriptions, commissions) closed on 13 October 2025, and the same specification says no changes are planned on owners’ devices without their consent. That sentence is the one the Inquiry’s recommendation leans on: the company’s own words, applied to itself. The full chain is on <a href="timeline/">the Long Line</a> and in <a href="inquiry/">the Inquiry</a>; how the Ministry would pay for any of it is in <a href="budget/">the annual budget</a>.</p>
+</div>
 </div></section>
 
 <section class="band" id="agencies"><div class="wrap">
@@ -361,6 +434,10 @@ footer p{max-width:70ch;opacity:.85}
 <div class="agency"><h3>Bureau of Rings</h3><p>Issues the solidarity ring to any citizen with a face.</p><a href="https://inkreviews.vercel.app/ring">inkreviews.vercel.app/ring</a></div>
 <div class="agency"><h3>Shell Calibration Office</h3><p>Tests levels against a turtle shell, the national standard.</p><a href="https://inkreviews.vercel.app/level">inkreviews.vercel.app/level</a></div>
 <div class="agency"><h3>Office of the Crowdfunded Review</h3><p>Funded. One turtle. Still not read.</p><a href="https://claude.ai/artifact/2SeNaFCr1nJ5yeBYtCTDwc">The campaign</a></div>
+</div>
+<div class="more">
+<h3>Neighbouring agencies, not under the Ministry</h3>
+<p>The Ministry reports to the turtle and nobody else. The two documents that started all this are agencies of their own authors’ making, and the Ministry would like them read first: <a href="https://mudita.review/">the investigation</a>, with <a href="https://mudita.review/record.html">its record</a> and <a href="https://mudita.review/faq.html">FAQ</a>, which says a promise was broken; and <a href="https://mudita-review-review.vercel.app/">the audit</a>, which says the evidence is thinner than claimed. They disagree about intent and agree on more than you would think. <a href="inquiry/">The Inquiry</a> reads both. The full list of artifacts, with the date each was last checked, is the census in <a href="wiki/#artifacts">Calmipedia</a>.</p>
 </div>
 </div></section>
 
@@ -382,6 +459,16 @@ footer p{max-width:70ch;opacity:.85}
 <section class="band" id="faq" style="background:var(--paper)"><div class="wrap" style="max-width:760px">
 <h2>Questions the Ministry is asked</h2>
 <div id="faqs"></div>
+<div class="more">
+<h3>More questions, with the substance</h3>
+<details><summary>Will the store become removable?</summary><p>Not said yet. At launch InkApps could be hidden but not uninstalled; removal was “still being discussed”. The roadmap puts uninstalling built-in apps “on our radar” for 2027, “as long as they aren’t essential to the operating system”, and does not say whether the store counts. See <a href="journal/v1n3/">Radar, Doors and Certificates</a>.</p></details>
+<details><summary>Do I have to install 2.0?</summary><p>No: owners were told “you’re not obligated to update.” But once installed it cannot be rolled back, and no statement has been found about security updates for owners who decline. That is the one-way door, marked on <a href="timeline/">the Long Line</a>.</p></details>
+<details><summary>What do other calm phones do?</summary><p>Most make their store opt-in or removable. The comparison, with its caveats, is in <a href="journal/v1n3/">Journal 1(3)</a>.</p></details>
+<details><summary>Who is right, the investigation or the audit?</summary><p>The Inquiry agrees with the audit on the funding grant and on intent (no finding of deliberate deception, no finding of a conspiracy), and with the investigation on the request itself. See <a href="inquiry/">the Inquiry</a>, and <a href="wiki/#controversies">Controversies</a> in Calmipedia for the disagreements side by side.</p></details>
+<details><summary>Is the Ministry mean about anyone?</summary><p>It tries not to be. The <a href="tone/">Tone Audit</a> counted sharp words and found the thread’s leading producer of tsks was the Ministry, by a factor of five. It has tsked at itself. The jokes are aimed at the Ministry, the turtle, and the thread’s enthusiasm.</p></details>
+<details><summary>What would fix it?</summary><p>One sentence: make the store removable, and keep updating phones that remove it. The <a href="design-bureau/">Design Bureau</a> has drawings, <a href="pm/">the Product Manager game</a> lets you try the trade-offs, and <a href="white-paper/">White Paper No. 1</a> recommends no design in particular.</p></details>
+<details><summary>Where should I start?</summary><p><a href="start/">Don’t start here</a>, which is the one-breath summary, then <a href="inquiry/">the Inquiry</a>. Everything else can wait.</p></details>
+</div>
 </div></section>
 
 <footer class="band"><div class="wrap">

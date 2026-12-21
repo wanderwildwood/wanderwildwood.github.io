@@ -43,6 +43,18 @@
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
 .gloss div{border:2px solid var(--ink);padding:8px 10px;background:var(--paper);font-size:15px}
 .gloss b{display:block;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute)}
+.brief{border:2px solid var(--ink);background:var(--paper);padding:6px 16px 12px;margin:18px 0}
+.brief h2{margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.cols>div{border:2px solid var(--ink);padding:8px 12px;background:var(--bg)}
+.cols h3{margin:0 0 6px;font-size:16px}
+.cols ul{margin:0;padding-left:18px;font-size:16px}.cols li{margin-bottom:5px}
+.tw{overflow-x:auto;margin:14px 0}
+.tw table{border-collapse:collapse;min-width:640px;width:100%;font-size:15px}
+.tw th,.tw td{border:2px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+.tw th{background:var(--yel);color:#14200f;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400}
+.tw td.k{font:14px "Departure Mono",ui-monospace,monospace}
+.who{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -77,7 +89,70 @@
 
 <noscript><p class="box"><b>This game needs JavaScript</b>, which the Ministry normally discourages. Without it, the short version: remove the store, keep the updates, fix the shop wording, reply in public. It costs engineering time. Read the <a href="../inquiry/">Inquiry</a> instead.</p></noscript>
 
+<section class="brief" id="briefing" aria-labelledby="briefing-h">
+<h2 id="briefing-h">Briefing pack (read before Day 1)</h2>
+<div class="hero" style="margin:10px 0" role="img" aria-label="A folder stamped CONFIDENTIAL (NOT REALLY) with a turtle paw print, a paperclip and a lettuce leaf.">
+<svg viewBox="0 0 420 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M40 96V28h90l14 14h160v54z" fill="var(--paper)"/><path d="M40 52h264" /><path d="M58 70h120M58 82h80" stroke-dasharray="6 5"/>
+<g transform="rotate(-8 250 70)"><rect x="196" y="56" width="150" height="30" stroke="#b3261e" stroke-width="4"/><text x="206" y="77" font-size="13" fill="#b3261e" stroke="none" font-family="Departure Mono,monospace">CONFIDENTIAL (NOT)</text></g>
+<path d="M330 20v34a8 8 0 0 0 16 0V16" /><path d="M370 80q10-30 30-10-6 24-30 10z" fill="#8bbf4a"/></svg></div>
+<p><b>The situation, in plain words.</b> MuditaOS K 2.0 added an app store, InkApps, to the Kompakt. The Kompakt is a calm e-ink phone, and some of its owners bought it because it came with no store. At launch on 29 October 2026 the store could be hidden but not uninstalled, and removal was “still being discussed”. The 2.0 update began rolling out to phones already owned on 18 November 2026. An owner may decline it, but an owner who installs it cannot go back, and cannot remove the store in settings. This is the Inquiry’s “one-way door”.</p>
+<div class="cols">
+<div><h3>Who is affected</h3><ul>
+<li><b>Owners who asked.</b> The first request in the Inquiry’s record is dated 14 September 2026, two months before the store shipped.</li>
+<li><b>Owners who like the store.</b> About 26 wrote warmly about it, and seven wrote both kinds of post.</li>
+<li><b>Developers.</b> 43 apps from 11 developer accounts are in the catalogue, and the Ministry’s founder is one of them.</li>
+<li><b>The company.</b> About 20 staff, one community manager and a roadmap.</li>
+<li><b>Buyers today.</b> Two bundle listings on the company’s shop still say “does not include an app store”.</li></ul></div>
+<div><h3>What is known</h3><ul>
+<li>The store can be hidden. Apps inside it can be removed. The store itself cannot.</li>
+<li>The company has answered 25 of 32 requesters directly, with a median wait of about 22 hours.</li>
+<li>The company’s own tender says no changes are planned on owners’ devices without their consent.</li>
+<li>The platform project was public, as EU rules required. The Inquiry found no evidence of deliberate deception.</li>
+<li>Most peer phones make their store opt-in or removable (Journal 1(3)).</li></ul></div>
+<div><h3>What is not known</h3><ul>
+<li>Whether the store will become removable. The company has said it will consider it, and has not committed.</li>
+<li>Whether owners who decline 2.0 keep getting security updates. No statement has been found.</li>
+<li>Whether the store counts in the roadmap’s “uninstalling built-in apps” item for 2027.</li>
+<li>What a lawyer would say about earlier buyers and the shop wording. That is a question for a lawyer or a court.</li>
+<li>How existing owners would be asked, if setup asked new ones.</li></ul></div>
+</div>
+<p><b>The documents in your tray.</b> <a href="../inquiry/">The Turtle Inquiry</a> (findings, the company’s statements, one recommendation). <a href="../timeline/">The Long Line</a> (every dated fact, in order). <a href="../journal/v1n3/">Journal 1(3)</a> (the roadmap record, other phones, the certificate and the catalogue). <a href="../journal/v1n2/">Journal 1(2)</a> (when owners asked and how the company answered). <a href="../tone/">The Tone Audit</a> and <a href="../start/">the one-breath summary</a>. Two outside readings sit behind all of them: <a href="https://mudita.review/" rel="noopener">the investigation</a> and <a href="https://mudita-review-review.vercel.app/" rel="noopener">the audit of it</a>. You need not read them all. The cost notes will tell you what you need on the day.</p>
+<p class="notes">Your brief from the Ministry: nobody in this game is a villain, and the best result is not free.</p>
+</section>
+
 <div class="game" id="game" aria-live="polite"></div>
+
+<h2 id="after">After the week: eight endings compared</h2>
+<p>Whatever you picked, the game files you under one of eight endings. This table shows what each one costs and who carries the cost. It is a summary of the cost notes, not a score: the Ministry’s view is that only one of these tries to be fair to everyone, and that it still asks something of everyone.</p>
+<div class="tw"><table>
+<caption class="notes" style="text-align:left;caption-side:top">What each ending costs whom (from the Inquiry and Journal 1(3))</caption>
+<thead><tr><th scope="col">Ending</th><th scope="col">Owners who want no store</th><th scope="col">Owners who like it</th><th scope="col">Developers</th><th scope="col">The company</th></tr></thead>
+<tbody>
+<tr><td class="k">The Middle Way</td><td>A real door, and updates kept</td><td>Keep the store</td><td>Wonder how many owners will keep it</td><td>Weeks of engineering, a cut across the plan, a promise to keep</td></tr>
+<tr><td class="k">Removable, with a Catch</td><td>A door, at the price of updates</td><td>Keep the store</td><td>Unchanged</td><td>Simple to build, tested on the tender’s consent line</td></tr>
+<tr><td class="k">The Tidy Status Quo</td><td>Still no door, but told plainly</td><td>Keep the store</td><td>Unchanged</td><td>Honest about a no, which is still a no</td></tr>
+<tr><td class="k">The Calendar</td><td>Hope, with a date</td><td>Unchanged</td><td>Unchanged</td><td>A deadline: of 11 dated radar items, 3 shipped</td></tr>
+<tr><td class="k">The Mixed Week</td><td>Partial fixes</td><td>Mostly unchanged</td><td>Unchanged</td><td>Main question left open</td></tr>
+<tr><td class="k">The Lettuce Store</td><td>No store, no apps</td><td>Lose the store</td><td>Lose their shelf: 43 apps, 11 accounts</td><td>Light to build, hard to explain</td></tr>
+<tr><td class="k">The Reply Guy</td><td>Warm replies, no change</td><td>Unchanged</td><td>Unchanged</td><td>One person lost to 956 posts, from a team of about 20</td></tr>
+<tr><td class="k">The Turtle Resigns</td><td>Request where it was on 14 September</td><td>Unchanged</td><td>Unchanged</td><td>Cheapest week, with the shop wording left standing</td></tr>
+</tbody></table></div>
+<div class="hero" style="margin:14px 0" role="img" aria-label="A seesaw with the company on one end, owners on the other, and a turtle sitting on the pivot with a spirit level.">
+<svg viewBox="0 0 420 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M210 112l-24-32h48z" fill="var(--yel)"/><path d="M40 70l340-8"/><rect x="50" y="36" width="70" height="30" fill="var(--paper)"/><text x="58" y="56" font-size="12" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">COMPANY</text><rect x="300" y="28" width="76" height="30" fill="var(--paper)"/><text x="308" y="48" font-size="12" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">OWNERS</text>
+<g transform="translate(176 30)"><ellipse cx="30" cy="22" rx="26" ry="16" fill="var(--bg)"/><circle cx="62" cy="18" r="8" fill="var(--bg)"/><circle cx="65" cy="16" r="1.5" fill="currentColor"/></g>
+<text x="130" y="108" font-size="12" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">level enough to set a cup on</text></svg></div>
+
+<h2 id="designers-notes">Designer’s notes: why the middle way is hard</h2>
+<p>The Ministry wrote this game so that the middle way was reachable and not easy. Three reasons it is hard are in the cost notes, and none of them is anyone’s fault.</p>
+<ul>
+<li><b>It needs five things at once.</b> The game’s middle ending needs a removable or sleeping store (Wednesday), updates kept apart from the store (Friday), the shop wording fixed (Tuesday), and a plain public reply (Monday). Dropping any one lands you in a different ending. Real life asks for the same five, over longer than a week.</li>
+<li><b>Its costs arrive early and its benefits arrive late.</b> Engineering time is spent on day three and day five. Trust is the benefit, and it is slow. The Journal found that nothing on the roadmap has gone straight from “on our radar” to a release, which is why a dated plan alone (the Calendar) is a long fuse.</li>
+<li><b>The reasons for the store are real.</b> The founder’s stated reasons are useful tools without a computer, de-bundled built-in apps, and reach for community developers. The middle way keeps the first and the third, and asks the second to be rearranged: that is the cut across the plan.</li>
+</ul>
+<p>The game does not claim that its costs are exact. “Turtle-hours” are invented, the engineering load bar is a guide to how much each choice leans on a small team, and where the Ministry does not know something the cost note says so. The company’s own people know their codebase and their finances better than any turtle. The Ministry’s one-sentence answer, from the <a href="../inquiry/">Inquiry</a>, is the one the middle way tries to honour: make the store removable, and keep updating phones that remove it.</p>
+<p>If you want the other side of the table, the <a href="../design-bureau/">Design Bureau</a> draws the doors, the <a href="../budget/">Budget</a> counts what they cost, the <a href="../ladders/">Snakes and Ladders</a> board plays the rollout, and the <a href="../peace-talks/">Lettuce Accords</a> seat everyone at the same table.</p>
 
 <h2>Who is in the room</h2>
 <div class="gloss">
@@ -107,6 +182,16 @@ const PICS = [
  ['A diagram of two pipes, one from the store and one for operating system updates, running separately into the phone.', SV('<rect x="20" y="14" width="110" height="34" fill="var(--paper)"/>' + TXT(34, 36, 'STORE') + '<rect x="20" y="72" width="110" height="34" fill="var(--yel)"/>' + TXT(34, 94, 'OS UPDATE') + '<path d="M130 31h140M130 89h140"/><path d="M262 24l10 7-10 7M262 82l10 7-10 7"/><rect x="290" y="10" width="80" height="100" rx="8" fill="var(--paper)"/><rect x="300" y="22" width="60" height="64" fill="var(--bg)"/><circle cx="330" cy="98" r="4"/>' + TXT(135, 24, 'one pipe', 11) + TXT(135, 82, 'another pipe', 11)) ],
  ['A calendar page with a radar dish beside it. One square is circled in red.', SV('<rect x="30" y="14" width="190" height="96" fill="var(--paper)"/><path d="M30 38h190M30 62h190M30 86h190M70 14v96M110 14v96M150 14v96M190 14v96"/><circle cx="130" cy="74" r="14" stroke="#b3261e" stroke-width="4"/><path d="M290 100h50M315 100V70M290 50a30 30 0 0 1 50 0z" fill="var(--yel)"/><path d="M350 40q20 20 0 40M365 30q32 30 0 60" stroke-dasharray="4 6"/>' + TXT(34, 30, 'Q?', 13)) ],
  ['The turtle at the door holding a clipboard, with a speech bubble that says: do you want to say what happened?', SV(TURTLE(60, 50, 1.6) + '<rect x="170" y="20" width="220" height="56" rx="10" fill="var(--paper)"/><path d="M170 60l-18 18 36-8" fill="var(--paper)"/>' + TXT(184, 42, 'Do you want to say', 13) + TXT(184, 62, 'what happened?', 13) + '<rect x="40" y="76" width="30" height="40" fill="var(--bg)" transform="rotate(-8 55 96)"/>') ]
+];
+
+const WHO = [
+ ['Carried by: the community manager, in one afternoon. Owners get a sentence to hold the company to.','Carried by: you, then the team, then the thread. It does not scale.','Carried by: owners, who wait without knowing. The company saves a day and spends some goodwill.'],
+ ['Carried by: whoever edits the shop and decides the updates number. Benefit goes to every buyer from today.','Carried by: buyers who read the pages in the meantime.','Carried by: the buyers who bought on that sentence.'],
+ ['Carried by: owners who want it gone. Developers and owners who like the store are untouched.','Carried by: engineers, for a fortnight; developers share the uncertainty about reach.','Carried by: engineers first, then developers whose reach depends on owners keeping it. Owners who want it gone benefit most.'],
+ ['Carried by: engineers, a little. New owners benefit first; existing owners are a separate question.','Carried by: developers and owners without a computer, who lose their shelf and their easy route.','Carried by: new owners, who get no say in the setup.'],
+ ['Carried by: the team, in a larger redesign. Owners gain the most, and so does the update channel.','Carried by: owners, who face the store-or-updates choice and cannot undo it.','Carried by: next quarter’s team, and owners who keep waiting.'],
+ ['Carried by: the team, who must meet the date; owners get something to hold on to.','Carried by: owners, who have had “considered” since 3 December.','Carried by: owners, who still do not know whether the store counts.'],
+ ['Carried by: you, for an hour. Owners get a document they can check later.','Carried by: nobody this week, and the question keeps its place.','Carried by: the turtle, who is fine.']
 ];
 const ENDPICS = {
  resign: SV(TURTLE(40, 60, 1.4) + '<path d="M180 90q40-30 90 0M200 60q10-20 30 0" /><rect x="290" y="30" width="90" height="60" fill="var(--paper)"/>' + TXT(298, 56, 'GONE TO') + TXT(298, 74, 'THE POND')),
@@ -311,7 +396,8 @@ function choose(i, list, box) {
   [...list.children].forEach((b, j) => { b.disabled = true; if (j === i) b.classList.add('picked'); });
   const out = el('div', 'out'); out.appendChild(el('p', '', c.out)); box.appendChild(out);
   const cost = el('div', 'cost'); cost.appendChild(el('h3', '', COST));
-  const ul = el('ul'); c.cost.forEach(t => ul.appendChild(el('li', '', t))); cost.appendChild(ul);
+  const ul = el('ul'); c.cost.forEach(t => ul.appendChild(el('li', '', t)));
+  const wh = el('li', 'who', WHO[s.day][i]); ul.appendChild(wh); cost.appendChild(ul);
   box.appendChild(cost);
   const last = s.day === DAYS.length - 1;
   const next = el('button', '', last ? 'See the verdict' : 'On to ' + DAYS[s.day + 1].name.split(':')[0]);

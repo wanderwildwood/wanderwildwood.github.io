@@ -43,6 +43,21 @@ input[type=text]{font:16px Georgia,serif;color:var(--ink);background:var(--paper
 .list a{font-family:"Departure Mono",ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
 .cert{border:3px double var(--ink);padding:14px 18px;margin:20px 0;background:var(--paper);text-align:center}
 .cert svg{width:64px;height:64px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}
+.fg figure{margin:0;border:2px solid var(--ink);background:var(--paper);padding:8px 10px}
+.fg svg{display:block;width:100%;height:auto;max-height:110px}
+.fg figcaption{font-size:16px;line-height:1.45;margin-top:6px}
+.fg figcaption b{display:block;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute)}
+.rg{list-style:none;padding:0;margin:12px 0}
+.rg li{border-bottom:1px solid var(--line);padding:9px 0}
+.rg a{font-family:"Departure Mono",ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
+.rg span{display:block;font-size:16px;line-height:1.45}
+.rg em{display:block;color:var(--mute);font-size:15px;font-style:normal}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
+.sides>div{border:2px solid var(--ink);padding:8px 14px;background:var(--paper)}
+.sides h3{margin:4px 0 6px;font-size:17px}
+.faq dt{font:15px "Departure Mono",ui-monospace,monospace;margin-top:14px}
+.faq dd{margin:4px 0 0;padding-left:14px;border-left:4px solid var(--green)}
 </style>
 </head>
 <body>
@@ -112,6 +127,16 @@ input[type=text]{font:16px Georgia,serif;color:var(--ink);background:var(--paper
 
 <div class="box"><p><b>How calm works.</b> The turtle’s calm comes from reading. Each Ministry page you open adds a little. Each of the two outside readings below adds a lot. Lettuce adds a very small amount and the turtle has opinions about quantity. <b>Full calm, and the nap, needs both outside readings ticked as well as most of the Ministry’s pages.</b> The Ministry loves the phone, and holds that the investigation and the audit are both worth the time: each makes a case, and the middle way runs between them. A turtle that has read only one side is perfectly fine, merely a little alert.</p></div>
 
+<h2 id="field-guide">Field guide to your turtle</h2>
+<p>The turtle has four states. It can only move up through them, and it cannot be hurt by lack of attention, which the Ministry considers the humane way to design a pet. Here is what each one means, and what moves it on.</p>
+<div class="fg">
+<figure><svg viewBox="0 0 220 110" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A turtle: anxious (pacing)."><path d="M10 92h200"/><ellipse cx="95" cy="68" rx="46" ry="26" fill="#8ab86a"/><path d="M66 68h58M95 44v48" /><circle cx="150" cy="66" r="14" fill="#a8cf86"/><rect x="66" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><rect x="112" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><circle cx="156" cy="63" r="3" fill="var(--ink)"/><path d="M146 76c4-3 8-3 12 0"/><path d="M164 60l-0-2M40 40c-8 0-10 9-3 11-3 7 8 10 12 5 6 4 15 0 12-7 7-2 5-11-2-10-3-6-12-4-14 1z" fill="var(--paper)" stroke-width="2"/><path d="M164 50l10-4" /><path d="M176 40c3 5 0 8-3 8s-5-3-3-8z" fill="#6ab0e8" stroke-width="1.5"/></svg><figcaption><b>Anxious (pacing): 0 to 19 per cent</b>The turtle has heard there is a thread and is walking back and forth. A sweat drop, a worried brow, a tiny cloud that says “tsk?”. Nothing is wrong. It simply has not read anything yet.</figcaption></figure>
+<figure><svg viewBox="0 0 220 110" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A turtle: settling."><path d="M10 92h200"/><ellipse cx="95" cy="68" rx="46" ry="26" fill="#8ab86a"/><path d="M66 68h58M95 44v48" /><circle cx="150" cy="66" r="14" fill="#a8cf86"/><rect x="66" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><rect x="112" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><circle cx="156" cy="64" r="3" fill="var(--ink)"/><path d="M148 76c4 2 8 2 12 0"/><path d="M170 30c7-4 13 0 19-4" stroke-dasharray="4 4" stroke="var(--mute)" stroke-width="2"/></svg><figcaption><b>Settling: 20 to 44 per cent</b>The pacing has stopped. The turtle is trying a breath, in and then out, with a dotted line to show it. A good first stage: it has read a little, and nothing needs to be settled at once.</figcaption></figure>
+<figure><svg viewBox="0 0 220 110" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A turtle: calm."><path d="M10 92h200"/><ellipse cx="95" cy="68" rx="46" ry="26" fill="#8ab86a"/><path d="M66 68h58M95 44v48" /><circle cx="150" cy="66" r="14" fill="#a8cf86"/><rect x="66" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><rect x="112" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><path d="M150 60q4-4 8 0"/><path d="M146 72c5 6 10 6 15 0"/><path d="M20 92V70"/><circle cx="20" cy="64" r="6" fill="var(--yel)" stroke-width="2"/><text x="180" y="30" font-size="18" fill="var(--ink)" stroke="none">♪</text></svg><figcaption><b>Calm: 45 per cent and over, until both sides are read</b>A smile, closed eyes, a flower, a small note of music. The turtle has noticed the weather. This is a lovely place to stay, and it is as far as one side alone can take it, however much lettuce.</figcaption></figure>
+<figure><svg viewBox="0 0 220 110" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A turtle: asleep (with lettuce)."><path d="M10 92h200"/><ellipse cx="95" cy="68" rx="46" ry="26" fill="#8ab86a"/><path d="M66 68h58M95 44v48" /><circle cx="150" cy="66" r="14" fill="#a8cf86"/><rect x="66" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><rect x="112" y="88" width="14" height="10" rx="4" fill="#a8cf86"/><path d="M148 68q4 3 8 0"/><path d="M190 88h18" stroke="var(--yel)" stroke-width="5"/><path d="M16 96c10-16 30-18 42-8-2 14-18 22-32 16z" fill="#5da03c" stroke-width="2"/><text x="170" y="40" font-size="16" fill="var(--ink)" stroke="none">Z</text><text x="188" y="26" font-size="12" fill="var(--ink)" stroke="none">z</text></svg><figcaption><b>Asleep (with lettuce): Both outside readings ticked, and most Ministry pages visited</b>Z z z, a lettuce leaf, and a certificate on the page below. The turtle has read both sides and has gone for a nap. Do not wake it. Do not tell it about the thread.</figcaption></figure>
+</div>
+<p class="notes">The score behind the states is simple: each Ministry page counts for a little, each outside reading for a lot, and lettuce for a very small amount, up to three. The turtle will not reach “asleep” without both outside readings ticked, because it thinks the investigation and the audit are both worth reading. Anything short of that is “perfectly fine, merely a little alert”.</p>
+
 <h2>The Reading List</h2>
 <p>An honest tracker. The Ministry’s own pages tick themselves when you visit them in this browser. The two outside readings cannot be seen from here, so you tick those yourself, on your honour. The turtle will not check. The turtle trusts you; it is a turtle.</p>
 <h3>Ministry pages</h3>
@@ -127,6 +152,41 @@ input[type=text]{font:16px Georgia,serif;color:var(--ink);background:var(--paper
 <p class="mono" style="margin:6px 0 0">CERTIFICATE OF BEING READ ON BOTH SIDES</p>
 <p style="margin:4px 0 0;font-size:16px" id="certName"></p>
 </div>
+
+<h2 id="reading-guide">Reading guide: what each page gives you</h2>
+<p>The list above ticks itself. This one tells you what each stop is for and how long it takes. The Ministry has not timed most of them, and says so rather than guess. If you have five minutes, start at the top and stop when the turtle starts to yawn.</p>
+<ul class="rg">
+<li><a href="../start/">Don’t start here</a><span>The “Ministry in one breath” box: what happened, the two readings, what is true today and the middle way. It also gives you three routes through the site, from five minutes to “I live here now”.</span><em>Time: a few minutes. The turtle describes this as “the summary for people who skip things”.</em></li>
+<li><a href="../inquiry/">The Turtle Inquiry</a><span>The findings of fact on what was promised and what owners asked, the company’s statements in a table, and one recommendation: make the store removable and keep updating phones that remove it.</span><em>Time: long, and its summary at the top is the five-minute version. Every fact in it is sourced.</em></li>
+<li><a href="../tone/">The Tone Audit</a><span>Every sharp word in the thread, counted, with no names. It finds the thread mostly kind, and the Ministry itself among the sharpest.</span><em>Time: the Ministry has not timed it.</em></li>
+<li><a href="../timeline/">The Long Line</a><span>Every dated fact in order, from the 2023 funding round to the day the Inquiry reports, with the one-way door marked where owners met it on 18 November 2026.</span><em>Time: a scroll. Where a date could not be confirmed, it says so.</em></li>
+<li><a href="../journal/">Journal of Calm Studies</a><span>The journal’s front page, with its issues listed. A good place to see how the Ministry asks questions before it answers them.</span><em>Time: a few minutes to browse.</em></li>
+<li><a href="../journal/v1n2/">Journal 1(2): Asking Twice</a><span>When owners asked, how the company answered, and how fast. It has an open data file, so you can check the counts yourself.</span><em>Time: a sitting. The Ministry has not timed it.</em></li>
+<li><a href="../journal/v1n3/">Journal 1(3): Radar, Doors and Certificates</a><span>The roadmap’s record of what ships after being “on our radar”, the other calm phones’ stores, and the certificate and catalogue.</span><em>Time: a sitting. It is the page that explains why a date matters.</em></li>
+<li><a href="../bombshell/">The Thread, Unread</a><span>The thread’s own click counts, and the finding that the Ministry is the distraction.</span><em>Time: the Ministry has not timed it. It is funny on purpose and accurate underneath.</em></li>
+<li><a href="../wiki/">Calmipedia</a><span>The turtle spirit level encyclopedia: names, terms and running jokes, each with a plain explanation.</span><em>Time: as long as you like. It has no end, and the turtle has not asked for one.</em></li>
+<li><a href="../treaty/">Treaty of Calm and Reviews</a><span>A treaty between the readings, in the Ministry’s usual formal voice.</span><em>Time: the Ministry has not timed it.</em></li>
+</ul>
+<p class="notes">The two outside readings: the investigation is, by the start page’s count, about 38 minutes to read and 48 to listen to. The audit of it has no time on the Ministry’s pages, so the Ministry will not invent one.</p>
+
+<h2 id="why-both-sides">Why both sides</h2>
+<p>The turtle will not nap until both outside readings are ticked. That is not a tax on your evening. It is the Ministry’s one firm view, and here is both cases as the Ministry’s own pages describe them.</p>
+<div class="sides">
+<div><h3>What the investigation argues</h3><p>That the company managed customers’ understanding of its plans. It records the campaign FAQ, the company’s own words and the shop wording, and reads them as a promise that the store was not coming and then did. Its request is narrow, long-standing and polite: a supported way to remove the store.</p></div>
+<div><h3>What the audit argues</h3><p>That the evidence is thinner than claimed. It shows that much of what looked hidden had been published where the law required, and it argues that the campaign’s own statements were qualified. It disagrees on intent, and agrees on more than you would think.</p></div>
+</div>
+<p>The <a href="../inquiry/">Turtle Inquiry</a> reads both and agrees with each where it can. It finds the request reasonable, the evidence not enough for a finding of deliberate deception, and the one-way door and the shop wording real. <a href="../treaty/">The Treaty</a> and the <a href="../peace-talks/">Lettuce Accords</a> are the Ministry’s way of saying that two careful readers can disagree about intent and still stand on the same request. A turtle that has read only one side is still fine. It is just a little more alert than it needs to be.</p>
+
+<h2 id="care-faq">Care FAQ, in the turtle’s own voice</h2>
+<dl class="faq">
+<dt>Can I hurt you?</dt><dd>No. I cannot die, sulk, starve or be disappointed in you. I can only become calmer. The Ministry says this is the whole game. I say it is a good game.</dd>
+<dt>How much lettuce?</dt><dd>Three. A fourth is declined, politely. I am “comfortably lettuced”. Each one adds a very small amount of calm, and the reading adds the rest.</dd>
+<dt>Why am I asleep?</dt><dd>Because both outside readings are ticked and most of the Ministry’s pages are read. I am full of context, and it is a lot. Please let me nap.</dd>
+<dt>Do you check whether I really read the outside pages?</dt><dd>No. Those are on your honour. I am a turtle. I trust you, and I am rarely wrong.</dd>
+<dt>Where do you keep your memory?</dt><dd>In your own browser, on your own device. Nothing is sent anywhere. Clear your site data and I forget, gently, and am fine.</dd>
+<dt>What if I only read one side?</dt><dd>Then I am perfectly fine, merely a little alert. I will suggest the other one. I will not mention it more than once.</dd>
+<dt>May I rename you?</dt><dd>Yes, up to 24 letters. I approve of every name, including “Sir Reads-a-Lot”.</dd>
+</dl>
 
 <h2>Reset</h2>
 <p>Clears the turtle’s name, your two outside ticks and the lettuce count. It does not touch anything else, and the Ministry’s own page-visit record is the site’s and is left alone.</p>

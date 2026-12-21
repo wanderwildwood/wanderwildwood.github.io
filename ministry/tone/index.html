@@ -24,6 +24,10 @@
 .dots i.s{background:#b3261e;border-color:#b3261e}
 .dots i.m{background:var(--yel);border-color:var(--yel)}
 .key{font-size:14px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:14px 0;counter-reset:st}
+.steps>li{counter-increment:st;display:grid;grid-template-columns:2.6em 1fr;gap:0 8px;margin:0 0 12px;border:2px solid var(--line);background:var(--paper);padding:10px 12px}
+.steps>li::before{content:counter(st);font:26px "Departure Mono",ui-monospace,monospace;color:var(--green);line-height:1.1}
+.steps b{font:15px "Departure Mono",ui-monospace,monospace;font-weight:400}
 .key i{display:inline-block;width:11px;height:11px;margin:0 4px 0 12px;vertical-align:middle}
 td.n,th.n{text-align:right;padding-right:10px}
 </style>
@@ -38,7 +42,8 @@ td.n,th.n{text-align:right;padding-right:10px}
 <p class="kw" style="color:#b3261e">MINISTRY NOTICE: Tsk count at time of publication: still rising.  This audit was commissioned because the Ministry wanted to make fun of a tsk. It counted instead. The count did not go the Ministry’s way.</p>
 
 <div class="box"><p><b>Update, 21 December, 10:44 ET.</b> Three more posts (46–48): an exchange between the investigation’s author and a reader on whether the investigation had been read. Five more sharp words, all accusations of dishonesty, in both directions; also “monke” and “touch grass”, which the Office could not classify. Both sharp posts were about reading. Both parties now agree the company never promised there would be no store. The figures below are updated.</p>
-<p><b>Update, 21 December, 12:23 ET.</b> Two more posts (49–50). solv: “I like turtles.” The Ministry’s founder: “This guy turtles.” No sharp words; the Office counted twice. Calm posts now stand at 36 of 47. The weather is kept by <a href="../forecast/">the Calm Forecast</a>. The figures below are as at 48 posts, and are left as published.</p></div>
+<p><b>Update, 21 December, 12:23 ET.</b> Two more posts (49–50). solv: “I like turtles.” The Ministry’s founder: “This guy turtles.” No sharp words; the Office counted twice. Calm posts now stand at 36 of 47. The weather is kept by <a href="../forecast/">the Calm Forecast</a>. The figures below are as at 48 posts, and are left as published.</p>
+<p><b>Checked again, 21 December, 13:12 ET.</b> The forum’s public data still shows 50 posts, the last at 11:55 ET. Nothing new to count, so the Office did not recount.</p></div>
 <h2 style="border:0">Findings</h2>
 <div class="meter">
 <div><b>34 of 45</b><span>posts contain no sharp words at all</span></div>
@@ -88,6 +93,30 @@ td.n,th.n{text-align:right;padding-right:10px}
 
 <h2>5. What the audit does not change</h2>
 <p>Nothing on this page bears on the request. Whether a post was sharp, or long, or made with a chatbot’s help, or not read, the question is the same one it was on 19 December: can an owner remove the store and keep their updates? The <a href="../inquiry/">Turtle Inquiry</a> answers that, and its <a href="../inquiry/#tracker">tracker</a> says what has changed. Tone is how a thread feels. The request is what it is about.</p>
+
+<h2 id="howto">5a. How to disagree in this thread</h2>
+<p>The findings above are not only a scoreboard. They say, quite plainly, what went wrong and what went right, and the Office has turned them into six steps. They are for everyone, the Ministry first. Nobody has to follow them. They are simply what the calm posts, and the one model reply, had in common.</p>
+<svg viewBox="0 0 520 96" role="img" aria-label="A short path: read, quote the sentence, say what you would change, point to a source, then post. A turtle waits at the end." style="width:100%;max-width:560px;height:auto;display:block;margin:6px 0 14px" font-family="Departure Mono,ui-monospace,monospace">
+<path d="M16 48 H452" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+<g fill="var(--paper)" stroke="var(--ink)" stroke-width="2"><circle cx="40" cy="48" r="16"/><circle cx="140" cy="48" r="16"/><circle cx="240" cy="48" r="16"/><circle cx="340" cy="48" r="16"/><circle cx="430" cy="48" r="16"/></g>
+<g fill="var(--ink)" font-size="14" text-anchor="middle"><text x="40" y="53">1</text><text x="140" y="53">2</text><text x="240" y="53">3</text><text x="340" y="53">4</text><text x="430" y="53">5</text>
+<text x="40" y="84" font-size="11">read</text><text x="140" y="84" font-size="11">quote</text><text x="240" y="84" font-size="11">change</text><text x="340" y="84" font-size="11">source</text><text x="430" y="84" font-size="11">post</text></g>
+<g transform="translate(486 50)" stroke="var(--ink)" stroke-width="2" fill="var(--green)"><ellipse cx="0" cy="0" rx="22" ry="14"/><circle cx="24" cy="-3" r="7"/><circle cx="26" cy="-4" r="1.5" fill="var(--ink)" stroke="none"/></g>
+</svg>
+<ol class="steps">
+<li><div><b>Read it, or say you have not.</b> Eight of eight sharp exchanges outside the Ministry’s were about whether something had been read. Saying “I have only skimmed it” is honest and gives the other person something to work with. Claiming to have read it, after posting a summary, was called dishonest.</div></li>
+<li><div><b>Quote the sentence you disagree with, not the whole piece.</b> A long document invites an answer to all of it, or to none of it. A single sentence can be answered, and checked, in one reply.</div></li>
+<li><div><b>Say what you would change.</b> The request is one sentence: let an owner remove the store and keep their updates. A disagreement that ends in what to do is easier to answer than one that ends in what someone is like.</div></li>
+<li><div><b>Bring a source.</b> The model reply of 20 December (section 3a) was sharp where it needed to be, sourced throughout, and funny. The <a href="../inquiry/">Inquiry</a> numbers its sources for the same reason.</div></li>
+<li><div><b>Leave a chatbot’s summary out of the answer, or label it as one.</b> A chatbot’s summary posted in place of reading is one of the eight sharp exchanges in the table. A summary is fine as a summary; it is not the same thing as having read the piece.</div></li>
+<li><div><b>Do not repeat a small sound fifteen times.</b> The Ministry’s tsk count is the warning. If a phrase is funny once, it is probably done; and if it was somebody else’s sentence, it was not yours to feed to a joke translator.</div></li>
+</ol>
+<div class="both" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0">
+<div class="box"><p><b>Instead of</b><br>“You obviously did not read it.”<br>“This is slop.”<br>“Nice community you have here.”</p></div>
+<div class="box"><p><b>Try</b><br>“Section 2 says X; I think it should say Y, because Z.”<br>“I disagree with the conclusion in Part III for these two reasons.”<br>“This felt unwelcoming to me; here is what I would have liked.”</p></div>
+</div>
+<p>The Office applies the guide to itself. The Ministry’s seven posts were long, funny and arrived before it had read past exhibit 6, which fails steps 1 and 6 at once. It has put steps 1 to 6 on a small card, and is looking for a lamination machine.</p>
+<p>None of this makes anyone agree. The <a href="../peace-talks/">Lettuce Accords</a> show two sides can keep every disagreement and still sit at one table; the <a href="../treaty/">treaty</a> and the <a href="../inquiry/#agreement">points of agreement</a> record what they already share.</p>
 
 <h2>Recommendation</h2>
 <p style="font-size:22px;line-height:1.4">Read, then reply. In that order.</p>
