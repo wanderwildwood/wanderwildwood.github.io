@@ -19,10 +19,10 @@
    "name": "Messaging",
    "summary": "SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer so you can text from a keyboard.",
    "core": true,
-   "versionName": "1.35.73",
-   "versionCode": 10350073,
-   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.73/kotozute.apk",
-   "sha256": "f98f1a6c8b1fa868f516d3a4cd8649beae3a0eb3343b440a1a949ccb7f0afe79",
+   "versionName": "1.35.74",
+   "versionCode": 10350074,
+   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.74/kotozute.apk",
+   "sha256": "56f74af0dafd5c2f0bc0ac342f8fb3522a37ab2db733a269281de3d3341b0ff2",
    "certSha256": "f4adf9a4ba3644c7ee15e0fb3619bd9c6f25073acd36d69d3bad9cd7f1a2fbcf",
    "minSdk": 26,
    "size": 60296921
@@ -188,13 +188,13 @@
    "name": "Feeds",
    "summary": "Feeds and podcasts in one.",
    "core": true,
-   "versionName": "0.6.34",
-   "versionCode": 87,
-   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.34/kirinuki.apk",
-   "sha256": "c516fa5eb7a57732191654592e49e3c3dc54617ee3fed6d6a32a2481568d9247",
+   "versionName": "0.6.35",
+   "versionCode": 88,
+   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.35/kirinuki.apk",
+   "sha256": "d07a633ccfd547a66c8cfed55c63281862f9fe71d2b93b22ea25f4a2a1a4e876",
    "certSha256": "bbbc92440c2333077deca468c24b98cec426626be04f49daef1a4f284fd464af",
    "minSdk": 29,
-   "size": 33117207
+   "size": 33100867
   },
   {
    "package": "com.wanderwildwood.jibiki",
