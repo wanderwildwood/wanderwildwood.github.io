@@ -4,8 +4,36 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-20T19:03:58Z</updated>
+  <updated>2026-12-20T22:47:59Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Practice 0.2.17</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.17"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.17</id>
+    <updated>2026-12-20T22:47:59Z</updated>
+    <content type="text"># Practice 0.2.17
+
+- The Sit tab is calmer: the length sits in a circle (tap it to change), a line says when the bells ring, and Start
+- The warm-up, the interval bell and the exact-alarm notice have moved to Settings</content>
+  </entry>
+  <entry>
+    <title>Level 0.1.46</title>
+    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.46"/>
+    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.46</id>
+    <updated>2026-12-20T21:21:18Z</updated>
+    <content type="text"># Level 0.1.46
+
+- Calm mode, on a phone with a colour screen: while the level reads level, the whole screen goes slowly round the rainbow. On E Ink nothing changes.</content>
+  </entry>
+  <entry>
+    <title>Level 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.45</id>
+    <updated>2026-12-20T21:08:09Z</updated>
+    <content type="text"># Level 0.1.45
+
+- Calm mode: stand the phone on an edge and tap the level seven times quickly. It comes to rest on a tortoise&#x27;s back, and the tortoise chews a little when it arrives and each time the reading comes level. Seven more taps put it away.</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.73</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.73"/>
@@ -539,33 +567,6 @@
     <id>https://github.com/wanderwildwood/tarot/releases/tag/v0.1.32</id>
     <updated>2026-12-17T23:28:44Z</updated>
     <content type="text"># Tarot 0.1.32
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Abacus 0.2.38</title>
-    <link href="https://github.com/wanderwildwood/soroban/releases/tag/v0.2.38"/>
-    <id>https://github.com/wanderwildwood/soroban/releases/tag/v0.2.38</id>
-    <updated>2026-12-17T23:26:01Z</updated>
-    <content type="text"># Abacus 0.2.38
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Sky 0.13.23</title>
-    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.23"/>
-    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.23</id>
-    <updated>2026-12-17T23:23:07Z</updated>
-    <content type="text"># Sky 0.13.23
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Recipes 0.2.32</title>
-    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.32"/>
-    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.32</id>
-    <updated>2026-12-17T23:16:52Z</updated>
-    <content type="text"># Recipes 0.2.32
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
