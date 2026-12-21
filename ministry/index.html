@@ -126,7 +126,7 @@ footer p{max-width:70ch;opacity:.85}
 <svg viewBox="0 -80 922 590" aria-hidden="true"><use href="#tort" fill="#f4f1dc"/><rect x="365" y="-66" width="400" height="64" rx="32" fill="none" stroke="#fcd50e" stroke-width="22"/><circle cx="565" cy="-34" r="18" fill="#fcd50e"/></svg>
 <div><b>Ministry of Calm</b><span>Department of the Turtle Spirit Level</span></div>
 </div>
-<nav aria-label="Ministry"><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#reading">Reading</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="white-paper/">White paper</a><a href="journal/">Journal</a><a href="treaty/">Treaty</a><a href="#press">Press office</a><a href="#gazette">Gazette</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Ministry"><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#reading">Reading</a> <a href="#slow">Slow mode</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="white-paper/">White paper</a><a href="journal/">Journal</a><a href="treaty/">Treaty</a><a href="#press">Press office</a><a href="#gazette">Gazette</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
 <div class="notice" role="note"><div class="wrap"><b>notice</b><span>An investigation into the Ministry has been opened. The Ministry has opened an investigation into the investigation. Both are now chewing.</span></div></div>
@@ -162,6 +162,13 @@ footer p{max-width:70ch;opacity:.85}
 <div class="shelf" id="shelf" aria-hidden="true"></div>
 <p class="readnow" id="readnow" aria-live="polite">The turtle is reading.</p>
 <p style="font-size:14px;color:var(--mute)">You can read along: <a href="https://mudita.review/record.html">the investigative record</a>. The turtle recommends it, slowly.</p>
+</div></section>
+
+<section class="band" id="slow"><div class="wrap">
+<h2>Slow mode</h2>
+<p>By order of its moderators, <a href="https://forum.mudita.com/t/16884">the thread</a> is in slow mode: one post per person every six hours, until 22 December, 18:00 Eastern. The Ministry has been in slow mode since it was founded, and is keeping time on the thread’s behalf.</p>
+<p id="slowclock" style="font-size:clamp(34px,8vw,64px);margin:10px 0 4px;letter-spacing:.02em" aria-live="off">--:--:--</p>
+<p class="readnow" id="slownow">Slow mode is in force.</p>
 </div></section>
 
 <section class="band" aria-label="Figures"><div class="wrap stats" id="stats"></div></section>
@@ -438,6 +445,22 @@ function read(){
   else now.textContent=`The turtle is reading exhibit ${i+1} of ${N}, and is ${Math.floor(part*100)}% of the way through it. Expected to finish on ${end}.`;
 }
 read();setInterval(read,60000);
+}
+
+/* slow mode on the thread, until 22 December, 18:00 Eastern (23:00 UTC) */
+{
+const UNTIL=Date.UTC(2026,11,22,23),clock=$('slowclock'),note=$('slownow');
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const ms=UNTIL-Date.now();
+  if(ms<=0){clock.textContent='00:00:00';note.textContent='Slow mode has lifted. The thread may now go at its own pace. The Ministry remains in slow mode, as always.';return}
+  const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
+  clock.textContent=`${pad(h)}:${pad(m)}:${pad(s%60)}`;
+  const km=(ms/3.6e6*0.3).toFixed(1);
+  note.textContent=`Until slow mode lifts. In that time a tortoise, at about 0.3 km an hour, could walk ${km} km. The turtle does not intend to.`;
+  setTimeout(tick,1000-Date.now()%1000);
+}
+tick();
 }
 
 /* calm permits */
