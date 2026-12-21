@@ -45,26 +45,26 @@
    "name": "Datebook",
    "summary": "Month, week, day and agenda, with repeats of every ordinary shape and reminders that light the screen.",
    "core": true,
-   "versionName": "0.1.84",
-   "versionCode": 85,
-   "apk": "https://github.com/wanderwildwood/koyomi/releases/download/v0.1.84/koyomi.apk",
-   "sha256": "bc4ad0ae79d0819cdabe3f63cbb95d873d96cce941b3b494464fffbab4c49539",
+   "versionName": "0.1.85",
+   "versionCode": 86,
+   "apk": "https://github.com/wanderwildwood/koyomi/releases/download/v0.1.85/koyomi.apk",
+   "sha256": "029ea65f75fdc529c39735a9dea32dcb4876bd5c24cb7d5fe10271e3496ca41f",
    "certSha256": "96f0e571a4e14ce861d40e4f6c536adac2026fa271b8a4ec932eb922351957bd",
    "minSdk": 25,
-   "size": 4922066
+   "size": 4918938
   },
   {
    "package": "com.wanderwildwood.oboegaki",
    "name": "Memo",
    "summary": "Notes, lists and scanned pages, as plain Markdown on your own Nextcloud or the phone.",
    "core": true,
-   "versionName": "0.3.42",
-   "versionCode": 67,
-   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.42/oboegaki.apk",
-   "sha256": "8f668e657bd003150f3f2f142b58188b176e78c027f9f51d9c190834a66ea5d7",
+   "versionName": "0.3.43",
+   "versionCode": 68,
+   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.43/oboegaki.apk",
+   "sha256": "b6aba9229f65a08e0705f1e0d14d3a297d532607cada4e72c6c6089231038c63",
    "certSha256": "20e289f7dcdd22e11dc4dfdb46ecd1b883615f3350904c7575afc1849632514e",
    "minSdk": 30,
-   "size": 66841701
+   "size": 66822177
   },
   {
    "package": "com.wanderwildwood.tayori",
@@ -279,13 +279,13 @@
    "name": "Medicine",
    "summary": "Reminders that ring at each dose, answered from the lock screen with Taken, Skip or Snooze.",
    "core": false,
-   "versionName": "0.1.43",
-   "versionCode": 44,
-   "apk": "https://github.com/wanderwildwood/fukuyaku/releases/download/v0.1.43/fukuyaku.apk",
-   "sha256": "19ec31748544cd3be824df416e9548877ecfa74ee3fa13840d91bf7453954782",
+   "versionName": "0.1.44",
+   "versionCode": 45,
+   "apk": "https://github.com/wanderwildwood/fukuyaku/releases/download/v0.1.44/fukuyaku.apk",
+   "sha256": "ec9c9f7687107e21bc380ca1dcd1d99715f23affef005deae10c5006fb37a7a7",
    "certSha256": "8f891b77935e4b6ca9b3839ef57371151c5195ddb73df3c4b9f3e74cf35c17b8",
    "minSdk": 31,
-   "size": 3084875
+   "size": 3065363
   },
   {
    "package": "com.wanderwildwood.cycle",
@@ -305,13 +305,13 @@
    "name": "Practice",
    "summary": "A meditation timer and a habit tracker.",
    "core": false,
-   "versionName": "0.2.17",
-   "versionCode": 33,
-   "apk": "https://github.com/wanderwildwood/nikka/releases/download/v0.2.17/nikka.apk",
-   "sha256": "840ff1f238dd22d1b44e083515fcef3b2ecf8c0f9444ed2463ff0c26ed31e9b5",
+   "versionName": "0.2.18",
+   "versionCode": 34,
+   "apk": "https://github.com/wanderwildwood/nikka/releases/download/v0.2.18/nikka.apk",
+   "sha256": "3f316d4a4e70166abfa28c7f5192a9f463af4c01d573c59bcda667457fa4fdfa",
    "certSha256": "66398e8b68313da337a60da303433e2cc7d4a88143fc2a9c3b0a1f57ed3630dc",
    "minSdk": 31,
-   "size": 3008531
+   "size": 3027791
   },
   {
    "package": "com.wanderwildwood.ibasho",
@@ -370,13 +370,13 @@
    "name": "Wallet",
    "summary": "Loyalty and library cards, tickets and boarding passes, drawn as barcodes a scanner reads off this screen.",
    "core": false,
-   "versionName": "0.1.34",
-   "versionCode": 35,
-   "apk": "https://github.com/wanderwildwood/satsuire/releases/download/v0.1.34/satsuire.apk",
-   "sha256": "dc767a616edf2fb6e3854c4dc51273b7b8af4748e6cc2186a90cf58f562c4901",
+   "versionName": "0.1.35",
+   "versionCode": 36,
+   "apk": "https://github.com/wanderwildwood/satsuire/releases/download/v0.1.35/satsuire.apk",
+   "sha256": "7cf2865bb644945b05ee605541203ab48dce8d69f93664ea792e1572e1f2bc82",
    "certSha256": "e8dd0e8acf311e519c336dc5898acb0eba0eb627b51306cf3cdb594c3ffdd637",
    "minSdk": 31,
-   "size": 3754161
+   "size": 3734577
   },
   {
    "package": "com.wanderwildwood.enkaku",
@@ -500,13 +500,13 @@
    "name": "Abacus",
    "summary": "Sums with brackets and the scientific functions a page away, a graph of up to three curves, and a programmer's calculator in four bases.",
    "core": false,
-   "versionName": "0.2.38",
-   "versionCode": 40,
-   "apk": "https://github.com/wanderwildwood/soroban/releases/download/v0.2.38/soroban.apk",
-   "sha256": "33dca13f5f9428da4c5bd91ea44aa31e9b16d1a2d81d3fe66025754ec5a51176",
+   "versionName": "0.2.39",
+   "versionCode": 41,
+   "apk": "https://github.com/wanderwildwood/soroban/releases/download/v0.2.39/soroban.apk",
+   "sha256": "2ddc5d53008f6c03c0d245d6068ccc8bf91a4b122c8b0517312103b0a907cfda",
    "certSha256": "2b921240b8f7934d4884da215d1274953d90c8a776e7b5d027a4f7fc147118e4",
    "minSdk": 31,
-   "size": 3647968
+   "size": 3628460
   },
   {
    "package": "com.wanderwildwood.kuroban",
