@@ -6,13 +6,13 @@
    "name": "Handset",
    "summary": "Favorites, Recents, Contacts and a keypad.",
    "core": true,
-   "versionName": "0.1.48",
-   "versionCode": 50,
-   "apk": "https://github.com/wanderwildwood/itodenwa/releases/download/v0.1.48/itodenwa.apk",
-   "sha256": "2f102c63d657b0c5b2bb9f4eea49743eacaa646676e4faea58b8b99ee37a38bb",
+   "versionName": "0.1.49",
+   "versionCode": 51,
+   "apk": "https://github.com/wanderwildwood/itodenwa/releases/download/v0.1.49/itodenwa.apk",
+   "sha256": "ef49c67d73ecc232a6267f277bafbbf46fbc95125fcfa9762915e3a82971f633",
    "certSha256": "be687b45625f90ebb9a48d09405c2d0700f6cfad9e96db9c3a9b1c5b2ae6b163",
    "minSdk": 31,
-   "size": 3056103
+   "size": 3055535
   },
   {
    "package": "com.wanderwildwood.kotozute",
