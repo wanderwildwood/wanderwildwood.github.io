@@ -154,8 +154,8 @@
 <svg viewBox="0 0 240 40" role="img" aria-label="A bar showing the company answered 25 of 32 removal requests directly."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="184.4" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/></svg>
 <p>25 of 32 removal requests were answered directly, and the first requester the same day. Where a request got a direct reply, the median wait was about 22 hours. The first request in the corpus (14 September) was answered the same day.</p></div>
 <div><h3>Mood of this thread</h3>
-<svg viewBox="0 0 240 40" role="img" aria-label="A bar of 61 posts: 46 calm and 15 with at least one sharp word."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="178" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/><rect x="180" y="8" width="58" height="24" fill="var(--yel)" stroke="var(--ink)" stroke-width="2.5"/></svg>
-<p>46 of the 61 visible posts had no sharp word; 12 of the 12 sharp posts outside the Ministry’s were about the investigation: whether it had been read, or how it was written. Calm posts stood at 36 of 47 at post 50.</p></div>
+<svg viewBox="0 0 240 40" role="img" aria-label="A bar of 65 posts: 49 calm and 16 with at least one sharp word."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="178" height="24" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/><rect x="180" y="8" width="58" height="24" fill="var(--yel)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+<p>49 of the 65 visible posts had no sharp word; 13 of the 13 sharp posts outside the Ministry’s were about the investigation: whether it had been read, or how it was written. Calm posts stood at 36 of 47 at post 50.</p></div>
 <div><h3>The long fortnight</h3>
 <svg viewBox="0 0 240 40" role="img" aria-label="A small bar: 31 of 521 posts in the busiest fortnight asked for removal, about 6 percent."><rect x="2" y="8" width="236" height="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><rect x="2" y="8" width="14" height="24" fill="#b3261e" stroke="var(--ink)" stroke-width="2.5"/></svg>
 <p>The forum’s busiest fortnight about the store, 16 to 29 November 2026, had 521 posts, and 31 of them asked for removal. The request itself has been the same since 14 September.</p></div>
@@ -196,11 +196,11 @@
 <script>
 {
 const DATA={
-  asof:"21 December 2026, 15:26 ET",
-  posts:61, highest:64, participants:21, views:360, likes:194,
-  todayFrom:40, todayTo:64, todayCount:24,
-  sharp:15, sharpOf:61, lastSharpPost:59, calmSince:60,
-  clicks:{investigation:39, audit:19, ministry:12, reviews:21}
+  asof:"21 December 2026, 16:17 ET",
+  posts:65, highest:68, participants:21, views:378, likes:194,
+  todayFrom:40, todayTo:68, todayCount:28,
+  sharp:16, sharpOf:65, lastSharpPost:65, calmSince:66,
+  clicks:{investigation:40, audit:19, ministry:12, reviews:22}
 };
 const ic={
 sun:'<circle cx="32" cy="32" r="11" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>',
@@ -217,7 +217,7 @@ document.getElementById('mapTurtles').innerHTML=tp.map(p=>'<g transform="transla
 const AR=[
 ["cloud","Day 1","19 Dec","The investigation was published and the thread opened (#1). The first reply arrived 116 minutes later; the next two followed within seven minutes. By the end of the first day there were 32 replies.","No day figure; the audit counted the whole thread."],
 ["rain","Day 2","20 Dec","The audit and the InkReviews Store appeared, and the Ministry of Calm was founded. The Calmipedia read the thread’s figures at 20:21 ET. The thread grew from 32 replies at the end of day one to 38 by the morning of the 21st.","No day figure. The word “tsk”, said once in one post, is not dated by the record."],
-["turtle","Day 3","21 Dec","Slow mode was imposed and lifted early after the Community Manager’s first, light reply. The Inquiry was delivered in #44; 40 replies at 09:20, then posts 46 to 64, and 61 posts at 15:26.","Posts 46–48 (10:44): an exchange about whether the investigation had been read. Posts 49–50 (12:23): none. Post 51: one dismissal. Posts 58–59 (14:16–14:17): two short words about who wrote what. Posts 60–64: none; the thread turned to length, then a treaty was signed."]
+["turtle","Day 3","21 Dec","Slow mode was imposed and lifted early after the Community Manager’s first, light reply. The Inquiry was delivered in #44; 40 replies at 09:20, then posts 46 to 68, and 65 posts at 16:17.","Posts 46–48 (10:44): an exchange about whether the investigation had been read. Posts 49–50 (12:23): none. Post 51: one dismissal. Posts 58–59 (14:16–14:17): two short words about who wrote what. Posts 60–64: none; the thread turned to length, then a treaty was signed. Post 65: one, by eye, about reading. Posts 66–68: none; the wind went round to the roadmap."]
 ];
 document.getElementById('arch').innerHTML=AR.map(a=>'<tr><td><b>'+a[1]+'</b><br>'+a[2]+'</td><td class="ico">'+svg(a[0])+'</td><td>'+a[3]+'</td><td>'+a[4]+'</td></tr>').join('');
 const D=DATA, C=D.clicks, pct=(a,b)=>Math.round(100*a/b);
@@ -231,12 +231,12 @@ press:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22
 turtle:'<svg viewBox="0 0 64 64" aria-hidden="true">'+ic.turtle+'</svg>'
 };
 const G=[
-["Wind","wind","0 knots","Arguments from the north-east, 0 knots since 14:17. Posts #"+D.todayFrom+"–#"+D.todayTo+" today: "+D.todayCount+" so far, none sharp from #"+D.calmSince+".",0,""],
+["Wind","wind","0 knots","Arguments from the north-east, 0 knots since 15:30. Posts #"+D.todayFrom+"–#"+D.todayTo+" today: "+D.todayCount+" so far, none sharp from #"+D.calmSince+".",0,""],
 ["Pollen count","pollen","!!!!! (low)","Exclamation marks, as a mood. The Tone Audit’s word list counts runs of them; none were flagged in the latest posts.",15,"y"],
 ["Visibility","eye","Good","Clicks on the investigation: "+C.investigation+". The audit: "+C.audit+". The store reviews site: "+C.reviews+". The Ministry: "+C.ministry+" ("+total+" in all).",pct(C.investigation,total),""],
-["UV index of shouting","uv","Low","Sharp posts: "+D.sharp+" of "+D.sharpOf+" visible posts ("+pct(D.sharp,D.sharpOf)+"%). None in #60–#64.",pct(D.sharp,D.sharpOf),"y"],
+["UV index of shouting","uv","Low","Sharp posts: "+D.sharp+" of "+D.sharpOf+" visible posts ("+pct(D.sharp,D.sharpOf)+"%). One in #60–#68, counted by eye (#65).",pct(D.sharp,D.sharpOf),"y"],
 ["Thread pressure","press",D.posts+" posts","Highest post number "+D.highest+"; "+D.participants+" participants; "+D.views+" views; "+D.likes+" likes. Likes outnumber posts by "+(D.likes-D.posts)+", which is a fair front.",Math.min(100,pct(D.likes,D.likes+D.posts)),""],
-["Turtle cover","turtle","Scattered","A treaty and a monument in the last two posts. Expect more turtles.",40,""]
+["Turtle cover","turtle","Scattered","A treaty, a monument, a deckchair and a music player being carried. Expect more turtles.",40,""]
 ];
 document.getElementById('gauges').innerHTML=G.map(g=>'<div>'+gi[g[1]]+'<h3>'+g[0]+'</h3><div class="v">'+g[2]+'</div><div class="bar '+g[5]+'" role="img" aria-label="'+g[0]+' gauge, '+g[4]+' percent"><i style="width:'+g[4]+'%"></i></div><p>'+g[3]+'</p></div>').join('');
 const M=[
