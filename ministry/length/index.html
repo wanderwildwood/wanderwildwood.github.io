@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Length Audit — Ministry of Calm</title>
+<meta name="description" content="Every long thing near the thread, measured by one ruler: the investigation, the thread, the company’s own pages and the Ministry. The Ministry is the longest by a distance, and says so.">
+<meta property="og:title" content="The Length Audit">
+<meta property="og:description" content="Seven thousand words, a thread, four company pages and a Ministry of 73,000 words, all on one scroll, with a turtle.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/length/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.meter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.meter div{border:2px solid var(--ink);background:var(--paper);padding:14px 16px}
+.meter b{display:block;white-space:nowrap;font:34px "Departure Mono",ui-monospace,monospace;font-weight:400;line-height:1.1}
+.meter span{font-size:15px;color:var(--mute)}
+.meter .hot{border-color:#b3261e}.meter .hot b{color:#b3261e}
+.key{font-size:14px;color:var(--mute)}
+.chart{border:2px solid var(--ink);background:var(--paper);margin:14px 0 6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.chart:focus{outline:3px solid var(--yel);outline-offset:2px}
+.inner{position:relative;width:3200px;padding:6px 0 14px}
+.road{position:relative;height:74px;border-bottom:3px dashed var(--ink);margin:0 0 14px}
+.road i{position:absolute;bottom:-3px;width:2px;height:14px;background:var(--ink)}
+.road i u{position:absolute;bottom:18px;left:3px;text-decoration:none;font:11px "Departure Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap}
+#tt{position:absolute;bottom:2px;left:6px;width:64px;height:40px;pointer-events:none;will-change:left}
+#tt .leg{transform-origin:center top}
+#tt.walk .l1{animation:step .35s ease-in-out infinite alternate}
+#tt.walk .l2{animation:step .35s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.flag{position:absolute;left:2940px;bottom:0;height:70px;font:12px "Departure Mono",ui-monospace,monospace;border-left:3px solid var(--ink);padding:0 0 0 6px;white-space:nowrap}
+.row{margin:0 0 14px;position:relative}
+.lab{position:sticky;left:0;width:min(84vw,340px);padding:0 10px 4px 8px;font-size:15px;line-height:1.3;background:var(--paper)}
+.lab b{display:block;font-weight:700}.lab span{color:var(--mute);font-size:14px}
+.bar{height:20px;background:var(--green);margin-left:0;border-right:2px solid var(--ink)}
+.row.hot .bar{background:#b3261e}.row.hot .lab b{color:#b3261e}
+.row.hot2 .bar{background:var(--yel);outline:2px solid var(--ink);outline-offset:-2px}
+.row.self .bar{background:repeating-linear-gradient(45deg,var(--yel) 0 6px,var(--paper) 6px 12px);outline:2px solid var(--ink);outline-offset:-2px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 20px}
+.ctl button{font:15px "Departure Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:8px 14px;cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{background:var(--yel);color:#14200f}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;margin:16px 0}
+.clk{border:2px solid var(--line);background:var(--paper);padding:10px 8px;text-align:center}
+.clk svg{display:block;margin:0 auto 6px}
+.clk b{display:block;font:15px "Departure Mono",ui-monospace,monospace;font-weight:400}
+.clk span{font-size:13px;color:var(--mute)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0}
+table td.n,table th.n{text-align:right;padding-right:10px}
+@media (prefers-reduced-motion:reduce){#tt.walk .leg{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../tldr/">TL;DR desk</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Office of Investigations · The Length Audit</span><span>21 December 2026</span></div>
+<h1>The Length Audit</h1>
+<p class="sub">an investigation into how long everything is, conducted by the longest party present</p>
+
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: This audit was started at 14:22 ET, after a few posts about length. The Office measured, as promised, with one ruler, and then had to measure itself.</p>
+
+<div class="box"><p><b>The short version, for anyone short of time.</b> The investigation is about 7,000 words, or about 28 minutes at 250 words a minute. The company’s own pages that the Ministry links are shorter, by a lot. The Ministry is about ten investigations long. The <a href="../tldr/">TL;DR desk</a> is open.</p></div>
+
+<h2 style="border:0">Findings</h2>
+<div class="meter">
+<div><b>~7,000</b><span>words in the investigation: about 28 minutes at 250 a minute, 29 to 38 by its own estimate</span></div>
+<div><b>35.5</b><span>median words in a post in the thread, across 56 posts: about nine seconds</span></div>
+<div><b>~2,000</b><span>words in the longest company page measured, much of it a list of changes</span></div>
+<div class="hot"><b>~73,000</b><span>words on the Ministry’s 33 pages: about 4 hours 52 minutes, and the longest thing here by far</span></div>
+</div>
+
+<h2>1. One ruler, and no hiding in the footnotes</h2>
+<p>Three posts in the thread (<a href="https://forum.mudita.com/t/16884/54">#54</a>, <a href="https://forum.mudita.com/t/16884/55">#55</a>, <a href="https://forum.mudita.com/t/16884/57">#57</a>) turned to the question of length. Is a half-hour read too long? Are the company’s own posts shorter? Is there a short way in? The Office decided to answer with numbers rather than opinions, and with one ruler for everything:</p>
+<ul>
+<li><b>Length</b> is words of visible text: no menus, scripts, styles or footers.</li>
+<li><b>Reading time</b> is those words divided by 250 a minute, the same assumption as the Ministry’s <a href="../certified/#reinspection">Certificate of Calm</a>.</li>
+</ul>
+<p>Everything below was measured that way, and the method at the end says how, when, and how sure.</p>
+
+<h2>2. The Scroll</h2>
+<p>Every item, on one line, to scale: <b>one pixel is 25 words</b>. Scroll sideways. A turtle walks with you. The ruler on top marks every 5,000 words, which is about twenty minutes of reading.</p>
+<div class="ctl"><button type="button" id="walk">Walk it, to the end</button><button type="button" id="back">Back to the start</button></div>
+<div class="chart" id="chart" tabindex="0" role="region" aria-label="A horizontal bar chart, to scale, that scrolls sideways. From shortest to longest: the median forum post 36 words; a company project page 300; roadmap page 350; support article about 660; company blog post about 2,000; the whole thread 3,988; the investigation about 7,000; this page; the Ministry about 73,000. A turtle walks along the ruler as you scroll.">
+<div class="inner" id="inner">
+<div class="road"><i style="left:0px"><u>0</u></i><i style="left:200px"><u>5,000</u></i><i style="left:400px"><u>10,000</u></i><i style="left:600px"><u>15,000</u></i><i style="left:800px"><u>20,000</u></i><i style="left:1000px"><u>25,000</u></i><i style="left:1200px"><u>30,000</u></i><i style="left:1400px"><u>35,000</u></i><i style="left:1600px"><u>40,000</u></i><i style="left:1800px"><u>45,000</u></i><i style="left:2000px"><u>50,000</u></i><i style="left:2200px"><u>55,000</u></i><i style="left:2400px"><u>60,000</u></i><i style="left:2600px"><u>65,000</u></i><i style="left:2800px"><u>70,000</u></i>
+<svg id="tt" viewBox="0 0 64 40" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2" fill="var(--green)"><g class="leg l1"><rect x="14" y="26" width="7" height="12" rx="3"/></g><g class="leg l2"><rect x="38" y="26" width="7" height="12" rx="3"/></g><ellipse cx="30" cy="22" rx="22" ry="15"/><circle cx="54" cy="19" r="7"/></g><g fill="none" stroke="var(--paper)" stroke-width="1.5" opacity=".7"><path d="M20 18h20M30 9v10M24 28h12"/></g><circle cx="56" cy="17" r="1.5" fill="var(--ink)"/></svg>
+<div class="flag">end of the Ministry</div></div>
+<div class="row "><div class="lab"><b>The median post in the thread</b><span>35.5 words: about nine seconds</span></div><div class="bar" style="width:2px"></div></div>
+<div class="row "><div class="lab"><b>Company project page (Polish)</b><span>about 300 words</span></div><div class="bar" style="width:12px"></div></div>
+<div class="row "><div class="lab"><b>Company roadmap page</b><span>about 350 words</span></div><div class="bar" style="width:14px"></div></div>
+<div class="row "><div class="lab"><b>Company support article</b><span>about 650 to 680 words</span></div><div class="bar" style="width:26px"></div></div>
+<div class="row self"><div class="lab"><b>This page</b><span>1596 words</span></div><div class="bar" style="width:63px"></div></div>
+<div class="row "><div class="lab"><b>Company blog post, “What’s next for Mudita Kompakt”</b><span>about 2,000 words, much of it a list of changes</span></div><div class="bar" style="width:79px"></div></div>
+<div class="row "><div class="lab"><b>The whole thread, all 56 posts</b><span>3,988 words</span></div><div class="bar" style="width:160px"></div></div>
+<div class="row hot2"><div class="lab"><b>The investigation</b><span>about 7,000 words</span></div><div class="bar" style="width:280px"></div></div>
+<div class="row hot"><div class="lab"><b>The Ministry, all 33 pages</b><span>about 73,000 words</span></div><div class="bar" style="width:2920px"></div></div>
+
+</div>
+</div>
+<p class="key">Bars: green is the thread and the company’s pages, yellow with an outline is the investigation, hatched is this page, red is the Ministry. Word counts for company pages are measured (see Method); the investigation, thread and Ministry figures come from other pages on this site.</p>
+<p>The Office would like to point out how long the Ministry takes to walk past. A turtle who sets out to read the Ministry at 250 words a minute is still reading when the investigation, the thread, every company page measured, and this page have long been behind it.</p>
+
+<h2>3. The clocks, because a number of words is not a feeling</h2>
+<p>The same lengths as reading time. A full yellow wedge is a minute hand sweeping part of an hour; a pale full circle behind it is a whole hour already gone.</p>
+<div class="clocks"><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="project page: 1 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 33.3 4.2 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>1 min</b><span>project page</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="roadmap: 1 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 33.8 4.3 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>1 min</b><span>roadmap</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="support article: 3 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 37.1 5.0 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>3 min</b><span>support article</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="blog post: 8 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 49.2 12.5 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>8 min</b><span>blog post</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="whole thread: 16 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 55.9 32.6 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>16 min</b><span>whole thread</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="investigation: 28 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 35.4 55.4 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>28 min</b><span>investigation</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="this page: 6 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M30 30 L30 4 A26 26 0 0 1 45.9 9.4 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>6 min</b><span>this page</span></div><div class="clk"><svg viewBox="0 0 60 60" width="64" height="64" role="img" aria-label="the Ministry: 4 h 52 min"><circle cx="30" cy="30" r="27" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="30" cy="30" r="26" fill="#b3261e" opacity=".35"/><path d="M30 30 L30 4 A26 26 0 1 1 10.7 12.6 Z" fill="#b3261e" stroke="var(--ink)" stroke-width="1.5"/><circle cx="30" cy="30" r="2" fill="var(--ink)"/></svg><b>4 h 52 min</b><span>the Ministry</span></div></div>
+<p class="key">At 250 words a minute. The investigation also has a 48-minute audio edition (<a href="../bombshell/">Bombshell report</a>).</p>
+
+<h2>4. What was said about length, and what the numbers say</h2>
+<div class="pairs">
+<div class="box"><p><b>Post <a href="https://forum.mudita.com/t/16884/54">#54</a></b> said the company’s own blog posts are shorter than the investigation.<br><b>The numbers:</b> yes, for the pages the Ministry links. The longest, the “What’s next” blog post, is about 2,000 words against about 7,000, and much of it is a list of changes, which reads faster than an argument. The others are 300 to 700 words.</p></div>
+<div class="box"><p><b>Post <a href="https://forum.mudita.com/t/16884/55">#55</a></b> said a 30-minute read is too long, as a reader who had read all of it and learned from it, and asked for a TL;DR.<br><b>The numbers:</b> about 28 to 38 minutes. A reader who finished it and still said so is the strongest form of the complaint, and the Office counts it that way. Length is a real cost, whatever the quality of what is inside.</p></div>
+<div class="box"><p><b>Post <a href="https://forum.mudita.com/t/16884/57">#57</a></b> pointed out that the investigation carries an FAQ and a timeline of the most important events.<br><b>The numbers:</b> it does. The <a href="../bombshell/">Bombshell report</a> records a timeline, an FAQ, 19 exhibits and an audio edition. There are shorter ways in. They are still ways into something of about 7,000 words. Post <a href="https://forum.mudita.com/t/16884/60">#60</a>, from a reader of the FAQ, proposed the next shape: three or four paragraphs at the top of the thread, then the link.</p></div>
+</div>
+<p>Both things are true, and the Ministry takes no side between them. Half an hour is a lot to ask of a person after a day of work. The investigation also tried, by its own account, to make itself easier to enter. A short door and a long house are not a contradiction.</p>
+
+<h2>5. The worst offender is standing right here</h2>
+<p>The Ministry has 33 pages and about 73,000 words, roughly ten investigations. It has known for some time: its own <a href="../certified/">Certificate of Calm</a> declined the application on attention, and its <a href="../certified/#reinspection">re-inspection</a> found the Ministry had added about an hour of reading in an afternoon, which was not the direction the verdict asked for. The Ministry’s point-by-point <a href="../reply/">reply</a> said its words around a one-sentence request were a lot, and was then about 2,400 words long. The Ministry is not exempt from its own audit. It is the audit’s main exhibit.</p>
+
+<h2>6. Short is not the same as answered</h2>
+<p>One more thing, without a side attached. It would be easy to hear “the company’s pages are shorter” as the end of the matter. The Ministry’s <a href="../journal/v1n2/">Journal 1(2)</a> counted a different thing: requests to remove the store were mostly answered directly, and “the answers did not include the thing asked for. <i>Not a failure of listening but of resolution.</i>” The <a href="../timeline/">timeline</a> notes the same for the support article, updated 7 December: it does not say the store can be removed. And the <a href="../inquiry/">Inquiry</a> records the roadmap’s 2027 item on built-in apps as undated, without saying whether the store counts.</p>
+<p>So the pages are short, and the one line the owners keep asking for is not on them. Equally, a long investigation is not proof of anything just because it is long. The Inquiry asks for the answer in the shortest form there is: <a href="../inquiry/#oneline">yes, no, or not before a date</a>. That would be the shortest page of all.</p>
+
+<h2>Recommendation</h2>
+<p style="font-size:22px;line-height:1.4">The Ministry has opened a TL;DR desk: <a href="../tldr/">../tldr/</a>.</p>
+<p>The Ministry recommends nothing to anyone else. It takes no view on whether 30 minutes is too long, only that it is a real cost and that it, of all parties, should pay it down first. This page is 1596 words, about six minutes, which is shorter than the investigation and a good deal shorter than a Ministry.</p>
+
+<h2>Method</h2>
+<p class="notes"><b>Rule.</b> Length is words of visible text, split on spaces, with scripts, styles, menus, footers and page chrome removed. Reading time is words divided by 250 a minute. <b>Investigation:</b> about 7,000 words, 29 to 38 minutes by its own estimate and 48 minutes of audio, taken from the <a href="../bombshell/">Bombshell report</a> (Exhibit C and the summary) and the <a href="../inquiry/">Inquiry</a>; the investigation’s site was not re-measured. <b>Ministry:</b> 33 pages, about 73,000 words, about 4.9 hours, from the <a href="../certified/#reinspection">re-inspection</a>, counted by the same rule. <b>Thread:</b> the 56 posts of <a href="https://forum.mudita.com/t/16884">t/16884</a> available in the forum’s public data up to post #59 (14:17 ET), summing the per-post word counts of that snapshot: 3,988 words, median 35.5, 34 posts of 50 words or fewer, 10 of 100 or more, 4 of 250 or more. Three post numbers (#10, #34, #42) are not in the public data and are not counted. Quoted text may have been counted in some posts, so the thread total is approximate, and the Office does not name the long posts. <b>Company pages:</b> the four mudita.com pages the Ministry already links (the “What’s next” blog post, the roadmap page, the support article “Does Kompakt support third-party apps?”, and the Polish “Projekty UE” page), each fetched once on 21 December 2026 at 14:22 ET, saved whole, and reduced to article text with a small parser written for the purpose. Results: blog post 1,983 words (2,179 if its “related stories” and sign-up box are counted, so about 2,000 give or take 10%); roadmap page 350; support article 653 to 678 (742 with its feedback and related-article boilerplate); Projekty UE page 300 (Polish; 250 words a minute is a rough rate for another language). Where the extraction was uncertain the Office gave a range; every figure is good to about 10%. Pages change, and these counts are of what was served at 14:22 ET. Only four company pages are measured, not the company’s whole blog, so “shorter” here means “the pages the Ministry links”. <b>This page:</b> 1596 words by the same rule, counted from the finished file at 14:24 ET, with the chart labels and the clocks included and the scripts left out.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const c=document.getElementById('chart'),t=document.getElementById('tt'),inner=document.getElementById('inner');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tm;
+function place(){
+  const max=inner.scrollWidth-c.clientWidth;
+  const f=max>0?c.scrollLeft/max:0;
+  t.style.left=(c.scrollLeft+6+f*(c.clientWidth-76))+'px';
+}
+c.addEventListener('scroll',()=>{place();t.classList.add('walk');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('walk'),180)},{passive:true});
+function go(x){c.scrollTo({left:x,behavior:reduce?'auto':'smooth'})}
+document.getElementById('walk').onclick=()=>go(inner.scrollWidth);
+document.getElementById('back').onclick=()=>go(0);
+addEventListener('resize',place);place();
+}
+</script>
+</body>
+</html>
