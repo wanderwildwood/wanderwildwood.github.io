@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../remove.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Collected Works — Ministry of Calm</title>
 <meta name="description" content="The complete works of the thread, in a deluxe slipcase: the investigation, its record, its FAQ, the review of it, and everything that followed. With reading times at human and at turtle speed.">
@@ -46,8 +47,8 @@
 <div id="vols"></div>
 
 <h2>Editorial note</h2>
-<p>The first four volumes are the work of the investigation’s author, published at <a href="https://mudita.review/">mudita.review</a>, and appear here only as links: the Stationery Office has reprinted nothing, out of respect, and because it does not own a printer. Volumes V and VI are the work of kongeskog. The rest are the Ministry’s. Word counts are approximate and were taken on 21 December 2026; volumes that grow will be recounted slowly.</p>
-<p>Volume XIV is left blank on purpose. The Ministry’s <a href="../white-paper/">white paper</a> asks for one thing above all: a public, point-by-point reply. When it is written, the Stationery Office will bind it in, at no charge, and the set will be complete.</p>
+<p>The first four volumes are the work of the investigation’s author, published at <a href="https://mudita.review/">mudita.review</a>, and appear here only as links: the Stationery Office has reprinted nothing, out of respect, and because it does not own a printer. Volumes V and VI are the work of kongeskog. Volume XIV investigates all the others. The rest are the Ministry’s. Word counts are approximate and were taken on 21 December 2026; volumes that grow will be recounted slowly.</p>
+<p>Volume XV is left blank on purpose. The Ministry’s <a href="../white-paper/">white paper</a> asks for one thing above all: a public, point-by-point reply. When it is written, the Stationery Office will bind it in, at no charge, and the set will be complete.</p>
 <p class="notes" style="margin-top:28px">A parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
 </main>
 <script>
@@ -66,7 +67,8 @@ const V=[
  ['XI','Treaty of Calm and Reviews','the Ministry and, it hopes, the InkReviews Store',470,'../treaty/','Treaty Series No. 1. Open for signature.','#1c4a6b'],
  ['XII','The Turtle’s Reading Notes','the turtle',1500,'../reading-notes/','One note an exhibit, one exhibit a day. Published in instalments, like Dickens, but slower.','#2b3a6b'],
  ['XIII','Prospectus and Proceedings','School of Calm Studies; First International Conference on Calm',2600,'../ma/','The <a href="../ma/">MA in Calm Studies</a>, with the investigation as its core text, and the programme of the <a href="../conference/">conference</a>.','#4a2b6b'],
- ['XIV','A Reply, Point by Point','forthcoming',0,null,'Blank pages, awaiting text. See the editorial note.',null]
+ ['XIV','The Thread: Big Takes, but Make It Unread','Office of Investigations',1700,'../bombshell/','An independent investigation into the thread, using its own figures. Finds that the Ministry is the largest distraction in it, and provides a way to remove the Ministry.','#8a1c14'],
+ ['XV','A Reply, Point by Point','forthcoming',0,null,'Blank pages, awaiting text. See the editorial note.',null]
 ];
 const hm=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;if(h<48)return h+' h'+(r?' '+r+' min':'');return Math.round(h/24)+' days'};
 const shelf=document.getElementById('shelf'),vols=document.getElementById('vols');

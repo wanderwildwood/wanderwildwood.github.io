@@ -1,0 +1,333 @@
+{
+ "captured": "2026-12-21T12:50Z",
+ "source": "https://forum.mudita.com/t/16884.json and /t/16884/posts.json, public Discourse data",
+ "topic": {
+  "created": "2026-12-19T21:59:15Z",
+  "views": 274,
+  "posts": 39,
+  "replies": 38,
+  "participants": 18,
+  "likes": 117,
+  "slow_mode_until": "2026-12-22T23:00Z"
+ },
+ "link_clicks": [
+  [
+   "mudita.review/ (the investigation)",
+   32
+  ],
+  [
+   "inkreviews.vercel.app (store)",
+   15
+  ],
+  [
+   "mudita-review-review.vercel.app (review of the review)",
+   15
+  ],
+  [
+   "wanderthe.dev/ministry/ (the Ministry)",
+   11
+  ],
+  [
+   "crowdfunding campaign (artifact)",
+   8
+  ],
+  [
+   "mudita.review/record.html (the record)",
+   7
+  ],
+  [
+   "mudita.review/faq.html (the FAQ)",
+   4
+  ],
+  [
+   "inkreviews.vercel.app/ring",
+   1
+  ],
+  [
+   "inkreviews.vercel.app/level",
+   1
+  ]
+ ],
+ "posts": [
+  {
+   "post": 1,
+   "minutes_after_first_post": 0,
+   "reads": 51,
+   "likes": 7,
+   "words_excluding_quotes": 253
+  },
+  {
+   "post": 2,
+   "minutes_after_first_post": 116,
+   "reads": 50,
+   "likes": 2,
+   "words_excluding_quotes": 14
+  },
+  {
+   "post": 3,
+   "minutes_after_first_post": 120,
+   "reads": 49,
+   "likes": 0,
+   "words_excluding_quotes": 19
+  },
+  {
+   "post": 4,
+   "minutes_after_first_post": 123,
+   "reads": 49,
+   "likes": 1,
+   "words_excluding_quotes": 13
+  },
+  {
+   "post": 5,
+   "minutes_after_first_post": 665,
+   "reads": 44,
+   "likes": 2,
+   "words_excluding_quotes": 37
+  },
+  {
+   "post": 6,
+   "minutes_after_first_post": 672,
+   "reads": 43,
+   "likes": 3,
+   "words_excluding_quotes": 32
+  },
+  {
+   "post": 7,
+   "minutes_after_first_post": 692,
+   "reads": 43,
+   "likes": 6,
+   "words_excluding_quotes": 12
+  },
+  {
+   "post": 8,
+   "minutes_after_first_post": 874,
+   "reads": 40,
+   "likes": 1,
+   "words_excluding_quotes": 23
+  },
+  {
+   "post": 9,
+   "minutes_after_first_post": 883,
+   "reads": 41,
+   "likes": 2,
+   "words_excluding_quotes": 5
+  },
+  {
+   "post": 11,
+   "minutes_after_first_post": 970,
+   "reads": 40,
+   "likes": 4,
+   "words_excluding_quotes": 38
+  },
+  {
+   "post": 12,
+   "minutes_after_first_post": 1005,
+   "reads": 38,
+   "likes": 4,
+   "words_excluding_quotes": 29
+  },
+  {
+   "post": 13,
+   "minutes_after_first_post": 1009,
+   "reads": 38,
+   "likes": 6,
+   "words_excluding_quotes": 50
+  },
+  {
+   "post": 14,
+   "minutes_after_first_post": 1010,
+   "reads": 37,
+   "likes": 2,
+   "words_excluding_quotes": 26
+  },
+  {
+   "post": 15,
+   "minutes_after_first_post": 1029,
+   "reads": 38,
+   "likes": 1,
+   "words_excluding_quotes": 28
+  },
+  {
+   "post": 16,
+   "minutes_after_first_post": 1035,
+   "reads": 39,
+   "likes": 3,
+   "words_excluding_quotes": 468
+  },
+  {
+   "post": 17,
+   "minutes_after_first_post": 1037,
+   "reads": 37,
+   "likes": 2,
+   "words_excluding_quotes": 71
+  },
+  {
+   "post": 18,
+   "minutes_after_first_post": 1048,
+   "reads": 35,
+   "likes": 0,
+   "words_excluding_quotes": 68
+  },
+  {
+   "post": 19,
+   "minutes_after_first_post": 1052,
+   "reads": 34,
+   "likes": 3,
+   "words_excluding_quotes": 3
+  },
+  {
+   "post": 20,
+   "minutes_after_first_post": 1056,
+   "reads": 36,
+   "likes": 5,
+   "words_excluding_quotes": 172
+  },
+  {
+   "post": 21,
+   "minutes_after_first_post": 1059,
+   "reads": 36,
+   "likes": 3,
+   "words_excluding_quotes": 16
+  },
+  {
+   "post": 22,
+   "minutes_after_first_post": 1138,
+   "reads": 36,
+   "likes": 7,
+   "words_excluding_quotes": 57
+  },
+  {
+   "post": 23,
+   "minutes_after_first_post": 1203,
+   "reads": 34,
+   "likes": 6,
+   "words_excluding_quotes": 8
+  },
+  {
+   "post": 24,
+   "minutes_after_first_post": 1217,
+   "reads": 36,
+   "likes": 0,
+   "words_excluding_quotes": 200
+  },
+  {
+   "post": 25,
+   "minutes_after_first_post": 1241,
+   "reads": 37,
+   "likes": 5,
+   "words_excluding_quotes": 35
+  },
+  {
+   "post": 26,
+   "minutes_after_first_post": 1257,
+   "reads": 37,
+   "likes": 2,
+   "words_excluding_quotes": 49
+  },
+  {
+   "post": 27,
+   "minutes_after_first_post": 1299,
+   "reads": 37,
+   "likes": 1,
+   "words_excluding_quotes": 0
+  },
+  {
+   "post": 28,
+   "minutes_after_first_post": 1332,
+   "reads": 36,
+   "likes": 5,
+   "words_excluding_quotes": 4
+  },
+  {
+   "post": 29,
+   "minutes_after_first_post": 1357,
+   "reads": 36,
+   "likes": 0,
+   "words_excluding_quotes": 17
+  },
+  {
+   "post": 30,
+   "minutes_after_first_post": 1375,
+   "reads": 36,
+   "likes": 4,
+   "words_excluding_quotes": 74
+  },
+  {
+   "post": 31,
+   "minutes_after_first_post": 1381,
+   "reads": 34,
+   "likes": 4,
+   "words_excluding_quotes": 6
+  },
+  {
+   "post": 32,
+   "minutes_after_first_post": 1398,
+   "reads": 34,
+   "likes": 4,
+   "words_excluding_quotes": 16
+  },
+  {
+   "post": 33,
+   "minutes_after_first_post": 1407,
+   "reads": 34,
+   "likes": 3,
+   "words_excluding_quotes": 48
+  },
+  {
+   "post": 35,
+   "minutes_after_first_post": 1435,
+   "reads": 32,
+   "likes": 3,
+   "words_excluding_quotes": 62
+  },
+  {
+   "post": 36,
+   "minutes_after_first_post": 1444,
+   "reads": 34,
+   "likes": 1,
+   "words_excluding_quotes": 20
+  },
+  {
+   "post": 37,
+   "minutes_after_first_post": 1444,
+   "reads": 33,
+   "likes": 3,
+   "words_excluding_quotes": 38
+  },
+  {
+   "post": 38,
+   "minutes_after_first_post": 1489,
+   "reads": 32,
+   "likes": 7,
+   "words_excluding_quotes": 98
+  },
+  {
+   "post": 39,
+   "minutes_after_first_post": 1530,
+   "reads": 30,
+   "likes": 3,
+   "words_excluding_quotes": 14
+  },
+  {
+   "post": 40,
+   "minutes_after_first_post": 2154,
+   "reads": 14,
+   "likes": 3,
+   "words_excluding_quotes": 64
+  },
+  {
+   "post": 41,
+   "minutes_after_first_post": 2194,
+   "reads": 14,
+   "likes": 1,
+   "words_excluding_quotes": 108
+  }
+ ],
+ "words": {
+  "investigation_article": 7000,
+  "replies_total": 2042,
+  "review_of_the_review": 5600,
+  "ministry_pages_before_this_report": 12670
+ },
+ "notes": "No usernames are included. Clicks are counted by the forum only for links followed from the forum, roughly once per person. Reads count logged-in members whose screens showed a post. Views include guests and repeat visits."
+}

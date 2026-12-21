@@ -1,0 +1,17 @@
+/* The Ministry can be removed. Set from /ministry/bombshell/; applies to every Ministry page in this browser. */
+(function(){
+  var gone=false;try{gone=localStorage.getItem('ministry-removed')==='1'}catch(e){}
+  if(!gone)return;
+  document.documentElement.style.visibility='hidden';
+  document.addEventListener('DOMContentLoaded',function(){
+    document.title='Ministry of Calm (removed)';
+    document.body.innerHTML='<main style="max-width:640px;margin:15vh auto;padding:0 20px;font:18px/1.6 Georgia,serif">'+
+      '<p style="font-family:ui-monospace,monospace;font-size:14px">Ministry of Calm</p>'+
+      '<h1 style="font-family:ui-monospace,monospace;font-weight:400;font-size:30px;line-height:1.2">You have removed the Ministry.</h1>'+
+      '<p>It has respected that, and will stay removed in this browser, through every update. Nothing else has changed.</p>'+
+      '<p><a href="https://mudita.review/">Read the investigation</a></p>'+
+      '<p><button type="button" id="reinstall" style="font:16px ui-monospace,monospace;min-height:44px;padding:10px 18px;cursor:pointer">Reinstall the Ministry</button></p></main>';
+    document.getElementById('reinstall').onclick=function(){try{localStorage.removeItem('ministry-removed')}catch(e){}location.reload()};
+    document.documentElement.style.visibility='';
+  });
+})();
