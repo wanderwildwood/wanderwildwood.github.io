@@ -6,13 +6,13 @@
    "name": "Handset",
    "summary": "Favorites, Recents, Contacts and a keypad.",
    "core": true,
-   "versionName": "0.1.49",
-   "versionCode": 51,
-   "apk": "https://github.com/wanderwildwood/itodenwa/releases/download/v0.1.49/itodenwa.apk",
-   "sha256": "ef49c67d73ecc232a6267f277bafbbf46fbc95125fcfa9762915e3a82971f633",
+   "versionName": "0.1.50",
+   "versionCode": 52,
+   "apk": "https://github.com/wanderwildwood/itodenwa/releases/download/v0.1.50/itodenwa.apk",
+   "sha256": "c6ab26768edb210899174c747b2ee3b3967cc193d2228a5d49835c755d5dfc75",
    "certSha256": "be687b45625f90ebb9a48d09405c2d0700f6cfad9e96db9c3a9b1c5b2ae6b163",
    "minSdk": 31,
-   "size": 3055535
+   "size": 3055531
   },
   {
    "package": "com.wanderwildwood.kotozute",
@@ -188,13 +188,13 @@
    "name": "Feeds",
    "summary": "Feeds and podcasts in one.",
    "core": true,
-   "versionName": "0.6.36",
-   "versionCode": 89,
-   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.36/kirinuki.apk",
-   "sha256": "d762fc8df03806beeb237bd13dee847bd3d4b09d2c0d4d071cfe113032593e1b",
+   "versionName": "0.6.37",
+   "versionCode": 90,
+   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.37/kirinuki.apk",
+   "sha256": "501447e133d3737436108c7724901bb14771b2b9b65f15e8ee0b9b4de6f8ba49",
    "certSha256": "bbbc92440c2333077deca468c24b98cec426626be04f49daef1a4f284fd464af",
    "minSdk": 29,
-   "size": 33035403
+   "size": 33035435
   },
   {
    "package": "com.wanderwildwood.jibiki",
@@ -253,13 +253,13 @@
    "name": "Audio Reader",
    "summary": "An audiobook player.",
    "core": false,
-   "versionName": "1.3.80",
-   "versionCode": 210,
-   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.80/mimidoku.apk",
-   "sha256": "0b67e2ec56e28d2a5a325991896069ae7bfd3ac5606be7c29fb469df748d71f3",
+   "versionName": "1.3.81",
+   "versionCode": 211,
+   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.81/mimidoku.apk",
+   "sha256": "fbf27d1a5b904a444d7703831f81505b8bac510de0e72c16e09cb75346bbec93",
    "certSha256": "dd932da2650dfc58b52ac6897648eb2a2e9ee8ae67d750c3869ddd3ca0d83f0e",
    "minSdk": 28,
-   "size": 5750912
+   "size": 5840528
   },
   {
    "package": "com.wanderwildwood.yumecho",
