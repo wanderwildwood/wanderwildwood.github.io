@@ -105,6 +105,7 @@ footer p{max-width:70ch;opacity:.85}
 #calmout{font-size:clamp(20px,2.8vw,26px);line-height:1.4;border:3px double var(--ink);background:var(--paper);padding:20px;min-height:5em}
 @media (prefers-reduced-motion:reduce){.breath{transition:none}}
 @media print{.med,#practice,#translate{display:none!important}}
+.tr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 16px;margin:0}.tr dd{margin:0}.tr code{overflow-wrap:anywhere;font-size:13px}@media(max-width:560px){.tr{grid-template-columns:minmax(0,1fr)}.tr dd{margin-bottom:8px}}
 #jaw{transition:transform .25s ease}#jaw.open{transform:rotate(-10deg)}
 @media (prefers-reduced-motion:reduce){#jaw{transition:none}}
 @media print{.top,.notice,.hero,.stats,#tenders,#agencies,.dl,.anthem,#faq,footer,form{display:none!important}.permit{border-width:6px}}
@@ -122,7 +123,7 @@ footer p{max-width:70ch;opacity:.85}
 <svg viewBox="0 -80 922 590" aria-hidden="true"><use href="#tort" fill="#f4f1dc"/><rect x="365" y="-66" width="400" height="64" rx="32" fill="none" stroke="#fcd50e" stroke-width="22"/><circle cx="565" cy="-34" r="18" fill="#fcd50e"/></svg>
 <div><b>Ministry of Calm</b><span>Department of the Turtle Spirit Level</span></div>
 </div>
-<nav aria-label="Ministry"><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Ministry"><a href="wiki/">Calmipedia</a><a href="#index">National index</a><a href="#permits">Calm permits</a><a href="#practice">Daily practice</a><a href="#translate">Translation desk</a><a href="#honours">Honours</a><a href="#gazette">Gazette</a><a href="#tenders">Tenders</a><a href="#agencies">Partner agencies</a><a href="#download">Download</a><a href="#anthem">Anthem</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
 <div class="notice" role="note"><div class="wrap"><b>notice</b><span>An investigation into the Ministry has been opened. The Ministry has opened an investigation into the investigation. Both are now chewing.</span></div></div>
@@ -138,6 +139,7 @@ footer p{max-width:70ch;opacity:.85}
 <div class="num" id="num">0.0°</div>
 <div class="vial" id="vial"><i id="bub"></i></div>
 <small id="said">Reading taken from the turtle at the Ministry, which has not moved since records began.</small>
+<button type="button" id="measure" style="margin-top:14px">Measure with this device</button>
 </div>
 </div>
 <figure class="crest" style="margin:0">
@@ -217,6 +219,33 @@ footer p{max-width:70ch;opacity:.85}
 </form>
 </div>
 <div><p style="color:var(--mute);font-size:14px;margin-bottom:8px">The turtle's version</p><div id="calmout" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band" id="gazette"><div class="wrap two">
+<div>
+<h2>Official gazette</h2>
+<div class="scroll"><table><thead><tr><th>When (ET)</th><th>Act</th></tr></thead><tbody>
+<tr><td>20 Dec, 09:44</td><td>A campaign to fund a review of a review of a review is opened (<a href="https://forum.mudita.com/t/16884/12">post 12</a>). Funded: one turtle.</td></tr>
+<tr><td>20 Dec, 16:08</td><td><a href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.45">Level 0.1.45</a> is released. A turtle is placed under the vial.</td></tr>
+<tr><td>20 Dec, 16:21</td><td><a href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.46">Level 0.1.46</a> is released. On colour screens, the nation celebrates at zero.</td></tr>
+<tr><td>20 Dec, 17:03</td><td>The Ministry of Calm is founded. The first honour is conferred (<a href="https://forum.mudita.com/t/16884/37">post 37</a>).</td></tr>
+<tr><td>20 Dec, 17:48</td><td>Guidance is received from the Mudita team: be kind, stay on topic, no pile-ons (<a href="https://forum.mudita.com/t/16884/38">post 38</a>). Accepted.</td></tr>
+<tr><td>20 Dec, 20:21</td><td>The Ministry checks every link it has published. All of them answer.</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>Transparency report</h2>
+<dl class="tr">
+<dt>Budget</dt><dd>0. If there were money, it would go to the Level.</dd>
+<dt>Staff</dt><dd>1 turtle, unpaid</dd>
+<dt>Level downloads</dt><dd>17 of 0.1.46 and 4 of 0.1.45 from GitHub, as of 20 Dec, 20:21 ET</dd>
+<dt>SHA-256 of mizumori.apk 0.1.46</dt><dd><code>1e50d0bb5baa7398497b791e687df7d590a4e076f0bacd8cd2c82d479590bbd6</code></dd>
+<dt>Permits issued</dt><dd>Unknown. Permits are made in your browser and never sent. The Ministry keeps no records of you.</dd>
+<dt>Data collected</dt><dd>None by this page. No cookies, no analytics, no turtle tracking.</dd>
+<dt>Source</dt><dd><a href="https://github.com/wanderwildwood/wanderwildwood.github.io/tree/master/ministry">This Ministry, in full</a>. Corrections welcome.</dd>
+<dt>History</dt><dd><a href="wiki/">Calmipedia</a>, which cites its sources</dd>
+</dl>
+</div>
 </div></section>
 
 <section class="band" id="tenders" style="background:var(--paper)"><div class="wrap">
@@ -308,8 +337,19 @@ function draw(){
   const now=Math.abs(deg)<0.05;
   if(now!==lvl){lvl=now;vial.classList.toggle('level',lvl);cbub.setAttribute('stroke-width',lvl?'21':'7');if(lvl)chew(4)}
 }
+
+/* a real level, where the device has one */
+let live=false;
+$('measure').addEventListener('click',async()=>{
+  const said=$('said');
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){if(await DeviceOrientationEvent.requestPermission()!=='granted')throw 0}}catch(e){said.textContent='The device declined to be measured. The Ministry respects this.';return}
+  let got=false;
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;got=true;live=true;deg=Math.round(e.gamma*10)/10;vel=0;if(still)draw();said.textContent='Reading taken from your device, live. Tilt it and watch the bubble.'});
+  setTimeout(()=>{if(!got)said.textContent='This device reports no tilt. The Ministry assumes it is level.'},2000);
+});
 let nextNudge=performance.now()+9000;
 function step(t){
+  if(live){draw();requestAnimationFrame(step);return}
   vel+=(-deg*0.03)-vel*0.1;deg+=vel*0.12;
   if(Math.abs(deg)<0.02&&Math.abs(vel)<0.002){deg=0;vel=0}
   if(t>nextNudge){vel+=(Math.random()<.5?-1:1)*(0.15+Math.random()*0.25);nextNudge=t+9000+Math.random()*9000}
