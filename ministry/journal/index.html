@@ -13,6 +13,23 @@
 <link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="../calm.css">
+<style>
+.fig{border:1px solid var(--line);background:var(--paper);padding:16px 16px 10px;margin:22px 0}
+.fig h3{margin:0 0 12px;font-size:15px}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.hb{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:7px 12px;align-items:center;font-size:15px;margin-right:4.5em}
+.hb .b{height:18px;background:var(--green);position:relative;min-width:2px}
+.hb .b.r{background:#b3261e}.hb .b.y{background:repeating-linear-gradient(45deg,var(--green) 0 4px,transparent 4px 8px);outline:1px solid var(--green)}.hb .b.g{background:var(--line)}
+.hb .b span{position:absolute;left:calc(100% + 6px);top:-1px;font:13px "Departure Mono",ui-monospace,monospace;white-space:nowrap;color:var(--ink)}
+.stack{display:flex;height:34px;border:2px solid var(--ink)}
+.stack i{display:block;height:100%}
+.legend{font-size:14px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend b{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:middle;font-weight:400}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.doors div{text-align:center;font-size:13px;line-height:1.3}
+.doors svg{display:block;margin:0 auto 6px;width:56px;height:76px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,8em) 1fr;font-size:13px}}
+</style>
 </head>
 <body>
 <header class="top"><a href="../">Ministry of Calm</a><span><a href="../wiki/">Calmipedia</a> · <a href="../white-paper/">White paper</a> · <a href="#review">Peer review</a></span></header>
@@ -71,6 +88,10 @@
 <tr><td>The essay’s author</td><td class="n">1</td><td>A setup choice, undone only by a computer or a factory reset.</td></tr>
 <tr><td><b>Total</b></td><td class="n"><b>19</b></td><td></td></tr>
 </tbody></table></div>
+<figure class="fig" role="img" aria-label="The 19 replies by type: 4 lean can't, 3 lean could, 2 describe both, 5 offer precedent or design ideas, 4 from the community manager, 1 from the essay's author.">
+<h3>Figure 1. The nineteen replies, by what they say</h3>
+<div class="hb"><div>Leans “can’t”</div><div><div class="b r" style="width:80.0%"><span>4</span></div></div><div>Leans “could”</div><div><div class="b " style="width:60.0%"><span>3</span></div></div><div>Describes both</div><div><div class="b y" style="width:40.0%"><span>2</span></div></div><div>Precedent and ideas</div><div><div class="b g" style="width:100.0%"><span>5</span></div></div><div>Community manager</div><div><div class="b g" style="width:80.0%"><span>4</span></div></div><div>Essay’s author</div><div><div class="b g" style="width:20.0%"><span>1</span></div></div></div>
+<figcaption>Reviewer 2 asked for a pie chart. It was told no. It has not yet noticed.</figcaption></figure>
 <p><b>Finding 1.</b> Three replies explicitly support a choice made at setup, and a fourth supplies a working precedent. No reply argues against offering it. One doubts it would be enough: people who <i>need</i> a “can’t” phone may undo any mode, by resetting the phone or even by selling and re-buying it, and so the answer may not lie on the phone at all.<sup><a href="#r31">31</a></sup></p>
 <p><b>Finding 2.</b> Four replies describe people moving between the groups: cycling between limited phones and smartphones, starting “can’t” and becoming “could”, or the reverse. Preferences are not fixed, so neither mode should be a one-way door.</p>
 <p><b>Finding 3.</b> The company has said that a future update will let owners uninstall non-essential built-in apps,<sup><a href="#r29">29</a></sup> and lists this on its roadmap for 2027.<sup><a href="#r30">30</a></sup> Whether the app store counts as non-essential has not, to our knowledge, been said.</p>
@@ -85,6 +106,23 @@
 <tr><td>A separate phone that cannot install anything</td><td>No setting to undo</td><td>A new device; a cost to the company and to owners</td></tr>
 <tr><td>No change</td><td>No cost to build</td><td>Leaves the first group without the boundary they bought</td></tr>
 </tbody></table></div>
+<figure class="fig" role="img" aria-label="A spectrum from can't (most friction) to could (least friction), with the options placed along it, and two overlapping groups of owners, with arrows showing people moving between them.">
+<h3>Figure 2. Where the friction lives</h3>
+<svg viewBox="0 0 640 230" width="100%" style="color:var(--ink);font:12px 'Departure Mono',ui-monospace,monospace" aria-hidden="true">
+<ellipse cx="200" cy="120" rx="185" ry="62" fill="#b3261e" fill-opacity=".18" stroke="#b3261e" stroke-width="2"/>
+<ellipse cx="440" cy="120" rx="185" ry="62" fill="var(--green)" fill-opacity=".18" stroke="var(--green)" stroke-width="2"/>
+<text x="60" y="48" fill="currentColor">owners who want a “can’t” phone</text>
+<text x="390" y="48" fill="currentColor">owners who want a “could” phone</text>
+<line x1="30" y1="120" x2="610" y2="120" stroke="currentColor" stroke-width="3"/>
+<polygon points="610,120 600,114 600,126" fill="currentColor"/><polygon points="30,120 40,114 40,126" fill="currentColor"/>
+<g fill="currentColor"><circle cx="60" cy="120" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="255" cy="120" r="5"/><circle cx="335" cy="120" r="5"/><circle cx="430" cy="120" r="5"/><circle cx="575" cy="120" r="5"/></g>
+<g fill="currentColor"><text x="60" y="105" text-anchor="middle">separate phone</text><text x="150" y="145" text-anchor="middle">setup choice</text><text x="255" y="105" text-anchor="middle">uninstall store</text><text x="335" y="145" text-anchor="middle">developer tools</text><text x="430" y="105" text-anchor="middle">off switch</text><text x="575" y="145" text-anchor="middle">no change</text></g>
+<path d="M250 196 Q320 216 390 196" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="390,196 380,194 385,203" fill="currentColor"/>
+<path d="M390 186 Q320 166 250 186" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="250,186 260,188 255,179" fill="currentColor"/>
+<text x="320" y="228" text-anchor="middle" fill="currentColor">people move both ways (Finding 2)</text>
+<text x="30" y="20" fill="currentColor">more friction</text><text x="610" y="20" text-anchor="end" fill="currentColor">less friction</text>
+</svg>
+<figcaption>Options placed by how much friction they leave, roughly; the paper does not rank them. The turtle stands in the overlap, where most people are some of the time.</figcaption></figure>
 <p>This paper does not choose among them. Choosing is for the people who make the phone and the people who use it.</p>
 
 <h2>6. Discussion</h2>

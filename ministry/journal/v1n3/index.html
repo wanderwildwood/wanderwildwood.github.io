@@ -18,6 +18,21 @@ td.n,th.n{text-align:right;padding-right:10px}
 .paper{border-top:3px solid var(--ink);margin-top:44px;padding-top:6px}
 .paper>h2:first-child{border:0;margin-top:8px}
 .decl{border:2px solid #b3261e;padding:12px 16px;background:var(--paper)}
+.fig{border:1px solid var(--line);background:var(--paper);padding:16px 16px 10px;margin:22px 0}
+.fig h3{margin:0 0 12px;font-size:15px}
+.fig figcaption,.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.hb{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:7px 12px;align-items:center;font-size:15px;margin-right:4.5em}
+.hb .b{height:18px;background:var(--green);position:relative;min-width:2px}
+.hb .b.r{background:#b3261e}.hb .b.y{background:repeating-linear-gradient(45deg,var(--green) 0 4px,transparent 4px 8px);outline:1px solid var(--green)}.hb .b.g{background:var(--line)}
+.hb .b span{position:absolute;left:calc(100% + 6px);top:-1px;font:13px "Departure Mono",ui-monospace,monospace;white-space:nowrap;color:var(--ink)}
+.stack{display:flex;height:34px;border:2px solid var(--ink)}
+.stack i{display:block;height:100%}
+.legend{font-size:14px;color:var(--mute);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend b{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:middle;font-weight:400}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.doors div{text-align:center;font-size:13px;line-height:1.3}
+.doors svg{display:block;margin:0 auto 6px;width:56px;height:76px}
+@media (max-width:560px){.hb{grid-template-columns:minmax(0,8em) 1fr;font-size:13px}}
 </style>
 </head>
 <body>
@@ -46,6 +61,15 @@ td.n,th.n{text-align:right;padding-right:10px}
 <tr><td>Items quietly removed without shipping</td><td class="n">1 (possibly 2)</td></tr>
 <tr><td>Items relabelled four or five times in sixteen months</td><td class="n">2</td></tr>
 </tbody></table></div>
+<figure class="fig" role="img" aria-label="What became of 48 roadmap items: 30 shipped, 1 partly, 7 older items not yet shipped, 8 too new to judge, 2 removed without shipping.">
+<h3>Figure 1. What became of 48 roadmap items, June 2025 to December 2026</h3>
+<div class="stack"><i style="width:62.5%;background:var(--green)"></i><i style="width:2.1%;background:repeating-linear-gradient(45deg,var(--green) 0 4px,transparent 4px 8px)"></i><i style="width:14.6%;background:#b3261e"></i><i style="width:16.7%;background:var(--line)"></i><i style="width:4.2%;background:var(--ink)"></i></div>
+<p class="legend"><span><b style="background:var(--green)"></b>shipped 30</span><span><b style="background:repeating-linear-gradient(45deg,var(--green) 0 4px,transparent 4px 8px);outline:1px solid var(--green)"></b>partly 1</span><span><b style="background:#b3261e"></b>older, not yet 7</span><span><b style="background:var(--line)"></b>too new to judge 8</span><span><b style="background:var(--ink)"></b>removed 2</span></p>
+<figcaption>The turtle has shipped 0 of 0 items, and considers this a perfect record.</figcaption></figure>
+<figure class="fig" role="img" aria-label="Median days from first listing to shipping: items given a month, quarter or season, 57 days; items on the radar, 106; items listed only for a year, 424.">
+<h3>Figure 2. Median days from first listing to release, by how the item was first labelled</h3>
+<div class="hb"><div>Month, quarter or season</div><div><div class="b " style="width:13.4%"><span>57 days</span></div></div><div>“On our radar”</div><div><div class="b y" style="width:25.0%"><span>106 days (3 items)</span></div></div><div>Year only</div><div><div class="b r" style="width:100.0%"><span>424 days (2 items)</span></div></div></div>
+<figcaption>Radar items shipped only after being given a date. A turtle crossing the same distance would take about the same time as “year only”, and would at least have arrived.</figcaption></figure>
 <p><b>Findings.</b> When the company gives an item a month or a quarter, it usually ships, typically within two months. When it lists an item only for a year, or “on our radar”, the item tends to drift: of seven things planned for 2026 in August 2025, two shipped in 2026. Nothing on this roadmap has ever gone straight from the radar to a release. Radar items ship by first being promoted to a dated slot.</p>
 <p><b>The item that matters.</b> “Uninstall Built-in Apps: remove selected preinstalled apps you don’t use, as long as they aren’t essential to the operating system” first appears on the roadmap captured on 28 November 2026, under “Also on our radar for 2027”. It was not there on 23 October. It appeared five days after the update finished rolling out, which is a sign that the company was listening. On 3 December the founder wrote that the company “hadn’t planned to make InkApps itself removable” and would “definitely consider it”, but could not promise, “as InkApps will have its own role in keeping the OS updates in future”.<sup><a href="#n1">1</a></sup> A related item, uninstalling sideloaded apps, went from radar to release in about 110 days, by way of a dated slot.</p>
 <p><b>Conclusion.</b> On the company’s own record, the useful sign to watch for is not the radar but the date. If “Uninstall Built-in Apps” moves into a numbered release, the record says it will probably arrive within a few months. Whether that would include the store itself is a separate question, and the founder’s answer to it so far is an honest “cannot promise”.</p>
@@ -64,6 +88,11 @@ td.n,th.n{text-align:right;padding-right:10px}
 <tr><td>Gabb Phone 4</td><td>Gabb App Store, reviewed apps; library no longer expanding</td><td>Parent decides</td><td>Not found</td></tr>
 <tr><td>Sunbeam F1 Pro, Mudita Pure</td><td>No store; features arrive by update</td><td>Not applicable</td><td>Not stated</td></tr>
 </tbody></table></div>
+<figure class="fig" role="img" aria-label="Doors for nine phones: Light Phone III and Wisephone open by choice; Punkt, Minimal, Bark and Gabb have a switch; Sunbeam and Mudita Pure have no store; the Kompakt 2.0 is shut.">
+<h3>Figure 3. Other doors</h3>
+<div class="doors" id="doorgrid"></div>
+<p class="legend"><span><b style="background:var(--green)"></b>open by choice</span><span><b style="border:2px solid var(--ink)"></b>has a switch</span><span><b style="background:#b3261e"></b>shut</span><span><b style="border:2px dashed var(--ink)"></b>no store</span></p>
+<figcaption>The turtle has one door, on its front, and it is always open. It recommends the arrangement.</figcaption></figure>
 <p><b>Findings.</b> Every curated store we found on a comparable phone is either opt-in or can be switched off by the owner (or, on a child’s phone, the parent). The Kompakt is the only one where the store arrives with an update and stays. Light is the closest precedent for adding a store years after launch, and it did so with written rules, with every tool optional, and with a way around the store for developers. Almost no maker offers rollback of updates; the common design instead keeps the store separate from the update channel, so declining one never means losing the other. Only Punkt publishes a firm update period in years.</p>
 <p><b>Conclusion.</b> “Removable store, updates continue” is not exotic. It is the usual arrangement among the Kompakt’s peers, reached by keeping the store off by default or off by choice. The company’s concern, that the store may come to deliver the phone’s own app updates, is real and particular to its plan to move built-in apps into it; the peers suggest it is a design problem with known answers, not a reason the door must stay shut.</p>
 </section>
@@ -87,6 +116,10 @@ td.n,th.n{text-align:right;padding-right:10px}
 <tr><td>Open source (declared)</td><td class="n">21</td></tr>
 <tr><td>Highest “Mudita Score” (A, “calm by design”)</td><td class="n">38</td></tr>
 </tbody></table></div>
+<figure class="fig" role="img" aria-label="Declarations by the 43 InkApps apps: 39 work fully offline, 21 open source, 9 collect user data, 4 user-generated content, 3 autoplay, 1 gamification, 0 ads, 0 infinite scroll, 0 algorithmic feed, 0 push notifications.">
+<h3>Figure 4. What the 43 apps declare about themselves</h3>
+<div class="hb"><div>Works fully offline</div><div><div class="b " style="width:90.7%"><span>39</span></div></div><div>Open source</div><div><div class="b " style="width:48.8%"><span>21</span></div></div><div>Collects user data</div><div><div class="b y" style="width:20.9%"><span>9</span></div></div><div>User-generated content</div><div><div class="b y" style="width:9.3%"><span>4</span></div></div><div>Autoplay</div><div><div class="b r" style="width:7.0%"><span>3</span></div></div><div>Gamification</div><div><div class="b r" style="width:2.3%"><span>1</span></div></div><div>Ads</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Infinite scroll</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Algorithmic feed</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div><div>Push notifications</div><div><div class="b g" style="width:0.0%"><span>0</span></div></div></div>
+<figcaption>Self-declared, out of 43. The turtle declares: works offline, no ads, open shell.</figcaption></figure>
 <p>The store’s rules, in the company’s words: every app is reviewed; ads and paid features block publication; attention-holding designs such as infinite scroll or autoplay must be declared and lower an app’s score, but “we disclose these features rather than decide for you”. The declarations are the developers’ own, and the company has said it cannot read every app’s source code. As of today the catalogue is small, free and, by its own declarations, calm. Most of the objection in the thread was not to what is in it, but to not being able to remove it.</p>
 </section>
 
@@ -105,5 +138,15 @@ td.n,th.n{text-align:right;padding-right:10px}
 </ol>
 <p class="notes" style="margin-top:28px">The Journal of Calm Studies is published by a parody ministry and is not affiliated with Mudita, the Calm Tech Institute, or any phone maker named here. Its figures are real and dated; corrections are made in public.</p>
 </main>
+<script>
+{
+const D={open:'<rect x="8" y="6" width="40" height="66" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="8,6 30,14 30,64 8,72" fill="var(--green)" stroke="currentColor" stroke-width="2"/>',
+switch:'<rect x="8" y="6" width="40" height="66" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><rect x="16" y="32" width="24" height="12" rx="6" fill="var(--green)" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="38" r="4" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>',
+shut:'<rect x="8" y="6" width="40" height="66" fill="#b3261e" stroke="currentColor" stroke-width="3"/><rect x="21" y="36" width="14" height="11" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><path d="M24 36v-4a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2"/>',
+none:'<rect x="8" y="6" width="40" height="66" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>'};
+const P=[['Mudita Kompakt 2.0','shut','arrives with the update; hide only'],['Light Phone III','open','opt-in tools'],['Wisephone II','open','off unless turned on'],['Punkt MC03','switch','Google Play opt-in'],['Minimal Phone','switch','Google removable'],['Bark Phone','switch','store can be switched off'],['Gabb Phone 4','switch','parent decides'],['Sunbeam F1 Pro','none','no store'],['Mudita Pure','none','no store']];
+document.getElementById('doorgrid').innerHTML=P.map(([n,k,s])=>`<div><svg viewBox="0 0 56 78" aria-hidden="true" style="color:var(--ink)">${D[k]}</svg><b>${n}</b><br><span style="color:var(--mute)">${s}</span></div>`).join('');
+}
+</script>
 </body>
 </html>
