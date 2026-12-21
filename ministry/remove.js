@@ -34,10 +34,10 @@
       if(/\/ministry\/update\/?(index\.html)?$/.test(location.pathname))return;
       var base=(function(){var s=document.querySelector('script[src$="remove.js"]');return s?s.getAttribute('src').replace(/remove\.js$/,''):'/ministry/'})();
       var css=document.createElement('style');
-      css.textContent='#dept-store{position:fixed;right:12px;bottom:12px;z-index:50;max-width:340px;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid var(--ink,#111);padding:8px 10px;font:12px/1.5 "Departure Mono",ui-monospace,monospace}'+
-      '#dept-store b{font-weight:400;display:block;color:var(--mute,#666)}#dept-store a{color:var(--green,#2a6);white-space:nowrap}#dept-store .ds-l{display:flex;flex-wrap:wrap;gap:2px 10px}'+
-      '#dept-store .ds-b{margin-top:6px}#dept-store button{font:12px "Departure Mono",ui-monospace,monospace;min-height:32px;padding:4px 10px;margin-right:6px;cursor:pointer;background:var(--paper,#fff);color:var(--ink,#111);border:2px solid var(--ink,#111)}'+
-      '@media(max-width:600px){#dept-store{left:0;right:0;bottom:0;max-width:none;border-width:2px 0 0;padding:4px 10px;font-size:11px;display:flex;align-items:center;gap:8px}#dept-store b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dept-store .ds-l{display:none}#dept-store .ds-b{margin-top:0;white-space:nowrap}#dept-store button{min-height:30px;padding:2px 8px;margin-right:4px}}';
+      css.textContent='#dept-store{position:fixed;right:12px;bottom:12px;z-index:50;max-width:340px;background:#fcd50e;color:#14200f;border:2px solid #14200f;box-shadow:3px 3px 0 #14200f;padding:8px 10px;color-scheme:light;font:12px/1.5 "Departure Mono",ui-monospace,monospace}'+
+      '#dept-store b{font-weight:400;display:block;color:#14200f}#dept-store a{color:#1c4000;text-decoration:underline;white-space:nowrap}#dept-store .ds-l{display:flex;flex-wrap:wrap;gap:2px 10px}'+
+      '#dept-store .ds-b{margin-top:6px}#dept-store button{font:12px "Departure Mono",ui-monospace,monospace;min-height:32px;padding:4px 10px;margin-right:6px;cursor:pointer;background:#fffbe0;color:#14200f;border:2px solid #14200f}'+
+      '@media(max-width:600px){#dept-store{left:0;right:0;bottom:0;max-width:none;border-width:2px 0 0;box-shadow:none;padding:4px 10px;font-size:11px;display:flex;align-items:center;gap:8px}#dept-store b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dept-store .ds-l{display:none}#dept-store .ds-b{margin-top:0;white-space:nowrap}#dept-store button{min-height:30px;padding:2px 8px;margin-right:4px}}';
       document.head.appendChild(css);
       var d=[['design-bureau','Design Bureau'],['pm','PM'],['forecast','Forecast'],['museum','Museum'],['pet','Pet'],['ladders','Ladders'],['budget','Budget'],['peace-talks','Peace talks']];
       var n=document.createElement('nav');n.id='dept-store';n.setAttribute('aria-label','Department Store');
