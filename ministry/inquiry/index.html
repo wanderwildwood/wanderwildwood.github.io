@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Turtle Inquiry: Report of the Independent Inquiry into the App Store on a Calm Phone</title>
+<meta name="description" content="A formal inquiry into InkApps on the Mudita Kompakt: what was promised, what changed, what owners asked, what the company answered, what the law and Android allow, and what should happen next. Findings of fact, the company’s best case, a finding on intent, and a corkboard.">
+<meta property="og:title" content="The Turtle Inquiry">
+<meta property="og:description" content="956 forum posts, 27 topics, two reviews, the EU directives and the Android documentation, read slowly. One recommendation that matters.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/inquiry/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.paras{list-style:none;padding:0;margin:0}
+.paras>li{display:grid;grid-template-columns:3.4em 1fr;gap:0 10px;margin:0 0 14px}
+.paras>li>b{font:15px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute);padding-top:3px}
+figure.ex{margin:22px 0;border:1px solid var(--line);background:var(--paper);padding:12px}
+figure.ex img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+figure.ex figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--ink)}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.both{grid-template-columns:1fr}}
+.verdict{border:3px solid var(--ink);padding:14px 18px;margin:18px 0;background:var(--paper)}
+.verdict p:last-child{margin-bottom:0}
+.tl td:first-child{font-family:"Departure Mono",ui-monospace,monospace;white-space:nowrap;font-size:14px}
+.cork{position:relative;background:#b98a55;background-image:radial-gradient(#a67942 1px,transparent 1.5px);background-size:9px 9px;border:10px solid #6b4a2b;min-height:590px;margin:20px 0;overflow:hidden;color:#14200f}
+.cork .card{position:absolute;background:#fffbe6;padding:8px 10px;width:170px;font:13px/1.35 "Departure Mono",ui-monospace,monospace;box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+.cork .card::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#b3261e;box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+.cork svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cork .center{background:#fcd50e;width:190px}
+@media (max-width:640px){.cork{min-height:0;padding:14px}.cork .card{position:static;width:auto;margin:0 0 14px}.cork svg{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="https://mudita.review/">The investigation</a> · <a href="https://mudita-review-review.vercel.app/">The review of it</a> · <a href="../bombshell/">Bombshell</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main id="report">
+<div class="crest"><span>Ministry of Calm · The Turtle Inquiry</span><span>Report · 21 December 2026 · HC 1 (Hard Cover, one turtle)</span></div>
+<h1>The Turtle Inquiry</h1>
+<p class="sub">Report of the Independent Inquiry into the App Store on a Calm Phone</p>
+
+<div class="box">
+<p><b>Chair:</b> the turtle. <b>Secretariat:</b> the Ministry of Calm. <b>Evidence:</b> 956 public forum posts in 27 topics, from 184 people, between September and December 2026; the investigation at mudita.review and its record; the audit at mudita-review-review; the company’s public statements, campaign pages and roadmap; the EU directives on consumer sales and digital content; and the Android platform documentation.</p>
+<p><b>Why another review.</b> The thread has an investigation and an audit of that investigation, and they disagree about almost everything except the request at the centre of both. This Inquiry sets out to do what neither could do alone: separate what the evidence shows from what anyone infers, give the company its best case, and still answer the owners’ question. It was conducted slowly.</p>
+<p><b>Declaration.</b> The Ministry’s founder builds apps for this phone and publishes some of them in the store under inquiry. The turtle has no apps. It has a shell.</p>
+</div>
+
+<h2>Summary</h2>
+<div class="verdict">
+<p><b>The request is narrow, reasonable, and long-standing.</b> Owners have asked since September 2026, before the store shipped, for a supported way to remove it. The company has answered many of them personally and promised to consider it. It has not committed.</p>
+<p><b>The real problem is a one-way door.</b> Owners may decline the update, but no one has said the old version will keep receiving security updates, and once updated a phone cannot go back. In practice the choice is between the store and future updates, and it cannot be undone.</p>
+<p><b>The clearest error is on the shop.</b> A month after the store shipped, two of the company’s own listings still tell buyers the phone “does not include an app store”, and promise 3 years of updates on one page and 5 on the other.</p>
+<p><b>The evidence does not support a finding of deliberate deception.</b> The funded platform project was public, as EU rules required, and its co-financing was ordinary. But intent is not the question. The company’s own words, in its tender and on its shop, point to the same answer as the owners.</p>
+<p><b>Recommendation.</b> Ship the store so that an owner can remove it, and keep receiving updates. The company has said it does not change owners’ devices without their consent. This would be that policy, applied to itself.</p>
+</div>
+
+<h2>Part I. Findings of fact</h2>
+
+<h3>A. What was promised</h3>
+<ol class="paras">
+<li><b>1.1</b><span>The Kompakt was crowdfunded on Kickstarter between 29 October and 2 December 2024. The investigation records 1,078 backers pledging €353,751 against a €150,000 goal.</span></li>
+<li><b>1.2</b><span>The campaign FAQ, dated 31 October 2024, said that “at the moment, there is no app store available on the device”, and that sideloading required a computer. Both reviews quote it. The investigation calls the statement qualified; the audit says it was. The Inquiry agrees with both: it was a qualified statement, and it was also the statement a reasonable buyer would remember. The same FAQ promised a two-year warranty and “3 years of software and security updates”.<sup><a href="#r-ks">7</a></sup></span></li>
+<li><b>1.3</b><span>A company article from February 2026, quoted in both reviews, assured owners that nothing would be added by default or pushed, and that they decided what stayed. The audit points out that the same article argued for flexibility over restriction. Both are true. The line about what stays is the one owners relied on.</span></li>
+<li><b>1.4</b><span id="retail">Retail listings captured on 28 November 2026, after the update, still told buyers in their FAQs that the device has no app store (Exhibits 9–12 of the investigation’s record). The Inquiry checked again on 21 December 2026. The standalone Kompakt listings now describe InkApps correctly. Two bundle listings on the company’s own shop still answer “Does Mudita Kompakt support third-party apps?” with “While Mudita Kompakt does not include an app store…”, on pages whose own menus link to InkApps. They also disagree about updates: one promises 3 years of software and security updates, the other 5.<sup><a href="#r-shop">8</a></sup> These look like out-of-date answers rather than anyone’s intention. They are still wrong, and they are what a buyer reads today.</span></li>
+<li><b>1.4a</b><span>The company’s own support article said, as archived in June 2026, “At the moment, there is no app store available on the device.” Updated on 7 December 2026, it now explains how to install apps through InkApps, and that apps installed there can be removed there. It does not say that InkApps itself can be.<sup><a href="#r-support">9</a></sup></span></li>
+</ol>
+
+<figure class="ex"><img src="img/shop-2026-12-21-no-app-store.webp" alt="FAQ on the company's shop page for the Kompakt and Harmony 2 bundle, 21 December 2026: Does Mudita Kompakt support third-party apps? While Mudita Kompakt does not include an app store, you can sideload third-party Android apps using our Mudita Center desktop application." width="541" height="156" loading="lazy">
+<figcaption><b>Exhibit T5.</b> The company’s shop, 21 December 2026, a month after the store shipped. <a href="https://store.mudita.com/store/mudita-kompakt-global-harmony-2">store.mudita.com</a></figcaption></figure>
+
+<h3>B. What owners asked, and when</h3>
+<ol class="paras">
+<li><b>1.5</b><span>The first request in the Inquiry’s corpus came on 14 September 2026, two months before the store shipped. The community manager replied the same day that the point was valid and that she would ask the team whether the store could be optional or at least removable.</span></li>
+<li><b>1.6</b><span>Across the 27 topics, 32 people asked in 50 posts to remove, uninstall or disable the store (4 of those posts in October, 32 in November, 14 in December). About 26 people wrote warmly about it. Seven people did both.</span></li>
+<li><b>1.7</b><span>The company answered 25 of the 32 directly. The community manager wrote 176 of the company’s 201 posts in these topics. Whatever else the record shows, it does not show a company that stopped listening.</span></li>
+</ol>
+<figure class="ex"><img src="img/forum-2026-09-14-removable.webp" alt="Forum post by the community manager, 14 September 2026, replying to an owner who asked for the option to uninstall InkApps: Thank you for the feedback. Your point about InkApps is valid. I'll ask our team if InkApps could be optional or at least removable." width="790" height="243" loading="lazy">
+<figcaption><b>Exhibit T1.</b> 14 September 2026, two months before release. <a href="https://forum.mudita.com/t/15488/12">t/15488/12</a></figcaption></figure>
+
+<h3>C. What the company answered</h3>
+<div class="scroll"><table class="tl"><thead><tr><th>Date</th><th>Statement, in short</th><th>Source</th></tr></thead><tbody>
+<tr><td>14 Sep</td><td>The point is valid; will ask whether the store can be optional or removable.</td><td><a href="https://forum.mudita.com/t/15488/12">t/15488/12</a></td></tr>
+<tr><td>29 Oct</td><td>At launch the store can be hidden but not uninstalled in settings; future removal options “still being discussed”.</td><td><a href="https://forum.mudita.com/t/16074/25">t/16074/25</a></td></tr>
+<tr><td>30 Oct</td><td>“You’re not obligated to update.”</td><td><a href="https://forum.mudita.com/t/16074/27">t/16074/27</a></td></tr>
+<tr><td>2 Nov</td><td>No way to roll back to a previous version once updated; on the radar, no decision.</td><td><a href="https://forum.mudita.com/t/16074/29">t/16074/29</a></td></tr>
+<tr><td>26 Nov</td><td>Apps removed by developer tools “will return with future updates”.</td><td><a href="https://forum.mudita.com/t/16548/2">t/16548/2</a></td></tr>
+<tr><td>30 Nov</td><td>The founder explains the store: friction around useful tools, owners without computers, de-bundling built-in apps so they can be removed and updated separately, and better reach for community developers.</td><td><a href="https://forum.mudita.com/t/16138/21">t/16138/21</a></td></tr>
+<tr><td>3 Dec</td><td>The founder: built-in apps will become deletable step by step; deleting the store itself is “a bigger discussion”, “cannot promise here anything concrete”.</td><td><a href="https://forum.mudita.com/t/16572/64">t/16572/64</a></td></tr>
+<tr><td>3 Dec</td><td>The founder: the music player was moved too far down the list; “I think that was a mistake.”</td><td><a href="https://forum.mudita.com/t/16385/152">t/16385/152</a></td></tr>
+<tr><td>4 Dec</td><td>The founder: “we can consider adding some extra friction to accessing InkApps.”</td><td><a href="https://forum.mudita.com/t/16572/68">t/16572/68</a></td></tr>
+<tr><td>4 Dec</td><td>Community manager: others have asked for removal too; all feedback passed on.</td><td><a href="https://forum.mudita.com/t/16572/70">t/16572/70</a></td></tr>
+<tr><td>Roadmap</td><td>“On our radar for 2027”: uninstalling built-in apps, “as long as they aren’t essential to the operating system”. Not scheduled for the next release; not said whether the store counts.</td><td><a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/">roadmap</a></td></tr>
+</tbody></table></div>
+<div class="both">
+<figure class="ex"><img src="img/forum-2026-10-29-hidden-not-uninstalled.webp" alt="Forum post, 29 October 2026: InkApps will be able to be hidden but not completely uninstalled through native settings; future native removal options are still being discussed." width="790" height="276" loading="lazy"><figcaption><b>Exhibit T2.</b> 29 October: hidden, not uninstalled. <a href="https://forum.mudita.com/t/16074/25">t/16074/25</a></figcaption></figure>
+<figure class="ex"><img src="img/forum-2026-11-26-return-with-updates.webp" alt="Forum post, 26 November 2026: removed apps will return with future updates." width="790" height="206" loading="lazy"><figcaption><b>Exhibit T3.</b> 26 November: workarounds do not survive updates. <a href="https://forum.mudita.com/t/16548/2">t/16548/2</a></figcaption></figure>
+</div>
+<figure class="ex"><img src="img/forum-2026-12-03-founder-bigger-discussion.webp" alt="Forum post by the founder, 3 December 2026: stock apps will become deletable step by step; deleting InkApps is a bigger discussion; cannot promise anything concrete; we are not a very big team, so things take time." width="790" height="417" loading="lazy">
+<figcaption><b>Exhibit T4.</b> 3 December: “cannot promise here anything concrete”. <a href="https://forum.mudita.com/t/16572/64">t/16572/64</a></figcaption></figure>
+
+<h3>D. The one-way door</h3>
+<ol class="paras">
+<li><b>1.8</b><span>An owner may decline the update (30 October). Once updated, a phone cannot be returned to the previous version (2 November, 20 November). The Inquiry found no statement, in these topics, that owners who stay on the earlier version will keep receiving security updates. A store that arrives with every future update, and cannot be removed or rolled back, makes the choice between keeping it and keeping current.</span></li>
+<li><b>1.9</b><span>Hiding the icon is supported. Removing the app with developer tools is possible but unsupported, and the company says such removals are undone by future updates (Exhibit T3).</span></li>
+</ol>
+
+<h3>E. What the platform allows</h3>
+<ol class="paras">
+<li><b>1.10</b><span>Android’s documentation for preinstalled system packages says that changes made in a system update “cannot uninstall pre-existing system packages from pre-existing users”, though they can add new ones.<sup><a href="#r-aosp">1</a></sup> An app placed in the system image is, in that sense, hard to take back out.</span></li>
+<li><b>1.11</b><span>An app installed as an ordinary app can be uninstalled by its owner, and the operating system goes on updating without it. The Inquiry has not found a technical reason, in Android’s documentation, why a store could not be delivered that way. It notes the founder’s reason for caution, that the store is meant to update the built-in apps once they are separated from the system (Exhibit T4), and that a removed store could be reinstalled whenever an owner wants those updates.</span></li>
+</ol>
+
+<h3>F. What the law says, and does not</h3>
+<ol class="paras">
+<li><b>1.12</b><span>Under the EU directive on the sale of goods, goods with digital elements must have the qualities a buyer can reasonably expect, “taking into account any public statement made by or on behalf of the seller… particularly in advertising”.<sup><a href="#r-771">2</a></sup> Poland’s consumer law carries the same test, naming public assurances in advertising.<sup><a href="#r-pl">3</a></sup> Whether a listing that says “no app store” on a phone that ships one creates such an expectation is a question for a lawyer or a court. The Inquiry notes only that it is the right question, and a better one than intent.</span></li>
+<li><b>1.13</b><span>The rule most people reach for, the right to uninstall preinstalled apps in the Digital Markets Act, binds only the largest “gatekeeper” platforms.<sup><a href="#r-dma">4</a></sup> It does not bind a company of this size. It does describe the norm the EU expects of the biggest companies, which a small one could choose to meet.</span></li>
+<li><b>1.14</b><span>The separate digital-content directive lets a consumer leave a contract when a modification harms access or use more than slightly, unless the trader lets them keep the unmodified version at no cost.<sup><a href="#r-770">5</a></sup> It probably does not govern software sold with a phone. Its logic is still instructive: the remedy it prefers is letting the customer keep what they had.</span></li>
+</ol>
+
+<h3>G. The funded project</h3>
+<ol class="paras">
+<li><b>1.15</b><span>The company received a grant of about PLN 6.2 million towards an E Ink toolkit and an app distribution platform. The investigation documents this carefully. The audit points out that EU rules required the company to publicise the project on its website and to tender the work in public, and that the share not covered by the grant is a co-financing requirement, not a gap. The Inquiry finds both accounts accurate on these points. On timing it adds one correction to each side. The first task of the project was tendered publicly in December 2023, before the campaign. The company’s web page describing the platform can be shown online only from July 2025, its earliest archived copy, after the campaign. The Inquiry could not confirm the recollection, made on the forum, of a public announcement in January 2024. The plan was public where the law required it to be. It was not, as far as the Inquiry can find, in front of backers.</span></li>
+<li><b>1.15a</b><span>The certifier’s announcement, last updated on 1 December 2025, describes the phone as running Android 12 “without an app store”.<sup><a href="#r-cti">10</a></sup> The Inquiry found no published policy on reassessing a certification after a major software change. That is a question for the certifier, not a finding against anyone.</span></li>
+<li><b>1.16</b><span>The audit also found, in the company’s own tender specification for the platform, a statement that under its policy “no changes are planned on end-user devices without user consent, even when removing potentially hazardous or malfunctioning software”.<sup><a href="#r-rr">6</a></sup> The Inquiry regards this as the most important sentence in either review.</span></li>
+<li><b>1.17</b><span>The audit reports that the company has about 20 staff and that about 10,000 phones had been sold by July 2026. Whatever else is true, “Big Tech” in the investigation’s title describes a contrast with what the phone promised, not the size of the company.</span></li>
+</ol>
+
+<h2>Part II. The company’s best case</h2>
+<p>The Inquiry asked itself what the company would say, at its most persuasive, using only what it has said in public. It would say this:</p>
+<ol>
+<li>It never promised there would never be a store. It said “at the moment”.</li>
+<li>The update was announced weeks in advance, with the removal question answered honestly before release, and no one had to install it.</li>
+<li>The store is how built-in apps can be removed at all. Before it, nothing on the phone could be uninstalled; after it, step by step, much can.</li>
+<li>Most owners never visit the forum. Many do not own a computer. For them, installing a useful tool through a cable was not calm, it was impossible.</li>
+<li>The store is curated against addictive designs, and the people complaining most loudly can hide it in one setting.</li>
+<li>Removing built-in apps is on its roadmap for 2027, and the platform is meant to serve other E Ink makers too, which is what the public grant was for.</li>
+<li>It is a small team, it has listened, it has admitted a mistake, and it has not said no.</li>
+</ol>
+<p>The Inquiry finds most of this true. None of it answers the request, which was never that the store should not exist, but that each owner should be able to decide whether it stays on their phone.</p>
+
+<h2>Part III. On intent</h2>
+<p>The investigation concludes that the company deliberately pursued a commercial strategy while managing its customers’ understanding of it. The audit concludes that this reads ordinary compliance as conspiracy. The Inquiry has considered both and makes no finding of deliberate deception. The records show a company that planned a platform, said so where the law required, and then sold a phone whose first appeal was that it had none. That is a familiar shape for a small company with two good ideas that pull in different directions. It does not need a villain to be a problem.</p>
+<p>The Inquiry also notes what it could not establish: when the retail pages will be corrected, whether earlier versions will be maintained, and whether the store could be made removable without the costs the founder describes. These are questions only the company can answer, and the Inquiry recommends that it answer them in public.</p>
+<p>For the avoidance of doubt, the Inquiry has prepared, in Annex C, the conspiracy that the evidence does not support.</p>
+
+<h2>Part IV. Recommendations</h2>
+<ol>
+<li><b>Make the store removable, and keep updating phones that remove it.</b> If the store is needed to update built-in apps, let an owner reinstall it on the day they want that. The company’s own policy, that nothing changes on a device without its owner’s consent, already says this.</li>
+<li><b>Say what happens to owners who decline.</b> State, in public, whether the earlier version will receive security updates, and for how long.</li>
+<li><b>Correct the shop.</b> Make every listing describe the phone that is shipping, and say one number for years of updates, not two.</li>
+<li><b>Ask the certifier to look again,</b> not as a penalty, but because a certificate that quotes “no app store” should describe the phone that has one.</li>
+<li><b>Reply to the investigation, point by point, in public.</b> Most of its points can be answered. The answers are better heard from the company than from a turtle.</li>
+<li><b>To owners and reviewers:</b> read the investigation, read the audit, and then read the request again. It is one sentence long.</li>
+</ol>
+
+<h2>Annex A. The evidence, as it appeared</h2>
+<p>For completeness, the Inquiry records the first lines of the two reviews and of the store that reviews them, as each appeared on 21 December 2026.</p>
+<div class="both">
+<figure class="ex"><img src="img/crop-investigation.webp" alt="Heading of the investigation: Mudita: Big Tech, but Make It Calm, with its summary." width="446" height="155" loading="lazy"><figcaption><b>Exhibit A1.</b> The investigation, by Allygirl. <a href="https://mudita.review/">mudita.review</a></figcaption></figure>
+<figure class="ex"><img src="img/crop-review-of-the-review.webp" alt="Heading of the audit: Mudita: Big Conspiracy, but Make It Calm, with its summary." width="439" height="169" loading="lazy"><figcaption><b>Exhibit A2.</b> The audit, by kongeskog. <a href="https://mudita-review-review.vercel.app/">mudita-review-review</a></figcaption></figure>
+</div>
+<figure class="ex"><img src="img/crop-inkreviews-store.webp" alt="Top of the InkReviews Store parody page: Meet InkReviews Store. More reviews, same calm." width="574" height="314" loading="lazy"><figcaption><b>Exhibit A3.</b> The InkReviews Store, by kongeskog. Unofficial parody. <a href="https://inkreviews.vercel.app/">inkreviews.vercel.app</a></figcaption></figure>
+
+<figure class="ex" id="a4"><img src="img/recursion-2-calmipedia.webp" alt="Screenshot of Calmipedia's Screenshots of screenshots gallery, which contains screenshots of the forum posts, the shop, the two reviews, the store, and this Inquiry's corkboard." width="837" height="631" loading="lazy"><figcaption><b>Exhibit A4.</b> Calmipedia’s gallery of this Inquiry’s exhibits, including a screenshot of this Inquiry. Entered into evidence so that the Inquiry has examined itself. <a href="../wiki/#screenshots">Calmipedia</a></figcaption></figure>
+
+<h2>Annex B. Method</h2>
+<ul>
+<li><b>Corpus.</b> 27 forum topics about the store, from the IFA preview in September to this thread, fetched from the forum’s public data on 21 December 2026: 956 posts by 184 people, with 25,468 views between them.</li>
+<li><b>Counting requests.</b> A post counted as asking for removal if, outside quoted text, it used words such as remove, uninstall, disable, get rid of or opt out within a sentence or so of the store. A post counted as warm if it used words such as love, great or useful near the store’s name and did not ask for removal. Both are rough measures, and both undercount: the founder notes that far more people own the phone than post on the forum.</li>
+<li><b>Company replies.</b> A requester counted as answered if a company account replied to one of their posts or mentioned them by name.</li>
+<li><b>Law and platform.</b> Read from the official texts. Nothing here is legal advice.</li>
+<li><b>Names.</b> The Inquiry names company representatives only in their public roles, and owners not at all, except the authors of the two reviews, by their forum names.</li>
+</ul>
+
+<h2 id="corkboard">Annex C. The conspiracy the evidence does not support</h2>
+<p>Prepared at the Chair’s request, so that it could be ruled out properly. Red string supplied by the Ministry.</p>
+<div class="cork" id="cork" aria-label="A corkboard of pinned cards joined by red string, presented as a joke">
+<svg id="string" aria-hidden="true"></svg>
+<div class="card center" style="left:calc(50% - 95px);top:210px" data-k="c">THE TURTLE<br>knew from the start</div>
+<div class="card" style="left:3%;top:24px" data-k="a">Dec 2023: platform work put out to tender, in public, as the law requires. They told EVERYONE. Suspicious.</div>
+<div class="card" style="left:36%;top:18px" data-k="b">Kickstarter: “at the moment, there is no app store”. AT THE MOMENT.</div>
+<div class="card" style="right:3%;top:30px" data-k="d">The Calm Tech score: 89.86. Add the digits: 8+9+8+6 = 31. December has 31 days. The thread began in December.</div>
+<div class="card" style="left:3%;top:300px" data-k="e">27 topics. 2 + 7 = 9. A turtle has 9 letters if you spell it “turtlehhh”. Coincidence?</div>
+<div class="card" style="right:3%;top:290px" data-k="f">InkReviews Store: cannot be uninstalled. Who benefits? (The turtle.)</div>
+<div class="card" style="left:4%;top:470px" data-k="g">Slow mode imposed exactly when the Ministry was at its fastest</div>
+<div class="card" style="right:4%;top:470px" data-k="h">The level reads 0.0°. Too level. Who is holding it?</div>
+</div>
+<p class="notes">Finding: the corkboard is not evidence. The Inquiry includes it so that the difference between a documented problem and a pinned one is visible at a glance. The documented problem is in Part I.</p>
+
+<h2>Notes</h2>
+<ol class="refs">
+<li id="r-aosp">Android Open Source Project, <a href="https://source.android.com/docs/core/config/preinstalled-packages">Preinstalled system packages</a>.</li>
+<li id="r-771">Directive (EU) 2019/771 on contracts for the sale of goods, <a href="https://eur-lex.europa.eu/eli/dir/2019/771/oj">Art. 7(1)(d)</a>; and Art. 7(3) on updates; recital 30.</li>
+<li id="r-pl">Ustawa o prawach konsumenta, <a href="https://api.sejm.gov.pl/eli/acts/DU/2024/1796/text.html">art. 43b(2)(2)</a> (consolidated text, Dz.U. 2024 poz. 1796).</li>
+<li id="r-dma">Regulation (EU) 2022/1925 (Digital Markets Act), <a href="https://eur-lex.europa.eu/eli/reg/2022/1925/oj">Art. 6(3)</a> and Art. 3(2).</li>
+<li id="r-770">Directive (EU) 2019/770 on digital content, <a href="https://eur-lex.europa.eu/eli/dir/2019/770/oj">Art. 19(2) and 19(4)</a>; Art. 3(4).</li>
+<li id="r-rr">kongeskog, <a href="https://mudita-review-review.vercel.app/">Mudita: Big Conspiracy, but Make It Calm</a>, section on Exhibit 4, translating the company’s Task 3 specification.</li>
+<li id="r-ks">Kickstarter FAQ, answers dated 31 October 2024, as captured in the investigation’s record, <a href="https://mudita.review/record.html#exhibit-kickstarter-faq-apps-and-support">Exhibit 6</a>. The live page could not be retrieved.</li>
+<li id="r-shop">The company’s shop: <a href="https://store.mudita.com/mudita-kompakt-north-america-bell-2">Kompakt and Bell 2 (North America)</a>, <a href="https://store.mudita.com/store/mudita-kompakt-global-harmony-2">Kompakt and Harmony 2 (Global)</a>, <a href="https://store.mudita.com/store/mudita-kompakt-global">Kompakt (Global)</a>, all checked 21 December 2026.</li>
+<li id="r-support">Mudita support, <a href="https://support.mudita.com/en/support/solutions/articles/77000577356">article 77000577356</a>, live version and Wayback Machine capture of 13 June 2026.</li>
+<li id="r-cti">Calm Tech Institute, <a href="https://www.calmtech.institute/post/announcing-the-first-wave-of-calm-tech-certified-awardees-for-2025">first wave of certified awardees</a>, 16 October 2025, updated 1 December 2025.</li>
+<li>Mudita, <a href="https://mudita.com/pl/projekty-ue/">Projekty UE</a> (in Polish); earliest Wayback Machine capture 15 July 2025. Regulation (EU) 2021/1060, Art. 50(1)(a), on beneficiaries’ duty to describe funded projects on their websites.</li>
+<li>Forum posts as linked in the table in Part I(C).</li>
+<li>Allygirl, <a href="https://mudita.review/">Mudita: Big Tech, but Make It Calm</a>, with its <a href="https://mudita.review/record.html">record</a> and <a href="https://mudita.review/faq.html">FAQ</a>.</li>
+</ol>
+<p class="notes" style="margin-top:28px">The Turtle Inquiry is published by a parody ministry and is not affiliated with Mudita or with anyone in the thread. Its findings of fact are meant sincerely and are sourced; tell the Ministry, in the thread, about any error, and it will be corrected in public.</p>
+</main>
+<script>
+{
+const cork=document.getElementById('cork'),svg=document.getElementById('string');
+function draw(){
+  if(innerWidth<=640){svg.innerHTML='';return}
+  const b=cork.getBoundingClientRect(),c=cork.querySelector('[data-k="c"]').getBoundingClientRect();
+  const cx=c.left-b.left+c.width/2,cy=c.top-b.top+8;
+  svg.innerHTML=[...cork.querySelectorAll('.card:not(.center)')].map(el=>{const r=el.getBoundingClientRect();const x=r.left-b.left+r.width/2,y=r.top-b.top+2;return `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="#b3261e" stroke-width="2"/>`}).join('');
+}
+draw();addEventListener('resize',draw);
+}
+</script>
+</body>
+</html>

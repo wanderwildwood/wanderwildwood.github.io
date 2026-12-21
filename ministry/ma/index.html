@@ -68,6 +68,8 @@ td .ex{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 </ul>
 <p>The author of the core text is not on the faculty and has not been asked to do anything. The School simply recommends her work.</p>
 
+<h2>Case files</h2>
+<p>Students work from primary sources. The case file for the course is the <a href="../inquiry/">Turtle Inquiry</a>’s Part I: four forum posts in which the company answered the removal question between September and December 2026 (Exhibits T1 to T4), a timeline of every answer, and the platform and legal texts. Seminar groups are asked to reconstruct the timeline before reading it.</p>
 <h2>Graduation</h2>
 <p>Graduates receive the <a href="../#honours">ring</a>, a certificate printed on the back of a level, and the right to say “at the moment” in any meeting. The ceremony will be held at the <a href="../conference/">First International Conference on Calm</a>.</p>
 
@@ -105,13 +107,13 @@ const S=[
 ['conclusion','Conclusion','Summarise the conclusion in 100 words, so that its author would recognise it as fair.','Agree or disagree. Either way, level.'],
 ['holding-mudita-accountable','Holding Mudita accountable, and the note on AI','Which of the investigation’s requests could be met this year? Does the way a work was made change whether its evidence holds?','Ask for one thing, kindly.'],
 [null,'Reading week: the nineteen exhibits','Read the record, an exhibit a day, with the turtle’s notes. Which exhibit carries the most weight, and what does it not show?','Read one exhibit a day. This is the turtle’s whole method.'],
-[null,'Response week: the FAQ and the review of the review','Read the review of the review and the FAQ side by side. Where does the review land a fair point? Where does the FAQ answer it?','Review a review. Do not review that.'],
+[null,'Response week: the FAQ, the review of the review, and the Inquiry','Read the review of the review and the FAQ side by side, then the Turtle Inquiry’s Part I. Where does each land a fair point? Which question does none of them settle, and who could?','Review a review. Do not review that.'],
 [null,'Examination','Write the final essay. Sit the practical.','Level the phone.']
 ];
 const links={16:R+'record.html',17:'https://mudita-review-review.vercel.app/'};
 document.getElementById('syl').innerHTML=S.map(([id,t,q,ex],i)=>{
   const href=id?R+'#'+id:(links[i]||null);
-  const extra=i===16?' (and the <a href="../reading-notes/">turtle’s notes</a>)':i===17?' and the <a href="'+R+'faq.html">FAQ</a>':'';
+  const extra=i===16?' (and the <a href="../reading-notes/">turtle’s notes</a>)':i===17?', the <a href="'+R+'faq.html">FAQ</a> and <a href="../inquiry/">the Turtle Inquiry</a>':'';
   return `<tr><td class="wk">${i+1}</td><td>${href?`<a href="${href}">${t}</a>`:t}${extra}</td><td>${q}<span class="ex">Practical: ${ex}</span></td></tr>`;
 }).join('');
 }
