@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Calm Forecast — Ministry of Calm</title>
+<meta name="description" content="Today’s outlook for the thread: light tsks clearing by noon; scattered turtles. A weather report with a serious method underneath: a live, honest tone measure that names no one.">
+<meta property="og:title" content="The Calm Forecast">
+<meta property="og:description" content="Light tsks clearing by noon; scattered turtles. Warnings: none in force.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/forecast/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.hero{border:2px solid var(--ink);background:var(--paper);padding:16px 18px;margin:18px 0;position:relative}
+.hero small{display:block;font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.hero b{display:block;font:400 clamp(22px,6vw,32px)/1.2 "Departure Mono",ui-monospace,monospace;margin:6px 0}
+.studio{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:14px;align-items:center;border:2px solid var(--ink);background:var(--paper);padding:10px 14px;margin:18px 0}
+.studio svg{width:100%;height:auto;display:block}
+@media(max-width:480px){.studio{grid-template-columns:1fr}.studio svg{max-width:170px;margin:0 auto}}
+.map{border:2px solid var(--ink);background:var(--paper);margin:18px 0;padding:6px}
+.map svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--mute);margin:4px 2px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.strip div{border:2px solid var(--line);padding:8px 4px;text-align:center;background:var(--paper)}
+.strip svg{width:100%;max-width:72px;height:auto;display:block;margin:0 auto 4px}
+.strip b{display:block;font:13px "Departure Mono",ui-monospace,monospace;font-weight:400}
+.strip span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+@media(max-width:480px){.strip{grid-template-columns:repeat(2,1fr)}}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0}
+.gauges>div{border:2px solid var(--ink);background:var(--paper);padding:12px 14px}
+.gauges h3{margin:0 0 4px;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;text-transform:uppercase}
+.gauges .v{font:26px "Departure Mono",ui-monospace,monospace;line-height:1.15;overflow-wrap:anywhere}
+.gauges p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.gauges svg{width:56px;height:56px;float:right;margin:0 0 4px 8px}
+.bar{height:12px;border:2px solid var(--ink);margin:8px 0 2px;position:relative;background:var(--paper);clear:both}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+.bar.y i{background:var(--yel)}
+.warn{border:2px dashed var(--mute);padding:12px 16px;margin:18px 0;font-size:17px;display:flex;gap:14px;align-items:center}
+.warn svg{flex:0 0 54px;width:54px;height:54px}
+.warn b{font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;text-transform:uppercase}
+.quote{border-left:4px solid var(--green);padding:2px 14px;margin:14px 0;font-size:18px}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double var(--green);color:var(--green);font:14px "Departure Mono",ui-monospace,monospace;padding:4px 10px;text-transform:uppercase;margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../tone/">Tone Audit</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Meteorological Office · Bulletin No. 1</span><span id="asof">21 December 2026</span></div>
+<h1>The Calm Forecast</h1>
+<p class="sub">the weather in the thread, read from public figures, with no names and no pretending</p>
+
+<div class="studio">
+<svg viewBox="0 0 150 130" role="img" aria-label="A turtle in a tie presenting the weather at a small desk, with a lettuce microphone.">
+<rect x="10" y="90" width="130" height="30" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+<ellipse cx="75" cy="72" rx="34" ry="22" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/>
+<path d="M50 70q10-14 25-14t25 14M62 62l6 14M75 58v18M88 62l-6 14" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="75" cy="40" r="17" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/>
+<circle cx="69" cy="37" r="2.5" fill="var(--ink)"/><circle cx="82" cy="37" r="2.5" fill="var(--ink)"/>
+<path d="M68 47q7 5 14 0" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M75 58l-5 8 5 4 5-4z" fill="#b3261e" stroke="var(--ink)" stroke-width="2"/>
+<path d="M112 92q-6-26 4-34" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<ellipse cx="118" cy="52" rx="9" ry="7" fill="var(--green)" stroke="var(--ink)" stroke-width="2.5"/><path d="M112 50q6-4 12 0M113 55q5 3 11 0" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<text x="75" y="111" text-anchor="middle" font-family="Departure Mono,monospace" font-size="10" fill="var(--ink)">WEATHER</text>
+</svg>
+<div><p style="margin:0"><b>Good afternoon, and welcome to the only forecast that reads the thread so you do not have to.</b> A turtle, a desk and a lettuce microphone. Behind the desk is a serious measure of how the thread feels, with no names in it.</p><span class="stamp">Approved by the Turtle · probably</span></div>
+</div>
+
+<div class="hero">
+<small>Today’s outlook</small>
+<b>Light tsks clearing by noon; scattered turtles.</b>
+<span id="stamp"></span>
+</div>
+
+<h2>The synoptic chart</h2>
+<div class="map">
+<svg viewBox="0 0 400 220" role="img" aria-label="A weather chart of the thread. A low-pressure area labelled TSK is shrinking over the north-east, a high labelled CALM sits over the middle, and small turtles dot the south-west.">
+<g fill="none" stroke="var(--line)" stroke-width="2">
+<path d="M0 40h400M0 110h400M0 180h400M80 0v220M200 0v220M320 0v220" stroke-dasharray="3 6"/>
+</g>
+<g fill="none" stroke="var(--mute)" stroke-width="2">
+<ellipse cx="130" cy="110" rx="100" ry="70"/><ellipse cx="130" cy="110" rx="70" ry="48"/><ellipse cx="130" cy="110" rx="38" ry="26" stroke="var(--green)" stroke-width="3"/>
+<ellipse cx="320" cy="55" rx="55" ry="34" stroke-dasharray="6 5"/><ellipse cx="320" cy="55" rx="28" ry="17" stroke="#b3261e" stroke-dasharray="6 5"/>
+</g>
+<text x="130" y="116" text-anchor="middle" font-family="Departure Mono,monospace" font-size="20" fill="var(--green)">CALM</text>
+<text x="320" y="60" text-anchor="middle" font-family="Departure Mono,monospace" font-size="14" fill="#b3261e">tsk</text>
+<g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M388 12l-40 40" /><path d="M388 12l-3 12M388 12l-12 3"/></g>
+<text x="300" y="100" font-family="Departure Mono,monospace" font-size="11" fill="var(--ink)">NE: 0 knots</text>
+<g id="mapTurtles"></g>
+<rect x="6" y="196" width="388" height="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<text x="200" y="209" text-anchor="middle" font-family="Departure Mono,monospace" font-size="10" fill="var(--ink)">LOW SHRINKING · HIGH BUILDING · NOT TO SCALE · NOT A MAP</text>
+</svg>
+<p class="cap">Chart drawn by hand. The shapes are jokes; the dials below are numbers.</p>
+</div>
+
+<h2 style="border:0">The next five panels</h2>
+<div class="strip" id="strip" role="img" aria-label="Five-panel outlook: sunny start, cloud, a shower of tsks, clearing, then scattered turtles."></div>
+
+<h2>Conditions</h2>
+<div class="gauges" id="gauges"></div>
+
+<div class="warn"><svg viewBox="0 0 54 54" role="img" aria-label="An empty warning triangle with a small tick"><path d="M27 6L50 46H4z" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M17 31l7 7 14-14" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Warnings: none in force.</b> No sharp posts since #48. The Office will issue a warning if that changes, and will say so plainly, without naming anyone.</div></div>
+
+<p>The latest two reports from the thread, which the Office accepts without comment:</p>
+<div class="quote"><p>“I like turtles.”</p><p>“This guy turtles.”</p></div>
+
+<h2>How the forecast is made</h2>
+<p>This is the serious part. A forecast is only worth reading if you can see what it is made from, so here it is.</p>
+<ul>
+<li><b>Source.</b> The forum’s public data for <a href="https://forum.mudita.com/t/16884">t/16884</a>: the post, participant, view and like counts, and the link-click counts the forum publishes for the links in the thread. Nothing private, nothing scraped from elsewhere.</li>
+<li><b>When.</b> A snapshot, taken <span id="when"></span>, and labelled with its time. It is not live. It is updated by hand, whenever the turtle remembers.</li>
+<li><b>Tone.</b> The “sharp” figures come from the <a href="../tone/">Tone Audit</a>: a short word list (insults, accusations, dismissals, raised voices, tsks), checked by eye. It misses sarcasm and it finds “conspiracy” in sentences denying one. It counts posts, not people, and names no one.</li>
+<li><b>Honest mapping.</b> Every dial is tied to a real number, listed below. The jokes are in the labels; the numbers are not jokes.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Weather</th><th>Real figure</th></tr></thead><tbody id="map"></tbody></table></div>
+<p>The post count is lower than the highest post number because three posts (#10, #34 and #42) were withdrawn or removed, one of them the Ministry’s own. The forecast says “posts” for what the forum counts, and “post number” for the numbers.</p>
+<p class="notes">Where the weather and the figures disagree, believe the figures. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread, and its meteorology has no accreditation of any kind.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const DATA={
+  asof:"21 December 2026, 12:35 ET",
+  posts:47, highest:50, participants:20, views:330, likes:171,
+  todayFrom:43, todayTo:50, todayCount:8,
+  sharp:11, sharpOf:45, lastSharpPost:48, calmSince:49,
+  clicks:{investigation:37, audit:19, ministry:12, reviews:21}
+};
+const ic={
+sun:'<circle cx="32" cy="32" r="11" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>',
+cloud:'<path d="M18 46a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 1 23z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>',
+rain:'<path d="M18 34a9 9 0 0 1 0-18 13 13 0 0 1 25-3 10 10 0 0 1 2 21z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><g font-family="Departure Mono,monospace" font-size="10" fill="var(--ink)"><text x="10" y="48">tsk</text><text x="32" y="56">tsk</text><text x="36" y="44">tsk</text></g>',
+clear:'<circle cx="26" cy="24" r="9" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><path d="M22 52a8 8 0 0 1 0-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>',
+turtle:'<ellipse cx="30" cy="38" rx="18" ry="12" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><circle cx="52" cy="35" r="6" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/><circle cx="54" cy="33" r="1.4" fill="var(--ink)"/><path d="M18 48l-3 6M40 48l3 6" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M22 30l4 8M32 28l-2 10M40 31l-5 7" stroke="var(--ink)" stroke-width="2"/>'
+};
+const svg=k=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+ic[k]+'</svg>';
+const panels=[["sun","Morning","bright start"],["cloud","Mid-morning","some thread"],["rain","Late morning","light tsks"],["clear","Noon","clearing"],["turtle","Afternoon","scattered turtles"]];
+document.getElementById('strip').innerHTML=panels.map(p=>'<div>'+svg(p[0])+'<b>'+p[1]+'</b><span>'+p[2]+'</span></div>').join('');
+const tp=[[40,160],[75,185],[190,170],[230,150],[110,60],[350,150],[270,180]];
+document.getElementById('mapTurtles').innerHTML=tp.map(p=>'<g transform="translate('+p[0]+','+p[1]+')"><ellipse cx="0" cy="0" rx="9" ry="6" fill="var(--green)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="11" cy="-2" r="3.5" fill="var(--green)" stroke="var(--ink)" stroke-width="1.5"/></g>').join('');
+const D=DATA, C=D.clicks, pct=(a,b)=>Math.round(100*a/b);
+const total=C.investigation+C.audit+C.ministry+C.reviews;
+const gi={
+wind:'<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 20h30a6 6 0 1 0-6-6M6 32h40a6 6 0 1 1-6 6M6 44h22" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>',
+pollen:'<svg viewBox="0 0 56 56" aria-hidden="true"><g font-family="Departure Mono,monospace" font-size="26" fill="var(--yel)" stroke="var(--ink)" stroke-width="1"><text x="6" y="26">!</text><text x="22" y="46">!</text><text x="38" y="22">!</text></g></svg>',
+eye:'<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 28q24-26 48 0-24 26-48 0z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="28" cy="28" r="8" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/></svg>',
+uv:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="9" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><path d="M28 6v8M28 42v8M6 28h8M42 28h8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M14 14l5 5M37 37l5 5" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/></svg>',
+press:'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><path d="M28 28l-12-9" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="28" r="3" fill="var(--ink)"/></svg>',
+turtle:'<svg viewBox="0 0 64 64" aria-hidden="true">'+ic.turtle+'</svg>'
+};
+const G=[
+["Wind","wind","0 knots","Arguments from the north-east, 0 knots since 11:41. Posts #"+D.todayFrom+"–#"+D.todayTo+" today: "+D.todayCount+" so far, none sharp from #"+D.calmSince+".",0,""],
+["Pollen count","pollen","!!!!! (low)","Exclamation marks, as a mood. The Tone Audit’s word list counts runs of them; none were flagged in the latest posts.",15,"y"],
+["Visibility","eye","Good","Clicks on the investigation: "+C.investigation+". The audit: "+C.audit+". The store reviews site: "+C.reviews+". The Ministry: "+C.ministry+" ("+total+" in all).",pct(C.investigation,total),""],
+["UV index of shouting","uv","Low","Sharp posts: "+D.sharp+" of the first "+D.sharpOf+" ("+pct(D.sharp,D.sharpOf)+"%). None in #49–#50.",pct(D.sharp,D.sharpOf),"y"],
+["Thread pressure","press",D.posts+" posts","Highest post number "+D.highest+"; "+D.participants+" participants; "+D.views+" views; "+D.likes+" likes. Likes outnumber posts by "+(D.likes-D.posts)+", which is a fair front.",Math.min(100,pct(D.likes,D.likes+D.posts)),""],
+["Turtle cover","turtle","Scattered","Two posts of turtle in the last two. Expect more.",40,""]
+];
+document.getElementById('gauges').innerHTML=G.map(g=>'<div>'+gi[g[1]]+'<h3>'+g[0]+'</h3><div class="v">'+g[2]+'</div><div class="bar '+g[5]+'" role="img" aria-label="'+g[0]+' gauge, '+g[4]+' percent"><i style="width:'+g[4]+'%"></i></div><p>'+g[3]+'</p></div>').join('');
+const M=[
+["Wind","Time since the last sharp post (#"+D.lastSharpPost+"); “0 knots” means none since 11:41"],
+["Pollen count","Runs of exclamation marks, from the Tone Audit word list"],
+["Visibility","Link clicks: "+C.investigation+" investigation, "+C.audit+" audit, "+C.reviews+" reviews site, "+C.ministry+" Ministry"],
+["UV index of shouting","Sharp posts "+D.sharp+" of the first "+D.sharpOf+" (Tone Audit)"],
+["Thread pressure","Posts "+D.posts+", participants "+D.participants+", views "+D.views+", likes "+D.likes],
+["Turtle cover","The last two posts, quoted above; the Ministry’s own judgement, labelled as such"]
+];
+document.getElementById('map').innerHTML=M.map(m=>'<tr><td>'+m[0]+'</td><td>'+m[1]+'</td></tr>').join('');
+document.getElementById('stamp').textContent='Snapshot as at '+D.asof+'. Updated by hand, whenever the turtle remembers.';
+document.getElementById('asof').textContent=D.asof.split(',')[0];
+document.getElementById('when').textContent='on '+D.asof;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You Are the Product Manager — Ministry of Calm</title>
+<meta name="description" content="A choose-your-own-adventure in seven days. You run a small calm-phone company after an update added a store some owners can’t remove. Every choice shows what it really costs.">
+<meta property="og:title" content="You Are the Product Manager">
+<meta property="og:description" content="Seven days, one store, a turtle. Every choice shows its real trade-offs. Some endings are silly. One is the middle way.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/pm/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.game{margin:20px 0}
+.hero{border:3px solid var(--ink);background:var(--paper);margin:18px 0;padding:6px;position:relative}
+.hero svg,.pic svg{display:block;width:100%;height:auto}
+.hero .stamp{position:absolute;right:10px;bottom:12px;font-size:15px;background:var(--paper)}
+.pic{border:2px solid var(--ink);background:var(--paper);margin:10px 0 14px;padding:4px;max-width:420px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.bar .load i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-left:3px;vertical-align:-1px}
+.bar .load i.on{background:var(--yel)}
+.week{display:flex;gap:4px;margin:0 0 10px}
+.week i{flex:1;height:10px;border:2px solid var(--ink);display:block}
+.week i.done{background:var(--green)}.week i.now{background:var(--yel)}
+.scene h2{border:0;margin-top:6px}
+.scene:focus,.end:focus{outline:none}
+.choices{display:grid;gap:10px;margin:16px 0}
+.choices button{width:100%;text-align:left;white-space:normal;line-height:1.4;padding:12px 16px}
+.choices button:disabled{cursor:default;background:var(--paper);color:var(--mute);border-color:var(--line)}
+.choices button.picked{background:var(--paper);color:var(--ink);border-color:var(--green);border-width:3px}
+.out{border-left:6px solid var(--green);padding:2px 0 2px 16px;margin:16px 0}
+.cost{background:var(--paper);border:1px dashed var(--mute);padding:12px 18px;margin:16px 0;font-size:16px}
+.cost h3{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.cost ul{margin:0;padding-left:20px}.cost li{margin-bottom:6px}
+.end{border:3px solid var(--ink);background:var(--paper);padding:18px 20px;margin:16px 0}
+.end h2{margin-top:0}
+.end .stamp{margin:6px 0 12px;font-size:17px}
+.verdict{font:20px/1.4 "Departure Mono",ui-monospace,monospace;margin:14px 0}
+.again{margin-top:8px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.gloss div{border:2px solid var(--ink);padding:8px 10px;background:var(--paper);font-size:15px}
+.gloss b{display:block;font:14px "Departure Mono",ui-monospace,monospace;font-weight:400;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Office of Role-Play · Form PM-7</span><span>21 December 2026</span></div>
+<h1>You Are the Product Manager</h1>
+<p class="sub">a choose-your-own-adventure in seven days, with the receipts underneath</p>
+
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: No company was harmed in the making of this game. It is a game. The company in it is imaginary and has about twenty staff. The turtle is not imaginary.</p>
+
+<div class="hero" role="img" aria-label="A turtle in a tiny tie sits at a desk with a phone, a mug and a pile of forum posts, wearing a lanyard that says Product Manager, Acting.">
+<svg viewBox="0 0 600 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<rect x="20" y="150" width="560" height="14" fill="var(--bg)"/>
+<path d="M50 164v46M550 164v46"/>
+<g transform="translate(60 62)"><rect x="0" y="40" width="70" height="88" fill="var(--bg)"/><path d="M8 56h54M8 70h54M8 84h40M8 98h54M8 112h30"/><path d="M-6 40l76 0" /><text x="2" y="30" font-size="14" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">956 posts</text></g>
+<g transform="translate(250 54)">
+<ellipse cx="90" cy="68" rx="82" ry="52" fill="var(--yel)"/>
+<path d="M50 40l20 28-20 30M90 24v88M130 40l-20 28 20 30" />
+<circle cx="188" cy="62" r="24" fill="var(--bg)"/><circle cx="196" cy="56" r="3" fill="currentColor"/><path d="M190 72q8 5 16 0"/>
+<path d="M170 86l8 18 8-18z" fill="#b3261e"/>
+<path d="M26 108l-8 26h24M130 112l8 22h22" fill="var(--bg)"/>
+<rect x="150" y="104" width="38" height="24" rx="3" fill="var(--paper)"/><text x="154" y="120" font-size="9" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">PM (acting)</text>
+</g>
+<g transform="translate(470 78)"><rect x="0" y="0" width="46" height="72" rx="6" fill="var(--paper)"/><rect x="6" y="8" width="34" height="46" fill="var(--bg)"/><path d="M12 20h22M12 30h22M12 40h14"/><circle cx="23" cy="63" r="3"/></g>
+<g transform="translate(540 120)"><path d="M0 30h26V6H0z" fill="var(--bg)"/><path d="M26 12h8v12h-8M6 -6q-4-6 0-12M14 -6q-4-6 0-12"/></g>
+</svg>
+<span class="stamp">PRODUCT MANAGER (ACTING)</span>
+</div>
+
+<div class="box"><p>You run a small company that makes a calm phone. An update has just added an app store. Some owners bought the phone because it had none, and the store can be hidden but not removed. You have a week. Each choice has a cost, and each cost is shown after you choose, taken from what the Ministry’s <a href="../inquiry/">Inquiry</a> and <a href="../journal/v1n3/">Journal 1(3)</a> found. No ending names a villain. One is the middle way, and it is not free.</p></div>
+
+<noscript><p class="box"><b>This game needs JavaScript</b>, which the Ministry normally discourages. Without it, the short version: remove the store, keep the updates, fix the shop wording, reply in public. It costs engineering time. Read the <a href="../inquiry/">Inquiry</a> instead.</p></noscript>
+
+<div class="game" id="game" aria-live="polite"></div>
+
+<h2>Who is in the room</h2>
+<div class="gloss">
+<div><b>the company</b>about 20 staff, one community manager, a roadmap</div>
+<div><b>owners who asked</b>since 14 September, mostly politely</div>
+<div><b>owners who like it</b>about 26 wrote warmly, seven did both</div>
+<div><b>developers</b>43 apps, 11 accounts, joined for reach</div>
+<div><b>the turtle</b>no apps, one shell, no opinion on lettuce</div>
+</div>
+<h2>Why a game</h2>
+<p>The thread has had two reviews, and the question underneath is a design problem with trade-offs on both sides. A game lets you carry them for a week. The company has a small team, owners have asked since September for a supported way to remove the store, and developers joined the store for reach. All of them are in the game and none of them is the villain.</p>
+<p class="notes">Every figure in the cost notes comes from the <a href="../inquiry/">Turtle Inquiry</a> or <a href="../journal/v1n3/">Journal 1(3)</a>. Where the Ministry does not know something, the note says so. “Turtle-hours” are an invented unit and are not the company’s. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const COST = 'What this costs';
+const SV = (inner, w = 420, h = 120) => '<svg viewBox="0 0 ' + w + ' ' + h + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + inner + '</svg>';
+const TXT = (x, y, t, sz = 12) => '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" fill="currentColor" stroke="none" font-family="Departure Mono,monospace">' + t + '</text>';
+const TURTLE = (x, y, k = 1) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><ellipse cx="30" cy="22" rx="28" ry="18" fill="var(--yel)"/><path d="M16 12l8 10-8 10M30 6v32M44 12l-8 10 8 10"/><circle cx="64" cy="18" r="9" fill="var(--bg)"/><circle cx="67" cy="16" r="1.5" fill="currentColor"/><path d="M10 36l-3 8h10M42 38l2 6h10"/></g>';
+const PICS = [
+ ['An inbox tray overflowing with envelopes, a small turtle waving a flag.', SV('<rect x="60" y="70" width="220" height="36" fill="var(--bg)"/><g fill="var(--paper)"><rect x="80" y="40" width="60" height="38"/><rect x="150" y="30" width="60" height="38"/><rect x="210" y="44" width="56" height="36"/></g><path d="M80 40l30 20 30-20M150 30l30 20 30-20M210 44l28 18 28-18"/>' + TURTLE(290, 60, 1) + '<path d="M330 60V20h30l-8 8 8 8h-30" fill="#b3261e"/>' + TXT(70, 22, 'INBOX: 956')) ],
+ ['A shop sign reading no app store, with a red stamp saying out of date.', SV('<path d="M40 100V40M300 100V40"/><rect x="30" y="14" width="280" height="50" fill="var(--paper)"/>' + TXT(46, 36, 'KOMPAKT: 3 YEARS') + TXT(46, 54, '"does not include an app store"', 11) + '<g transform="rotate(-10 250 80)"><rect x="170" y="68" width="150" height="30" stroke="#b3261e" stroke-width="4"/><text x="182" y="89" font-size="16" fill="#b3261e" stroke="none" font-family="Departure Mono,monospace">OUT OF DATE</text></g>' + TURTLE(335, 70, 0.7)) ],
+ ['Three doors: one with a hide curtain, one with an off switch, one wide open, each labelled.', SV('<g fill="var(--paper)"><rect x="20" y="20" width="100" height="84"/><rect x="160" y="20" width="100" height="84"/><rect x="300" y="20" width="100" height="84"/></g><path d="M30 30h80v30H30zM40 30v30M60 30v30M80 30v30M100 30v30" /><rect x="190" y="50" width="40" height="22" rx="11" fill="var(--yel)"/><circle cx="201" cy="61" r="7" fill="var(--bg)"/><path d="M300 104l30-84M400 104l-24-84" stroke-dasharray="5 6"/>' + TXT(34, 90, 'HIDE', 13) + TXT(180, 90, 'SLEEP', 13) + TXT(318, 90, 'REMOVE', 13) + '<path d="M395 62h-12" /> ') ],
+ ['A lettuce wearing a small crown beside an empty shelf.', SV('<path d="M150 108q-60-10-50-50 20-30 60-14 26-26 62 0 36-4 44 34-8 40-60 36z" fill="#8bbf4a" stroke="currentColor"/><path d="M200 108V50M170 98q-10-30 6-44M232 98q10-30-4-44"/><path d="M178 36l10-14 12 10 12-10 10 14z" fill="var(--yel)"/><path d="M20 108h80M30 108V70M90 108V70M20 70h90" />' + TXT(28, 62, 'APPS', 12)) ],
+ ['A diagram of two pipes, one from the store and one for operating system updates, running separately into the phone.', SV('<rect x="20" y="14" width="110" height="34" fill="var(--paper)"/>' + TXT(34, 36, 'STORE') + '<rect x="20" y="72" width="110" height="34" fill="var(--yel)"/>' + TXT(34, 94, 'OS UPDATE') + '<path d="M130 31h140M130 89h140"/><path d="M262 24l10 7-10 7M262 82l10 7-10 7"/><rect x="290" y="10" width="80" height="100" rx="8" fill="var(--paper)"/><rect x="300" y="22" width="60" height="64" fill="var(--bg)"/><circle cx="330" cy="98" r="4"/>' + TXT(135, 24, 'one pipe', 11) + TXT(135, 82, 'another pipe', 11)) ],
+ ['A calendar page with a radar dish beside it. One square is circled in red.', SV('<rect x="30" y="14" width="190" height="96" fill="var(--paper)"/><path d="M30 38h190M30 62h190M30 86h190M70 14v96M110 14v96M150 14v96M190 14v96"/><circle cx="130" cy="74" r="14" stroke="#b3261e" stroke-width="4"/><path d="M290 100h50M315 100V70M290 50a30 30 0 0 1 50 0z" fill="var(--yel)"/><path d="M350 40q20 20 0 40M365 30q32 30 0 60" stroke-dasharray="4 6"/>' + TXT(34, 30, 'Q?', 13)) ],
+ ['The turtle at the door holding a clipboard, with a speech bubble that says: do you want to say what happened?', SV(TURTLE(60, 50, 1.6) + '<rect x="170" y="20" width="220" height="56" rx="10" fill="var(--paper)"/><path d="M170 60l-18 18 36-8" fill="var(--paper)"/>' + TXT(184, 42, 'Do you want to say', 13) + TXT(184, 62, 'what happened?', 13) + '<rect x="40" y="76" width="30" height="40" fill="var(--bg)" transform="rotate(-8 55 96)"/>') ]
+];
+const ENDPICS = {
+ resign: SV(TURTLE(40, 60, 1.4) + '<path d="M180 90q40-30 90 0M200 60q10-20 30 0" /><rect x="290" y="30" width="90" height="60" fill="var(--paper)"/>' + TXT(298, 56, 'GONE TO') + TXT(298, 74, 'THE POND')),
+ lettuce: SV('<path d="M120 108q-70-10-60-56 24-34 70-16 30-30 70 0 40-4 50 38-10 46-70 40z" fill="#8bbf4a"/><path d="M180 108V46M146 96q-12-34 6-50M214 96q12-34-4-50"/><path d="M150 30l12-16 14 12 14-12 12 16z" fill="var(--yel)"/>' + TURTLE(290, 70, 1) + '<path d="M300 66q10-16 24 0" />'),
+ vanished: SV('<path d="M20 100h380" /><g fill="var(--paper)"><rect x="40" y="52" width="40" height="48"/><rect x="90" y="40" width="40" height="60"/><rect x="140" y="58" width="40" height="42"/></g>' + TXT(212, 70, '... post 400 ...', 12) + '<path d="M330 100V50l12-8 12 8v50" stroke-dasharray="4 5"/>' + TXT(300, 36, 'last seen')),
+ middle: SV('<path d="M30 110h360" /><rect x="60" y="30" width="60" height="80" fill="var(--paper)"/><rect x="300" y="30" width="60" height="80" fill="var(--paper)"/><path d="M120 70h180" stroke-dasharray="1 8"/><rect x="170" y="50" width="80" height="14" fill="var(--yel)" transform="rotate(-2 210 57)"/><circle cx="210" cy="40" r="6" fill="var(--bg)"/><path d="M120 62h180M120 78h180" />' + TXT(150, 100, 'LEVEL ENOUGH', 12)),
+ catch: SV('<rect x="150" y="14" width="120" height="96" fill="var(--paper)"/><circle cx="256" cy="64" r="5"/>' + TXT(158, 44, 'TOLL', 18) + TXT(158, 70, 'updates', 12) + TXT(158, 88, 'for the door', 11) + TURTLE(30, 60, 1)),
+ tidy: SV('<rect x="150" y="14" width="120" height="96" fill="var(--paper)"/><path d="M250 64h12"/>' + TXT(160, 50, 'DOOR', 16) + TXT(160, 72, '(clearly', 12) + TXT(160, 90, 'labelled)', 12) + '<rect x="20" y="40" width="100" height="40" fill="var(--yel)"/>' + TXT(28, 64, 'WELL SIGNED', 11)),
+ calendar: SV('<rect x="130" y="12" width="160" height="96" fill="var(--paper)"/><path d="M130 36h160M170 12v96M210 12v96M250 12v96"/><circle cx="230" cy="72" r="12" stroke="#b3261e" stroke-width="4"/>' + TXT(138, 28, 'DATE', 12) + '<path d="M290 72h60" stroke-dasharray="3 6"/>' + TXT(300, 100, 'long fuse', 11)),
+ mixed: SV(TURTLE(40, 50, 1.2) + '<path d="M150 80h200M150 60h200M150 100h120" stroke-dasharray="10 6"/><circle cx="360" cy="60" r="10" fill="var(--yel)"/>')
+};
+
+const DAYS = [
+{ name:'Monday: the inbox',
+  text:'The forum is busy. Some owners write warmly about the store. At least 32 people have asked, over three months, to be able to remove it. The community manager is already answering most of them. What do you do?',
+  choices:[
+  { label:'Post one public reply: plain, kind, saying what is decided and what is not.', set:{replies:'public'}, eng:1,
+    out:'You say the store can be hidden but not removed, that removal is being considered, and that you cannot promise. Several people thank you for saying it plainly. One asks what “considered” means.',
+    cost:['Engineering: none. About a day of the community manager’s time, on top of 176 of the company’s 201 posts in these topics.','Forum tone: the company has already answered 25 of 32 requesters directly, median wait about 22 hours. A public reply adds clarity, not speed.','Risk: it will be quoted back. “Cannot promise” is honest, and it is also the sentence people remember.'] },
+  { label:'Reply to every post personally, tonight, and every night after.', set:{replies:'all'}, eng:3,
+    out:'It starts well. By Wednesday you are answering a post about a post about a screenshot. By Friday you are a rumour.',
+    cost:['Time: 956 public posts in 27 topics between September and December, from 184 people. You are one person.','Forum tone: warm, thorough and, in the end, unsustainable. Nobody has to be heard by everyone.','Team: the company has about 20 staff. The other 19 would like to know where you went.'] },
+  { label:'Stay quiet. The store speaks for itself.', set:{}, eng:0,
+    out:'It is a calm Monday. The thread keeps going without you, as threads do.',
+    cost:['Engineering: nothing. It is the cheapest option of the week.','Forum tone: the first request got an answer the same day. Silence would be new, and some owners may read it as a no.','Trust: the Inquiry found no company that stopped listening. A week of quiet would be the first evidence for it.'] }
+  ] },
+{ name:'Tuesday: the shop',
+  text:'Two bundle listings on your own shop still answer “Does Mudita Kompakt support third-party apps?” with “While Mudita Kompakt does not include an app store…”. They also disagree with each other: one promises 3 years of updates, the other 5.',
+  choices:[
+  { label:'Fix both listings today, and decide which number of years is true.', set:{wording:true}, eng:1,
+    out:'The shop now says what the phone does. The updates number is the same on both pages. A colleague finds a third page nobody knew about. This is how it goes.',
+    cost:['Engineering: little, a shop edit. The hard part is deciding what the updates promise, because the pages disagree.','Trust: this is the clearest error the Inquiry found, and the standalone listings already describe the store correctly.','Refunds: fixing the page does not settle what earlier buyers read. Whether a listing created a legal expectation is, per the Inquiry, a question for a lawyer or a court.'] },
+  { label:'Ask a lawyer first. Leave the pages up until the answer comes.', set:{}, eng:0,
+    out:'The lawyer is thoughtful and unhurried, like the turtle. The pages stay as they are for now.',
+    cost:['Engineering: none, but a legal bill the Ministry cannot estimate.','Trust: the pages are what a buyer reads today. Every day they say “no app store” is a day someone may buy on that sentence.','Refunds: asking is sensible. Waiting on a sentence that is out of date is the cost.'] },
+  { label:'Leave it. It is a FAQ answer, not a feature.', set:{}, eng:0,
+    out:'The pages stay. Nobody on the team thinks about them until a customer does.',
+    cost:['Engineering: nothing.','Trust: buyers read “does not include an app store” on a phone that ships one. The Inquiry calls these out-of-date answers rather than anyone’s intention, and also “still wrong”.','Refunds: the owners most likely to notice are the ones who bought it because it had none.'] }
+  ] },
+{ name:'Wednesday: the door',
+  text:'The meeting you have been avoiding. Today an owner can hide the store, and apps inside it can be removed, but the store cannot. Your founder has written that you “hadn’t planned to make InkApps itself removable” but will “definitely consider it”. What does the engineer in the corner build?',
+  choices:[
+  { label:'Keep hide-only, as today, and say so clearly in the settings.', set:{store:'hide'}, eng:0,
+    out:'The settings page gets a sentence saying what hiding does. The request stands, and you can now say exactly why.',
+    cost:['Engineering: almost none.','Owners: those who want it gone still cannot remove it. The earliest request was 14 September, before the store shipped.','Store and developers: nothing changes for the 43 apps from 11 developer accounts in the catalogue. That is the whole argument for it.'] },
+  { label:'Build an off switch: the store stays installed but sleeps until the owner wakes it.', set:{store:'switch'}, eng:3,
+    out:'It takes a fortnight longer than anyone said. The store sleeps. The owner decides when it wakes.',
+    cost:['Engineering: real, and uncertain. Android’s own documentation says an update cannot uninstall pre-existing system packages, so what counts as “off” needs care.','Owners: the store still sits on the phone, but it no longer asks for attention.','Developers: the apps stay in the catalogue. Their reach depends on how many owners wake it.'] },
+  { label:'Ship full removal: an ordinary uninstall, with a way to put it back.', set:{store:'remove'}, eng:5,
+    out:'The store can be removed and put back whenever an owner wants. The engineers look tired, and pleased.',
+    cost:['Engineering: the largest of the week. The Inquiry found no technical reason, in Android’s documentation, why a store could not be delivered as an ordinary app. It did not find anyone who had tried it here.','Developers: reach was part of your stated reason for the store. Some owners will remove it, and developers will notice.','Owners without a computer: the founder’s reason for the store was that for them, installing apps by cable was impossible. Putting it back has to be easy too.'] }
+  ] },
+{ name:'Thursday: the setup screen',
+  text:'A colleague has an idea. New owners could be asked, when they first set up the phone, whether they want a store. The Ministry does not know how existing owners would be asked. A different colleague has a different idea, which involves lettuce.',
+  choices:[
+  { label:'Add the question to setup: store on, or store off.', set:{setup:true}, eng:2,
+    out:'Setup gets one more screen. The screen is calm and has two buttons. Existing owners are handled in a separate meeting.',
+    cost:['Engineering: moderate. One setting, two paths, one test for each.','Peers: every curated store the Journal found on a comparable phone is either opt-in or can be switched off by the owner.','Existing owners: the Ministry does not know how they would be asked, and will not pretend otherwise.'] },
+  { label:'Replace the store with a lettuce.', set:{store:'lettuce'}, eng:0,
+    out:'The lettuce is installed on every phone. It is crisp and offers no apps. Owners are surprised, and so are the developers.',
+    cost:['Engineering: a lettuce is light.','Developers: 43 apps and 11 developer accounts lose their shelf.','Owners without a computer: the founder’s reason for the store was that, for them, installing apps through a cable was not calm, it was impossible. The lettuce does not help with that.'] },
+  { label:'Skip it. Setup is long enough.', set:{}, eng:0,
+    out:'Setup stays one screen shorter. Everyone gets the same phone.',
+    cost:['Engineering: nothing.','Owners: the choice is made for them, which sits oddly beside the company’s tender saying no changes are planned on devices without user consent.','Peers: the Kompakt stays the only phone in the Journal’s table where the store arrives with an update and stays.'] }
+  ] },
+{ name:'Friday: the updates',
+  text:'Your founder wrote that the store “will have a role in keeping the OS updated” and that this is why removal cannot be promised. Today you find out whether it must. Owners may decline an update, but once updated a phone cannot go back, and no one has said that declining keeps security updates coming.',
+  choices:[
+  { label:'Keep operating-system updates apart from the store. Built-in app updates come when the store is installed.', set:{updates:'apart'}, eng:3,
+    out:'The phone updates whether or not the store is there. If an owner wants updates for built-in apps, they put the store back.',
+    cost:['Engineering: large. It is a design problem with known answers: the Journal found that peers keep the store separate from the update channel, so declining one never means losing the other.','Your plan: this cuts across moving built-in apps into the store, which was one of the founder’s stated reasons for the store.','Owners: fewer decisions that cannot be undone. Built-in app updates may need an extra step.'] },
+  { label:'Keep the store as the update route. Removing it means leaving updates behind.', set:{updates:'tied'}, eng:0,
+    out:'The design is simple, and the choice is stark: keep the store, or keep up.',
+    cost:['Engineering: none.','Owners: the Inquiry calls this a one-way door. Owners choose between the store and future updates, and cannot undo it.','Trust: the tender’s sentence, that no changes are planned on devices without consent, is where this will be tested.'] },
+  { label:'Decide next quarter.', set:{}, eng:0,
+    out:'You write “TBD” in a document that already contains five of them.',
+    cost:['Engineering: nothing today, and a larger bill later.','Owners: they keep asking, and so far the answer has been “cannot promise”.','Roadmap: Journal 1(3) found that nothing has gone from “on our radar” straight to a release.'] }
+  ] },
+{ name:'Saturday: the roadmap',
+  text:'The roadmap says uninstalling built-in apps is “on our radar for 2027”. It does not say whether the store counts. The Ministry’s Journal found that radar items ship only after being given a date.',
+  choices:[
+  { label:'Give it a quarter, and say in one sentence whether the store counts.', set:{dated:true}, eng:1,
+    out:'The roadmap now has a quarter and a sentence. Some owners say it is a promise. You say it is a plan. Both are right.',
+    cost:['Engineering: a commitment, not a build. The team now has a date to meet.','Record: 28 of 33 month, quarter or season targets were met, with a median of 57 days. Three of the 11 radar items that were given a date shipped.','Risk: a missed date is remembered longer than an unmade one.'] },
+  { label:'Leave it “on our radar”. It is on the radar.', set:{}, eng:0,
+    out:'It stays on the radar. The radar is large.',
+    cost:['Engineering: nothing.','Record: no item has gone straight from radar to release.','Owners: they have your word that you will consider it. They have had that since 3 December.'] },
+  { label:'Say “2027” and nothing else.', set:{}, eng:0,
+    out:'“2027” is a year with a lot of room in it.',
+    cost:['Engineering: nothing.','Record: items listed only for a year took a median of 424 days.','Trust: a year is not a date, and the roadmap still does not say whether the store counts.'] }
+  ] },
+{ name:'Sunday: the turtle visits',
+  text:'The turtle arrives at your door, slowly, carrying a clipboard. It has noticed the week. It asks one question: do you want to say what happened?',
+  choices:[
+  { label:'Publish a short note: what changed, what did not, what is next.', set:{note:true}, eng:1,
+    out:'You write one page. It is plain, and a little embarrassed, and people read it.',
+    cost:['Engineering: none. An hour of writing.','Forum tone: a note that names what did not change is harder to write and easier to trust.','Risk: it becomes the document people quote next month.'] },
+  { label:'Rest. Seven days is plenty.', set:{}, eng:0,
+    out:'You rest. The turtle nods, which for a turtle is a lot.',
+    cost:['Engineering: none.','Trust: the week speaks for itself, which it does less well than people hope.','Team: sleep is under-reported in product management.'] },
+  { label:'Read the whole thread aloud to the turtle.', set:{}, eng:0,
+    out:'It takes until dawn. The turtle does not blink. At post 49 it says it likes turtles.',
+    cost:['Engineering: none.','Time: 956 posts. It is a long night, and the turtle has all week.','Tone: it is, nonetheless, quite calm.'] }
+  ] }
+];
+
+const ENDINGS = {
+resign:{ t:'The Turtle Resigns',
+  v:'“I came to level a thing. The thing did not move. I am going to sit by the pond.”',
+  b:'You did nothing, kindly, for a week. The turtle, chair of everything, cannot chair nothing and hands in its clipboard.',
+  c:'The cost: the request is where it was on 14 September, and the shop still says what it says. Nobody did anything wrong. Nothing was done.' },
+lettuce:{ t:'The Lettuce Store',
+  v:'“It is green. I approve of green. I do not approve of this.”',
+  b:'The store is a lettuce now. It is removable, calm and has no developers. The turtle ate it, then felt bad.',
+  c:'The cost: 43 apps from 11 developer accounts lost their shelf, and owners without a computer lost their easy route to apps. A lettuce also keeps poorly.' },
+vanished:{ t:'The Reply Guy of the Company',
+  v:'“Where did the product manager go?” “To the forum.” “And back?” “No.”',
+  b:'You replied to every post personally. The replies were warm. You are still there, somewhere, around post 400, and have not been seen since.',
+  c:'The cost: one person, about 20 staff, 956 public posts. Care is good, and so is a lunch break.' },
+middle:{ t:'The Middle Way',
+  v:'“Level. Not perfectly. Level enough to set a cup on.”',
+  b:'The store can be removed, and updates carry on without it. The shop tells the truth, the forum gets plain public replies, and owners who wanted no store have a door while owners who wanted one still have it.',
+  c:'The cost, which is real: weeks of engineering a small team did not have, a cut across the plan to move built-in apps into the store, a promise to keep, and developers wondering how many owners will keep their store. Nobody got everything. Everybody got something.' },
+catch:{ t:'The Removable Store, With a Catch',
+  v:'“A door with a toll. I have mixed feelings, and a shell.”',
+  b:'Owners can remove the store. But the store is still the route for updates, so removing it means giving up updates. The door is real; the price is high.',
+  c:'The cost: this is the one-way door in a new coat. The company’s tender says no changes are planned on devices without user consent. Next week’s job is the Friday you skipped.' },
+tidy:{ t:'The Tidy Status Quo',
+  v:'“Honest, clear and unchanged. A very well-labelled door that stays shut.”',
+  b:'The store can still only be hidden, but the settings say so, the shop is right, and you answered people in public. Nobody can say they were not told.',
+  c:'The cost: the request that started it all is still open. Being honest about a no is better than being vague about it, but it is still a no.' },
+calendar:{ t:'The Calendar',
+  v:'“A date is a gift. Please do not make it a debt.”',
+  b:'You gave removal a date and not much else. The team has a deadline, and the owners have hope.',
+  c:'The cost: a date without a build is a promise with a long fuse. Of the 11 radar items given a date, three shipped.' },
+mixed:{ t:'The Mixed Week',
+  v:'“Some things moved. I measured them. They were not the same things.”',
+  b:'You did a few useful things and left a few for later. Nobody is angry, nobody is delighted, and the thread is on page 3.',
+  c:'The cost: a few partial fixes tend to leave the main question open. The Inquiry’s one-sentence answer is still the one to try: make the store removable and keep updating phones that remove it.' }
+};
+
+const init = () => ({ day:0, store:'hide', setup:false, wording:false, replies:'none', updates:'later', dated:false, note:false, eng:0, acts:0, log:[] });
+let s = init();
+const root = document.getElementById('game');
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const pic = (label, svg) => { const f = el('div', 'pic'); f.setAttribute('role', 'img'); f.setAttribute('aria-label', label); f.innerHTML = svg; return f; };
+
+function pickEnding(s) {
+  const removable = s.store === 'remove' || s.store === 'switch';
+  if (s.store === 'lettuce') return 'lettuce';
+  if (s.replies === 'all') return 'vanished';
+  if (!s.acts && s.store === 'hide') return 'resign';
+  if (removable && s.updates === 'apart' && s.wording && s.replies === 'public') return 'middle';
+  if (removable && s.updates === 'tied') return 'catch';
+  if (s.store === 'hide' && s.wording && s.replies === 'public') return 'tidy';
+  if (s.dated && !removable) return 'calendar';
+  return 'mixed';
+}
+
+function bar() {
+  const b = el('div', 'bar');
+  b.appendChild(el('span', '', s.day < DAYS.length ? DAYS[s.day].name.split(':')[0] + ', day ' + (s.day + 1) + ' of 7' : 'The verdict'));
+  const load = el('span', 'load', 'Engineering load: ');
+  for (let i = 0; i < 10; i++) load.appendChild(el('i', i < s.eng ? 'on' : ''));
+  load.setAttribute('title', 'Engineering load ' + s.eng + ' of 10 turtle-hours, an invented unit');
+  b.appendChild(load);
+  const w = el('div', 'week');
+  for (let i = 0; i < 7; i++) w.appendChild(el('i', i < s.day ? 'done' : i === s.day ? 'now' : ''));
+  const frag = document.createDocumentFragment(); frag.appendChild(b); frag.appendChild(w);
+  return frag;
+}
+
+function scene() {
+  root.textContent = '';
+  const d = DAYS[s.day];
+  const box = el('div', 'scene');
+  box.appendChild(bar());
+  box.appendChild(pic(PICS[s.day][0], PICS[s.day][1]));
+  const h = el('h2', '', d.name);
+  h.tabIndex = -1;
+  box.appendChild(h);
+  box.appendChild(el('p', '', d.text));
+  const list = el('div', 'choices');
+  d.choices.forEach((c, i) => {
+    const b = el('button', '', c.label);
+    b.type = 'button';
+    b.addEventListener('click', () => choose(i, list, box));
+    list.appendChild(b);
+  });
+  box.appendChild(list);
+  root.appendChild(box);
+  h.focus();
+}
+
+function choose(i, list, box) {
+  const d = DAYS[s.day], c = d.choices[i];
+  Object.assign(s, c.set);
+  s.eng = Math.min(10, s.eng + c.eng);
+  if (c.eng > 0) s.acts++;
+  s.log.push(d.name.split(':')[0] + ': ' + c.label);
+  [...list.children].forEach((b, j) => { b.disabled = true; if (j === i) b.classList.add('picked'); });
+  const out = el('div', 'out'); out.appendChild(el('p', '', c.out)); box.appendChild(out);
+  const cost = el('div', 'cost'); cost.appendChild(el('h3', '', COST));
+  const ul = el('ul'); c.cost.forEach(t => ul.appendChild(el('li', '', t))); cost.appendChild(ul);
+  box.appendChild(cost);
+  const last = s.day === DAYS.length - 1;
+  const next = el('button', '', last ? 'See the verdict' : 'On to ' + DAYS[s.day + 1].name.split(':')[0]);
+  next.type = 'button';
+  next.addEventListener('click', () => { s.day++; if (last) ending(); else scene(); });
+  box.appendChild(next);
+  next.focus();
+}
+
+function ending() {
+  root.textContent = '';
+  const k = pickEnding(s), e = ENDINGS[k];
+  const card = el('div', 'end');
+  card.appendChild(bar());
+  card.appendChild(pic('A drawing for the ending: ' + e.t, ENDPICS[k]));
+  const h = el('h2', '', 'Ending: ' + e.t);
+  h.tabIndex = -1;
+  card.appendChild(h);
+  card.appendChild(el('span', 'stamp', k === 'middle' ? 'APPROVED (WITH COSTS)' : 'FILED, KINDLY'));
+  card.appendChild(el('p', 'verdict', '🐢 ' + e.v));
+  card.appendChild(el('p', '', e.b));
+  const cost = el('div', 'cost'); cost.appendChild(el('h3', '', COST));
+  cost.appendChild(el('p', '', e.c)); card.appendChild(cost);
+  card.appendChild(el('p', 'notes', 'No ending here names a villain. The company, the owners and the developers each had a reasonable point, and the week showed what each one cost. Your week:'));
+  const ul = el('ul', 'notes'); s.log.forEach(t => ul.appendChild(el('li', '', t))); card.appendChild(ul);
+  const again = el('button', 'again', 'Start again');
+  again.type = 'button';
+  again.addEventListener('click', () => { s = init(); scene(); });
+  card.appendChild(again);
+  root.appendChild(card);
+  h.focus();
+}
+
+scene();
+}
+</script>
+</body>
+</html>

@@ -15,3 +15,12 @@
     document.documentElement.style.visibility='';
   });
 })();
+/* The turtle pet (/ministry/pet/) grows calmer as you read. This browser remembers which Ministry pages you opened; nothing is sent anywhere. */
+(function(){
+  try{
+    var p=location.pathname.replace(/index\.html$/,'');
+    var v=JSON.parse(localStorage.getItem('ministryVisited')||'[]');
+    if(!Array.isArray(v))v=[];
+    if(v.indexOf(p)<0){v.push(p);localStorage.setItem('ministryVisited',JSON.stringify(v.slice(-100)))}
+  }catch(e){}
+})();

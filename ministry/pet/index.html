@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adopt a Turtle — Ministry of Calm</title>
+<meta name="description" content="A calm virtual pet that grows calmer the more you read, on both sides. It never dies, never sulks, and declines a fourth lettuce.">
+<meta property="og:title" content="Adopt a Turtle">
+<meta property="og:description" content="A pet turtle whose calm is powered by reading. Both sides, please. Lettuce optional.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/pet/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.stage{border:2px solid var(--ink);background:var(--paper);padding:10px;margin:18px 0;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:340px}
+.stage .st{display:none}
+.stage[data-s="0"] .s0,.stage[data-s="1"] .s1,.stage[data-s="2"] .s2,.stage[data-s="3"] .s3{display:inline}
+.tag{position:absolute;top:10px;right:10px;border:2px solid var(--ink);background:var(--yel);color:#14200f;font:13px "Departure Mono",ui-monospace,monospace;padding:3px 10px;transform:rotate(3deg);max-width:60%;overflow-wrap:anywhere}
+.stamp2{position:absolute;left:12px;bottom:12px;border:3px solid #b3261e;color:#b3261e;font:13px "Departure Mono",ui-monospace,monospace;padding:2px 8px;transform:rotate(-6deg);background:var(--paper)}
+.pace{animation:pace 1.4s ease-in-out infinite alternate}
+@keyframes pace{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.bob{animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.zz{animation:bob 2.5s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.pace,.bob,.zz{animation:none}}
+.gauge{height:26px;border:2px solid var(--ink);background:var(--paper);margin:8px 0 4px}
+.gauge i{display:block;height:100%;width:0;background:var(--green);transition:width .6s}
+.say{font-size:19px;min-height:3.4em;margin:6px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+button,.btn{font:15px "Departure Mono",ui-monospace,monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+button:hover,.btn:hover{background:var(--yel);color:#14200f}
+input[type=text]{font:16px Georgia,serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:8px 10px;width:14em;max-width:100%}
+.list{list-style:none;padding:0;margin:12px 0}
+.list li{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.list .ck{flex:none;width:26px;height:26px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:16px "Departure Mono",monospace;background:var(--paper)}
+.list li.on .ck{background:var(--green);color:var(--bg)}
+.list label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.list input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--green)}
+.list small{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+.list a{font-family:"Departure Mono",ui-monospace,monospace;font-size:15px;overflow-wrap:anywhere}
+.cert{border:3px double var(--ink);padding:14px 18px;margin:20px 0;background:var(--paper);text-align:center}
+.cert svg{width:64px;height:64px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Bureau of Companion Animals · Form T-1</span><span>21 December 2026</span></div>
+<h1>Adopt a Turtle</h1>
+<p class="sub">a pet that is calmer the more you read, on both sides</p>
+
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: This turtle cannot die, sulk, starve or be disappointed in you. It can only become calmer. This is the entire game. The Ministry has been told this is “not much of a game” and considers that a compliment.</p>
+
+<div class="stage" id="stage" data-s="0">
+<div class="tag" id="tag">Unnamed Turtle</div>
+<svg viewBox="0 0 400 240" role="img" id="art" aria-label="A turtle that looks anxious and is pacing.">
+<defs><g id="leaf"><path d="M0 0c10-18 30-22 44-12-2 16-18 30-34 24z" fill="#5da03c" stroke="currentColor" stroke-width="2"/><path d="M4 4c10-6 22-10 34-14" stroke="currentColor" stroke-width="1.5" fill="none"/></g></defs>
+<g color="#14200f" stroke-linecap="round" stroke-linejoin="round">
+<!-- ground and scenery -->
+<path d="M0 196h400" stroke="var(--ink)" stroke-width="3"/>
+<path d="M20 196c8-14 8-22 0-30m14 30c4-10 4-16 0-24" stroke="var(--mute)" stroke-width="2" fill="none"/>
+<circle cx="340" cy="46" r="20" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/>
+<!-- s0 anxious: pacing, sweat, little cloud -->
+<g class="st s0"><g class="pace">
+<g stroke="var(--ink)" stroke-width="3" fill="#8ab86a"><ellipse cx="196" cy="150" rx="78" ry="48"/><path d="M150 150h92M196 104v92M165 120l62 60M227 120l-62 60" fill="none"/>
+<circle cx="288" cy="146" r="22" fill="#a8cf86"/><rect x="140" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><rect x="230" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><path d="M118 156l-24 8" fill="none"/></g>
+<circle cx="296" cy="142" r="4" fill="var(--ink)"/><path d="M288 130l16-6" stroke="var(--ink)" stroke-width="3"/><path d="M284 160c6-4 12-4 18 0" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<path d="M312 118c4 8 0 12-4 12s-8-4-4-12z" fill="#6ab0e8" stroke="var(--ink)" stroke-width="1.5"/></g>
+<g stroke="var(--ink)" stroke-width="2" fill="var(--paper)"><path d="M60 60c-14 0-18 16-6 20-6 12 14 18 22 8 10 8 26 0 20-12 12-4 8-20-4-18-6-10-22-8-26 4z"/></g><text x="82" y="78" text-anchor="middle" font-size="11" fill="var(--ink)" font-family="Departure Mono,monospace">tsk?</text></g>
+<!-- s1 settling -->
+<g class="st s1"><g class="bob">
+<g stroke="var(--ink)" stroke-width="3" fill="#8ab86a"><ellipse cx="196" cy="150" rx="78" ry="48"/><path d="M150 150h92M196 104v92M165 120l62 60M227 120l-62 60" fill="none"/>
+<circle cx="284" cy="150" r="22" fill="#a8cf86"/><rect x="140" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><rect x="230" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><path d="M118 160l-24 6" fill="none"/></g>
+<circle cx="292" cy="146" r="4" fill="var(--ink)"/><path d="M280 162c6 3 12 3 18 0" stroke="var(--ink)" stroke-width="3" fill="none"/></g>
+<path d="M300 90c10-6 18 0 26-6" stroke="var(--mute)" stroke-width="2" fill="none" stroke-dasharray="4 4"/><text x="70" y="70" font-size="12" fill="var(--mute)" font-family="Departure Mono,monospace">breathing... (in) (out)</text></g>
+<!-- s2 calm: smile, eyes closed, little flower -->
+<g class="st s2"><g class="bob">
+<g stroke="var(--ink)" stroke-width="3" fill="#8ab86a"><ellipse cx="196" cy="150" rx="78" ry="48"/><path d="M150 150h92M196 104v92M165 120l62 60M227 120l-62 60" fill="none"/>
+<circle cx="284" cy="150" r="22" fill="#a8cf86"/><rect x="140" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><rect x="230" y="184" width="24" height="16" rx="5" fill="#a8cf86"/><path d="M118 160l-24 6" fill="none"/></g>
+<path d="M284 144q6-5 12 0" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M278 160c8 8 16 8 24 0" stroke="var(--ink)" stroke-width="3" fill="none"/></g>
+<g stroke="var(--ink)" stroke-width="2"><path d="M60 196v-30" fill="none"/><circle cx="60" cy="160" r="8" fill="var(--yel)"/><circle cx="48" cy="166" r="6" fill="#f4a6c0"/><circle cx="72" cy="166" r="6" fill="#f4a6c0"/></g>
+<text x="330" y="100" font-size="20" fill="var(--ink)">♪</text></g>
+<!-- s3 asleep with lettuce -->
+<g class="st s3"><g>
+<g stroke="var(--ink)" stroke-width="3" fill="#8ab86a"><ellipse cx="196" cy="156" rx="78" ry="44"/><path d="M150 156h92M196 114v84M165 126l62 56M227 126l-62 56" fill="none"/>
+<circle cx="280" cy="170" r="20" fill="#a8cf86"/><rect x="140" y="188" width="24" height="12" rx="5" fill="#a8cf86"/><rect x="230" y="188" width="24" height="12" rx="5" fill="#a8cf86"/></g>
+<path d="M270 168q6 4 12 0" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<use href="#leaf" x="250" y="174" transform="rotate(-10 250 174)"/><use href="#leaf" x="150" y="108" transform="rotate(10 150 108)"/></g>
+<g class="zz" fill="var(--ink)" font-family="Departure Mono,monospace"><text x="296" y="140" font-size="22">Z</text><text x="318" y="118" font-size="17">z</text><text x="334" y="100" font-size="13">z</text></g>
+<path d="M310 200h60v-6h-60z" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/></g>
+</g>
+</svg>
+<div class="stamp2" id="stamp">ANXIOUS (PACING)</div>
+</div>
+
+<div class="gauge" role="img" aria-label="Calm gauge" id="gaugeBox"><i id="gauge"></i></div>
+<p class="kw" id="gaugeTxt">Calm: 0%</p>
+<p class="say" id="say" aria-live="polite">The turtle is pacing. It has heard there is a thread.</p>
+
+<div class="row">
+<button type="button" id="lettuce">Offer lettuce</button>
+<a class="btn" id="read" href="../start/">Read to it</a>
+</div>
+<div class="row">
+<label for="nm" class="kw" style="align-self:center">Name tag:</label>
+<input type="text" id="nm" maxlength="24" autocomplete="off" placeholder="e.g. Sir Reads-a-Lot">
+<button type="button" id="save">Pin it on</button>
+</div>
+
+<div class="box"><p><b>How calm works.</b> The turtle’s calm comes from reading. Each Ministry page you open adds a little. Each of the two outside readings below adds a lot. Lettuce adds a very small amount and the turtle has opinions about quantity. <b>Full calm, and the nap, needs both outside readings ticked as well as most of the Ministry’s pages.</b> The Ministry loves the phone, and holds that the investigation and the audit are both worth the time: each makes a case, and the middle way runs between them. A turtle that has read only one side is perfectly fine, merely a little alert.</p></div>
+
+<h2>The Reading List</h2>
+<p>An honest tracker. The Ministry’s own pages tick themselves when you visit them in this browser. The two outside readings cannot be seen from here, so you tick those yourself, on your honour. The turtle will not check. The turtle trusts you; it is a turtle.</p>
+<h3>Ministry pages</h3>
+<ul class="list" id="pages"></ul>
+<h3>Outside readings (you tick these)</h3>
+<ul class="list" id="ext">
+<li><label><input type="checkbox" data-k="investigation"><span><a href="https://mudita.review/" rel="noopener">mudita.review</a> I read it<small>The investigation: the case that the company managed customers’ understanding of its plans.</small></span></label></li>
+<li><label><input type="checkbox" data-k="audit"><span><a href="https://mudita-review-review.vercel.app/" rel="noopener">mudita-review-review</a> I read it<small>The audit of the investigation: it shows that much of what looked hidden had been published where the law required.</small></span></label></li>
+</ul>
+
+<div class="cert" id="cert" hidden>
+<svg viewBox="0 0 64 64" role="img" aria-label="A small rosette"><circle cx="32" cy="28" r="18" fill="var(--yel)" stroke="var(--ink)" stroke-width="3"/><path d="M22 44l-6 16 16-8 16 8-6-16" fill="#b3261e" stroke="var(--ink)" stroke-width="2"/><text x="32" y="34" text-anchor="middle" font-size="16" fill="#14200f" font-family="Departure Mono,monospace">1st</text></svg>
+<p class="mono" style="margin:6px 0 0">CERTIFICATE OF BEING READ ON BOTH SIDES</p>
+<p style="margin:4px 0 0;font-size:16px" id="certName"></p>
+</div>
+
+<h2>Reset</h2>
+<p>Clears the turtle’s name, your two outside ticks and the lettuce count. It does not touch anything else, and the Ministry’s own page-visit record is the site’s and is left alone.</p>
+<div class="row" id="rst"><button type="button" id="r1">Reset the turtle</button></div>
+
+<p class="notes">Privacy: everything on this page lives in your own browser (localStorage) and nothing is sent anywhere. No account, no counter, no tracker, no cloud turtle. Clear your site data and the turtle forgets, gently. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const PAGES=[
+["/ministry/start/","Don’t start here","The one-breath summary of the whole project."],
+["/ministry/inquiry/","The Turtle Inquiry","Findings, company statements and recommendations."],
+["/ministry/tone/","The Tone Audit","Every sharp word in the thread, counted, with no names."],
+["/ministry/timeline/","The Long Line","A timeline of the app store on a calm phone."],
+["/ministry/journal/","Journal of Calm Studies","The journal’s front page."],
+["/ministry/journal/v1n2/","Journal 1(2): Asking Twice","An issue of the journal."],
+["/ministry/journal/v1n3/","Journal 1(3): Radar, Doors and Certificates","Roadmap record, other phones, certificate and catalogue."],
+["/ministry/bombshell/","The Thread, Unread","The bombshell: who clicked what in the thread, counted."],
+["/ministry/wiki/","Calmipedia","The turtle spirit level encyclopedia."],
+["/ministry/treaty/","Treaty of Calm and Reviews","A treaty between the readings."]];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function visited(){let a=[];try{const v=JSON.parse(store.get("ministryVisited")||"[]");if(Array.isArray(v))a=v}catch(e){}
+ return a.filter(x=>typeof x==="string").map(x=>{x=x.split("#")[0].split("?")[0].replace(/index\.html$/,"");return x.endsWith("/")?x:x+"/"})}
+function ext(){let o={};try{const v=JSON.parse(store.get("ministryPetExternal")||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))o=v}catch(e){}return{investigation:o.investigation===true,audit:o.audit===true}}
+function lett(){const n=parseInt(store.get("ministryPetLettuce"),10);return n>0?Math.min(n,3):0}
+function name(){return (store.get("ministryPetName")||"").slice(0,24).trim()}
+const STAGES=[["ANXIOUS (PACING)","The turtle is pacing. It has heard there is a thread."],
+["SETTLING","The turtle has stopped pacing and is trying a breath. Reading helps.","The turtle is settling."],
+["CALM","The turtle is calm, and has even noticed the weather."],
+["ASLEEP (WITH LETTUCE)","The turtle is asleep with a lettuce, having read both sides. Do not wake it. Do not tell it about the thread."]];
+const LAB=["Anxious and pacing","Settling","Calm","Asleep with a lettuce"];
+function render(){
+ const vis=visited(),ex=ext(),L=lett(),nm=name();
+ const n=PAGES.filter(p=>vis.includes(p[0])).length;
+ const both=ex.investigation&&ex.audit,most=n>=7;
+ let sc=n*5+(ex.investigation?25:0)+(ex.audit?25:0)+L*2; // max 50+50+6
+ let full=both&&most;
+ sc=Math.min(sc,full?100:94);
+ if(!full)sc=Math.min(sc,88);
+ let s=full?3:sc<20?0:sc<45?1:2;
+ const stage=$("stage");stage.dataset.s=s;
+ $("art").setAttribute("aria-label","A turtle that looks: "+LAB[s].toLowerCase()+".");
+ $("stamp").textContent=STAGES[s][0];
+ $("gauge").style.width=sc+"%";$("gaugeTxt").textContent="Calm: "+sc+"%"+(full?" (full)":"");
+ let msg=STAGES[s][1];
+ if(!full&&sc>=45&&!both)msg+=" It would be calmer still if both outside readings were ticked: it believes in reading both sides.";
+ if(!full&&both&&!most)msg+=" Both outside readings are ticked. A few more Ministry pages and it can nap.";
+ if(!$("say").dataset.fresh)$("say").textContent=msg;
+ $("tag").textContent=nm?nm:"Unnamed Turtle";
+ $("nm").value=nm;
+ const ul=$("pages");ul.textContent="";
+ PAGES.forEach(p=>{const on=vis.includes(p[0]);const li=document.createElement("li");if(on)li.className="on";
+  const ck=document.createElement("span");ck.className="ck";ck.textContent=on?"✓":"";ck.setAttribute("role","img");ck.setAttribute("aria-label",on?"visited":"not yet visited");
+  const d=document.createElement("div");const a=document.createElement("a");a.href=p[0];a.textContent=p[1];const sm=document.createElement("small");sm.textContent=p[2];
+  d.appendChild(a);d.appendChild(sm);li.appendChild(ck);li.appendChild(d);ul.appendChild(li)});
+ document.querySelectorAll("#ext input").forEach(i=>{i.checked=!!ex[i.dataset.k]});
+ const nx=PAGES.find(p=>!vis.includes(p[0]));
+ const rd=$("read");
+ if(nx){rd.href=nx[0];rd.textContent="Read to it: "+nx[1]}
+ else if(!ex.investigation){rd.href="https://mudita.review/";rd.textContent="Read to it: the investigation"}
+ else if(!ex.audit){rd.href="https://mudita-review-review.vercel.app/";rd.textContent="Read to it: the audit"}
+ else{rd.href="../";rd.textContent="Nothing left to read. Back to the lobby."}
+ $("cert").hidden=!full;
+ if(full){$("certName").textContent=(nm||"This turtle")+" has read both sides and gone for a nap."}
+}
+let lastFlash;
+function say(t){const e=$("say");e.textContent=t;e.dataset.fresh="1";clearTimeout(lastFlash);lastFlash=setTimeout(()=>{delete e.dataset.fresh;render()},6000)}
+$("lettuce").addEventListener("click",()=>{
+ const n=lett();
+ if(n>=3){say("The turtle declines a fourth lettuce. It is, it says, “comfortably lettuced”.");return}
+ store.set("ministryPetLettuce",String(n+1));
+ const w=["The turtle accepts the lettuce. Calm rises by a tiny amount.","A second lettuce. The turtle chews with great dignity.","A third lettuce. The turtle gives you a look of deep respect."];
+ say(w[n]);render();$("say").textContent=w[n];
+});
+$("save").addEventListener("click",()=>{const v=$("nm").value.trim().slice(0,24);if(v)store.set("ministryPetName",v);else store.del("ministryPetName");
+ say(v?"The tag is pinned on. The turtle approves of the name.":"The tag has been removed. The turtle is, again, unnamed and unbothered.");render();});
+document.querySelectorAll("#ext input").forEach(i=>i.addEventListener("change",()=>{const e=ext();e[i.dataset.k]=i.checked;store.set("ministryPetExternal",JSON.stringify(e));
+ say(i.checked?"Noted, on your honour. The turtle writes it in a very small ledger.":"Unticked. No judgement. The turtle will wait.");render();}));
+function arm(){const r=$("rst");r.textContent="";
+ const p=document.createElement("span");p.textContent="Really reset the turtle? ";p.style.alignSelf="center";
+ const y=document.createElement("button");y.type="button";y.textContent="Yes, reset";
+ const n=document.createElement("button");n.type="button";n.textContent="No, keep it";
+ y.onclick=()=>{["ministryPetName","ministryPetExternal","ministryPetLettuce"].forEach(k=>store.del(k));
+  try{Object.keys(localStorage).filter(k=>k.indexOf("ministryPet")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  disarm();say("The turtle has been reset. It does not remember, and is fine.");render()};
+ n.onclick=disarm;r.appendChild(p);r.appendChild(y);r.appendChild(n);n.focus()}
+function disarm(){const r=$("rst");r.textContent="";const b=document.createElement("button");b.type="button";b.id="r1";b.textContent="Reset the turtle";b.onclick=arm;r.appendChild(b)}
+$("r1").onclick=arm;
+render();
+}
+</script>
+</body>
+</html>

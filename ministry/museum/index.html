@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Museum of Promises — Ministry of Calm</title>
+<meta name="description" content="A small museum of what was said, what arrived, and what is still on its way. Kept promises are shown with the ribbon cut. Pending ones wait kindly. The gift shop sells nothing.">
+<meta property="og:title" content="The Museum of Promises">
+<meta property="og:description" content="Ten cases, five open, five waiting. A gift shop that sells nothing and does not include an app store.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/museum/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.plan{width:100%;height:auto;display:block;margin:14px 0;border:2px solid var(--ink);background:var(--paper)}
+.plan text{font-family:"Departure Mono",ui-monospace,monospace;fill:currentColor}
+.plan a:focus-visible rect,.plan a:hover rect{stroke-width:4}
+.plan .tt{animation:stroll 12s ease-in-out infinite alternate}
+@keyframes stroll{from{transform:translate(70px,196px)}to{transform:translate(520px,196px)}}
+@media (prefers-reduced-motion:reduce){.plan .tt{animation:none;transform:translate(70px,196px)}}
+.wing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:16px 0}
+.case{display:flex;flex-direction:column;gap:0;min-width:0}
+.glass{position:relative;border:3px solid var(--ink);padding:12px 12px 14px;background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 30%,rgba(127,127,127,.08) 55%,rgba(255,255,255,.12) 100%),var(--paper);box-shadow:inset 0 0 22px rgba(127,127,127,.28),inset 0 0 0 4px var(--line)}
+.glass::after{content:"";position:absolute;top:0;left:12%;width:14%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,.18),rgba(255,255,255,0));transform:skewX(-14deg);pointer-events:none}
+.is-closed .glass{box-shadow:inset 0 0 30px rgba(127,127,127,.42),inset 0 0 0 4px var(--line)}
+.art{width:100%;height:auto;display:block;color:var(--ink)}
+.note{font-size:15px;margin:6px 0 0;position:relative}
+.stamp{position:absolute;top:10px;right:10px;font:13px "Departure Mono",ui-monospace,monospace;border:2px solid;padding:2px 8px;transform:rotate(6deg);z-index:1;background:var(--paper)}
+.stamp.ok{color:var(--green);border-color:var(--green)}.stamp.wait{color:#b3261e;border-color:#b3261e}
+.plaque{margin:0;padding:10px 14px;background:linear-gradient(135deg,#8a6d2b,#d9b75c 45%,#a8872f);color:#1b1405;border:2px solid #5d4915;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.plaque dt{font-family:"Departure Mono",ui-monospace,monospace;font-size:12px;text-transform:uppercase;opacity:.75}
+.plaque dd{margin:0;overflow-wrap:anywhere}.plaque a{color:#1b1405;text-decoration:underline}
+.lid{margin-top:8px;font:13px "Departure Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:5px 10px;cursor:pointer;position:relative}
+.lidmsg{display:block;font-size:14px;color:var(--mute);min-height:1.3em;margin-top:4px;position:relative}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:18px 0}
+.visit div{border:2px solid var(--ink);background:var(--paper);padding:12px 14px}
+.visit b{display:block;font:36px "Departure Mono",ui-monospace,monospace;font-weight:400;line-height:1.1}
+.visit span{font-size:14px;color:var(--mute)}
+.visit .good b{color:var(--green)}
+.bar{display:flex;height:34px;border:2px solid var(--ink);margin:10px 0 4px}
+.bar i{display:block;height:100%}
+.wall{border:3px dashed var(--ink);padding:14px 16px;margin:14px 0;background:var(--paper)}
+.wall .label{border:1px solid var(--line);border-left:6px solid var(--yel);padding:8px 12px;margin:10px 0;font-size:15px}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.shop figure{margin:0;border:2px solid var(--ink);padding:8px;background:var(--paper);text-align:center;font-size:13px}
+.shop svg{width:100%;height:auto;color:var(--ink)}
+.rules li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../inquiry/">Turtle Inquiry</a> · <a href="../journal/v1n3/">Journal 1(3)</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Department of Cultural Heritage (Slow) · Museum No. 1</span><span>21 December 2026</span></div>
+<h1>The Museum of Promises</h1>
+<p class="sub">what was said, what arrived, and what is still on its way. Open daily. Admission is one deep breath.</p>
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: This museum celebrates delivery. It has no wing for shame, because the architect was a turtle and could not find a reason to build one.</p>
+
+<div class="box"><p>Every exhibit uses only words already quoted on the Ministry’s <a href="../inquiry/">Inquiry</a> and <a href="../journal/v1n3/">Journal 1(3)</a> pages, with the public source beside it. Dates are the company’s own. If a case is closed, it is closed because the thing has not shipped, not because anyone failed.</p></div>
+
+<h2>Floor plan</h2>
+<svg class="plan" viewBox="0 0 640 270" role="img" aria-label="Floor plan of the Museum of Promises: an entrance, the Hall of Kept Promises, the Pending Gallery, the Room of Labels Still on the Wall, and a gift shop. A turtle strolls along the corridor.">
+<rect x="8" y="8" width="624" height="254" fill="none" stroke="currentColor" stroke-width="3"/>
+<a href="#kept"><rect x="20" y="20" width="250" height="130" fill="var(--green)" fill-opacity=".18" stroke="currentColor" stroke-width="2"/><text x="32" y="46" font-size="15">HALL OF KEPT PROMISES</text><text x="32" y="68" font-size="12">5 cases · ribbons cut</text><g fill="#fcd50e" stroke="currentColor"><path d="M230 90l5 11 12 2-9 8 3 12-11-6-11 6 3-12-9-8 12-2z"/></g><path d="M40 110h60M40 124h60" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/></a>
+<a href="#pending"><rect x="280" y="20" width="200" height="130" fill="#b3261e" fill-opacity=".12" stroke="currentColor" stroke-width="2"/><text x="292" y="46" font-size="15">PENDING GALLERY</text><text x="292" y="68" font-size="12">5 cases · waiting kindly</text><rect x="380" y="92" width="22" height="18" fill="#fcd50e" stroke="currentColor"/><path d="M385 92v-8a6 6 0 0 1 12 0v8" fill="none" stroke="currentColor" stroke-width="2"/></a>
+<a href="#wall"><rect x="490" y="20" width="132" height="130" fill="#fcd50e" fill-opacity=".2" stroke="currentColor" stroke-width="2"/><text x="500" y="46" font-size="13">LABELS STILL</text><text x="500" y="62" font-size="13">ON THE WALL</text><text x="500" y="84" font-size="12">3 labels</text><rect x="516" y="96" width="56" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></a>
+<rect x="20" y="168" width="40" height="84" fill="none" stroke="currentColor" stroke-width="2"/><text x="26" y="215" font-size="11">IN</text>
+<text x="200" y="186" font-size="11" opacity=".7">the long corridor (the turtle is in no hurry)</text>
+<a href="#shop"><rect x="500" y="168" width="122" height="84" fill="var(--yel)" fill-opacity=".25" stroke="currentColor" stroke-width="2"/><text x="512" y="194" font-size="13">GIFT SHOP</text><text x="512" y="212" font-size="11">sells nothing</text></a>
+<g><g class="tt"><ellipse cx="0" cy="0" rx="26" ry="16" fill="var(--green)"/><path d="M-14-10l8 20M0-14v28M14-10l-8 20" stroke="var(--paper)" stroke-width="2" fill="none"/><circle cx="32" cy="-3" r="8" fill="var(--green)"/><circle cx="35" cy="-5" r="1.6" fill="var(--paper)"/><rect x="-18" y="12" width="9" height="8" rx="3" fill="var(--green)"/><rect x="10" y="12" width="9" height="8" rx="3" fill="var(--green)"/></g></g>
+<path d="M270 90h10M480 90h10M60 168V150" stroke="var(--paper)" stroke-width="6"/>
+</svg>
+
+<h2 id="kept">The Hall of Kept Promises</h2>
+<p>Here the ribbons have been cut by the turtle, who is very good with scissors for an animal with no hands. Each case is open, which means you may look at the thing, and the thing may be used.</p>
+<div class="wing">
+<article class="case is-open" id="c1" data-status="open">
+<div class="glass"><span class="stamp ok">KEPT</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="An open glass case with a cut red ribbon and a small turtle holding scissors"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M30 40l-18-20h60z" fill="currentColor" opacity=".12" stroke="currentColor"/><path d="M40 82h42l6 8-6 8H40z M160 82h-42l-6 8 6 8h42z" fill="#b3261e"/><path d="M92 78l16 24M108 78L92 102" stroke="currentColor" stroke-width="2"/><ellipse cx="100" cy="64" rx="22" ry="13" fill="var(--green)"/><path d="M84 64h32M100 52v24" stroke="var(--paper)" stroke-width="2"/><circle cx="127" cy="60" r="6" fill="var(--green)"/><circle cx="129" cy="58" r="1.2" fill="var(--paper)"/><g fill="#fcd50e" stroke="currentColor"><path d="M150 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M40 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg><p class="note">It arrived, by way of a dated slot.</p></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Uninstalling sideloaded apps</b></dd><dt>Date said</dt><dd>Radar to release in about 110 days</dd><dt>Where</dt><dd><a href="../journal/v1n3/">Journal 1(3), paper 1</a></dd><dt>What was said</dt><dd>A related item, uninstalling sideloaded apps, went from radar to release in about 110 days, by way of a dated slot.</dd><dt>Status</dt><dd>Kept. Delivered and usable.</dd><dt>Case opened</dt><dd>Yes, ribbon cut by the turtle</dd></dl></article>
+<article class="case is-open" id="c2" data-status="open">
+<div class="glass"><span class="stamp ok">KEPT</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="An open glass case with a cut red ribbon and a small turtle holding scissors"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M30 40l-18-20h60z" fill="currentColor" opacity=".12" stroke="currentColor"/><path d="M40 82h42l6 8-6 8H40z M160 82h-42l-6 8 6 8h42z" fill="#b3261e"/><path d="M92 78l16 24M108 78L92 102" stroke="currentColor" stroke-width="2"/><ellipse cx="100" cy="64" rx="22" ry="13" fill="var(--green)"/><path d="M84 64h32M100 52v24" stroke="var(--paper)" stroke-width="2"/><circle cx="127" cy="60" r="6" fill="var(--green)"/><circle cx="129" cy="58" r="1.2" fill="var(--paper)"/><g fill="#fcd50e" stroke="currentColor"><path d="M150 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M40 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg><p class="note">Said at launch, and the Journal confirms it can be hidden.</p></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>The hide switch</b></dd><dt>Date said</dt><dd>29 October 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/16074/25" rel="noopener">t/16074/25</a></dd><dt>What was said</dt><dd>At launch the store can be hidden but not uninstalled in settings.</dd><dt>Status</dt><dd>Kept. Delivered and usable.</dd><dt>Case opened</dt><dd>Yes, ribbon cut by the turtle</dd></dl></article>
+<article class="case is-open" id="c3" data-status="open">
+<div class="glass"><span class="stamp ok">KEPT</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="An open glass case with a cut red ribbon and a small turtle holding scissors"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M30 40l-18-20h60z" fill="currentColor" opacity=".12" stroke="currentColor"/><path d="M40 82h42l6 8-6 8H40z M160 82h-42l-6 8 6 8h42z" fill="#b3261e"/><path d="M92 78l16 24M108 78L92 102" stroke="currentColor" stroke-width="2"/><ellipse cx="100" cy="64" rx="22" ry="13" fill="var(--green)"/><path d="M84 64h32M100 52v24" stroke="var(--paper)" stroke-width="2"/><circle cx="127" cy="60" r="6" fill="var(--green)"/><circle cx="129" cy="58" r="1.2" fill="var(--paper)"/><g fill="#fcd50e" stroke="currentColor"><path d="M150 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M40 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg><p class="note">A small promise, kept quietly. The Museum cheers.</p></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Passing the feedback on</b></dd><dt>Date said</dt><dd>4 December 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/16572/70" rel="noopener">t/16572/70</a></dd><dt>What was said</dt><dd>Others have asked for removal too; all feedback passed on.</dd><dt>Status</dt><dd>Kept. Delivered and usable.</dd><dt>Case opened</dt><dd>Yes, ribbon cut by the turtle</dd></dl></article>
+<article class="case is-open" id="c4" data-status="open">
+<div class="glass"><span class="stamp ok">KEPT</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="An open glass case with a cut red ribbon and a small turtle holding scissors"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M30 40l-18-20h60z" fill="currentColor" opacity=".12" stroke="currentColor"/><path d="M40 82h42l6 8-6 8H40z M160 82h-42l-6 8 6 8h42z" fill="#b3261e"/><path d="M92 78l16 24M108 78L92 102" stroke="currentColor" stroke-width="2"/><ellipse cx="100" cy="64" rx="22" ry="13" fill="var(--green)"/><path d="M84 64h32M100 52v24" stroke="var(--paper)" stroke-width="2"/><circle cx="127" cy="60" r="6" fill="var(--green)"/><circle cx="129" cy="58" r="1.2" fill="var(--paper)"/><g fill="#fcd50e" stroke="currentColor"><path d="M150 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M40 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg><p class="note">A whole gallery in one case.</p></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>The dated roadmap items</b></dd><dt>Date said</dt><dd>June 2025 to November 2026</dd><dt>Where</dt><dd><a href="../journal/v1n3/">Journal 1(3), paper 1</a></dd><dt>What was said</dt><dd>Month, quarter or season targets met: 28 of 33. Median time to ship: 57 days. Of items old enough to judge, 30 of 40 (75%) shipped.</dd><dt>Status</dt><dd>Kept. Delivered and usable.</dd><dt>Case opened</dt><dd>Yes, ribbon cut by the turtle</dd></dl></article>
+<article class="case is-open" id="c5" data-status="open">
+<div class="glass"><span class="stamp ok">KEPT</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="An open glass case with a cut red ribbon and a small turtle holding scissors"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M30 40l-18-20h60z" fill="currentColor" opacity=".12" stroke="currentColor"/><path d="M40 82h42l6 8-6 8H40z M160 82h-42l-6 8 6 8h42z" fill="#b3261e"/><path d="M92 78l16 24M108 78L92 102" stroke="currentColor" stroke-width="2"/><ellipse cx="100" cy="64" rx="22" ry="13" fill="var(--green)"/><path d="M84 64h32M100 52v24" stroke="var(--paper)" stroke-width="2"/><circle cx="127" cy="60" r="6" fill="var(--green)"/><circle cx="129" cy="58" r="1.2" fill="var(--paper)"/><g fill="#fcd50e" stroke="currentColor"><path d="M150 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M40 14l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg><p class="note">Not a promise as such, but a correction made, and hung here with pleasure.</p></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Standalone shop listings, corrected</b></dd><dt>Date said</dt><dd>Checked 21 December 2026</dd><dt>Where</dt><dd><a href="../inquiry/#retail">Inquiry, finding 1.4</a></dd><dt>What was said</dt><dd>The standalone Kompakt listings now describe InkApps correctly.</dd><dt>Status</dt><dd>Kept. Delivered and usable.</dd><dt>Case opened</dt><dd>Yes, ribbon cut by the turtle</dd></dl></article>
+</div>
+
+<h2 id="pending">The Pending Gallery</h2>
+<p>These cases are closed. Not because anything went wrong, but because the thing inside has not shipped yet, and the Museum does not open a case early. Please do not shake the glass.</p>
+<div class="wing">
+<article class="case is-closed" id="c6" data-status="closed">
+<div class="glass"><span class="stamp wait">PENDING</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="A closed glass case with an uncut ribbon and a small padlock, with a turtle waiting outside"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M40 82h120v14H40z" fill="#b3261e" opacity=".55"/><path d="M92 89h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><text x="100" y="60" text-anchor="middle" font-size="26" fill="currentColor" opacity=".35">?</text><rect x="92" y="28" width="16" height="12" fill="#fcd50e" stroke="currentColor"/><path d="M95 28v-5a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="176" cy="94" rx="12" ry="7" fill="var(--green)"/><circle cx="190" cy="92" r="4" fill="var(--green)"/></svg><p class="note">The company was honest that this is a consideration. Closed, kindly, until something ships.</p><button type="button" class="lid" data-for="c6">Try the lid</button><span class="lidmsg" id="m-c6" role="status"></span></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Considering a removable InkApps</b></dd><dt>Date said</dt><dd>3 December 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/16385/152" rel="noopener">t/16385/152</a></dd><dt>What was said</dt><dd>“We hadn’t planned to make InkApps itself removable, but after reading your comments, we’ll definitely consider it”, but “cannot promise”.</dd><dt>Status</dt><dd>Pending. Not yet on the shelves.</dd><dt>Case opened</dt><dd>—</dd></dl></article>
+<article class="case is-closed" id="c7" data-status="closed">
+<div class="glass"><span class="stamp wait">PENDING</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="A closed glass case with an uncut ribbon and a small padlock, with a turtle waiting outside"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M40 82h120v14H40z" fill="#b3261e" opacity=".55"/><path d="M92 89h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><text x="100" y="60" text-anchor="middle" font-size="26" fill="currentColor" opacity=".35">?</text><rect x="92" y="28" width="16" height="12" fill="#fcd50e" stroke="currentColor"/><path d="M95 28v-5a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="176" cy="94" rx="12" ry="7" fill="var(--green)"/><circle cx="190" cy="92" r="4" fill="var(--green)"/></svg><p class="note">Journal 1(3): watch for the date, not the radar.</p><button type="button" class="lid" data-for="c7">Try the lid</button><span class="lidmsg" id="m-c7" role="status"></span></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Uninstall Built-in Apps</b></dd><dt>Date said</dt><dd>Roadmap, “on our radar for 2027”</dd><dt>Where</dt><dd><a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/" rel="noopener">Roadmap</a></dd><dt>What was said</dt><dd>“Uninstall Built-in Apps: remove selected preinstalled apps you don’t use, as long as they aren’t essential to the operating system.”</dd><dt>Status</dt><dd>Pending. Not yet on the shelves.</dd><dt>Case opened</dt><dd>—</dd></dl></article>
+<article class="case is-closed" id="c8" data-status="closed">
+<div class="glass"><span class="stamp wait">PENDING</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="A closed glass case with an uncut ribbon and a small padlock, with a turtle waiting outside"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M40 82h120v14H40z" fill="#b3261e" opacity=".55"/><path d="M92 89h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><text x="100" y="60" text-anchor="middle" font-size="26" fill="currentColor" opacity=".35">?</text><rect x="92" y="28" width="16" height="12" fill="#fcd50e" stroke="currentColor"/><path d="M95 28v-5a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="176" cy="94" rx="12" ry="7" fill="var(--green)"/><circle cx="190" cy="92" r="4" fill="var(--green)"/></svg><p class="note">Steps take time. A plinth has been reserved.</p><button type="button" class="lid" data-for="c8">Try the lid</button><span class="lidmsg" id="m-c8" role="status"></span></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Built-in apps, deletable step by step</b></dd><dt>Date said</dt><dd>3 December 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/16572/64" rel="noopener">t/16572/64</a></dd><dt>What was said</dt><dd>Built-in apps will become deletable step by step; deleting the store itself is “a bigger discussion”.</dd><dt>Status</dt><dd>Pending. Not yet on the shelves.</dd><dt>Case opened</dt><dd>—</dd></dl></article>
+<article class="case is-closed" id="c9" data-status="closed">
+<div class="glass"><span class="stamp wait">PENDING</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="A closed glass case with an uncut ribbon and a small padlock, with a turtle waiting outside"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M40 82h120v14H40z" fill="#b3261e" opacity=".55"/><path d="M92 89h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><text x="100" y="60" text-anchor="middle" font-size="26" fill="currentColor" opacity=".35">?</text><rect x="92" y="28" width="16" height="12" fill="#fcd50e" stroke="currentColor"/><path d="M95 28v-5a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="176" cy="94" rx="12" ry="7" fill="var(--green)"/><circle cx="190" cy="92" r="4" fill="var(--green)"/></svg><p class="note">Another consideration, filed exactly as worded.</p><button type="button" class="lid" data-for="c9">Try the lid</button><span class="lidmsg" id="m-c9" role="status"></span></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Some extra friction</b></dd><dt>Date said</dt><dd>4 December 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/16572/68" rel="noopener">t/16572/68</a></dd><dt>What was said</dt><dd>“We can consider adding some extra friction to accessing InkApps.”</dd><dt>Status</dt><dd>Pending. Not yet on the shelves.</dd><dt>Case opened</dt><dd>—</dd></dl></article>
+<article class="case is-closed" id="c10" data-status="closed">
+<div class="glass"><span class="stamp wait">PENDING</span><svg class="art" viewBox="0 0 200 110" role="img" aria-label="A closed glass case with an uncut ribbon and a small padlock, with a turtle waiting outside"><path d="M20 100h160" stroke="currentColor" stroke-width="3"/><path d="M30 100V40l14-14h112l14 14v60z" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M40 82h120v14H40z" fill="#b3261e" opacity=".55"/><path d="M92 89h16" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><text x="100" y="60" text-anchor="middle" font-size="26" fill="currentColor" opacity=".35">?</text><rect x="92" y="28" width="16" height="12" fill="#fcd50e" stroke="currentColor"/><path d="M95 28v-5a5 5 0 0 1 10 0v5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="176" cy="94" rx="12" ry="7" fill="var(--green)"/><circle cx="190" cy="92" r="4" fill="var(--green)"/></svg><p class="note">The Museum does not know what the team answered. It knows the company has not committed.</p><button type="button" class="lid" data-for="c10">Try the lid</button><span class="lidmsg" id="m-c10" role="status"></span></div>
+<dl class="plaque"><dt>Exhibit</dt><dd><b>Asking whether the store could be optional</b></dd><dt>Date said</dt><dd>14 September 2026</dd><dt>Where</dt><dd><a href="https://forum.mudita.com/t/15488/12" rel="noopener">t/15488/12</a></dd><dt>What was said</dt><dd>The point is valid; will ask whether the store can be optional or removable.</dd><dt>Status</dt><dd>Pending. Not yet on the shelves.</dd><dt>Case opened</dt><dd>—</dd></dl></article>
+</div>
+
+<h2 id="wall">Labels still on the wall</h2>
+<p>This room is plainly not a case room. A label is a statement still on display, not a promise, so none of these are counted below. The Museum shows them because a good museum keeps its labels correct, and curators do appreciate a nudge.</p>
+<div class="wall" role="group" aria-label="Three labels still on the wall">
+<svg viewBox="0 0 420 60" role="img" aria-label="A hook on a wall with an empty picture frame, waiting to be replaced" style="width:100%;max-width:420px;height:auto;color:var(--ink)"><path d="M210 4v12M196 16l14-12 14 12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="150" y="18" width="120" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><text x="210" y="42" text-anchor="middle" font-size="12" fill="currentColor" font-family="Departure Mono,monospace">(label under review)</text></svg>
+<div class="label"><b>“…does not include an app store…”</b> Two bundle listings on the company’s own shop still answer “Does Mudita Kompakt support third-party apps?” this way, on pages whose own menus link to InkApps. Checked 21 December 2026. <a href="../inquiry/#retail">Inquiry, finding 1.4</a>. The standalone listings are already corrected (see case 5).</div>
+<div class="label"><b>Three years or five.</b> The same two bundle listings disagree about updates: one promises 3 years of software and security updates, the other 5. <a href="../inquiry/#retail">Inquiry, finding 1.4</a>.</div>
+<div class="label"><b>“Without an app store.”</b> The Calm Tech Institute’s list of certified products still describes the Kompakt as running Android 12 “without an app store”. <a href="../journal/v1n3/">Journal 1(3), paper 3</a>.</div>
+</div>
+
+<h2>Visitor numbers</h2>
+<div class="visit" id="visit">
+<div><b id="n-all">10</b><span>cases in total</span></div>
+<div class="good"><b id="n-open">5</b><span>open, ribbon cut</span></div>
+<div><b id="n-closed">5</b><span>closed, waiting</span></div>
+<div><b>3</b><span>labels on the wall (not counted)</span></div>
+</div>
+<div class="bar" role="img" aria-label="Half the cases are open and half are closed" id="bar"><i style="width:50%;background:var(--green)"></i><i style="width:50%;background:repeating-linear-gradient(45deg,#b3261e 0 6px,transparent 6px 12px);opacity:.6"></i></div>
+<p class="key" style="font-size:14px;color:var(--mute)">green: open, delivered · hatched: closed, waiting. The first half is already built.</p>
+<p>The record behind the Hall: of 40 roadmap items old enough to judge, 30 shipped, and when the company gives an item a month, quarter or season it usually ships, typically within two months (<a href="../journal/v1n3/">Journal 1(3)</a>). The Museum reads this as a reason to hope, and has ordered extra ribbon.</p>
+
+<h2>Rules of the museum</h2>
+<ol class="rules">
+<li><b>A case opens only when the thing ships and can be used.</b> Not when it is announced, hoped for, or on a radar.</li>
+<li><b>The Museum does not count intentions as failures.</b> “We’ll consider it” goes in a closed case, with a plaque saying so, and no frown.</li>
+<li><b>Dates are the company’s own.</b> The Museum sets none. If the company says “2027”, the plaque says “2027”.</li>
+<li><b>Labels are not promises.</b> They live in their own room.</li>
+<li><b>Cheering is encouraged.</b> Please cheer quietly near the e-ink.</li>
+</ol>
+<p>Cases that arrive will be opened with a small ceremony and a lettuce leaf. If the Museum has something wrong, it will correct it in public, as every Ministry page does.</p>
+
+<h2 id="shop">The gift shop</h2>
+<p>The shop sells nothing. It says so on a sign, and the sign is correct. The shop also <b>does not include an app store</b>, which, unlike a certain label, is true here.</p>
+<div class="shop" role="group" aria-label="Shelves of things the shop does not sell">
+<figure><svg viewBox="0 0 100 70" role="img" aria-label="An empty shelf"><path d="M6 60h88M12 60V20M88 60V20M12 40h76" stroke="currentColor" stroke-width="3" fill="none"/></svg>Tote bag (none)</figure>
+<figure><svg viewBox="0 0 100 70" role="img" aria-label="A plush turtle with a price tag reading nothing"><ellipse cx="50" cy="42" rx="26" ry="16" fill="var(--green)"/><circle cx="82" cy="38" r="8" fill="var(--green)"/><path d="M36 30l8 24M50 26v32M64 30l-8 24" stroke="var(--paper)" stroke-width="2"/><rect x="40" y="6" width="22" height="12" fill="#fcd50e" stroke="currentColor"/><text x="51" y="15" text-anchor="middle" font-size="8" fill="currentColor">£0</text></svg>Plush turtle (look, don’t buy)</figure>
+<figure><svg viewBox="0 0 100 70" role="img" aria-label="A snow globe with a tiny phone inside"><circle cx="50" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="3"/><rect x="43" y="20" width="14" height="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 60h40l-6-8H36z" fill="currentColor" opacity=".4"/></svg>Calm snow globe (it does not snow)</figure>
+<figure><svg viewBox="0 0 100 70" role="img" aria-label="A ribbon on a spool with a pair of scissors"><circle cx="30" cy="36" r="18" fill="#b3261e"/><circle cx="30" cy="36" r="6" fill="var(--paper)"/><path d="M60 22l30 28M60 50l30-28" stroke="currentColor" stroke-width="3"/><circle cx="58" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="58" cy="52" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Ribbon, cut to order</figure>
+</div>
+<p class="notes">Exit through the gift shop is optional. The turtle suggests exiting through the front, slowly.</p>
+
+<h2>Method</h2>
+<p class="notes">Every exhibit’s wording comes from the Ministry’s own <a href="../inquiry/">Turtle Inquiry</a> and <a href="../journal/v1n3/">Journal of Calm Studies 1(3)</a>, as at 21 December 2026; the sources are the public ones linked on each plaque. “Kept” is used only where those pages show the thing arrived (or, for a correction, where the Inquiry found it done). Anything not shown there is left out, not guessed. The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread. Corrections are made in public.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const cs=[...document.querySelectorAll('.case')];
+const o=cs.filter(c=>c.dataset.status==='open').length,t=cs.length,x=t-o;
+document.getElementById('n-all').textContent=t;
+document.getElementById('n-open').textContent=o;
+document.getElementById('n-closed').textContent=x;
+const b=document.getElementById('bar').children;
+b[0].style.width=(100*o/t)+'%';b[1].style.width=(100*x/t)+'%';
+const msgs=['Locked. The Museum does not open cases early.','Still locked. The turtle is checking the date.','Please do not rattle the glass.','It will open when the thing ships. The lettuce is ready.'];
+const n={};
+document.querySelectorAll('.lid').forEach(btn=>btn.addEventListener('click',()=>{
+ const id=btn.dataset.for;n[id]=((n[id]||0)+1);
+ document.getElementById('m-'+id).textContent=msgs[(n[id]-1)%msgs.length];
+}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snakes and Ladders: The 2.0 Rollout Edition — Ministry of Calm</title>
+<meta name="description" content="A playable board game of the 2.0 rollout. Every ladder and every snake is a real event from the thread, for the company and for the community. Roll slowly.">
+<meta property="og:title" content="Snakes and Ladders: The 2.0 Rollout Edition">
+<meta property="og:description" content="Climb for reading the release notes. Slide for arguing about whether someone read them. A board game with a key.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/ladders/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.hero{display:block;width:100%;height:auto;margin:6px 0 14px;border:2px solid var(--ink);background:var(--paper)}
+.stampbox{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 18px;font:13px "Departure Mono",ui-monospace,monospace}
+.stampbox span{border:2px solid #b3261e;color:#b3261e;padding:2px 8px;transform:rotate(-2deg);letter-spacing:.04em}
+.stampbox span:nth-child(2){border-color:var(--green);color:var(--green);transform:rotate(1.5deg)}
+.stampbox span:nth-child(3){transform:rotate(-1deg)}
+.board{display:block;width:100%;max-width:640px;height:auto;margin:10px auto;border:3px solid var(--ink);background:var(--paper)}
+.board text{font-family:"Departure Mono",ui-monospace,monospace;fill:var(--ink)}
+.board .tok{transition:transform .45s ease-in-out}
+@media (prefers-reduced-motion:reduce){.board .tok{transition:none}}
+.desk{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;border:2px solid var(--ink);background:var(--paper);padding:14px;margin:12px 0}
+.desk svg{width:84px;height:84px}
+.desk button,.ctl button{font:15px "Departure Mono",ui-monospace,monospace;background:var(--deep);color:#f4f1dc;border:2px solid var(--ink);padding:10px 16px;cursor:pointer;min-height:44px}
+.desk button:hover,.ctl button:hover{background:var(--green);color:var(--paper)}
+.desk button:disabled{opacity:.5;cursor:default}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ctl button{background:var(--paper);color:var(--ink)}
+.ctl button:hover{background:var(--yel);color:#14200f}
+#res{margin:6px 0 0;font-size:17px}
+#card{border:2px dashed var(--ink);padding:10px 14px;margin:10px 0;min-height:3.4em}
+#card.up{border-color:var(--green)}#card.down{border-color:#b3261e}
+#log{font-size:15px;margin:8px 0;padding-left:20px;max-height:240px;overflow:auto}
+#log li{margin:2px 0}
+.who{font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute)}
+.win{display:none;border:3px solid var(--green);padding:14px;text-align:center;margin:12px 0}
+.win.on{display:block}
+.win svg{width:min(100%,260px);height:auto}
+td.id,th.id{white-space:nowrap}
+.up-t{color:var(--green)}.dn-t{color:#b3261e}
+.scroll{overflow-x:auto}
+@media (max-width:480px){.desk{grid-template-columns:1fr;justify-items:start}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Office of Recreation · Form 2.0-S&amp;L</span><span>21 December 2026</span></div>
+<h1>Snakes and Ladders: The 2.0 Rollout Edition</h1>
+<p class="sub">a board game for one or two players, a turtle, and a die the Ministry has been assured is fair</p>
+
+<svg class="hero" viewBox="0 0 640 170" role="img" aria-label="A turtle with a cardboard crown stands at the foot of a ladder next to a smiling green snake wearing a name badge. A lettuce leaf cheers from the top.">
+<rect x="0" y="130" width="640" height="40" fill="var(--line)"/>
+<g stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"><line x1="300" y1="135" x2="372" y2="18"/><line x1="326" y1="140" x2="398" y2="23"/></g>
+<g stroke="#8a5a2b" stroke-width="4"><line x1="310" y1="118" x2="336" y2="124"/><line x1="324" y1="95" x2="350" y2="101"/><line x1="338" y1="72" x2="364" y2="78"/><line x1="352" y1="49" x2="378" y2="55"/></g>
+<g transform="translate(160 118)"><ellipse cx="0" cy="8" rx="46" ry="12" fill="#000" opacity=".12"/><ellipse cx="0" cy="-8" rx="42" ry="28" fill="#2f7a1c" stroke="#14200f" stroke-width="3"/><path d="M-20-24L-6-30 10-30 24-22M-34-6H34M-20 8L-8-6M8-6L20 8" stroke="#14200f" stroke-width="2" fill="none"/><circle cx="52" cy="-10" r="15" fill="#6fb04f" stroke="#14200f" stroke-width="3"/><circle cx="57" cy="-14" r="2.6" fill="#14200f"/><path d="M52-4q6 4 11 0" stroke="#14200f" stroke-width="2" fill="none"/><path d="M42-26l5-14 5 8 5-8 5 14z" fill="var(--yel)" stroke="#14200f" stroke-width="2"/><rect x="-28" y="12" width="14" height="14" rx="3" fill="#6fb04f" stroke="#14200f" stroke-width="2"/><rect x="16" y="12" width="14" height="14" rx="3" fill="#6fb04f" stroke="#14200f" stroke-width="2"/></g>
+<g transform="translate(500 0)"><path d="M0 140C-40 130 60 110 20 90S-30 60 30 50" stroke="#b3261e" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M0 140C-40 130 60 110 20 90S-30 60 30 50" stroke="var(--yel)" stroke-width="4" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/><circle cx="38" cy="44" r="17" fill="#b3261e"/><circle cx="33" cy="40" r="4" fill="#fff"/><circle cx="45" cy="40" r="4" fill="#fff"/><circle cx="34" cy="40" r="1.8" fill="#000"/><circle cx="46" cy="40" r="1.8" fill="#000"/><path d="M32 51q6 5 12 0" stroke="#fff" stroke-width="2" fill="none"/><rect x="58" y="60" width="52" height="24" fill="#fff" stroke="#14200f" stroke-width="2"/><text x="84" y="76" font-size="11" text-anchor="middle" fill="#14200f" font-family="ui-monospace,monospace">v2.0</text></g>
+<g transform="translate(386 14) rotate(12)"><circle r="16" fill="#8cc761" stroke="#14200f" stroke-width="2"/><path d="M-9-2q9 14 18 0M0-14V10" stroke="#14200f" stroke-width="1.5" fill="none"/><circle cx="-5" cy="-4" r="1.6" fill="#14200f"/><circle cx="5" cy="-4" r="1.6" fill="#14200f"/></g>
+<text x="20" y="34" font-size="16" fill="var(--mute)" font-family="Departure Mono,ui-monospace,monospace">Please do not feed the snakes.</text>
+<text x="20" y="56" font-size="13" fill="var(--mute)" font-family="Departure Mono,ui-monospace,monospace">(They only wanted a way to remove the store.)</text>
+</svg>
+<div class="stampbox"><span>APPROVED IN PRINCIPLE</span><span>FAIR TO ALL PARTIES</span><span>NO PERSONS NAMED</span></div>
+
+<p>Race a turtle (and, if you like, a lettuce) from the start to the reply that is not yet dated. Each ladder and each snake is a real event or lesson from the thread, taken from the Ministry’s own pages: some belong to the company, some to the community, and some to the Ministry, which has earned its snake. The <a href="#key">Key to the board</a> says where each one comes from.</p>
+
+<div class="ctl">
+<button type="button" id="mode" aria-pressed="false">Players: 1 (solo)</button>
+<button type="button" id="newgame">New game</button>
+</div>
+
+<svg class="board" id="board" viewBox="0 0 640 640" role="img" aria-label="An eight by eight snakes and ladders board numbered 1 to 64, with eight ladders, six snakes and three turtle squares. The key below the board lists every one.">
+</svg>
+
+<div class="desk">
+<svg id="die" viewBox="0 0 84 84" role="img" aria-label="The die shows 1"><rect x="4" y="4" width="76" height="76" rx="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><g id="pips" fill="var(--ink)"></g></svg>
+<div>
+<span class="who" id="turn">Turtle’s turn.</span><br>
+<button type="button" id="roll">Roll the die</button>
+<p id="res" aria-live="polite" role="status">The turtle is on the start square. Roll when ready. There is no hurry.</p>
+</div>
+</div>
+<div id="card" aria-live="polite">The card for the square you land on appears here.</div>
+
+<div class="win" id="win" aria-live="polite">
+<svg viewBox="0 0 260 150" role="img" aria-label="A red rubber stamp reading Reply Pending, slightly crooked"><g transform="rotate(-8 130 75)"><rect x="12" y="25" width="236" height="100" rx="6" fill="none" stroke="#b3261e" stroke-width="6"/><text x="130" y="68" text-anchor="middle" font-size="26" fill="#b3261e" font-family="Departure Mono,ui-monospace,monospace">REPLY</text><text x="130" y="104" text-anchor="middle" font-size="26" fill="#b3261e" font-family="Departure Mono,ui-monospace,monospace">PENDING</text></g></svg>
+<p id="wintext"></p>
+</div>
+
+<h2>Turn log</h2>
+<ol id="log" reversed></ol>
+
+<h2>How to play</h2>
+<ul>
+<li>Roll, move, read the card. A ladder square (L) lifts you to its top. A snake’s head (S) drops you to its tail.</li>
+<li>Turtle squares (T) cost you a turn, taken calmly. The game will skip it for you; the turtle sees no need to rush.</li>
+<li>Reach square 64 with an exact or overshooting roll. Nobody bounces back: this is a calm game.</li>
+<li>In two-player mode the turtle and the lettuce share the button and take turns.</li>
+</ul>
+
+<h2 id="key">Key to the board</h2>
+<p>Every ladder and snake, with the real thing behind it. Sources are the Ministry’s own pages; dates are the record’s.</p>
+<div class="scroll"><table><thead><tr><th class="id">Square</th><th>What happened</th><th>Whose</th><th>Where from</th></tr></thead><tbody id="keybody"></tbody></table></div>
+
+<h2>A note on fairness</h2>
+<p>There are more ladders than snakes because the record has more kind moments than the thread’s mood suggests: the company answered in public, the community read carefully, and the slow mode was lifted early. Snakes fall on everyone, including the Ministry. Nothing here bears on the request itself; the <a href="../inquiry/#tracker">tracker</a> says what has changed.</p>
+<p class="notes">The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread. No person is named on this board. Real events, dates and figures come from the <a href="../timeline/">timeline</a>, the <a href="../inquiry/">Turtle Inquiry</a>, the <a href="../tone/">Tone Audit</a> and the <a href="../journal/v1n3/">Journal, 1(3)</a>.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const L=[
+{id:'L1',a:4,b:14,t:'You noticed the project was tendered in public, as the rules require. Climb 10.',e:'19 Dec 2023: the company publicly tenders the platform project’s first task, as the rules require.',w:'Company',h:'../timeline/',s:'Timeline, 19 Dec 2023'},
+{id:'L2',a:8,b:26,t:'A community manager replied the same day: the point was valid. Climb 18.',e:'14 Sep 2026: first request to remove the store; answered the same day, “valid”, with a promise to ask the team.',w:'Company',h:'../inquiry/#listen',s:'Inquiry 1.5, 1.7'},
+{id:'L3',a:12,b:31,t:'The store could be hidden from day one. It is not removal, but it is something. Climb 19.',e:'29 Oct 2026: at launch the store can be hidden, though not uninstalled.',w:'Company',h:'../inquiry/#listen',s:'Inquiry, Part I(C)'},
+{id:'L4',a:16,b:35,t:'You read the investigation AND the audit. Both. Climb 19.',e:'The Inquiry agrees with the audit on the grant and on intent, and with the investigation on the request. Both were sharp; both were useful.',w:'Community',h:'../tone/',s:'Tone Audit, 3a'},
+{id:'L5',a:21,b:42,t:'The founder explained why InkApps exists, and that built-in apps will become deletable step by step. Climb 21.',e:'30 Nov and 3 Dec 2026: reasons for the store set out; built-in apps to become deletable; removing the store itself “a bigger discussion”.',w:'Company',h:'../inquiry/#listen',s:'Inquiry, Part I(C)'},
+{id:'L6',a:28,b:48,t:'You read the audit carefully and saw that much of what looked hidden had been published. Climb 20.',e:'The audit showed much of what looked hidden had been published where the law required; the Tone Audit calls it the model reply.',w:'Community',h:'../tone/',s:'Tone Audit, 3a'},
+{id:'L7',a:36,b:55,t:'Slow mode lifted early, after the Community Manager’s first light reply. Climb 19.',e:'21 Dec 2026: the thread was placed in slow mode and lifted early the same morning, after the Community Manager’s first reply in it.',w:'Both',h:'../timeline/',s:'Timeline, 21 Dec 2026'},
+{id:'L8',a:44,b:60,t:'You read the support article. It now explains how to install apps. Climb 16.',e:'7 Dec 2026: the support article was updated for InkApps; it explains installing and removing apps through it.',w:'Company',h:'../inquiry/#retail',s:'Inquiry 1.4a'}
+];
+const S=[
+{id:'S1',a:59,b:38,t:'The store arrived with the update and stayed. No rollback, no removal in settings. Slide 21.',e:'18 Nov 2026, the one-way door: 2.0 can be declined, but once installed there is no going back and no removing the store in settings.',w:'Company',h:'../timeline/',s:'Timeline, 18 Nov; Inquiry Part I(D)'},
+{id:'S2',a:53,b:33,t:'A shop page still says “does not include an app store”. Slide 20.',e:'21 Dec 2026: two bundle listings still say the phone “does not include an app store”, and disagree on 3 or 5 years of updates.',w:'Company',h:'../inquiry/#retail',s:'Inquiry 1.4'},
+{id:'S3',a:46,b:24,t:'You looked for a straight path from the radar to a release. There is not one. Slide 22.',e:'“On our radar” for 2027, with no decision and no date; whether the store counts is not said. The Journal: watch for the date, not the radar.',w:'Company',h:'../journal/v1n3/#radar',s:'Journal 1(3), the radar'},
+{id:'S4',a:40,b:18,t:'You argued instead of reading. Slide down 22.',e:'Every sharp exchange outside the Ministry’s was about whether someone had read what they were replying to.',w:'Community',h:'../tone/',s:'Tone Audit, 2'},
+{id:'S5',a:30,b:11,t:'You posted a summary in place of reading the thing. Slide 19.',e:'A summary posted in place of reading is among the sharp exchanges the audit sorted under “reading”.',w:'Community',h:'../tone/',s:'Tone Audit, 2'},
+{id:'S6',a:57,b:37,t:'The Ministry answered with 18,000 words of jokes before reading past exhibit 6. Slide 20.',e:'The Ministry’s own sharpness was volume: about 18,000 words of jokes, a degree, a conference, a treaty and a turtle, before reading past exhibit 6.',w:'The Ministry',h:'../tone/',s:'Tone Audit, 4'}
+];
+const T=[
+{id:'T1',a:7,t:'A turtle square. You sit. You skip a turn, calmly.'},
+{id:'T2',a:34,t:'The turtle has found a lettuce. You skip a turn, calmly.'},
+{id:'T3',a:50,t:'The Ministry is breathing. Breathe with it. Skip a turn, calmly.'}
+];
+const pos=n=>{const i=n-1,r=Math.floor(i/8),c=r%2?7-i%8:i%8;return{x:c*80+40,y:(7-r)*80+40}};
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||bd).appendChild(e);return e};
+const bd=document.getElementById('board');
+const sp={};L.forEach(l=>sp[l.a]=l);S.forEach(s=>sp[s.a]=s);T.forEach(t=>sp[t.a]=t);
+// squares
+for(let n=1;n<=64;n++){const p=pos(n),sq=sp[n];
+ let f=(Math.floor((n-1)/8)+(n-1)%8)%2?'var(--bg)':'var(--paper)';
+ const r=el('rect',{x:p.x-40,y:p.y-40,width:80,height:80,fill:f,stroke:'var(--line)','stroke-width':1.5});
+ if(sq){const k=sq.id[0];el('rect',{x:p.x-40,y:p.y-40,width:80,height:80,fill:k==='L'?'#2f7a1c':k==='S'?'#b3261e':'#fcd50e',opacity:.22})}
+ const tn=el('text',{x:p.x-35,y:p.y-22,'font-size':19});tn.textContent=n;
+ if(sq){const tt=el('text',{x:p.x+36,y:p.y+34,'font-size':22,'text-anchor':'end','font-weight':'bold'});tt.textContent=sq.id;}
+}
+const st=el('text',{x:5,y:628,'font-size':18,fill:'var(--mute)'});st.textContent='START';
+const hm=el('text',{x:3,y:78+0,'font-size':0});
+const p64=pos(64);const th=el('text',{x:p64.x,y:p64.y+14,'font-size':20,'text-anchor':'middle'});th.textContent='HOME';
+const home=el('text',{x:p64.x,y:p64.y+34,'font-size':13,'text-anchor':'middle'});home.textContent='reply: no date';
+T.forEach(t=>{const p=pos(t.a);const g=el('g',{transform:`translate(${p.x+4} ${p.y+4})`});el('ellipse',{cx:0,cy:0,rx:20,ry:13,fill:'#2f7a1c',stroke:'var(--ink)','stroke-width':2},g);el('circle',{cx:22,cy:-3,r:7,fill:'#6fb04f',stroke:'var(--ink)','stroke-width':2},g)});
+// ladders
+L.forEach(l=>{const A=pos(l.a),B=pos(l.b),dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy*9,py=ux*9;
+ const g=el('g',{});
+ [-1,1].forEach(s=>el('line',{x1:A.x+s*px,y1:A.y+s*py,x2:B.x+s*px,y2:B.y+s*py,stroke:'#8a5a2b','stroke-width':6,'stroke-linecap':'round'},g));
+ for(let d=20;d<len-10;d+=24){const cx=A.x+ux*d,cy=A.y+uy*d;el('line',{x1:cx-px,y1:cy-py,x2:cx+px,y2:cy+py,stroke:'#8a5a2b','stroke-width':4,'stroke-linecap':'round'},g)}
+});
+// snakes
+S.forEach((s,i)=>{const H=pos(s.a),Tl=pos(s.b),dx=Tl.x-H.x,dy=Tl.y-H.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux,N=40,amp=16;
+ const pts=[];for(let k=0;k<=N;k++){const f=k/N,w=Math.sin(f*Math.PI*4+i)*amp*(1-f*.7);pts.push([H.x+dx*f+px*w,H.y+dy*f+py*w])}
+ const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+ const g=el('g',{});
+ el('path',{d,fill:'none',stroke:'#b3261e','stroke-width':13,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+ el('path',{d,fill:'none',stroke:'var(--yel)','stroke-width':3,'stroke-dasharray':'2 12','stroke-linecap':'round'},g);
+ el('circle',{cx:H.x,cy:H.y,r:15,fill:'#b3261e',stroke:'#14200f','stroke-width':2},g);
+ el('circle',{cx:H.x-5,cy:H.y-4,r:3.6,fill:'#fff'},g);el('circle',{cx:H.x+5,cy:H.y-4,r:3.6,fill:'#fff'},g);
+ el('circle',{cx:H.x-5,cy:H.y-4,r:1.6,fill:'#000'},g);el('circle',{cx:H.x+5,cy:H.y-4,r:1.6,fill:'#000'},g);
+ el('path',{d:`M${H.x-5} ${H.y+5}q5 4 10 0`,stroke:'#fff','stroke-width':2,fill:'none'},g);
+});
+// tokens
+const toks=[{n:'Turtle',x:-12},{n:'Lettuce',x:12}].map((o,i)=>{
+ const g=el('g',{class:'tok'});const in_=el('g',{},g);
+ if(i===0){el('ellipse',{cx:0,cy:0,rx:13,ry:10,fill:'#2f7a1c',stroke:'#14200f','stroke-width':2},in_);el('circle',{cx:13,cy:-2,r:5,fill:'#6fb04f',stroke:'#14200f','stroke-width':1.5},in_);el('path',{d:'M-5-6l4 12M3-7l4 12',stroke:'#14200f','stroke-width':1.5},in_)}
+ else{el('circle',{cx:0,cy:0,r:11,fill:'#8cc761',stroke:'#14200f','stroke-width':2},in_);el('path',{d:'M-6-1q6 9 12 0M0-9V8',stroke:'#14200f','stroke-width':1.5,fill:'none'},in_)}
+ return{g,off:o.x,name:o.n,pos:0,skip:false}});
+const $=id=>document.getElementById(id);
+let players,cur,over,two=false;
+const place=()=>{players.forEach((p,i)=>{const c=pos(Math.max(1,p.pos)),ox=two?p.off:0;p.g.style.transform=`translate(${c.x+ox}px,${c.y+17}px)`;p.g.style.display=(i===1&&!two)?'none':''})};
+const pips={1:[[42,42]],2:[[26,26],[58,58]],3:[[24,24],[42,42],[60,60]],4:[[26,26],[58,26],[26,58],[58,58]],5:[[24,24],[60,24],[42,42],[24,60],[60,60]],6:[[26,22],[58,22],[26,42],[58,42],[26,62],[58,62]]};
+const face=v=>{$('pips').innerHTML=pips[v].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5"/>`).join('');$('die').setAttribute('aria-label','The die shows '+v)};
+const log=(m)=>{const li=document.createElement('li');li.textContent=m;$('log').prepend(li);while($('log').children.length>14)$('log').lastChild.remove()};
+const setTurn=()=>{$('turn').textContent=two?players[cur].name+'’s turn.':'Turtle’s turn.'};
+const reset=()=>{players=toks;players.forEach(p=>{p.pos=0;p.skip=false});cur=0;over=false;$('log').innerHTML='';$('win').classList.remove('on');$('roll').disabled=false;face(1);place();setTurn();
+ $('res').textContent='The turtle is on the start square. Roll when ready. There is no hurry.';$('card').className='';$('card').textContent='The card for the square you land on appears here.'};
+const next=()=>{if(two)cur=1-cur;setTurn()};
+const roll=()=>{if(over)return;const p=players[cur],nm=two?p.name:'The turtle';
+ if(p.skip){p.skip=false;$('res').textContent=nm+' sits calmly and skips this turn.';log(nm+' skipped a turn, calmly.');$('card').className='';$('card').textContent='Calm achieved. The die waits.';next();return}
+ const v=1+Math.floor(Math.random()*6);face(v);
+ let to=p.pos+v;if(to>=64)to=64;
+ let msg=nm+' rolled '+v+' and moved to '+to+'.';
+ let card='',cls='';
+ const sq=sp[to];
+ if(sq&&to!==64){
+  if(sq.id[0]==='L'){card=sq.t;cls='up';log(nm+': '+msg+' '+sq.id+' up to '+sq.b+'.');to=sq.b;msg+=' Ladder '+sq.id+': up to '+sq.b+'.'}
+  else if(sq.id[0]==='S'){card=sq.t;cls='down';log(nm+': '+msg+' '+sq.id+' down to '+sq.b+'.');to=sq.b;msg+=' Snake '+sq.id+': down to '+sq.b+'.'}
+  else{card=sq.t;p.skip=true;log(nm+': '+msg+' '+sq.id+': skip next turn.');msg+=' Turtle square: next turn is skipped.'}
+ }else log(nm+': '+msg);
+ p.pos=to;place();
+ $('res').textContent=msg;$('card').className=cls;$('card').textContent=card||(to===64?'':'A plain square. Nothing happened. The Ministry approves.');
+ if(to===64){over=true;$('roll').disabled=true;$('win').classList.add('on');
+  $('wintext').textContent=(two?p.name:'The turtle')+' has reached the reply that is not yet dated. It is waiting there with a lettuce. Both reviews agree that it would be a good one to receive.';
+  $('res').textContent=msg+' Home!';return}
+ next()};
+$('roll').addEventListener('click',roll);
+$('newgame').addEventListener('click',reset);
+$('mode').addEventListener('click',()=>{two=!two;$('mode').setAttribute('aria-pressed',two);$('mode').textContent='Players: '+(two?'2 (turtle and lettuce)':'1 (solo)');reset()});
+// key table
+const tb=$('keybody');
+const rows=[...L.map(x=>[x,'ladder','up-t','up '+x.b]),...S.map(x=>[x,'snake','dn-t','down '+x.b])];
+rows.forEach(([x,k,c,d])=>{const tr=document.createElement('tr');
+ const t1=document.createElement('td');t1.className='id '+c;t1.textContent=x.id+' · '+x.a+' → '+x.b;
+ const t2=document.createElement('td');t2.textContent=x.e;
+ const t3=document.createElement('td');t3.textContent=x.w;
+ const t4=document.createElement('td');const a=document.createElement('a');a.href=x.h;a.textContent=x.s;t4.appendChild(a);
+ tr.append(t1,t2,t3,t4);tb.appendChild(tr)});
+const tr=document.createElement('tr');const c1=document.createElement('td');c1.className='id';c1.textContent='T1 · T2 · T3';const c2=document.createElement('td');c2.textContent='Turtle squares (7, 34, 50): you skip a turn, calmly. They are not an event. They are advice.';const c3=document.createElement('td');c3.textContent='Everyone';const c4=document.createElement('td');const a4=document.createElement('a');a4.href='../tone/';a4.textContent='Tone Audit, the recommendation';c4.appendChild(a4);tr.append(c1,c2,c3,c4);tb.appendChild(tr);
+reset();
+}
+</script>
+</body>
+</html>

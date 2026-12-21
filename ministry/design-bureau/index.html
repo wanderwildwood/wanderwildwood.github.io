@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Design Bureau — Ministry of Calm</title>
+<meta name="description" content="Blueprints for the missing button: a careful, shippable design for letting owners remove or switch off the InkApps store on an e-ink phone, drawn by a turtle, checked by nobody. Offered as a gift.">
+<meta property="og:title" content="The Design Bureau: Blueprints for the Missing Button">
+<meta property="og:description" content="Four numbered drawings and a specification for a removable store that does not block updates. Turtle for scale.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/design-bureau/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.bp{position:relative;background:#123a7a;background-image:linear-gradient(rgba(207,227,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(207,227,255,.13) 1px,transparent 1px);background-size:24px 24px;border:3px solid var(--ink);color:#cfe3ff;margin:18px 0 8px;padding:14px}
+.bp .row{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center;align-items:flex-start}
+.bp svg{display:block;max-width:100%;height:auto}
+.scr{width:min(100%,290px)}
+.wide{width:100%}
+.ln{stroke:#cfe3ff;fill:none;stroke-width:1.6}
+.dm{stroke:#cfe3ff;fill:#cfe3ff;stroke-width:1.2}
+.tx{fill:#cfe3ff;font:19px "Departure Mono",ui-monospace,monospace}
+.yl{fill:#fcd50e}
+.cl{fill:#fcd50e;stroke:#fcd50e}
+.cltx{fill:#123a7a;font:bold 22px "Departure Mono",ui-monospace,monospace;text-anchor:middle}
+.sc{font-family:Arial,Helvetica,sans-serif;fill:#000}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));border:2px solid #cfe3ff;margin-top:12px;font:13px/1.35 "Departure Mono",ui-monospace,monospace;background:rgba(18,58,122,.85)}
+.tb div{padding:6px 9px;border:1px solid rgba(207,227,255,.5)}
+.tb b{display:block;font-weight:400;font-size:11px;opacity:.75}
+.tb .st{color:#ffb4ab}
+.note{font:14px/1.6 "Departure Mono",ui-monospace,monospace;color:#cfe3ff;margin:0}
+.ov{position:absolute;right:12px;top:10px;transform:rotate(7deg);border:4px solid #ff8a80;color:#ff8a80;padding:3px 10px;font:15px/1.1 "Departure Mono",ui-monospace,monospace;background:rgba(18,58,122,.7);pointer-events:none}
+.ov.l{right:auto;left:12px;transform:rotate(-5deg)}
+.cap{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 6px}
+.spec{counter-reset:s;list-style:none;padding:0}
+.spec li{counter-increment:s;border-bottom:1px solid var(--line);padding:9px 0 9px 46px;position:relative}
+.spec li:before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border:2px solid var(--ink);text-align:center;font:16px/28px "Departure Mono",ui-monospace,monospace}
+.stamp.sm{font-size:15px;transform:rotate(-3deg);margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.two>div{border:1px solid var(--line);background:var(--paper);padding:4px 18px 8px}
+.stamps{display:flex;flex-wrap:wrap;gap:14px 18px;margin:14px 0 4px}
+.stamps .stamp{margin:0}
+.stamps .g{border-color:var(--green);color:var(--green);transform:rotate(3deg)}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Design Bureau · Sheet BUR-000</span><span>21 December 2026</span></div>
+<h1>The Design Bureau</h1>
+<p class="sub">Blueprints for the Missing Button</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="turtle" viewBox="0 0 100 60">
+<path d="M18 38 C18 14 40 8 56 8 C74 8 84 22 84 38 Z" fill="none" stroke="#cfe3ff" stroke-width="2"/>
+<path d="M30 38 L36 16 M50 38 L50 10 M70 38 L64 16 M24 28 L78 28" fill="none" stroke="#cfe3ff" stroke-width="1.2"/>
+<path d="M84 34 C92 30 98 33 97 39 C96 44 88 44 84 40" fill="none" stroke="#cfe3ff" stroke-width="2"/>
+<circle cx="93" cy="35" r="1.4" fill="#cfe3ff"/>
+<path d="M28 38 L28 50 L38 50 L38 38 M62 38 L62 50 L72 50 L72 38 M18 36 L8 40 L18 41" fill="none" stroke="#cfe3ff" stroke-width="2"/>
+</symbol></defs></svg>
+
+<div class="bp" role="img" aria-label="Cover sheet. A blueprint showing a phone outline with a dotted circle labelled the missing button, a turtle labelled scale reference, a north arrow that points at the turtle, and a scale bar measured in turtles.">
+<svg class="wide" viewBox="0 0 660 250" aria-hidden="true">
+<rect class="ln" x="6" y="6" width="648" height="238"/>
+<rect class="ln" x="14" y="14" width="632" height="222" stroke-width="0.8"/>
+<rect class="ln" x="60" y="34" width="120" height="188" rx="10"/>
+<rect class="ln" x="72" y="54" width="96" height="124"/>
+<circle cx="120" cy="200" r="11" stroke="#fcd50e" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/>
+<path class="ln" d="M131 200 H238 L262 168 H330" stroke="#fcd50e"/>
+<text class="tx yl" x="336" y="166">THE MISSING BUTTON</text>
+<text class="tx" x="336" y="188" style="font-size:14px">(dotted: not yet built; may not</text><text class="tx" x="336" y="206" style="font-size:14px">need to be a button. A row will do.)</text>
+<use href="#turtle" x="410" y="22" width="130" height="78"/>
+<path class="ln" d="M410 108 H540 M410 100 V116 M540 100 V116"/><path class="dm" d="M410 108 l10 -4 v8z M540 108 l-10 -4 v8z"/>
+<text class="tx" x="475" y="130" text-anchor="middle" style="font-size:14px">SCALE REFERENCE</text>
+<g transform="translate(590 60)"><circle class="ln" r="26"/><path class="dm" d="M0 -26 L6 4 L0 0 L-6 4 Z"/><text class="tx" y="-32" text-anchor="middle" style="font-size:16px">N</text><text class="tx" y="46" text-anchor="middle" style="font-size:11px">(N IS WHERE THE</text><text class="tx" y="58" text-anchor="middle" style="font-size:11px">TURTLE IS FACING)</text></g>
+<path class="ln" d="M36 240 V232"/>
+<g transform="translate(70 236)"><path class="ln" d="M0 0 H300 M0 -6 V6 M100 -6 V6 M200 -6 V6 M300 -6 V6"/><text class="tx" y="-10" style="font-size:12px">0</text><text class="tx" x="94" y="-10" style="font-size:12px">1</text><text class="tx" x="194" y="-10" style="font-size:12px">2</text><text class="tx" x="285" y="-10" style="font-size:12px">3 TURTLES</text></g>
+</svg>
+<div class="tb"><div><b>DWG NO.</b>BUR-000</div><div><b>TITLE</b>Cover sheet</div><div><b>SHEETS</b>4 + 1 REJECTED</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+<span class="ov">NOT TO SCALE (TURTLE FOR SCALE)</span>
+</div>
+
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: This bureau has no engineers. It has a turtle, a ruler, a drawing board slightly too high for the turtle, and a strong sense of occasion. The drawings below are offered, in earnest, as a gift.</p>
+
+<div class="box">
+<p><b>What this is.</b> The owners’ request is narrow: let me remove InkApps from my phone. The company’s answer so far is that it hadn’t planned to make the store itself removable, would “definitely consider it”, and cannot promise, “as InkApps will have its own role in keeping the OS updates in future” (founder, 3 December, as quoted in <a href="../journal/v1n3/">Journal 1(3)</a>). This page takes that answer seriously and asks a drafting question: <i>what would a removable store look like, if it also kept that concern?</i></p>
+<p>The four drawings are a design, not a claim about how the phone’s software works inside. The Ministry has not seen that code, and says so now to save the turtle the trouble.</p>
+</div>
+
+<div class="bp" role="img" aria-label="General notes, in blueprint style: one, all dimensions are in pixels unless marked turtles. Two, do not scale from the drawing; scale from the turtle. Three, break all sharp edges, see the Tone Audit. Four, no lettuce.">
+<p class="note"><b class="yl">GENERAL NOTES</b><br>
+1. All dimensions in pixels, unless marked TURTLES.<br>
+2. Do not scale from the drawing. Scale from the turtle.<br>
+3. Break all sharp edges (see <a href="../tone/" style="color:#fcd50e">The Tone Audit</a>).<br>
+4. Tolerance: ± one sigh.<br>
+5. Nothing here is a demand. See: gift.<br>
+6. No lettuce. See Sheet R-B.</p>
+</div>
+
+<h2>Drawing 1. Where the control lives</h2>
+<p>One place, in Settings, under the app that it affects. Not a hidden gesture, not a developer menu, nothing that needs a computer. Anyone who only ever uses the phone can find it.</p>
+<div class="bp" role="img" aria-label="Blueprint drawing 1. A black and white e-ink settings screen titled InkApps with four rows: Open InkApps, Hide InkApps, Remove store, and About. The Remove store row is boxed and marked with callout 1. A turtle is drawn beside the phone as a scale reference, with its length marked as one turtle.">
+<div class="row">
+<svg class="scr" viewBox="-70 -64 620 890" aria-hidden="true">
+<path class="ln" d="M0 -34 H480 M0 -44 V-24 M480 -44 V-24"/><path class="dm" d="M0 -34 l12 -5 v10z M480 -34 l-12 -5 v10z"/>
+<text class="tx" x="240" y="-44" text-anchor="middle">480</text>
+<path class="ln" d="M-34 0 V752 M-44 0 H-24 M-44 752 H-24"/><path class="dm" d="M-34 0 l-5 12 h10z M-34 752 l-5 -12 h10z"/>
+<text class="tx" transform="translate(-46 376) rotate(-90)" text-anchor="middle">752</text>
+<rect x="0" y="0" width="480" height="752" fill="#fff" stroke="#000" stroke-width="6"/>
+<g class="sc">
+<text x="28" y="64" font-size="30">‹ Settings › Apps</text>
+<path d="M0 90 H480" stroke="#000" stroke-width="4"/>
+<text x="28" y="164" font-size="54" font-weight="bold">InkApps</text>
+<text x="28" y="206" font-size="28">The app store on this phone</text>
+<path d="M0 240 H480 M0 330 H480 M0 420 H480 M0 510 H480 M0 600 H480" stroke="#000" stroke-width="2"/>
+<text x="28" y="296" font-size="38">Open InkApps</text>
+<text x="28" y="386" font-size="38">Hide InkApps</text>
+<text x="452" y="386" font-size="30" text-anchor="end">off</text>
+<rect x="12" y="426" width="456" height="78" fill="none" stroke="#000" stroke-width="6"/>
+<text x="28" y="476" font-size="38" font-weight="bold">Remove store…</text>
+<text x="28" y="566" font-size="38">About InkApps</text>
+</g>
+<circle class="cl" cx="500" cy="465" r="17"/><text class="cltx" x="500" y="473">1</text>
+<path class="ln" d="M483 465 H470"/>
+</svg>
+<div style="width:min(100%,230px)">
+<svg viewBox="0 0 230 150" class="wide" aria-hidden="true">
+<use href="#turtle" x="40" y="48" width="150" height="90"/>
+<path class="ln" d="M40 30 H190 M40 22 V38 M190 22 V38"/><path class="dm" d="M40 30 l10 -4 v8z M190 30 l-10 -4 v8z"/>
+<text class="tx" x="115" y="18" text-anchor="middle">1 TURTLE</text>
+</svg>
+<p class="note">① A row that says exactly what it does. Text 38 px, row 90 px tall. “Hide” stays, as it is today; “Remove” sits one line below it.<br><br><span class="yl">NOTE: THE TURTLE IS NOT TO BE TAPPED.</span></p>
+</div>
+</div>
+<div class="tb"><div><b>DWG NO.</b>BUR-001</div><div><b>TITLE</b>Control location</div><div><b>SCALE</b>1:1 (SCREEN)</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+<span class="ov">REV A</span>
+</div>
+<p class="cap">Sheet 1 of 4. The screen is drawn at the phone’s 480 × 752 proportions, black on white, with no grey and no animation.</p>
+
+<h2>Drawing 2. The confirmation</h2>
+<p>Plain words, before anything is removed. It says what goes, what stays, what the owner chooses, and how to get it back. The safe button is the first one.</p>
+<div class="bp" role="img" aria-label="Blueprint drawing 2. A black and white e-ink confirmation screen titled Remove InkApps. It says the store and its icon leave the phone and phone updates are not affected. Two choices: Keep them, selected by default, and Remove them too. Two buttons: Cancel, and Remove store.">
+<div class="row">
+<svg class="scr" viewBox="-70 -64 620 890" aria-hidden="true">
+<path class="ln" d="M0 -34 H480 M0 -44 V-24 M480 -44 V-24"/><path class="dm" d="M0 -34 l12 -5 v10z M480 -34 l-12 -5 v10z"/>
+<text class="tx" x="240" y="-44" text-anchor="middle">480</text>
+<rect x="0" y="0" width="480" height="752" fill="#fff" stroke="#000" stroke-width="6"/>
+<g class="sc">
+<text x="28" y="96" font-size="50" font-weight="bold">Remove InkApps?</text>
+<path d="M0 124 H480" stroke="#000" stroke-width="4"/>
+<text x="28" y="180" font-size="31">The store and its icon will leave</text>
+<text x="28" y="218" font-size="31">this phone. Phone updates are</text>
+<text x="28" y="256" font-size="31" font-weight="bold">not affected.</text>
+<text x="28" y="320" font-size="31" font-weight="bold">Apps you installed from it:</text>
+<circle cx="52" cy="372" r="18" fill="none" stroke="#000" stroke-width="4"/><circle cx="52" cy="372" r="9" fill="#000"/>
+<text x="90" y="384" font-size="33">Keep them</text>
+<circle cx="52" cy="436" r="18" fill="none" stroke="#000" stroke-width="4"/>
+<text x="90" y="448" font-size="33">Remove them too</text>
+<text x="28" y="520" font-size="27">You can bring the store back</text>
+<text x="28" y="554" font-size="27">any time in Settings › Apps.</text>
+<rect x="24" y="620" width="200" height="86" fill="#fff" stroke="#000" stroke-width="7"/>
+<text x="124" y="674" font-size="34" font-weight="bold" text-anchor="middle">Cancel</text>
+<rect x="252" y="620" width="204" height="86" fill="none" stroke="#000" stroke-width="3"/>
+<text x="354" y="674" font-size="30" text-anchor="middle">Remove store</text>
+</g>
+<circle class="cl" cx="500" cy="372" r="17"/><text class="cltx" x="500" y="380">2</text><path class="ln" d="M483 372 H473"/>
+<circle class="cl" cx="500" cy="663" r="17"/><text class="cltx" x="500" y="671">3</text><path class="ln" d="M483 663 H473"/>
+</svg>
+<div style="width:min(100%,230px)">
+<p class="note">② The choice is stated, not buried. Default: keep installed apps. Apps are the owner’s; the store is only where they came from.<br><br>③ Cancel is the heavy outline and comes first. Removal is deliberate: one tap to open, one to confirm, no timers, no lectures.</p>
+<svg viewBox="0 0 230 130" class="wide" aria-hidden="true"><use href="#turtle" x="60" y="14" width="110" height="66"/><path class="ln" d="M98 24 C100 4 130 4 132 24" stroke-dasharray="4 3"/><text class="tx" x="115" y="108" text-anchor="middle" style="font-size:13px">REF: CALM PERSON, DECIDING</text><text class="tx" x="115" y="124" text-anchor="middle" style="font-size:11px">(THOUGHT BUBBLE: “…”)</text></svg>
+</div>
+</div>
+<div class="tb"><div><b>DWG NO.</b>BUR-002</div><div><b>TITLE</b>Confirmation</div><div><b>SCALE</b>1:1</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+<span class="ov l">SLOWLY</span>
+</div>
+<p class="cap">Sheet 2 of 4. Whether the second choice should exist at all is the company’s call; the drawing shows the version that asks.</p>
+
+<h2>Drawing 3. The update question</h2>
+<p>This is the company’s real concern, so the Bureau has drawn it largest. The founder’s words, as quoted in <a href="../journal/v1n3/">Journal 1(3)</a>: InkApps “will have its own role in keeping the OS updates in future”. The design response is a separation, drawn as two channels, so that removing one cannot cut the other.</p>
+<div class="bp" role="img" aria-label="Blueprint drawing 3, a flow diagram with two separate channels. Top channel: the InkApps store, marked removable, delivers apps you chose. Bottom channel: the update channel, marked always on, delivers phone software and security. A dashed box between them reads: if the store has a role in updates, that role lives in a small update component with no shop, no icon and no catalogue, which stays when the store is removed. A small turtle labelled courier walks along the bottom channel.">
+<svg class="wide" viewBox="0 0 660 470" aria-hidden="true">
+<text class="tx" x="10" y="26">CHANNEL A · THE SHOP</text>
+<rect class="ln" x="10" y="38" width="190" height="70"/><text class="tx" x="105" y="79" text-anchor="middle">InkApps store</text>
+<path class="ln" d="M200 73 H330"/><path class="dm" d="M330 73 l-12 -6 v12z"/>
+<rect class="ln" x="330" y="38" width="190" height="70"/><text class="tx" x="425" y="79" text-anchor="middle">Apps you chose</text>
+<rect x="540" y="44" width="110" height="58" fill="none" stroke="#fcd50e" stroke-width="2" stroke-dasharray="6 4"/><text class="tx yl" x="595" y="70" text-anchor="middle" style="font-size:16px">REMOVABLE</text><text class="tx yl" x="595" y="90" text-anchor="middle" style="font-size:16px">(Drawing 1)</text>
+<path class="ln" d="M70 38 L90 12 M118 38 L98 12" stroke="#ff8a80" stroke-width="2" opacity="0"/>
+
+<text class="tx" x="10" y="332">CHANNEL B · THE PHONE ITSELF</text>
+<rect class="ln" x="10" y="344" width="190" height="70"/><text class="tx" x="105" y="385" text-anchor="middle">Update channel</text>
+<path class="ln" d="M200 379 H330"/><path class="dm" d="M330 379 l-12 -6 v12z"/>
+<rect class="ln" x="330" y="344" width="190" height="70"/><text class="tx" x="425" y="379" text-anchor="middle">Phone software</text><text class="tx" x="425" y="401" text-anchor="middle" style="font-size:14px">+ security</text>
+<rect x="540" y="350" width="110" height="58" fill="none" stroke="#fcd50e" stroke-width="2"/><text class="tx yl" x="595" y="376" text-anchor="middle" style="font-size:16px">ALWAYS ON</text><text class="tx yl" x="595" y="396" text-anchor="middle" style="font-size:16px">(no switch)</text>
+<use href="#turtle" x="212" y="420" width="72" height="43"/><text class="tx" x="292" y="446" style="font-size:12px">COURIER (SLOW, SURE)</text>
+
+<rect x="60" y="150" width="540" height="150" fill="rgba(18,58,122,.9)" stroke="#cfe3ff" stroke-width="1.6" stroke-dasharray="8 5"/>
+<text class="tx" x="330" y="180" text-anchor="middle">IF THE STORE HAS A ROLE IN UPDATES:</text>
+<text class="tx" x="330" y="212" text-anchor="middle" style="font-size:17px">that role lives in a small update component</text>
+<text class="tx" x="330" y="236" text-anchor="middle" style="font-size:17px">with no shop, no icon, no catalogue.</text>
+<text class="tx yl" x="330" y="268" text-anchor="middle" style="font-size:17px">It stays when the store is removed.</text>
+<path class="ln" d="M330 150 V112 M330 300 V340"/><path class="dm" d="M330 342 l-5 -11 h10z"/>
+</svg>
+<div class="tb"><div><b>DWG NO.</b>BUR-003</div><div><b>TITLE</b>Update separation</div><div><b>SCALE</b>NONE (DIAGRAM)</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+</div>
+<p class="cap">Sheet 3 of 4. A design, not a claim: the Bureau does not know whether the phone is built this way, and is not saying it is. The courier is for decoration.</p>
+<p>The same separation is, according to <a href="../journal/v1n3/">Journal 1(3)</a>, the usual arrangement among the Kompakt’s peers: the store is kept apart from the update channel, so declining one never means losing the other. The remaining question is only whether the company wants a small piece that is <i>not</i> a store to carry the part of the job it has described.</p>
+
+<h2>Drawing 4. The way back, and a choice at setup</h2>
+<p>Two screens on one sheet. On the left, the exit is also a door: the store can be added again, from the same place it was removed. On the right, the same decision offered once, at first setup, for people who already know which phone they want.</p>
+<div class="bp" role="img" aria-label="Blueprint drawing 4, two black and white e-ink screens. Left: Settings, Apps, with a note that InkApps is not on this phone and a button Add InkApps store. Right: Set up your phone, a question about the app store with two choices, Include InkApps and Leave it out, and a line saying you can change this later in Settings, Apps.">
+<div class="row">
+<svg class="scr" viewBox="-30 -20 540 790" aria-hidden="true">
+<rect x="0" y="0" width="480" height="752" fill="#fff" stroke="#000" stroke-width="6"/>
+<g class="sc">
+<text x="28" y="64" font-size="30">‹ Settings › Apps</text>
+<path d="M0 90 H480" stroke="#000" stroke-width="4"/>
+<text x="28" y="170" font-size="48" font-weight="bold">InkApps</text>
+<text x="28" y="240" font-size="32">InkApps is not on this phone.</text>
+<text x="28" y="288" font-size="28">Your installed apps are not</text>
+<text x="28" y="324" font-size="28">affected. Updates continue.</text>
+<rect x="28" y="400" width="424" height="92" fill="none" stroke="#000" stroke-width="7"/>
+<text x="240" y="458" font-size="36" font-weight="bold" text-anchor="middle">Add InkApps store</text>
+<text x="28" y="566" font-size="26">Removing it again is just as</text>
+<text x="28" y="600" font-size="26">easy.</text>
+</g>
+</svg>
+<svg class="scr" viewBox="-30 -20 540 790" aria-hidden="true">
+<rect x="0" y="0" width="480" height="752" fill="#fff" stroke="#000" stroke-width="6"/>
+<g class="sc">
+<text x="28" y="64" font-size="30">Set up your phone</text>
+<path d="M0 90 H480" stroke="#000" stroke-width="4"/>
+<text x="28" y="170" font-size="46" font-weight="bold">App store</text>
+<text x="28" y="226" font-size="30">InkApps lets you add apps</text>
+<text x="28" y="262" font-size="30">without a computer.</text>
+<rect x="24" y="320" width="432" height="96" fill="none" stroke="#000" stroke-width="3"/>
+<circle cx="64" cy="368" r="18" fill="none" stroke="#000" stroke-width="4"/>
+<text x="102" y="380" font-size="34">Include InkApps</text>
+<rect x="24" y="436" width="432" height="96" fill="none" stroke="#000" stroke-width="7"/>
+<circle cx="64" cy="484" r="18" fill="none" stroke="#000" stroke-width="4"/><circle cx="64" cy="484" r="9" fill="#000"/>
+<text x="102" y="496" font-size="34">Leave it out</text>
+<text x="28" y="600" font-size="26">You can change this later in</text>
+<text x="28" y="634" font-size="26">Settings › Apps.</text>
+<text x="452" y="710" font-size="32" font-weight="bold" text-anchor="end">Next ›</text>
+</g>
+</svg>
+</div>
+<div class="tb"><div><b>DWG NO.</b>BUR-004 A / B</div><div><b>TITLE</b>Re-enable; setup choice</div><div><b>SCALE</b>1:1</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>PENDING</div></div>
+<span class="ov">SHEET 4 OF 4</span>
+</div>
+<p class="cap">Sheet 4 of 4. Left: the way back. Right: the setup variant, with “Leave it out” selected only to show how it looks.</p>
+<p><b>A limit that lives on the phone can be undone from the phone.</b> <a href="../journal/">Journal 1(1)</a> records that as the strongest objection in the thread to every on-phone option: someone who needs a phone that cannot change can undo any setting, by resetting it or even by selling and re-buying it. This design does not solve that, and does not pretend to. It is for the owner who wants the phone calm by choice, and who would rather the way back be easy than the door be welded. The same paper’s second finding points the same way: people move between the groups, so neither state should be a one-way door.</p>
+
+<h2>Specification</h2>
+<p>Acceptance criteria, in plain words. A reviewer with no technical knowledge should be able to tick each one by using the phone.</p>
+<ol class="spec">
+<li>An owner can find “Remove store” in Settings › Apps › InkApps without a computer, a developer mode or a guide.</li>
+<li>Before anything is removed, one screen says in plain words what will go, what will stay, and how to get it back.</li>
+<li>The owner chooses what happens to apps they installed from the store. The default keeps them.</li>
+<li>After removal there is no store icon, no store row in menus, and no store notifications.</li>
+<li>System updates are offered and installed as before, with the store removed.</li>
+<li>Updating the phone later does not quietly bring the store back.</li>
+<li>“Add InkApps store” in the same place restores it, with no factory reset.</li>
+<li>At first setup an owner can choose to include the store or leave it out, and the screen says it can be changed later.</li>
+<li>Every screen is black on white, big type, one decision at a time, and works without animation.</li>
+</ol>
+
+<h2>What this design does not decide</h2>
+<p>The Bureau has drawn the door. It does not know what is behind the wall. Things that belong to the company, not the turtle:</p>
+<div class="two">
+<div>
+<h3>Cost and people</h3>
+<p>How much work this is, who would do it, and where it sits among the roadmap’s other items. The Bureau knows that “Uninstall Built-in Apps” appeared on the roadmap’s radar for 2027 in late November, and that the company asks for patience. It asks for none of the company’s time.</p>
+</div>
+<div>
+<h3>The company’s reasons</h3>
+<p>The company has described real benefits: less friction around useful tools, owners without computers, built-in apps that can be removed and updated separately, and better reach for community developers (as set out in the <a href="../inquiry/">Turtle Inquiry</a>). A store that can be removed keeps every one of those for the owners who want them.</p>
+</div>
+<div>
+<h3>The catalogue’s own rules</h3>
+<p>What goes in the store, how apps are reviewed and who may publish are not touched. The Ministry’s founder publishes some apps there, which is one more reason the Bureau draws nothing about the catalogue.</p>
+</div>
+<div>
+<h3>Whether updates need the store</h3>
+<p>Drawing 3 is a question in the shape of a picture. If the true answer is that the store must stay, this sheet is out of date, and the Bureau would like to hear it and amend the drawing in public.</p>
+</div>
+</div>
+<p>This is offered as a gift, not a demand. The company has answered many owners personally, and the Bureau would sooner help than hurry.</p>
+
+<h2>Sheet R-B. Rejected</h2>
+<p>For the record, and because the turtle insisted on a hearing: the turtle requested a lettuce drawer. It is shown below. It was rejected.</p>
+<div class="bp" role="img" aria-label="Blueprint sheet R-B. The back of a phone with a small drawer pulled open, a lettuce leaf inside, a turtle looking pleased, and a large red diagonal stamp reading rejected.">
+<svg class="wide" viewBox="0 0 660 270" aria-hidden="true">
+<rect class="ln" x="80" y="20" width="150" height="230" rx="12"/>
+<rect class="ln" x="96" y="150" width="118" height="26" stroke-dasharray="5 3"/>
+<rect class="ln" x="96" y="176" width="150" height="40"/><rect class="ln" x="246" y="186" width="14" height="20"/>
+<path class="ln" d="M120 206 C130 184 150 184 160 196 C172 178 196 184 204 208 C176 214 146 214 120 206 Z" stroke="#9be58a"/>
+<path class="ln" d="M162 196 L162 210 M140 194 L146 208 M184 194 L180 208" stroke="#9be58a"/>
+<text class="tx" x="104" y="140" style="font-size:13px">LETTUCE DRAWER</text>
+<path class="ln" d="M260 196 H330"/><text class="tx" x="336" y="192" style="font-size:14px">(FRESHNESS: NOT SPECIFIED)</text>
+<use href="#turtle" x="390" y="130" width="120" height="72"/>
+<text class="tx" x="450" y="224" text-anchor="middle" style="font-size:13px">PLEASED. WILL BE DISAPPOINTED.</text>
+<g transform="rotate(-16 420 80)"><rect x="236" y="48" width="372" height="64" fill="none" stroke="#ff8a80" stroke-width="6"/><text x="422" y="96" text-anchor="middle" style="font:bold 44px 'Departure Mono',ui-monospace,monospace;fill:#ff8a80">REJECTED</text></g>
+</svg>
+<div class="tb"><div><b>DWG NO.</b>BUR-R-B</div><div><b>TITLE</b>Lettuce drawer</div><div><b>REASON</b>An e-ink phone is no place for lettuce</div><div><b>DRAWN</b>THE TURTLE</div><div><b>CHECKED</b>NOBODY</div><div class="st"><b>APPROVED</b>NO</div></div>
+</div>
+
+<h2>Revision table</h2>
+<div class="scroll"><table><thead><tr><th>Rev</th><th>Date</th><th>Change</th><th>Status</th></tr></thead><tbody>
+<tr><td class="n">A</td><td class="n">21 Dec</td><td>First issue: Drawings 1 to 4, specification</td><td>Issued, unchecked</td></tr>
+<tr><td class="n">B</td><td class="n">21 Dec</td><td>Lettuce drawer, requested by the turtle</td><td style="color:#b3261e">REJECTED</td></tr>
+<tr><td class="n">C</td><td class="n">—</td><td>Reserved for the company’s corrections</td><td>Welcome</td></tr>
+</tbody></table></div>
+
+<div class="stamps" aria-label="Stamps of the Bureau">
+<span class="stamp">CHECKED BY: NOBODY</span>
+<span class="stamp g">DRAWN SLOWLY</span>
+<span class="stamp">APPROVED: PENDING</span>
+<span class="stamp g">NOT TO SCALE (TURTLE FOR SCALE)</span>
+</div>
+
+<p class="notes" style="margin-top:28px">The Design Bureau is a parody office within a parody ministry, and is not affiliated with Mudita or with anyone in the thread. The company statement quoted here is as given in <a href="../journal/v1n3/">Journal 1(3)</a>; everything else on this page is a proposal, labelled as one. Corrections are made in public.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+</body>
+</html>
