@@ -32,17 +32,19 @@ figure{margin:18px 0}
 figure svg{width:100%;height:auto;display:block}
 figcaption{font-size:14px;color:var(--mute)}
 </style>
+<link rel="stylesheet" href="../menu.css">
 </head>
 <body>
-<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<header class="top mbar"><a class="home" href="../"><img src="../turtle-icon.svg" alt="">Ministry of Calm</a><nav aria-label="Ministry"><a href="../hurry/"><span class="lg">In a hurry</span><span class="sm">Hurry</span></a><a href="../record/"><span class="lg">The record</span><span class="sm">Record</span></a><a href="../thread/"><span class="lg">The thread</span><span class="sm">Thread</span></a><a href="../departments/" aria-current="true"><span class="lg">Departments</span><span class="sm">Departments</span></a></nav></header>
+<p class="crumb"><a href="../departments/">Departments</a> / Ministry 2.0</p>
 <main>
 <div class="crest"><span>Ministry of Calm · Office of Self-Application · Release Notes</span><span>21 December 2026</span></div>
 <h1>Ministry 2.0: Release Notes</h1>
 <p class="sub">the Ministry tests its own advice on itself, and keeps all of its updates</p>
 
-<p class="kw" style="color:#b3261e">MINISTRY NOTICE: Everything on this page about the Ministry is fiction about the Ministry. The Department Store is real, and it is on your screen. The forum exchange below is invented and labelled.</p>
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: Everything on this page about the Ministry is fiction about the Ministry. The Department Store is real, and it is on this page. The forum exchange below is invented and labelled.</p>
 
-<div class="box"><p><b>In one breath.</b> The thread asked for one thing: let an owner remove the store and keep their updates. The Ministry has now shipped a store of its own, on every page, and given it a Remove switch that keeps every page updating. It is a small, friendly test of the <a href="../inquiry/">Inquiry’s</a> recommendation 1, run on the one system the Ministry controls.</p></div>
+<div class="box"><p><b>In one breath.</b> The thread asked for one thing: let an owner remove the store and keep their updates. The Ministry shipped a store of its own, on every page, and gave it a Remove switch that keeps every page updating. It is a small, friendly test of the <a href="../inquiry/">Inquiry’s</a> recommendation 1, run on the one system the Ministry controls. (Since 2.1, below, the store lives on this page only.)</p></div>
 
 <h2>What’s new in 2.0</h2>
 <ul class="notes-list">
@@ -51,6 +53,14 @@ figcaption{font-size:14px;color:var(--mute)}
 <li><b>New: Remove</b>Can be removed. Pages keep updating. Nothing else changes.</li>
 <li><b>New: Reinstall the store</b>Changed your mind? The panel below puts it back.</li>
 <li><b>Known issue</b>The Ministry is still reading exhibit 6 of 19.</li>
+</ul>
+
+<h2 id="tidy">2.1: the tidy</h2>
+<p>Released on 21 December. A citizen of long standing asked for the building to be put in order.</p>
+<ul class="notes-list">
+<li><b>Removed: the Department Store, from every other page</b>It covered the text and repeated the menu. Nobody had to ask twice. It is kept here, where it can be visited, hidden or removed.</li>
+<li><b>New: one menu, four doors</b><a href="../hurry/">In a hurry</a>, <a href="../record/">the record</a>, <a href="../thread/">the thread</a> and <a href="../departments/">the departments</a>, the same on every page. The front page went from about twenty-five screens to about two and a half.</li>
+<li><b>Not removed: anything else</b>Every page still exists, every old link still arrives, and updates continue.</li>
 </ul>
 
 <h2 id="patch">2.0.1: afternoon patch notes</h2>
@@ -100,7 +110,7 @@ figcaption{font-size:14px;color:var(--mute)}
 <p class="key" id="msg" style="font-size:14px;color:var(--mute);margin:4px 0 0"></p>
 <div class="inline-shelf" id="inline" hidden role="navigation" aria-label="Department Store (inline)">Department Store: <a href="../design-bureau/">Design Bureau</a><a href="../pm/">PM</a><a href="../forecast/">Forecast</a><a href="../museum/">Museum</a><a href="../pet/">Pet</a><a href="../ladders/">Ladders</a><a href="../budget/">Budget</a><a href="../peace-talks/">Peace talks</a></div>
 </div>
-<p>Show and Reinstall do the same thing here. The shelf appears on the other Ministry pages the next time you open them; on this page it is the inline copy above. If you removed the whole Ministry from the <a href="../bombshell/">bombshell</a> page, the store stays away too.</p>
+<p>Show and Reinstall do the same thing here. The shelf is the inline copy above. Until 2.1 it also followed you to every other Ministry page. If you removed the whole Ministry from the <a href="../bombshell/">bombshell</a> page, the store stays away too.</p>
 
 <h2>The two channels</h2>
 <p>The <a href="../design-bureau/">Design Bureau’s</a> Drawing 3 separates the shop from the update channel. This page is the same drawing, for a website.</p>
@@ -133,6 +143,7 @@ figcaption{font-size:14px;color:var(--mute)}
 
 <p class="notes">New this afternoon: <a href="../reply/">Reply</a> · <a href="../card/">Card</a> · <a href="../bubble/">Bubble</a> · <a href="../conference/programme/">Programme</a></p>
 <p class="notes">Other departments: <a href="../pm/">PM</a> · <a href="../forecast/">Forecast</a> · <a href="../museum/">Museum</a> · <a href="../pet/">Pet</a> · <a href="../ladders/">Ladders</a> · <a href="../budget/">Budget</a> · <a href="../peace-talks/">Peace talks</a></p>
+<p class="nearby">Nearby: <a href="../start/">Don’t start here</a> · <a href="../inquiry/">Turtle Inquiry</a> · <a href="../wiki/">Calmipedia</a></p>
 <p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
 </main>
 <script>
@@ -145,7 +156,7 @@ function draw(v){
   v=v||get();
   $('state').textContent=v;
   $('inline').hidden=(v!=='shown');
-  $('msg').textContent={shown:'The store is shown on every other Ministry page.',hidden:'Hidden. Every page still works and updates.',removed:'Removed. Every page still works and updates.'}[v];
+  $('msg').textContent={shown:'The store is shown, on this page only.',hidden:'Hidden. Every page still works and updates.',removed:'Removed. Every page still works and updates.'}[v];
 }
 $('b-show').onclick=()=>set('shown');
 $('b-hide').onclick=()=>set('hidden');

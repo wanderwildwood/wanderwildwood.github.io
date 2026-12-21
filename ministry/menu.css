@@ -1,0 +1,14 @@
+/* The one menu, on every Ministry page. Four doors, all of them open. */
+.top.mbar{background:light-dark(#1c4000,#0a1a03);color:#f4f1dc;padding:8px max(5vw,16px);font:16px/1.4 "Departure Mono",ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;justify-content:space-between}
+.top.mbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top.mbar a:hover{text-decoration:underline;text-underline-offset:4px}
+.top.mbar .home{gap:12px}.top.mbar .home img{width:32px;height:32px;display:block}
+.top.mbar nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.top.mbar nav .sm{display:none}
+.top.mbar nav a[aria-current]{box-shadow:inset 0 -3px 0 #fcd50e}
+.crumb{margin:0;padding:8px max(5vw,16px);font:13px/1.5 "Departure Mono",ui-monospace,monospace;color:var(--mute);border-bottom:1px solid var(--line)}
+.crumb a{color:inherit}
+.nearby{font:14px/1.7 "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:30px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.nearby a{color:inherit}
+@media(max-width:620px){.top.mbar{padding-block:4px}.top.mbar nav{flex-wrap:nowrap;gap:0 12px;font-size:14px;width:100%;justify-content:space-between}.top.mbar nav .lg{display:none}.top.mbar nav .sm{display:inline}}
+@media print{.top.mbar,.crumb,.nearby{display:none!important}}
