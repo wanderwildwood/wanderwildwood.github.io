@@ -188,13 +188,13 @@
    "name": "Feeds",
    "summary": "Feeds and podcasts in one.",
    "core": true,
-   "versionName": "0.6.35",
-   "versionCode": 88,
-   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.35/kirinuki.apk",
-   "sha256": "d07a633ccfd547a66c8cfed55c63281862f9fe71d2b93b22ea25f4a2a1a4e876",
+   "versionName": "0.6.36",
+   "versionCode": 89,
+   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.36/kirinuki.apk",
+   "sha256": "d762fc8df03806beeb237bd13dee847bd3d4b09d2c0d4d071cfe113032593e1b",
    "certSha256": "bbbc92440c2333077deca468c24b98cec426626be04f49daef1a4f284fd464af",
    "minSdk": 29,
-   "size": 33100867
+   "size": 33035403
   },
   {
    "package": "com.wanderwildwood.jibiki",
