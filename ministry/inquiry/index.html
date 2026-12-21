@@ -47,6 +47,8 @@ figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-we
 <p><b>Declaration.</b> The Ministry’s founder builds apps for this phone and publishes some of them in the store under inquiry. The turtle has no apps. It has a shell.</p>
 </div>
 
+<p><button type="button" id="listen">Audio edition: read aloud by your browser, at the Chair’s pace</button></p>
+
 <h2>Summary</h2>
 <div class="verdict">
 <p><b>The request is narrow, reasonable, and long-standing.</b> Owners have asked since September 2026, before the store shipped, for a supported way to remove it. The company has answered many of them personally and promised to consider it. It has not committed.</p>
@@ -155,6 +157,21 @@ figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-we
 <li><b>To owners and reviewers:</b> read the investigation, read the audit, and then read the request again. It is one sentence long.</li>
 </ol>
 
+<h2 id="tracker">Part V. Status of recommendations</h2>
+<p>The Inquiry will keep this table current, slowly. Changes will be noted in the Ministry’s <a href="../#gazette">gazette</a>.</p>
+<div class="scroll"><table><thead><tr><th>Recommendation</th><th>Status</th><th>Last checked</th></tr></thead><tbody>
+<tr><td>1. Removable store, updates continue</td><td>Open. “Cannot promise here anything concrete” (3 Dec). Built-in apps “on our radar for 2027”.</td><td class="n">21 Dec</td></tr>
+<tr><td>2. Say what happens to owners who decline</td><td>Open. No statement found.</td><td class="n">21 Dec</td></tr>
+<tr><td>3. Correct the shop</td><td>Partly done. Standalone listings correct; two bundle listings still say “does not include an app store”; 3 years and 5 years both promised.</td><td class="n">21 Dec</td></tr>
+<tr><td>4. Certifier to look again</td><td>Open. No published re-assessment policy.</td><td class="n">21 Dec</td></tr>
+<tr><td>5. Point-by-point public reply</td><td>Open. Volume XVI of the <a href="../collected-works/">Collected Works</a> is still blank.</td><td class="n">21 Dec</td></tr>
+<tr><td>6. Read it</td><td>In progress. The turtle is on exhibit 6.</td><td class="n">21 Dec</td></tr>
+</tbody></table></div>
+
+<h2 id="reply">Right of reply</h2>
+<p>Any person or company named or described in this report may reply. A reply posted in <a href="https://forum.mudita.com/t/16884">the thread</a> by the company, by either review’s author, or by anyone whose words are quoted here, will be linked from this page in full, unedited, above the findings it answers. Corrections of fact will be made in the text and recorded below.</p>
+<p class="notes" id="corrections">Corrections: none yet.</p>
+
 <h2>Annex A. The evidence, as it appeared</h2>
 <p>For completeness, the Inquiry records the first lines of the two reviews and of the store that reviews them, as each appeared on 21 December 2026.</p>
 <div class="both">
@@ -217,6 +234,14 @@ function draw(){
   svg.innerHTML=[...cork.querySelectorAll('.card:not(.center)')].map(el=>{const r=el.getBoundingClientRect();const x=r.left-b.left+r.width/2,y=r.top-b.top+2;return `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="#b3261e" stroke-width="2"/>`}).join('');
 }
 draw();addEventListener('resize',draw);
+const ls=document.getElementById('listen');let on=false;
+ls.addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){ls.textContent='Audio edition unavailable in this browser';return}
+  if(on){speechSynthesis.cancel();on=false;ls.textContent='Audio edition: read aloud by your browser, at the Chair’s pace';return}
+  const text=[...document.querySelectorAll('#report h1,#report .sub,#report h2,#report h3,#report .verdict p,#report .paras span,#report > p,#report ol > li')].map(e=>e.textContent).join('. ');
+  const u=new SpeechSynthesisUtterance(text);u.rate=.5;u.onend=()=>{on=false;ls.textContent='Audio edition: read aloud by your browser, at the Chair’s pace'};
+  speechSynthesis.speak(u);on=true;ls.textContent='Stop the audio edition';
+});
 }
 </script>
 </body>
