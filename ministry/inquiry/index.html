@@ -236,13 +236,22 @@ function draw(){
   svg.innerHTML=[...cork.querySelectorAll('.card:not(.center)')].map(el=>{const r=el.getBoundingClientRect();const x=r.left-b.left+r.width/2,y=r.top-b.top+2;return `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="#b3261e" stroke-width="2"/>`}).join('');
 }
 draw();addEventListener('resize',draw);
-const ls=document.getElementById('listen');let on=false;
-ls.addEventListener('click',()=>{
-  if(!('speechSynthesis' in window)){ls.textContent='Audio edition unavailable in this browser';return}
-  if(on){speechSynthesis.cancel();on=false;ls.textContent='Audio edition: read aloud by your browser, at the Chair’s pace';return}
-  const text=[...document.querySelectorAll('#report h1,#report .sub,#report h2,#report h3,#report .verdict p,#report .paras span,#report > p,#report ol > li')].map(e=>e.textContent).join('. ');
-  const u=new SpeechSynthesisUtterance(text);u.rate=.5;u.onend=()=>{on=false;ls.textContent='Audio edition: read aloud by your browser, at the Chair’s pace'};
-  speechSynthesis.speak(u);on=true;ls.textContent='Stop the audio edition';
+const ls=document.getElementById('listen'),LABEL=ls.textContent;let on=false;
+const done=()=>{on=false;ls.textContent=LABEL};
+const voices=()=>new Promise(r=>{const v=speechSynthesis.getVoices();if(v.length)return r(v);
+  speechSynthesis.addEventListener('voiceschanged',()=>r(speechSynthesis.getVoices()),{once:true});setTimeout(()=>r(speechSynthesis.getVoices()),1500)});
+ls.addEventListener('click',async()=>{
+  if(!('speechSynthesis' in window)){ls.textContent='This browser cannot read aloud. The turtle can, but it is busy.';return}
+  if(on){speechSynthesis.cancel();done();return}
+  const v=await voices();
+  if(!v.length){ls.textContent='No voice is installed in this browser. Try a phone, or read it yourself, which the Chair finds faster.';return}
+  const en=v.find(x=>/^en(-|_|$)/i.test(x.lang))||v[0];
+  const parts=[...document.querySelectorAll('#report h1,#report .sub,#report h2,#report h3,#report .verdict p,#report .paras span,#report > p:not(.standwith),#report ol > li')]
+    .filter(e=>!e.closest('#cork,figure,.scroll')).map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+  const queue=[[parts[0],.5],['The Chair will now hand over to a faster reader.',.5],...parts.slice(1).map(s=>[s,1])];
+  speechSynthesis.cancel();on=true;ls.textContent='Stop the audio edition';
+  queue.forEach(([s,rate],k)=>{const u=new SpeechSynthesisUtterance(s);u.voice=en;u.lang=en.lang;u.rate=rate;
+    if(k===queue.length-1){u.onend=done}u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')done()};speechSynthesis.speak(u)});
 });
 }
 </script>
