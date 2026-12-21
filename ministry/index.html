@@ -183,7 +183,7 @@ footer p{max-width:70ch;opacity:.85}
 <label for="who">Name, or what you would like to be called by the turtle<input id="who" name="who" maxlength="60" value="Ada Whitlock"></label>
 <label for="tilt">How level are you right now: <span id="tiltv">2.4°</span><input id="tilt" name="tilt" type="range" min="0" max="45" step="0.1" value="2.4"></label>
 <label for="why">Reason for seeking calm
-<select id="why" name="why"><option>I replied before reading</option><option>I read it and replied anyway</option><option>I was quoted</option><option>Someone said tsk tsk tsk</option><option>I have no desktop computer</option><option>I would simply like to be a turtle</option></select></label>
+<select id="why" name="why"><option>I replied before reading</option><option>I read it and replied anyway</option><option>I was quoted</option><option>I wrote more than I read</option><option>I have no desktop computer</option><option>I would simply like to be a turtle</option></select></label>
 <label for="vow">Your solemn promise<textarea id="vow" name="vow" rows="2" maxlength="140">to be level, at the moment</textarea></label>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">Issue my permit</button><button type="button" class="alt" id="print">Print it</button></div>
 <p style="font-size:13px;color:var(--mute);margin:0">Example name filled in. Nothing is sent anywhere; the permit is made on this page.</p>
@@ -205,7 +205,7 @@ footer p{max-width:70ch;opacity:.85}
 <ol class="precepts">
 <li>Read slowly. Reply slower.<small>The turtle has never regretted a reply it did not send.</small></li>
 <li>Every surface is level from some angle.<small>Find the angle. Sit there a while.</small></li>
-<li>A tsk is a small sound. Let it stay small.<small>Three small sounds are still small.</small></li>
+<li>A sharp word is a small sound. Let it stay small.<small>Especially your own.</small></li>
 <li>You may disagree and keep chewing.<small>Both can happen in the same mouth.</small></li>
 <li>Nobody has to win the thread.<small>The thread is not a race. Ask the turtle.</small></li>
 </ol>
@@ -235,9 +235,9 @@ footer p{max-width:70ch;opacity:.85}
 <h2>Office of Gentle Translation</h2>
 <p>Some words arrive at speed. Type them in, and the turtle will carry them back at walking pace. Nothing leaves this page.</p>
 <form id="tform">
-<label for="sharp">Words that arrived quickly<textarea id="sharp" name="sharp" rows="3" maxlength="300">Inexcusable intellectual dishonesty. Tsk tsk tsk. Very stupid.</textarea></label>
+<label for="sharp">Words that arrived quickly<textarea id="sharp" name="sharp" rows="3" maxlength="300">This is ridiculous! Nobody ever listens! I hate this update!</textarea></label>
 <div><button type="submit">Translate at turtle speed</button></div>
-<p style="font-size:13px;color:var(--mute);margin:0">Filled in with words from the thread, which the Ministry has received, chewed and found to be level.</p>
+<p style="font-size:13px;color:var(--mute);margin:0">Filled in with sample words the Ministry wrote itself, on a bad day.</p>
 </form>
 </div>
 <div><p style="color:var(--mute);font-size:14px;margin-bottom:8px">The turtle's version</p><div id="calmout" aria-live="polite"></div></div>
@@ -382,7 +382,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stats=[
 ['1','turtle in national service'],
 ['1','bubble in circulation (last seen in this thread)'],
-['0','days since the last tsk'],
+['0','days since the Ministry last wrote too much'],
 ['100%','calm, at the moment'],
 ['19','exhibits, being read by the turtle, one a day'],
 ['7','taps to the national holiday']];
@@ -503,7 +503,7 @@ $('chew').addEventListener('click',()=>{const a=ctx();if(!a)return;let t=a.curre
 /* the daily practice */
 const cues=[['in','Breathe in.'],['in','Inexcusable.'],['out','Breathe out.'],['out','It is excused.'],
 ['in','Breathe in.'],['in','Intellectual dishonesty.'],['out','Breathe out.'],['out','Notice the thought. Let it walk past, slowly, like a turtle.'],
-['in','Tsk.'],['out','Tsk.'],['in','Tsk.'],['out','Three small sounds. Let them stay small.'],
+['in','Read.'],['out','Then reply.'],['in','Read.'],['out','Then reply. In that order.'],
 ['in','Very stupid.'],['out','That one is heavy. Put it down. The turtle will carry it.'],
 ['in','Breathe in.'],['out','Breathe out.'],['in','The bubble is moving to the middle.'],['out','You are level. At the moment.']];
 let mi=0,mt=null;const breath=$('breath'),cue=$('cue');
