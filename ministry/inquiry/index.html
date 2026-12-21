@@ -32,11 +32,36 @@ figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-we
 .cork svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cork .center{background:#fcd50e;width:190px}
 @media (max-width:640px){.cork{min-height:0;padding:14px}.cork .card{position:static;width:auto;margin:0 0 14px}.cork svg{display:none}}
+.cover{display:none}
+@media print{
+:root{color-scheme:light}
+@page{size:A4;margin:22mm 20mm}
+body{background:#fff;color:#000;font-size:11pt}
+header.top,#listen,.printbtn,.standwith,.ministry-notice{display:none!important}
+a{color:#000;text-decoration:none}
+#report > p a[href^="http"]::after,.paras a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#444;word-break:break-all}
+h2{break-before:page;break-after:avoid}
+h3,figure,tr,.paras li{break-inside:avoid}
+.scroll{overflow:visible}
+figure img{max-height:110mm;width:auto;max-width:100%}
+#cork{min-height:0}
+.cover{display:flex;flex-direction:column;justify-content:space-between;height:250mm;break-after:page;font-family:"Departure Mono",ui-monospace,monospace;border:3px solid #000;padding:18mm 16mm;box-sizing:border-box}
+.cover h1{font-size:30pt;line-height:1.15;margin:0}
+.cover .hc{font-size:11pt;line-height:1.6}
+.cover .turtle{font-size:64pt;text-align:center;line-height:1}
+}
 </style>
 </head>
 <body>
 <header class="top"><a href="../">Ministry of Calm</a><span><a href="https://mudita.review/">The investigation</a> · <a href="https://mudita-review-review.vercel.app/">The review of it</a> · <a href="../bombshell/">Bombshell</a> · <a href="../wiki/">Calmipedia</a></span></header>
 <main id="report">
+<section class="cover" aria-hidden="true">
+<div class="hc">HC 1 · Hard Cover, one turtle<br>Ministry of Calm · 21 December 2026</div>
+<div><h1>The Turtle Inquiry</h1><p style="font-size:14pt;margin:10px 0 0">Report of the Independent Inquiry into the App Store on a Calm Phone</p></div>
+<div class="turtle">🐢</div>
+<div class="hc">Chair: the turtle<br>Ordered to be printed slowly<br>Not affiliated with Mudita or with anyone in the thread<br>wanderthe.dev/ministry/inquiry/</div>
+</section>
+
 <div class="crest"><span>Ministry of Calm · The Turtle Inquiry</span><span>Report · 21 December 2026 · HC 1 (Hard Cover, one turtle)</span></div>
 <p class="kw" style="color:#b3261e">MINISTRY NOTICE: This report is very long and was chaired by a turtle. You can probably skip it. (You can’t. Every fact in it is sourced.)</p>
 <h1>The Turtle Inquiry</h1>
@@ -48,7 +73,7 @@ figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-we
 <p><b>Declaration.</b> The Ministry’s founder builds apps for this phone and publishes some of them in the store under inquiry. The turtle has no apps. It has a shell.</p>
 </div>
 
-<p><button type="button" id="listen">Audio edition: read aloud by your browser, at the Chair’s pace</button></p>
+<p><button type="button" class="printbtn" onclick="print()" style="margin-right:8px">Print edition (Hard Cover, one turtle)</button><button type="button" id="listen">Audio edition: read aloud by your browser, at the Chair’s pace</button></p>
 
 <h2>Summary</h2>
 <div class="verdict">
@@ -190,6 +215,7 @@ figure.ex figcaption b{font:14px "Departure Mono",ui-monospace,monospace;font-we
 <figure class="ex"><img src="img/crop-inkreviews-store.webp" alt="Top of the InkReviews Store parody page: Meet InkReviews Store. More reviews, same calm." width="574" height="314" loading="lazy"><figcaption><b>Exhibit A3.</b> The InkReviews Store, by kongeskog. Unofficial parody. <a href="https://inkreviews.vercel.app/">inkreviews.vercel.app</a></figcaption></figure>
 
 <figure class="ex" id="a4"><img src="img/recursion-2-calmipedia.webp" alt="Screenshot of Calmipedia's Screenshots of screenshots gallery, which contains screenshots of the forum posts, the shop, the two reviews, the store, and this Inquiry's corkboard." width="837" height="631" loading="lazy"><figcaption><b>Exhibit A4.</b> Calmipedia’s gallery of this Inquiry’s exhibits, including a screenshot of this Inquiry. Entered into evidence so that the Inquiry has examined itself. <a href="../wiki/#screenshots">Calmipedia</a></figcaption></figure>
+<figure class="ex" id="a5"><img src="img/recursion-4-forum-post-44.webp" alt="Screenshot of post #44 in the thread, which delivered this report." width="1243" height="760" loading="lazy"><figcaption><b>Exhibit A5.</b> The thread, 21 December 2026: the post that delivered this report. The Inquiry has now examined the place it was delivered to, and found itself there. <a href="https://forum.mudita.com/t/16884/44">t/16884/44</a></figcaption></figure>
 
 <h2>Annex B. Method</h2>
 <ul>
@@ -255,7 +281,7 @@ ls.addEventListener('click',async()=>{
   if(!v.length){ls.textContent='No voice is installed in this browser. Try a phone, or read it yourself, which the Chair finds faster.';return}
   const en=v.find(x=>/^en(-|_|$)/i.test(x.lang))||v[0];
   const parts=[...document.querySelectorAll('#report h1,#report .sub,#report h2,#report h3,#report .verdict p,#report .paras span,#report > p:not(.standwith),#report ol > li')]
-    .filter(e=>!e.closest('#cork,figure,.scroll')).map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+    .filter(e=>!e.closest('#cork,figure,.scroll,.cover')).map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
   const queue=[[parts[0],.5],['The Chair will now hand over to a faster reader.',.5],...parts.slice(1).map(s=>[s,1])];
   speechSynthesis.cancel();on=true;ls.textContent='Stop the audio edition';
   queue.forEach(([s,rate],k)=>{const u=new SpeechSynthesisUtterance(s);u.voice=en;u.lang=en.lang;u.rate=rate;
