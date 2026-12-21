@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bubble Arrives — Ministry of Calm</title>
+<meta name="description" content="The bubble is on its way. It always is. Today it arrived, settled at 0.0°, and was paid one turtle. Lost-property item MC/007 is closed. For now.">
+<meta property="og:title" content="The Bubble Arrives">
+<meta property="og:description" content="Lost-property item MC/007 has been found. It is level. At the moment.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/bubble/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.stage{border:2px solid var(--ink);background:var(--paper);padding:22px 16px 16px;margin:20px 0;text-align:center;overflow:hidden}
+.read{font:clamp(44px,14vw,84px)/1.1 "Departure Mono",ui-monospace,monospace;margin:0 0 14px}
+.vial{position:relative;height:74px;border:3px solid var(--ink);border-radius:37px;background:linear-gradient(var(--bg),var(--paper));overflow:hidden;margin:0 auto;max-width:640px}
+.vial::before,.vial::after{content:"";position:absolute;top:8px;bottom:8px;width:3px;background:var(--ink);opacity:.55}
+.vial::before{left:calc(50% - 30px)}.vial::after{left:calc(50% + 27px)}
+.bub{position:absolute;left:calc(50% - 22px);top:12px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--yel) 55%,#d7b000);border:2px solid var(--ink);will-change:transform}
+.vial.level{box-shadow:0 0 0 4px var(--yel)}
+.say{min-height:3.4em;margin:14px 0 10px;font-size:16px}
+.go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.turtle{display:block;margin:10px auto 0;width:84px;transition:transform .8s}
+.vial.level~.turtle,.stage.level .turtle{transform:rotate(-4deg)}
+.release{border:2px solid var(--ink);background:var(--paper);padding:18px 22px;margin:22px 0}
+.release h2{border:0;margin-top:4px}
+.release .dl{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.stamp{display:inline-block;font:15px "Departure Mono",ui-monospace,monospace;border:3px double #b3261e;color:#b3261e;padding:3px 12px;transform:rotate(-3deg);margin:6px 0}
+.log td,.log th{font-size:15px}
+@media (prefers-reduced-motion:reduce){.turtle{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../start/">Don’t start here</a> · <a href="../roadmap/">Roadmap</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Office of Lost Property · Notice MC/007</span><span>21 December 2026</span></div>
+<h1>The bubble arrives</h1>
+<p class="sub">it was always on its way; this is the day it got here</p>
+
+<div class="stage" id="stage">
+<p class="read" id="num" aria-live="off">…</p>
+<div class="vial" id="vial" role="img" aria-label="A spirit level vial. A yellow bubble drifts in from the side and settles at the middle mark."><div class="bub" id="bub"></div></div>
+<svg class="turtle" viewBox="0 0 84 52" aria-hidden="true"><ellipse cx="40" cy="30" rx="30" ry="20" fill="var(--green)"/><path d="M18 26h44M26 16l6 28M40 11v38M54 16l-6 28" stroke="var(--bg)" stroke-width="2" fill="none" opacity=".6"/><circle cx="74" cy="28" r="8" fill="var(--green)"/><circle cx="77" cy="26" r="1.8" fill="var(--bg)"/><rect x="18" y="44" width="9" height="7" rx="3" fill="var(--green)"/><rect x="52" y="44" width="9" height="7" rx="3" fill="var(--green)"/></svg>
+<p class="say" id="said">The bubble is on its way.</p>
+<div class="go"><button id="measure" type="button">Measure my device</button><button id="again" type="button">Call it back</button></div>
+</div>
+
+<div class="release">
+<div class="dl"><span>PRESS RELEASE · FOR IMMEDIATE CALM</span><span>21 December 2026, 14:02 ET</span></div>
+<h2>Bubble located. Reward paid. File closed.</h2>
+<p>The Ministry of Calm is pleased to announce that the bubble, lost-property item <b>MC/007</b>, “answering to the name of zero degrees” (<a href="../">main page, lost-property register</a>), has been sighted, has arrived, and has settled at <b>0.0°</b>. It was drifting in from the edge of the page, as it always is.</p>
+<p><b>The reward.</b> The register offered one turtle. The Ministry confirms it has been paid in full, to the bubble. The bubble has not collected. The turtle has been told to wait, and is good at it. No person has been paid, and none was ever owed.</p>
+<p><b>The register.</b> MC/007 is marked <span class="stamp">CLOSED</span> in this notice. The main page’s register will catch up when somebody remembers to tell it.</p>
+<p><b>The Roadmap.</b> Item B8, “The bubble is on its way. It always is.” (<a href="../roadmap/">Roadmap</a>), moves from pending to <b>shipped</b>. The Ministry notes that B8 promised only that the bubble was on its way, and that it has now overdelivered. This will not be repeated.</p>
+<p><b>A word of honesty.</b> A bubble at zero is level <i>for now</i>. A spirit level reports the present; it promises nothing about the next minute, the next table, or the next knock. Please do not tell anyone the bubble is “found for good”. The Ministry’s own line stands: <i>you are level. At the moment.</i> That is the whole product, and it is true.</p>
+<p class="kw">Issued by the Office of Lost Property. Questions may be addressed to the turtle, who is level.</p>
+</div>
+
+<h2>Bubble sightings</h2>
+<div class="scroll log"><table><thead><tr><th>No.</th><th>Where</th><th>Reading</th><th>Note</th></tr></thead><tbody>
+<tr><td>1</td><td>This page, from the right, slowly</td><td>0.0°</td><td>Arrived. Settled. Paid one turtle.</td></tr>
+</tbody></table></div>
+<p class="key" style="font-size:14px;color:var(--mute)">The log is kept short on purpose. Further sightings will be entered if the bubble leaves.</p>
+
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const num=$('num'),bub=$('bub'),vial=$('vial'),said=$('said'),stage=$('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const START=8;            /* degrees: far off to the right, off-screen */
+let deg=START,vel=0,live=false,raf=0,lvl=false,arrived=false;
+function draw(){
+  const half=(vial.clientWidth-50)/2;
+  const c=Math.max(-1.6,Math.min(1.6,deg/5));
+  bub.style.transform='translateX('+(c*half).toFixed(1)+'px)';
+  const shown=Math.abs(deg)<0.05?0:deg;
+  num.textContent=(shown>0?'':'')+shown.toFixed(1).replace('-0.0','0.0')+'°';
+  const now=Math.abs(deg)<0.05&&(live||Math.abs(vel)<0.02);
+  if(now!==lvl){lvl=now;vial.classList.toggle('level',lvl);stage.classList.toggle('level',lvl);
+    if(lvl){said.textContent=live?'0.0°. You are level. At the moment.':'It has arrived. 0.0°. You are level. At the moment.';arrived=true}
+    else if(arrived)said.textContent=live?'Not level. The Ministry said at the moment.':'Not level any more. At the moment is not long.'}
+}
+function step(){
+  if(live){draw();raf=requestAnimationFrame(step);return}
+  vel+=(-deg*0.012)-vel*0.045;deg+=vel;
+  if(Math.abs(deg)<0.02&&Math.abs(vel)<0.002){deg=0;vel=0;draw();raf=0;return}
+  draw();raf=requestAnimationFrame(step);
+}
+function arrive(){
+  cancelAnimationFrame(raf);live=false;lvl=false;arrived=false;vial.classList.remove('level');stage.classList.remove('level');
+  said.textContent='The bubble is on its way.';
+  if(still){deg=0;draw();return}
+  deg=START;vel=-0.03;draw();raf=requestAnimationFrame(step);
+}
+$('again').addEventListener('click',arrive);
+$('measure').addEventListener('click',async()=>{
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){if(await DeviceOrientationEvent.requestPermission()!=='granted')throw 0}}catch(e){said.textContent='The device declined to be measured. The Ministry respects this.';return}
+  let got=false;
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;
+    if(!got){got=true;live=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(step);said.textContent='Reading taken from your device, live. Tilt it and watch the bubble.'}
+    deg=Math.round(e.gamma*10)/10;vel=0;if(still)draw()});
+  setTimeout(()=>{if(!got)said.textContent='This device reports no tilt. The Ministry assumes it is level.'},2000);
+});
+arrive();
+addEventListener('resize',draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Programme — First International Conference on Calm — Ministry of Calm</title>
+<meta name="description" content="The full programme for 4–5 January 2027: two days, three parallel tracks, four panels with fair chairs, a poster hall, a lettuce dinner, a badge you make yourself, and a walk that runs both days.">
+<meta property="og:title" content="The Programme · First International Conference on Calm">
+<meta property="og:description" content="Two days, three tracks, six posters, one dinner, and a turtle walking to the podium throughout.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/conference/programme/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../../calm.css">
+<style>
+.mono2{font:13px "Departure Mono",ui-monospace,monospace}
+/* the walk */
+.walk{border:2px solid var(--ink);background:var(--paper);padding:14px 16px 10px;margin:18px 0}
+.walk svg{display:block;width:100%;height:auto}
+.walk .tur{animation:amble 60s linear infinite alternate}
+.walk .leg{transform-origin:center;animation:step 1.6s ease-in-out infinite}
+.walk .leg.b{animation-delay:.8s}
+@keyframes amble{from{transform:translateX(0)}to{transform:translateX(18px)}}
+@keyframes step{50%{transform:translateY(-1.5px)}}
+.walk p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+/* tabs */
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.days button,.trk button{font:14px "Departure Mono",ui-monospace,monospace;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer}
+.days button[aria-pressed=true],.trk button[aria-pressed=true]{background:var(--yel);color:#14200f}
+.trk{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.legend{font-size:15px;color:var(--mute)}
+.day[hidden]{display:none}
+.slot{display:grid;grid-template-columns:4.6em 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot>time{font:15px "Departure Mono",ui-monospace,monospace;padding-top:4px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.c{border:1px solid var(--line);border-left:6px solid var(--ink);background:var(--paper);padding:8px 12px}
+.c b{display:block;font-size:17px;line-height:1.3}
+.c small{display:block;font-size:15px;color:var(--mute);margin-top:2px;line-height:1.45}
+.c .t{font:12px "Departure Mono",ui-monospace,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.c.main{border-left-color:var(--yel);border-left-width:8px}
+.c.A{border-left-color:#c0504d}.c.B{border-left-color:#3b7ea1}.c.C{border-left-color:#6a9a2c}
+.c.walkc{border-style:dashed;border-left-style:solid;border-left-color:#8a6d3b}
+.c.off{opacity:.25}
+@media(max-width:480px){.slot{grid-template-columns:1fr}}
+/* panels */
+.panel{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--yel);padding:14px 18px;margin:0 0 16px}
+.panel h3{margin:0 0 4px;font-size:19px}
+.panel .meta{font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute)}
+.chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.chairs div{border-top:3px solid var(--ink);padding-top:6px;font-size:15.5px;line-height:1.5}
+.chairs b{display:block;font:13px "Departure Mono",ui-monospace,monospace}
+.panel details{margin-top:6px}.panel summary{cursor:pointer;font:14px "Departure Mono",ui-monospace,monospace;min-height:32px}
+.seat{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);margin-right:3px;vertical-align:-2px}
+.seat.empty{border-style:dashed}
+/* posters */
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.poster{border:2px solid var(--ink);background:#fbfaf3;color:#14200f;padding:8px;text-align:center;box-shadow:4px 4px 0 var(--line);transform:rotate(var(--r,0deg));transition:transform .3s}
+.poster:hover{transform:rotate(0)}
+.poster svg{width:100%;height:auto;display:block}
+.poster h4{margin:6px 0 2px;font:14px "Departure Mono",ui-monospace,monospace}
+.poster p{margin:0;font-size:14px;line-height:1.4;color:#4a5342}
+/* menu */
+.menu{max-width:440px;margin:18px auto;border:3px double var(--ink);background:var(--paper);padding:24px 22px;text-align:center}
+.menu h3{font-size:20px;margin:0 0 4px}
+.menu .co{font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 14px}
+.menu h4{font:13px "Departure Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line);margin:16px 0 6px;padding-bottom:3px}
+.menu p{margin:2px 0;font-size:16px}.menu em{display:block;font-size:14px;color:var(--mute)}
+/* registration/badge */
+.reg{display:grid;gap:10px;max-width:420px}
+.reg label{font:14px "Departure Mono",ui-monospace,monospace}
+.reg input,.reg select{font:17px Georgia,serif;padding:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px;width:100%}
+.badge{width:min(100%,320px);margin:22px 0;border:2px solid var(--ink);background:#fbfaf3;color:#14200f;text-align:center;font-family:"Departure Mono",ui-monospace,monospace;position:relative;padding:0 0 14px}
+.badge::before{content:"";display:block;width:60px;height:10px;margin:10px auto 0;border-radius:6px;background:var(--line)}
+.badge .bh{background:#1c4000;color:#fcd50e;padding:10px;margin-top:10px;font-size:12px}
+.badge img{width:52px;height:52px;margin:12px auto 0;display:block}
+.badge .bn{font-size:26px;margin:8px 12px 4px;overflow-wrap:anywhere}
+.badge .br{font-size:14px;color:#5c6455}
+.badge .bt{font-size:13px;margin-top:6px;color:#14200f}
+.badge .bs{display:inline-block;margin-top:12px;padding:4px 10px;border:2px solid #14200f;font-size:13px}
+@media print{.top,.reg,form,.days,.trk,.noprint{display:none}}
+/* applause */
+.applause{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.applause svg{width:150px;height:auto;flex:none}
+.hand{transform-origin:50% 90%}
+.go .hand.l{animation:jazz .5s ease-in-out infinite alternate}
+.go .hand.r{animation:jazz .5s ease-in-out infinite alternate-reverse}
+@keyframes jazz{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.house li{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.walk .tur,.walk .leg,.go .hand{animation:none!important}.poster{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">Ministry of Calm</a><span><a href="../">Conference</a> · <a href="../../ma/">MA in Calm Studies</a> · <a href="../../journal/">Journal</a> · <a href="../../peace-talks/">Lettuce Accords</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Conference Office · Programme Committee (one turtle)</span><span>4–5 January 2027</span></div>
+<h1>The Programme</h1>
+<p class="sub">First International Conference on Calm. Theme: “Have you read it?”</p>
+
+<div class="box">
+<p>This is the whole programme, folded out. The <a href="../">conference page</a> has the keynote, the registration and the abstracts; this page has the rooms. Two days, one main hall, three parallel tracks, six posters, a dinner, and a walk that does not stop.</p>
+<p>Everything here uses the facts already on the Ministry’s own pages, each linked from its session. The seats are for institutions, exhibits, delegations and turtles. <b>No forum member is scheduled to speak.</b> Where a side of an argument needs a voice, it gets an invented delegation that speaks for no one, as at <a href="../../peace-talks/">the Lettuce Accords</a>.</p>
+</div>
+
+<h2>Session W · The Walk (both days, all day)</h2>
+<div class="walk" role="img" aria-label="A small turtle walking very slowly toward a podium at the far right of a long path">
+<svg viewBox="0 0 400 90" aria-hidden="true">
+<line x1="6" y1="70" x2="394" y2="70" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6"/>
+<g transform="translate(330 24)"><rect x="8" y="12" width="40" height="34" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="2" y="8" width="52" height="7" fill="#fcd50e" stroke="currentColor" stroke-width="2"/><text x="28" y="35" text-anchor="middle" font-size="9" font-family="monospace" fill="currentColor">PODIUM</text></g>
+<g class="tur"><g transform="translate(20 38)">
+<path d="M4 30 Q4 6 28 6 Q52 6 52 30 Z" fill="#6a9a2c" stroke="currentColor" stroke-width="2.5"/>
+<path d="M16 28 Q16 14 28 14 Q40 14 40 28 M28 6 V28" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="58" cy="24" rx="8" ry="6" fill="#6a9a2c" stroke="currentColor" stroke-width="2.5"/><circle cx="61" cy="22" r="1.4" fill="currentColor"/>
+<rect class="leg" x="12" y="30" width="7" height="9" fill="#6a9a2c" stroke="currentColor" stroke-width="2"/><rect class="leg b" x="38" y="30" width="7" height="9" fill="#6a9a2c" stroke="currentColor" stroke-width="2"/>
+<path d="M-2 31 L4 30" stroke="currentColor" stroke-width="2.5"/></g></g>
+</svg>
+<p><b>Day 1, all day; Day 2, again, from wherever it got to.</b> The turtle set off for the podium on 16 December, and the Conference Office expects it by the end of the month. The Closing Address on Day 2 is the walk’s final stage. The walk is open to the public, who are asked to stand to one side and not to say “nearly there” (<a href="../">conference page</a>).</p>
+</div>
+
+<h2>The timetable</h2>
+<p class="legend">Three parallel tracks. <b style="color:#c0504d">A · Doors and Removal</b>, <b style="color:#3b7ea1">B · Stores and Opt-in</b>, <b style="color:#6a9a2c">C · Attention</b>. The yellow-edged sessions are in the Main Hall and everyone attends. Tap a day, then a track to dim the rest.</p>
+<div class="days" role="group" aria-label="Choose a day">
+<button type="button" data-day="1" aria-pressed="true">Day 1 · Monday 4 January</button>
+<button type="button" data-day="2" aria-pressed="false">Day 2 · Tuesday 5 January</button>
+</div>
+<div class="trk" role="group" aria-label="Highlight a track">
+<button type="button" data-t="all" aria-pressed="true">All tracks</button>
+<button type="button" data-t="A" aria-pressed="false">A · Doors</button>
+<button type="button" data-t="B" aria-pressed="false">B · Stores</button>
+<button type="button" data-t="C" aria-pressed="false">C · Attention</button>
+</div>
+
+<div class="day" id="day1">
+<div class="slot"><time>09:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Foyer</span><b>Registration</b><small>A lanyard, a level, and a link to the investigation, to be read before 09:01. Make your <a href="#badge-h">badge below</a> first.</small></div></div></div>
+<div class="slot"><time>09:30</time><div class="cards"><div class="c main"><span class="t">Main Hall</span><b>Opening remarks</b><small>The Conference Office. About forty words, at turtle speed.</small></div></div></div>
+<div class="slot"><time>10:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Keynote</span><b>“Mudita: Big Tech, but Make It Calm”</b><small>The audio edition, 48 minutes, played in full. Nobody leaves. Ovation at 10:48, slow.</small></div></div></div>
+<div class="slot"><time>11:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Panel 1</span><b>The promise and the store</b><small>Panellists: the nineteen exhibits. Chair: the record. See <a href="#panels">Panels</a>.</small></div></div></div>
+<div class="slot"><time>12:00</time><div class="cards"><div class="c main"><span class="t">Dining Room</span><b>Lunch</b><small>Lettuce. (The dinner has more.)</small></div></div></div>
+<div class="slot"><time>13:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Panel 2</span><b>Review, review of review, review of review of review</b><small>The investigation, its FAQ and the audit, side by side, plus the store the thread built for reviews.</small></div></div></div>
+<div class="slot"><time>14:00</time><div class="cards"><div class="c main"><span class="t">Workshop Room 1</span><b>Uninstalling: a practicum</b><small>Postponed until the update that allows it ships. The room is booked and stays open.</small></div></div></div>
+<div class="slot"><time>15:00</time><div class="cards"><div class="c main"><span class="t">Everywhere</span><b>Coffee break, six hours</b><small>One cup per delegate every six hours, in observance of slow mode. The tracks below take place technically inside it, on delegates’ own time.</small></div></div></div>
+<div class="slot"><time>15:30</time><div class="cards">
+<div class="c A" data-t="A"><span class="t">Track A · Room Door</span><b>Panel 3. Asking twice</b><small>The removal requests.</small></div>
+<div class="c B" data-t="B"><span class="t">Track B · Room Shelf</span><b>Panel 5. The store question</b><small>Stores and opt-in.</small></div>
+<div class="c C" data-t="C"><span class="t">Track C · Room Quiet</span><b>Panel 6. What holds attention</b><small>Attention features and how they are declared.</small></div></div></div>
+<div class="slot"><time>17:00</time><div class="cards"><div class="c A" data-t="A"><span class="t">Track A · Room Door</span><b>Panel 4. The one-way door</b><small>Can the choice hold, and can it be undone?</small></div>
+<div class="c B" data-t="B"><span class="t">Track B · Room Shelf</span><b>Paper. Radar, Doors and Certificates</b><small><a href="../../journal/v1n3/">Journal 1(3)</a>: what the roadmap does, what peers do, what the labels say.</small></div>
+<div class="c C" data-t="C"><span class="t">Track C · Room Quiet</span><b>Silent session</b><small>A session about attention, held in silence. Nobody has a thing to look at.</small></div></div></div>
+<div class="slot"><time>19:00</time><div class="cards"><div class="c main"><span class="t">Dining Room</span><b>Conference dinner</b><small>Lettuce-heavy. <a href="#dinner">The menu.</a> The <a href="../../budget/">budget</a> pays.</small></div></div></div>
+<div class="slot"><time>21:00</time><div class="cards"><div class="c main"><span class="t">Poster Hall</span><b>Poster session</b><small>Six posters, one corridor. <a href="#posters">See them below.</a></small></div></div></div>
+<div class="slot"><time>all day</time><div class="cards"><div class="c walkc"><span class="t">Session W · the path</span><b>The Walk</b><small>The turtle, toward the podium. Please stand to one side.</small></div></div></div>
+</div>
+
+<div class="day" id="day2" hidden>
+<div class="slot"><time>10:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Paper</span><b>Where the Friction Lives</b><small>Read by its authors, who may not recommend anything. Discussant: Reviewer 2, from page 1. <a href="../../journal/">Journal 1(1)</a></small></div></div></div>
+<div class="slot"><time>10:30</time><div class="cards"><div class="c main"><span class="t">Main Hall · Report</span><b>Report of the Turtle Inquiry</b><small>Presented by the Chair, who reaches the lectern at about 10:45. 956 posts read. <a href="../../inquiry/">The report</a></small></div></div></div>
+<div class="slot"><time>10:50</time><div class="cards"><div class="c main"><span class="t">Main Hall</span><b>The Tone Audit · The Calm Forecast</b><small>Six minutes, then ninety seconds of weather: light tsks clearing, scattered turtles. <a href="../../tone/">Audit</a> · <a href="../../forecast/">Forecast</a></small></div></div></div>
+<div class="slot"><time>11:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Round table</span><b>Kindness, held in trust</b><small>The only session without a joke. Parallel tracks pause for it.</small></div></div></div>
+<div class="slot"><time>12:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Open microphone</span><b>A reply</b><small>Held for the company’s point-by-point response to the keynote. Speaker to be confirmed. The microphone stays on.</small></div></div></div>
+<div class="slot"><time>12:30</time><div class="cards">
+<div class="c main"><span class="t">Foyer</span><b>Lunch, with exhibits</b><small>The <a href="../../museum/">Museum of Promises</a>, the <a href="../../design-bureau/">Design Bureau</a>, <a href="../../ladders/">Snakes and Ladders</a>. The Lettuce Accords are signed at 12:55, if anyone has a pen.</small></div>
+<div class="c A" data-t="A"><span class="t">Track A · Room Door</span><b>Birds of a feather</b><small>The Delegation of Owners Who Asked. Lunch provided.</small></div>
+<div class="c B" data-t="B"><span class="t">Track B · Room Shelf</span><b>Birds of a feather</b><small>The Delegation of Owners Who Like It. Lunch provided.</small></div>
+<div class="c C" data-t="C"><span class="t">Track C · Room Quiet</span><b>The Delegation of Both</b><small>Seated in the middle. Lunch provided.</small></div></div></div>
+<div class="slot"><time>13:00</time><div class="cards"><div class="c main"><span class="t">Main Hall</span><b>Graduation</b><small>The first cohort of the <a href="../../ma/">MA in Calm Studies</a>. Expected graduates: none yet (nineteen weeks). The ceremony goes ahead.</small></div></div></div>
+<div class="slot"><time>14:00</time><div class="cards"><div class="c main"><span class="t">Main Hall · Closing</span><b>Closing address: the turtle</b><small>The final stage of The Walk. Silent applause, phones level.</small></div></div></div>
+<div class="slot"><time>all day</time><div class="cards"><div class="c walkc"><span class="t">Session W · the path</span><b>The Walk</b><small>Day 2. If the podium is not yet reached, the address will be given from where the turtle is.</small></div></div></div>
+</div>
+
+<h2 id="panels">Panels, with a fair chair for every side</h2>
+<p>Each panel is built from a real topic in the thread, presented as neutrally as the Ministry can manage, which the Ministry admits is not always very. Every side gets a seat of the same size, and the chair is whoever has the least to gain, usually a turtle or an exhibit. The seats are invented delegations; they speak for no one and are not real people.</p>
+
+<div class="panel"><h3>Panel 3. Asking twice: the removal requests</h3>
+<div class="meta">Day 1 · 15:30 · Track A · Chair: the turtle · Discussant: Reviewer 2</div>
+<p>Across 27 topics, 956 posts and 184 people, 32 people asked in 50 posts for a way to remove the store, and the company answered most of them directly, with a median wait of about 22 hours for a direct reply. The requests kept coming, because the answers did not include the thing asked for. <i>Not a failure of listening but of resolution.</i> (<a href="../../journal/v1n2/">Journal 1(2)</a>)</p>
+<div class="chairs">
+<div><b>Delegation of Owners Who Asked</b>Wants a way to remove it, and wants to be told when.</div>
+<div><b>Delegation of Owners Who Like It</b>Wants the store kept, and not to be made to feel odd about it.</div>
+<div><b>Observer from the Company (fictional)</b>Small team, things take time, removal “on our radar”.</div>
+</div>
+<details><summary>Questions from the chair</summary><p>What would a reply that includes the thing asked for look like? When is an answer an answer? The panel will not decide how many requests are too many.</p></details></div>
+
+<div class="panel"><h3>Panel 4. The one-way door</h3>
+<div class="meta">Day 1 · 17:00 · Track A · Chair: a door, propped open</div>
+<p>Today an owner may decline the update but cannot go back after it, and nobody has said whether the earlier version keeps its security updates. Both sides want the owner in charge of the phone; they differ on when. One says a choice must hold on a bad evening. The other says it must not be a trap, because many owners are “can’t” one year and “could” the next. (<a href="../../peace-talks/">Lettuce Accords</a>, <a href="../../journal/">Journal 1(1)</a>)</p>
+<div class="chairs">
+<div><b>Delegation of Can’t</b>A limit is only as strong as the cost of leaving it.</div>
+<div><b>Delegation of Could</b>Neither mode should be a one-way door.</div>
+<div><b>Observer from the Company (fictional)</b>The store may have a role in updates, and nobody wants updates to stop.</div>
+</div>
+<details><summary>Common ground, pre-circulated</summary><p>Nobody on the Accords’ own record objected to “removable”. The open question is only what the owner can get back, and when.</p></details></div>
+
+<div class="panel"><h3>Panel 5. The store question: stores and opt-in</h3>
+<div class="meta">Day 1 · 15:30 · Track B · Chair: a shelf with nothing on it yet</div>
+<p>The Journal found that every curated store on a comparable phone is either opt-in or can be switched off by the owner (or, on a child’s phone, by the parent). An opt-in store and a removable store are not the same claim, so the panel keeps them apart. (<a href="../../journal/v1n3/">Journal 1(3)</a>)</p>
+<div class="chairs">
+<div><b>Delegation of Can’t</b>Opt-in at setup keeps the boundary where it was promised.</div>
+<div><b>Delegation of Could</b>A store reaches owners for whom the old route was a wall, and gives small developers somewhere to go.</div>
+<div><b>Delegation of Both</b>Seven people are on both lists. They are seated in the middle.</div>
+</div>
+<details><summary>Not on the agenda</summary><p>Which phone is better. The Ministry loves this phone.</p></details></div>
+
+<div class="panel"><h3>Panel 6. What holds attention</h3>
+<div class="meta">Day 1 · 15:30 · Track C · Chair: a very still lettuce</div>
+<p>The store’s rules, in the company’s words: every app is reviewed, ads and paid features block publication, and attention-holding designs such as infinite scroll or autoplay must be declared and lower an app’s score. The company says it will “disclose these features rather than decide for you”. The panel asks whether disclosing and deciding are two sides of one door. (<a href="../../start/">The summary</a>, <a href="../../inquiry/">the Inquiry</a>)</p>
+<div class="chairs">
+<div><b>Delegation of Disclosure</b>Tell owners what an app does, then trust them.</div>
+<div><b>Delegation of Decision</b>Some designs should simply not be offered.</div>
+<div><b>Observer from the Company (fictional)</b>Declared, scored publicly, reviewed by hand.</div>
+</div>
+<details><summary>Warning to the room</summary><p>Anything on a screen that tries to hold your attention in this session will be removed, gently, by the turtle.</p></details></div>
+
+<div class="panel"><h3>Panel 1 and 2 (main hall)</h3>
+<div class="meta">Day 1 · 11:00 and 13:00</div>
+<p>The promise and the store: the campaign ran 29 October to 2 December 2024, closed at 1,078 backers and €353,751 against €150,000, and its FAQ of 31 October said there was no app store on the device. The review of the reviews follows at 13:00, where the Inquiry sides with the audit on intent and with the investigation on the request. Full abstracts: <a href="../#abstracts">conference page</a>.</p></div>
+
+<h2 id="posters">Poster hall</h2>
+<p>Six posters, pinned at 21:00 on Day 1. All hand-made in the Design Bureau, from CSS and string. Hover or tap to straighten.</p>
+<div class="posters">
+<div class="poster" style="--r:-1.2deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: ring"><circle cx="80" cy="56" r="34" fill="none" stroke="#1c4000" stroke-width="10"/><circle cx="80" cy="56" r="34" fill="none" stroke="#fcd50e" stroke-width="3"/><text x="80" y="112" text-anchor="middle" font-family="monospace" font-size="10" fill="#14200f">WEAR OVER ANY FACE</text></svg><h4>The Ring</h4><p>Solidarity, in one loop. Valid in both territories.</p></div>
+<div class="poster" style="--r:.8deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: level"><rect x="12" y="40" width="136" height="32" rx="4" fill="#fcd50e" stroke="#14200f" stroke-width="3"/><circle cx="80" cy="56" r="11" fill="#fff" stroke="#14200f" stroke-width="3"/><circle cx="80" cy="56" r="4" fill="#6a9a2c"/><text x="80" y="100" text-anchor="middle" font-family="monospace" font-size="12" fill="#14200f">0.0°</text></svg><h4>The Level</h4><p>Version 0.1.46, issued to every citizen.</p></div>
+<div class="poster" style="--r:-.6deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: a door with an arrow going one way"><rect x="50" y="14" width="46" height="84" fill="#fff" stroke="#14200f" stroke-width="3"/><circle cx="86" cy="58" r="3" fill="#14200f"/><path d="M104 56 H146 M138 48 L146 56 L138 64" stroke="#c0504d" stroke-width="4" fill="none"/><text x="80" y="114" text-anchor="middle" font-family="monospace" font-size="9" fill="#14200f">NO SIGN SAYS WHICH WAY BACK</text></svg><h4>The One-Way Door</h4><p>Hand-drawn diagram of a store that cannot be uninstalled.</p></div>
+<div class="poster" style="--r:1deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: bar of 28 out of 33"><rect x="12" y="34" width="136" height="22" fill="#fff" stroke="#14200f" stroke-width="3"/><rect x="12" y="34" width="115" height="22" fill="#6a9a2c" stroke="#14200f" stroke-width="3"/><text x="80" y="82" text-anchor="middle" font-family="monospace" font-size="13" fill="#14200f">28 of 33</text><text x="80" y="104" text-anchor="middle" font-family="monospace" font-size="9" fill="#14200f">DATED ITEMS MET</text></svg><h4>Radar, Kept</h4><p>The roadmap’s month, quarter or season targets (<a href="../../journal/v1n3/">1(3)</a>).</p></div>
+<div class="poster" style="--r:-1deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: 50 posts, 32 people"><g fill="#c0504d" stroke="#14200f" stroke-width="2"><circle cx="30" cy="40" r="9"/><circle cx="56" cy="40" r="9"/><circle cx="82" cy="40" r="9"/><circle cx="108" cy="40" r="9"/><circle cx="134" cy="40" r="9"/></g><text x="80" y="82" text-anchor="middle" font-family="monospace" font-size="12" fill="#14200f">50 posts · 32 people</text><text x="80" y="102" text-anchor="middle" font-family="monospace" font-size="9" fill="#14200f">ASKED FOR A WAY TO REMOVE IT</text></svg><h4>Asking Twice</h4><p>Five circles stand in for 32; the Bureau ran out of pens (<a href="../../journal/v1n2/">1(2)</a>).</p></div>
+<div class="poster" style="--r:.5deg"><svg viewBox="0 0 160 120" role="img" aria-label="Poster: turtle in the overlap of two circles"><circle cx="60" cy="56" r="34" fill="#c0504d" fill-opacity=".35" stroke="#14200f" stroke-width="2"/><circle cx="100" cy="56" r="34" fill="#3b7ea1" fill-opacity=".35" stroke="#14200f" stroke-width="2"/><path d="M71 62 Q71 46 80 46 Q89 46 89 62 Z" fill="#6a9a2c" stroke="#14200f" stroke-width="2"/><text x="80" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#14200f">THE OVERLAP, WHERE MOST PEOPLE ARE</text></svg><h4>The Middle Way</h4><p>Most people are some of the time (<a href="../../peace-talks/">Accords</a>).</p></div>
+</div>
+
+<h2 id="dinner">The conference dinner</h2>
+<p>Day 1, 19:00, Dining Room. Vegetarian, lettuce-forward, and obviously fictional: no kitchen exists, and the budget covers it only on paper.</p>
+<div class="menu">
+<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 40 C6 36 4 16 14 10 C18 6 22 8 23 12 C24 8 28 6 32 10 C42 16 40 36 23 40 Z" fill="#6a9a2c" stroke="currentColor" stroke-width="2.5"/><path d="M23 40 V14 M23 28 L15 20 M23 24 L31 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+<h3>Dîner de la Laitue</h3>
+<p class="co">Ministry of Calm · Catering Office (one bowl)</p>
+<h4>To begin</h4><p>A leaf, served alone</p><em>please do not hurry it</em>
+<h4>Starters</h4><p>Cold lettuce soup, at the moment</p><p>Lettuce, folded</p><em>the investigation, in a leaf, 38 minutes to read</em>
+<h4>Mains</h4><p>Wrap of lettuce in lettuce, with a side of lettuce</p><p>Level of the day, braised to 0.0°</p><em>both vegetarian; neither has a store</em>
+<h4>Desserts</h4><p>Lettuce sorbet</p><p>The Lettuce Accords, a signature tart, signed in glaze</p>
+<h4>To drink</h4><p>Water, at room level</p><p>Tea, brewed for as long as it takes</p>
+<p class="mono2" style="margin-top:16px;color:var(--mute)">Dietary needs: all dietary needs are lettuce.</p>
+</div>
+
+<h2 id="badge-h">Make your badge</h2>
+<p>Type your name and take the badge. It is built on this page only: nothing you type is stored or sent, and it vanishes when you close the tab (print it, if you like).</p>
+<form class="reg" id="reg">
+<label for="nm">Name, as it should appear</label><input id="nm" maxlength="40" placeholder="Ada Whitlock" autocomplete="off">
+<label for="rl">Delegate type</label>
+<select id="rl"><option>Delegate</option><option>Has read it</option><option>Is reading it</option><option>Has reviewed it without reading it</option><option>Has reviewed the review</option><option>Turtle</option></select>
+<label for="tk">Home track</label>
+<select id="tk"><option value="Main Hall (all tracks)">Main Hall, all tracks</option><option>A · Doors and Removal</option><option>B · Stores and Opt-in</option><option>C · Attention</option><option>W · The Walk</option></select>
+<button type="submit">Make my badge</button>
+</form>
+<div class="badge" id="badge" aria-live="polite"><div class="bh">FIRST INTERNATIONAL CONFERENCE ON CALM · 2027</div><img src="../../turtle-icon.svg" alt=""><div class="bn" id="bn">Ada Whitlock</div><div class="br" id="br">Delegate</div><div class="bt" id="bt">TRACK: Main Hall (all tracks)</div><div class="bs" id="bs">LEVEL: 0.0°</div></div>
+
+<h2>Housekeeping</h2>
+<ul class="house">
+<li><b>Silent applause.</b> Applause at the conference is silent: raise both hands and turn them gently, as in the picture. Delegates should hold their phones level, in the free hand, and may check them against the turtle. <button type="button" id="app" style="min-height:44px">Practise</button>
+<div class="applause" id="ap" style="margin-top:6px"><svg viewBox="0 0 150 80" aria-hidden="true"><g class="hand l" style="transform-origin:45px 70px"><rect x="38" y="10" width="14" height="60" rx="7" fill="#fcd50e" stroke="currentColor" stroke-width="2.5"/></g><g class="hand r" style="transform-origin:105px 70px"><rect x="98" y="10" width="14" height="60" rx="7" fill="#fcd50e" stroke="currentColor" stroke-width="2.5"/></g></svg><span class="notes">Phones level. Hands up. No sound.</span></div></li>
+<li><b>Questions</b> are taken after the session, or in the next one, or when read.</li>
+<li><b>Kindness.</b> Stay on topic and be kind; make nobody the punchline but the turtle, who has consented (<a href="../../treaty/">Treaty, Article 8</a>).</li>
+<li><b>Seating.</b> The tables are round. There are no corners.</li>
+<li><b>Accessibility.</b> Every room is step-free, captioned and slow.</li>
+<li><b>Lost property.</b> One level, found in 2026, kept.</li>
+<li><b>Contact.</b> The Conference Office has a shell, not an email address.</li>
+</ul>
+
+<p class="notes" style="margin-top:28px">A parody conference held by a parody ministry. It is not affiliated with Mudita or with anyone in the thread. Panel delegations, the Observer and the dinner are fictional and speak for no one.</p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+// day and track toggles
+const dayBtns=document.querySelectorAll('.days button'),trkBtns=document.querySelectorAll('.trk button');
+dayBtns.forEach(b=>b.addEventListener('click',()=>{
+  dayBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('day1').hidden=b.dataset.day!=='1';$('day2').hidden=b.dataset.day!=='2';
+}));
+trkBtns.forEach(b=>b.addEventListener('click',()=>{
+  trkBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.cards .c').forEach(c=>{
+    const t=c.dataset.t;
+    c.classList.toggle('off',b.dataset.t!=='all'&&!!t&&t!==b.dataset.t);
+  });
+}));
+// badge: client-side only
+const nm=$('nm'),rl=$('rl'),tk=$('tk');
+const stamp={'Delegate':'LEVEL: 0.0°','Has read it':'LEVEL: 0.0° · READ IN FULL','Is reading it':'LEVEL: APPROACHING','Has reviewed it without reading it':'LEVEL: AT THE MOMENT','Has reviewed the review':'LEVEL: RECURSIVE','Turtle':'LEVEL: ALWAYS'};
+$('reg').addEventListener('submit',e=>{e.preventDefault();
+  $('bn').textContent=nm.value.trim()||'A citizen';
+  $('br').textContent=rl.value;
+  $('bt').textContent='TRACK: '+tk.value;
+  $('bs').textContent=stamp[rl.value];
+});
+// silent applause
+$('app').addEventListener('click',()=>{$('ap').classList.toggle('go')});
+}
+</script>
+</body>
+</html>

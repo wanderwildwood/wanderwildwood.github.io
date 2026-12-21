@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Laminated Card — Ministry of Calm</title>
+<meta name="description" content="The six steps for disagreeing in the thread, on a pocket card, with a turtle, a small level and a laminated shine. Print it at real size, fold it, laminate it.">
+<meta property="og:title" content="The Laminated Card">
+<meta property="og:description" content="Steps 1 to 6 on a card the size of a bank card. The lamination machine has been found.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/card/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin:22px 0;justify-items:center}
+.cardwrap{width:100%;max-width:430px;perspective:900px}
+.cardwrap figcaption{font:13px "Departure Mono",ui-monospace,monospace;color:var(--mute);text-align:center;margin-top:8px}
+.card{--mx:50%;--my:30%;--rx:0deg;--ry:0deg;position:relative;width:100%;aspect-ratio:85.6/54;container-type:inline-size;border-radius:4.2cqw;border-radius:3.5%/5.5%;overflow:hidden;color:#14200f;background:#fbfaf3;border:1px solid #14200f33;box-shadow:0 6px 18px #0004,inset 0 0 0 3px #ffffffaa,inset 0 0 0 4px #14200f22;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;touch-action:pan-y;cursor:default}
+.card.front{background:linear-gradient(#fbfaf3,#f1f0dc)}
+.card.back{background:linear-gradient(#1c4000,#123000);color:#f4f1dc}
+.card .in{position:absolute;inset:4cqw 4.5cqw;display:flex;flex-direction:column}
+.card .sheen{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle at var(--mx) var(--my),#ffffffcc 0,#ffffff55 14%,#ffffff00 38%),
+ linear-gradient(115deg,#ffffff00 30%,#ffffff44 44%,#ffffff00 52%,#fcd50e22 60%,#ffffff00 72%);mix-blend-mode:soft-light;opacity:.9}
+.card .sheen2{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#ffffff00 40%,#ffffff55 48%,#ffffff00 56%);background-size:250% 100%;background-position:130% 0;animation:glint 7s ease-in-out infinite}
+@keyframes glint{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card .sheen2{animation:none;background-position:60% 0;opacity:.5}}
+.card h3{font:600 3.6cqw/1.1 "Departure Mono",ui-monospace,monospace;font-weight:400;margin:0;display:flex;justify-content:space-between;align-items:center;border-bottom:.5cqw solid currentColor;padding-bottom:1.2cqw}
+.card h3 svg{width:9cqw;height:auto;flex:none}
+.card ol{list-style:none;margin:1.6cqw 0 0;padding:0;counter-reset:s;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.card ol li{counter-increment:s;display:grid;grid-template-columns:4.2cqw 1fr;gap:1.4cqw;font:3.15cqw/1.18 Georgia,serif}
+.card ol li::before{content:counter(s);font:3.6cqw/1 "Departure Mono",ui-monospace,monospace;color:#1c4000;border:.4cqw solid #1c4000;border-radius:50%;width:4.2cqw;height:4.2cqw;display:grid;place-items:center;margin-top:.1cqw}
+.card .foot{font:2.3cqw "Departure Mono",ui-monospace,monospace;color:#5c6455;text-align:right;margin-top:1.2cqw}
+.back .in{align-items:center;justify-content:space-between;text-align:center}
+.back .lvl{width:78%;height:auto}
+.back .ret{font:3.6cqw/1.25 "Departure Mono",ui-monospace,monospace;margin:0}
+.back .ret small{display:block;font:2.6cqw Georgia,serif;opacity:.85;margin-top:.8cqw}
+.back .num{display:flex;width:100%;justify-content:space-between;font:2.5cqw "Departure Mono",ui-monospace,monospace;color:#fcd50e;border-top:.4cqw dashed #fcd50e88;padding-top:1.2cqw}
+.bub{animation:bub 5s ease-in-out infinite alternate}
+@keyframes bub{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 4px}
+.actions span{font-size:15px;color:var(--mute)}
+.cut,.foldl{display:none}
+.machine{margin:18px 0;border:2px solid var(--ink);background:var(--paper);padding:10px}
+.machine svg{width:100%;height:auto;display:block}
+.slide{animation:slide 6s ease-in-out infinite}
+@keyframes slide{0%,20%{transform:translateX(0)}70%,100%{transform:translateX(46px)}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none;transform:translateX(30px)}}
+.log{font:14px/1.5 "Departure Mono",ui-monospace,monospace}
+.log td:first-child{white-space:nowrap;color:var(--mute);padding-right:14px}
+/* PRINT: only the card pair, at real size, fold line and cut marks */
+@page{size:A4;margin:12mm}
+@media print{
+ body{background:#fff;color:#000;font-size:11pt}
+ .top,.noprint,main>*:not(.printzone){display:none!important}
+ main{padding:0;max-width:none}
+ .printzone{display:block!important}
+ .printzone>*:not(.pair){display:none!important}
+ .pair{display:flex!important;gap:0;margin:20mm 0 0 14mm;justify-content:flex-start;width:171.2mm;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cardwrap{width:85.6mm!important;max-width:none;perspective:none;flex:none}
+ .cardwrap figcaption{display:none}
+ .card{width:85.6mm!important;height:54mm!important;aspect-ratio:auto;border-radius:0!important;box-shadow:none!important;transform:none!important;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card .sheen,.card .sheen2{display:none}
+ .foldl{display:block;position:absolute;left:85.6mm;top:-4mm;bottom:-4mm;border-left:.3mm dashed #000;z-index:3}
+ .foldl::after{content:"fold";position:absolute;top:-4.5mm;left:-3mm;font:7pt monospace}
+ .cut{display:block;position:absolute;width:4mm;height:4mm;border:0 solid #000;z-index:3}
+ .cut.tl{left:-5mm;top:-5mm;border-right-width:.3mm;border-bottom-width:.3mm}
+ .cut.tr{right:-5mm;top:-5mm;border-left-width:.3mm;border-bottom-width:.3mm}
+ .cut.bl{left:-5mm;bottom:-5mm;border-right-width:.3mm;border-top-width:.3mm}
+ .cut.br{right:-5mm;bottom:-5mm;border-left-width:.3mm;border-top-width:.3mm}
+ .printzone::after{content:"Print at 100% (no scaling). Cut on the marks, fold on the dashed line, laminate, round the corners if you are feeling brave. Ministry of Calm. Not a bank card.";display:block;margin:14mm 0 0 14mm;font:8pt monospace;max-width:171mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../tone/">Tone Audit</a> · <a href="../roadmap/">Roadmap</a> · <a href="../start/">Don’t start here</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Office of Investigations · Stationery Division</span><span>21 December 2026</span></div>
+<h1>The Laminated Card</h1>
+<p class="sub">the six steps, pocket-sized, shiny, and finally laminated</p>
+
+<p class="kw noprint" style="color:#b3261e">MINISTRY NOTICE: This card is the size of a bank card and has no balance. Do not insert it into anything.</p>
+
+<div class="printzone">
+<p class="noprint">The <a href="../tone/#howto">Tone Audit</a> turned its findings into six steps for disagreeing in the thread, and promised to put them on a small card. Here is the card. Move a pointer over it, or run a finger across it on a phone, and it shines, because it is laminated.</p>
+
+<div class="pair">
+<span class="cut tl"></span><span class="cut tr"></span><span class="cut bl"></span><span class="cut br"></span><span class="foldl"></span>
+
+<figure class="cardwrap" style="margin:0">
+<div class="card front" data-tilt>
+<div class="in">
+<h3><span>How to disagree</span>
+<svg viewBox="-30 -22 66 40" aria-hidden="true"><ellipse cx="0" cy="0" rx="22" ry="14" fill="#1c4000"/><path d="M-12 -6 L0 -11 L12 -6 M-14 4 L14 4 M0 -11 V12" stroke="#fcd50e" stroke-width="1.6" fill="none"/><circle cx="26" cy="-3" r="7" fill="#1c4000"/><circle cx="28" cy="-4.5" r="1.5" fill="#fcd50e"/><rect x="-14" y="12" width="6" height="6" fill="#1c4000"/><rect x="8" y="12" width="6" height="6" fill="#1c4000"/></svg></h3>
+<ol>
+<li><span><b style="font-weight:700">Read it, or say you have not.</b></span></li>
+<li><span><b style="font-weight:700">Quote the sentence you disagree with, not the whole piece.</b></span></li>
+<li><span><b style="font-weight:700">Say what you would change.</b></span></li>
+<li><span><b style="font-weight:700">Bring a source.</b></span></li>
+<li><span><b style="font-weight:700">Leave a chatbot’s summary out of the answer, or label it as one.</b></span></li>
+<li><span><b style="font-weight:700">Do not repeat a small sound fifteen times.</b></span></li>
+</ol>
+<div class="foot">Ministry of Calm · Tone Audit §5a</div>
+</div>
+<div class="sheen"></div><div class="sheen2"></div>
+</div>
+<figcaption>Front</figcaption>
+</figure>
+
+<figure class="cardwrap" style="margin:0">
+<div class="card back" data-tilt>
+<div class="in">
+<svg class="lvl" viewBox="0 0 300 70" role="img" aria-label="A small spirit level with its bubble drifting near the middle">
+<rect x="6" y="14" width="288" height="42" rx="8" fill="#fcd50e" stroke="#0a1a03" stroke-width="3"/>
+<rect x="70" y="22" width="160" height="26" rx="13" fill="#e9f5c2" stroke="#0a1a03" stroke-width="3"/>
+<line x1="132" y1="22" x2="132" y2="48" stroke="#0a1a03" stroke-width="2"/><line x1="168" y1="22" x2="168" y2="48" stroke="#0a1a03" stroke-width="2"/>
+<circle class="bub" cx="150" cy="35" r="9" fill="#9bd23c" stroke="#0a1a03" stroke-width="2"/>
+<circle cx="28" cy="35" r="5" fill="#0a1a03"/><circle cx="272" cy="35" r="5" fill="#0a1a03"/>
+</svg>
+<p class="ret">If found, return to the<br>Ministry of Calm<small>Reward: a small, level feeling.</small></p>
+<div class="num"><span>CARD No. B7-0001</span><span>wanderthe.dev/ministry</span></div>
+</div>
+<div class="sheen"></div><div class="sheen2"></div>
+</div>
+<figcaption>Back</figcaption>
+</figure>
+</div>
+
+<div class="actions noprint">
+<button type="button" id="pr">Print and laminate</button>
+<span>Prints front and back at real size, 85.6 × 54 mm, joined at a fold line, with cut marks. Set the scale to 100%.</span>
+</div>
+</div>
+
+<div class="box noprint" style="margin-top:22px"><p><b>Fine print.</b> The six steps on the card are the Tone Audit’s own headings, word for word, in the same order; each has a longer explanation in <a href="../tone/#howto">section 5a</a>. Nobody has to follow them. The card does not know who you are, and the Ministry has already applied it to itself and failed steps 1 and 6.</p></div>
+
+<h2 class="noprint">The lamination machine</h2>
+<div class="noprint">
+<p class="kw" style="color:#b3261e">MINISTRY NOTICE: The lamination machine has been found. It was not lost. It was under the turtle.</p>
+<div class="machine">
+<svg viewBox="0 0 520 220" role="img" aria-label="A drawing of the lamination machine: a thick warm book on a table, a heavy turtle sitting on the book, and a card sliding out from between the pages, shiny.">
+<rect x="0" y="190" width="520" height="30" fill="var(--line)"/>
+<!-- warm book -->
+<g stroke="var(--ink)" stroke-width="3">
+<rect x="70" y="140" width="330" height="50" rx="4" fill="#c8862f"/>
+<rect x="84" y="150" width="300" height="30" fill="#fbfaf3"/>
+<path d="M84 160 H384 M84 170 H384" stroke="var(--line)" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#e9a14a" stroke-width="3" stroke-linecap="round"><path d="M110 128 q-8 -14 0 -26 M150 128 q-8 -14 0 -26 M190 128 q-8 -14 0 -26" opacity=".8"><animate attributeName="opacity" values=".2;.9;.2" dur="3s" repeatCount="indefinite"/></path></g>
+<!-- heavy turtle -->
+<g stroke="var(--ink)" stroke-width="3" transform="translate(190 0)">
+<ellipse cx="0" cy="122" rx="62" ry="38" fill="#2d6a0a"/>
+<path d="M-36 106 L0 90 L36 106 M-42 128 L42 128 M0 90 V158" stroke="var(--yel)" stroke-width="3" fill="none"/>
+<circle cx="72" cy="120" r="15" fill="#2d6a0a"/><circle cx="78" cy="116" r="3" fill="var(--ink)" stroke="none"/>
+<rect x="-42" y="152" width="22" height="14" fill="#2d6a0a"/><rect x="22" y="152" width="22" height="14" fill="#2d6a0a"/>
+</g>
+<text x="190" y="64" text-anchor="middle" font-size="13" fill="var(--ink)" font-family="Departure Mono,ui-monospace,monospace">HEAVY</text>
+<text x="190" y="82" text-anchor="middle" font-size="22" fill="var(--ink)">&#8595;</text>
+<!-- card sliding out -->
+<g class="slide"><g stroke="var(--ink)" stroke-width="2"><rect x="400" y="152" width="86" height="26" rx="4" fill="#fbfaf3"/><rect x="400" y="152" width="86" height="26" rx="4" fill="#ffffff66" stroke="none"/></g><path d="M410 158 l14 -3 M440 172 l30 -14" stroke="#fff" stroke-width="3" opacity=".9"/></g>
+<text x="420" y="205" font-size="11" fill="var(--mute)" font-family="Departure Mono,ui-monospace,monospace">CARD, SHINY</text>
+<text x="235" y="212" font-size="11" fill="var(--mute)" font-family="Departure Mono,ui-monospace,monospace" text-anchor="middle">WARM BOOK</text>
+</svg>
+</div>
+<p>Report of the Stationery Division, filed 21 December 2026, 14:02 ET. The Tone Audit said the Ministry was “looking for a lamination machine”. It has stopped looking. The machine is a warm book and a heavy turtle. The card goes between the pages, the turtle sits on the book for the length of one slow breath, and the card comes out shiny. The Division reports that the book was warm because it had been on a radiator and that nothing else about the process is understood. The turtle is not hurried.</p>
+<div class="scroll"><table class="log"><tbody>
+<tr><td>Machine</td><td>One (1) warm book, one (1) heavy turtle</td></tr>
+<tr><td>Setting</td><td>Gentle</td></tr>
+<tr><td>Cards laminated</td><td>1, which is the card above</td></tr>
+<tr><td>Fumes</td><td>Faint. Smells of toast.</td></tr>
+<tr><td>Warranty</td><td>Until the turtle moves</td></tr>
+</tbody></table></div>
+<p>The <a href="../roadmap/">Roadmap</a> listed this as item B7, pending, with the note “No page reports a machine.” This page reports a machine. Item B7 is now shipped. The Roadmap will be told, and may take its time about it.</p>
+</div>
+
+<p class="notes noprint">The Ministry is a parody ministry, not affiliated with Mudita or with anyone in the thread. The card carries the six steps and nothing else about anyone.</p>
+<p class="standwith noprint" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
+</main>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('[data-tilt]').forEach(c=>{
+ const move=e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
+  if(!reduce.matches){c.style.setProperty('--ry',((x-.5)*14)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');}};
+ const leave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');};
+ c.addEventListener('pointermove',move);c.addEventListener('pointerleave',leave);c.addEventListener('pointercancel',leave);
+});
+document.getElementById('pr').addEventListener('click',()=>window.print());
+}
+</script>
+</body>
+</html>
