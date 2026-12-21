@@ -124,6 +124,7 @@ footer p{max-width:70ch;opacity:.85}
 .infobox dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
 .infobox dt{font-weight:600}.infobox dd{margin:0}
 @media(max-width:700px){.infobox{float:none;margin:0 0 20px}}
+.dyk{border:1px solid var(--line);background:var(--paper);padding:12px 18px;margin:14px 0;font-size:15px;max-width:70ch}.dyk ul{margin:6px 0 0;padding-left:20px}
 .toc{display:inline-block;border:1px solid var(--line);background:var(--paper);padding:12px 20px;margin:10px 0;font-size:15px}
 .toc ol{margin:6px 0 0;padding-left:22px}
 .log{list-style:none;padding:0;margin:20px 0 0;border-left:3px solid var(--ink)}
@@ -167,7 +168,7 @@ footer p{max-width:70ch;opacity:.85}
 <svg viewBox="0 -80 922 590" aria-hidden="true"><use href="#tort" fill="currentColor"/><rect x="365" y="-66" width="400" height="64" rx="32" fill="none" stroke="#fcd50e" stroke-width="22"/><circle cx="565" cy="-34" r="18" fill="#fcd50e"/></svg>
 <div><b>Calmipedia</b><span>the encyclopedia nobody has read</span></div>
 </div>
-<nav class="tabs" aria-label="Page"><a href="#top" aria-current="page">Article</a><a href="#talk">Talk</a><a href="#history">View history</a><a href="#edit">Edit</a></nav>
+<nav class="tabs" aria-label="Page"><a href="#top" aria-current="page">Article</a><a href="articles/">More articles</a><a href="articles/#the-turtle">Random</a><a href="#talk">Talk</a><a href="#history">View history</a><a href="#edit">Edit</a></nav>
 </div></header>
 
 <div class="notice" role="note"><div class="wrap"><b>notice</b><span>This article has not been read. You can help by not reading it either.</span></div></div>
@@ -195,6 +196,12 @@ footer p{max-width:70ch;opacity:.85}
 
 <p class="lead">The <b>Turtle Spirit Level</b> is a movement, an inside joke and, as of the evening of 20 December 2026, <a href="../">a small government</a>. It began in a thread on the Mudita forum titled <a href="https://forum.mudita.com/t/16884">“Mudita: Big Tech, but Make It Calm — An Independent Investigation”</a>, when a discussion about an app store was slowly replaced, one reply at a time, by reviews of reviews, a crowdfunding campaign, a store for reviews, a ring, a turtle and a spirit level. Within a day a forum member observed that the community had finally got its own inside joke. Historians agree that nobody involved had read all of it.<sup><a href="#p11">[disputed]</a></sup></p>
 
+<aside class="dyk" aria-label="Did you know"><b>Did you know…</b><ul>
+<li>…that the turtle reads <a href="../#reading">one exhibit a day</a>, and set its own deadline?</li>
+<li>…that a phone once asked its owner at setup whether it should be a <a href="articles/#could-and-cant">“could” or a “can’t” phone</a>?</li>
+<li>…that the movement’s first paper was <a href="../journal/">peer reviewed by a turtle</a>, and accepted, at the moment?</li>
+<li>…that a <a href="../treaty/">treaty</a> between two parody institutions cannot be uninstalled?</li>
+</ul></aside>
 <nav class="toc" aria-label="Contents"><b>Contents</b>
 <ol><li><a href="#history">History</a></li><li><a href="#artifacts">Artifacts</a></li><li><a href="#doctrine">Doctrine</a></li><li><a href="#ministry">The Ministry of Calm</a></li><li><a href="#reception">Reception</a></li><li><a href="#talk">Talk</a></li><li><a href="#method">Sources and method</a></li><li><a href="#refs">References</a></li></ol></nav>
 
@@ -276,6 +283,9 @@ footer p{max-width:70ch;opacity:.85}
 <li><a href="https://forum.mudita.com/t/16884">The forum thread</a>, posts 1 to the present.</li>
 <li><a href="https://forum.mudita.com/t/16287/1">“Could” phones and “can’t” phones</a>, forum essay, 9 November 2026.</li>
 <li><a href="../white-paper/">White Paper No. 1, A Middle Way</a>, Ministry of Calm.</li>
+<li><a href="../journal/">Where the Friction Lives</a>, Journal of Calm Studies 1(1), with peer review.</li>
+<li><a href="../treaty/">Treaty of Calm and Reviews</a>, Treaty Series No. 1.</li>
+<li><a href="articles/">Calmipedia articles</a>: could and can’t phones, friction, the turtle, and others.</li>
 <li><a href="https://mudita-review-review.vercel.app/">mudita-review-review</a>, the review of the review.</li>
 <li><a href="https://claude.ai/artifact/2SeNaFCr1nJ5yeBYtCTDwc">Back the review-review-review</a>, the campaign. Funded.</li>
 <li><a href="https://inkreviews.vercel.app/">InkReviews Store</a>, with its <a href="https://inkreviews.vercel.app/ring">ring maker</a>, <a href="https://inkreviews.vercel.app/level">shell level</a> and <a href="https://github.com/kongeskog/inkreviews">source</a>.</li>
@@ -339,7 +349,7 @@ document.getElementById('gallery').innerHTML=gallery.map(([s,t,c,n,a])=>`<figure
 const terms=[
 ['Review of the review','A review written without reading the thing reviewed. The movement’s founding genre.'],
 ['Review store','A store for reviews. Cannot be uninstalled, only hidden.'],
-['Turtle','Carrier of the level. Unpaid. Currently reading exhibit 4.'],
+['Turtle','Carrier of the level. Unpaid. Reads one exhibit a day; progress is published by the Ministry.'],
 ['Spirit level','An instrument for finding level, and the second half of the movement’s name.'],
 ['Seven','The number of taps it takes. Six felt rushed.'],
 ['Tsk','A small sound. See precept three.'],

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the Friction Lives — Journal of Calm Studies</title>
+<meta name="description" content="Journal of Calm Studies, Vol. 1, No. 1. Where the friction lives: Closed and Open modes for a calm phone. With the peer review, by a turtle.">
+<meta property="og:title" content="Where the Friction Lives — Journal of Calm Studies 1(1)">
+<meta property="og:description" content="Closed and Open modes for a calm phone, with a literature review, a coded forum corpus, and peer review by a turtle.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/journal/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../wiki/">Calmipedia</a> · <a href="../white-paper/">White paper</a> · <a href="#review">Peer review</a></span></header>
+<main>
+<div class="crest"><span>Journal of Calm Studies · Vol. 1, No. 1 · December 2026</span><span>Published by the Ministry of Calm</span></div>
+<h1>Where the Friction Lives: Closed and Open Modes for a Calm Phone</h1>
+<p class="sub">The Ministry of Calm, Department of the Turtle Spirit Level</p>
+<p class="kw">Received 20 December 2026 · Reviewed 20 December 2026, slowly · Accepted, at the moment</p>
+
+<div class="box">
+<p><b>Abstract.</b> An E Ink phone sold to people seeking a calmer relationship with technology added an on-device app store in a system update. Owners divided. Some had chosen the phone because installing anything required a computer; others welcomed the store. We review the literature on commitment devices and on deliberate friction in interface design, survey relevant regulation and the practice of comparable phones, examine how such a choice could be built on Android, and code a public forum discussion of the question (19 replies, 16 participants). We find that the two groups want the same phone with the friction in different places, that people move between the groups over time, and that hard limits are effective but unpopular unless chosen. We propose a setup-time choice between a Closed mode and an Open mode, each surviving updates, with the way back from Closed costing a computer or a wait. The proposal sides with no one in the wider dispute and was reviewed by a turtle.</p>
+<p class="kw">Keywords: commitment devices, design friction, digital wellbeing, E Ink, app stores, Android, turtles</p>
+</div>
+
+<h2>1. Introduction</h2>
+<p>A smartphone is a “could” device: even with every app deleted, one could download something, look something up, check whether there is anything new. Some people want a “can’t” device, where that inner argument never starts.<sup><a href="#r1">1</a></sup> Others want a small, calm phone they can shape with a few quiet tools.<sup><a href="#r1">1</a></sup> When one phone added an app store, the first group lost a boundary it relied on, and the second gained a convenience it had asked for. The resulting discussion produced an investigation,<sup><a href="#r2">2</a></sup> an audit of the investigation,<sup><a href="#r3">3</a></sup> a reply to the audit,<sup><a href="#r4">4</a></sup> and a turtle.<sup><a href="#r5">5</a></sup></p>
+<p>This paper sets aside whether anyone misled anyone, on which it has no evidence to offer, and asks a narrower question: <i>can one phone serve both groups, and how?</i></p>
+
+<h2>2. Background</h2>
+<h3>2.1 Commitment devices</h3>
+<p>Self-binding is old: Ulysses had himself tied to the mast so that his later self could not steer toward the sirens.<sup><a href="#r6">6</a></sup> Economists call such arrangements commitment devices, and a review of the field finds that some people do seek them out, though fewer than theory might predict.<sup><a href="#r7">7</a></sup> In one well-known field experiment, a minority of people offered a savings account they could not easily withdraw from chose it, and saved more.<sup><a href="#r8">8</a></sup> Later work suggests demand for commitment is fragile once its costs and people’s uncertainty about themselves are counted,<sup><a href="#r9">9</a></sup> and that people who choose their own penalties can choose ones too weak to bind.<sup><a href="#r10">10</a></sup> Outside the phone world, waiting periods between deciding and acting have been found to reduce impulsive harm.<sup><a href="#r11">11</a></sup></p>
+<p>Most of this evidence concerns money and other high-stakes choices, not phones, and should be carried across with care.</p>
+<p><b>Implication.</b> A Closed mode would be wanted by some owners, not most, and its way back must cost enough to matter.</p>
+
+<h3>2.2 Friction in interface design</h3>
+<p>Interface research has argued for deliberate “design frictions” that interrupt automatic use.<sup><a href="#r12">12</a></sup> Reviews of digital self-control tools describe a large and varied field,<sup><a href="#r13">13</a></sup> and a field study of an app that adds a short delay before opening chosen apps reported that a substantial share of attempts were abandoned.<sup><a href="#r14">14</a></sup> A comparison of lockouts of different strength reported that the strongest reduced use the most and was liked the least.<sup><a href="#r15">15</a></sup> In a large experiment, people were willing to pay to keep a screen-time limit, which is direct evidence of demand for a digital commitment device.<sup><a href="#r16">16</a></sup></p>
+<p><b>Implication.</b> Hard limits work, and are resented when imposed. They should be chosen, not given.</p>
+
+<h3>2.3 Regulation</h3>
+<p>In the European Union, the largest platform operators must let users easily uninstall pre-installed apps that are not essential to the system.<sup><a href="#r17">17</a></sup> The phone in question is made by a small company to which that rule does not apply; it is cited here as a norm, not a duty. Separately, EU ecodesign rules require smartphone makers to provide operating system updates for years after a model leaves the market, and allow an update to combine security fixes with new functions.<sup><a href="#r18">18</a></sup> In other words, nothing currently requires a security update to come without new features, which is exactly where the two groups collide.</p>
+
+<h3>2.4 How it could be built</h3>
+<p>Android already supports most of the pieces. A system app can be disabled per user, though an ordinary disable is designed to be reversible from the settings screen, so on its own it is a two-tap door, not a commitment.<sup><a href="#r19">19</a></sup> Android also has device-wide restrictions that block installing apps on the device, while installs from a connected computer, through the developer bridge, are treated separately.<sup><a href="#r20">20</a></sup> Per-user app states are stored in the user data area, which a system update does not normally rewrite; the Android documentation also notes that an update can add pre-installed apps for existing users, which is in the maker’s hands.<sup><a href="#r21">21</a></sup> A Closed mode could therefore be a stored choice that the system re-applies at every start and after every update: store removed, on-device installs blocked, installs from a computer still possible.</p>
+
+<h3>2.5 What comparable phones do</h3>
+<div class="scroll"><table><thead><tr><th>Phone</th><th>Approach</th></tr></thead><tbody>
+<tr><td>Light Phone III</td><td>Reported to have added a curated library of open-source tools in December 2026.<sup><a href="#r22">22</a></sup></td></tr>
+<tr><td>Punkt MC03</td><td>Two zones on one phone: a vetted “Vault” and a sandboxed “Wild Web” for any Android app.<sup><a href="#r23">23</a></sup> The nearest existing analogue to Closed and Open.</td></tr>
+<tr><td>Wisephone II</td><td>No open store; an optional, paid, vetted tool drawer (as reported).<sup><a href="#r24">24</a></sup></td></tr>
+<tr><td>Minimal Phone</td><td>Standard Android with a full store (as reported).<sup><a href="#r25">25</a></sup></td></tr>
+<tr><td>Balance Phone</td><td>Fixed blocks on whole categories of app (as reported).<sup><a href="#r26">26</a></sup></td></tr>
+<tr><td>QIN F22</td><td>Asked at setup: Normal mode or Student mode. Student mode disabled app installation and, per a forum member, stayed so after a factory reset.<sup><a href="#r27">27</a></sup></td></tr>
+</tbody></table></div>
+<p>We found no current maker offering a setup-time choice between a locked and an open phone that is guaranteed to survive updates. The nearest precedent is the QIN F22, which a forum member remembers.</p>
+
+<h2>3. Method</h2>
+<p>The corpus is the public forum discussion that followed the “could” and “can’t” essay:<sup><a href="#r1">1</a></sup> 19 replies by 16 participants, read in full on 20 December 2026. Each reply was coded once for the position it expresses about the phone the writer wants. Codes were assigned by a single reader. The reader was a turtle. There was no second coder, and no inter-rater reliability can be reported; see Limitations.</p>
+
+<h2>4. Results</h2>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Replies</th><th>What it looks like</th></tr></thead><tbody>
+<tr><td>Leans “can’t”</td><td class="n">4</td><td>Wants a stock, limited phone; one went back to a flip phone, explaining: “Because the Kompakt CAN, I DID.”<sup><a href="#r28">28</a></sup></td></tr>
+<tr><td>Leans “could”</td><td class="n">3</td><td>Values flexibility; adds a few tools and sets their own limits.</td></tr>
+<tr><td>Describes both</td><td class="n">2</td><td>Names the resentment between the groups, and that each fears losing something permanently.</td></tr>
+<tr><td>Precedent, alternatives, design ideas</td><td class="n">5</td><td>The QIN F22’s setup modes, a “phone OS configurator”, other phones for those who fit neither.</td></tr>
+<tr><td>The company’s community manager</td><td class="n">4</td><td>Thanks, acknowledgement that “both perspectives belong”, and a note that a future update will let owners uninstall built-in apps they don’t use.<sup><a href="#r29">29</a></sup></td></tr>
+<tr><td>The essay’s author</td><td class="n">1</td><td>A setup choice, undone only by a computer or a factory reset.</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>19</b></td><td></td></tr>
+</tbody></table></div>
+<p><b>Finding 1.</b> Three replies explicitly support a choice made at setup, and a fourth supplies a working precedent. No reply argues against offering it. One doubts it would be enough: people who <i>need</i> a “can’t” phone may undo any mode, by resetting the phone or even by selling and re-buying it, and so the answer may not lie on the phone at all.<sup><a href="#r31">31</a></sup></p>
+<p><b>Finding 2.</b> Four replies describe people moving between the groups: cycling between limited phones and smartphones, starting “can’t” and becoming “could”, or the reverse. Preferences are not fixed, so neither mode should be a one-way door.</p>
+<p><b>Finding 3.</b> The company has said that a future update will let owners uninstall non-essential built-in apps,<sup><a href="#r29">29</a></sup> and lists this on its roadmap for 2027.<sup><a href="#r30">30</a></sup> Whether the app store counts as non-essential has not, to our knowledge, been said.</p>
+
+<h2>5. Proposal</h2>
+<div class="box">
+<p><b>At setup, one question:</b> which phone would you like?</p>
+<p><b>Closed.</b> No app store; nothing installs on the phone itself. The phone you bought.</p>
+<p><b>Open.</b> The store is there, and sideloading works as it does today.</p>
+<p>Both survive every update. Security updates continue for both. Open to Closed takes a tap. Closed to Open takes a computer, or a waiting period long enough to outlast an impulse.</p>
+</div>
+<p>This puts the friction where each group wants it: in the hardware for one, in a setting for the other. It gives the first group back the boundary they bought, and costs the second group nothing. It makes the waiting period do the work the literature suggests it can (§2.1), and lets people who change their minds change their phones (Finding 2). Published store rules would answer much of the remaining worry on both sides.<sup><a href="#r1">1</a></sup></p>
+
+<h2>6. Discussion</h2>
+<p>The strongest objection in the corpus is the one in Finding 1: a mode is only as strong as the cost of leaving it, and some people will pay any cost. The literature agrees that self-chosen penalties can be set too weak to bind (§2.1). A Closed mode is therefore best understood as a boundary for people who want one and will mostly keep it, not a cure for those who cannot. For the latter, the original essay proposed a separate phone that is a “can’t” phone on purpose, with no installs of any kind, and a written promise that it will stay that way.<sup><a href="#r1">1</a></sup> The two proposals are complementary: Closed and Open on this phone, and a phone that is only Closed for those who need it.</p>
+
+<h2>7. Limitations</h2>
+<p>The corpus is one thread on one forum and is not representative of owners in general. Coding was done by one reader, without a second coder. Several sources on comparable phones are secondary and marked “as reported”. The authors have not tested the proposal on a phone; §2.4 describes what Android documents, not what any maker has built. The turtle has not finished reading.</p>
+
+<h2>Conflict of interest</h2>
+<p>The Ministry’s founder wrote the essay this paper relies on,<sup><a href="#r1">1</a></sup> builds apps for this phone, and publishes them both in its app store and elsewhere. The Ministry has no funding. Its sole asset is a turtle.</p>
+
+<h2>Data availability</h2>
+<p>All sources are public and linked below. The coded corpus is the thread itself; anyone may recode it, and is encouraged to.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li id="r1">wander. “Could” phones and “can’t” phones: what the InkApps conversation is really about. Mudita forum, 9 November 2026. <a href="https://forum.mudita.com/t/16287/1">forum.mudita.com/t/16287/1</a></li>
+<li id="r2">Allygirl. Mudita: Big Tech, but Make It Calm. 19 December 2026. <a href="https://mudita.review/">mudita.review</a></li>
+<li id="r3">kongeskog. Mudita: Big Conspiracy, but Make It Calm. 20 December 2026. <a href="https://mudita-review-review.vercel.app/">mudita-review-review.vercel.app</a></li>
+<li id="r4">Allygirl. Common questions and objections. <a href="https://mudita.review/faq.html">mudita.review/faq.html</a></li>
+<li id="r5">Calmipedia. Turtle Spirit Level. <a href="../wiki/">wanderthe.dev/ministry/wiki</a></li>
+<li id="r6">Elster, J. (1979). <i>Ulysses and the Sirens: Studies in Rationality and Irrationality</i>. Cambridge University Press.</li>
+<li id="r7">Bryan, G., Karlan, D., &amp; Nelson, S. (2010). Commitment devices. <i>Annual Review of Economics</i>, 2, 671–698. <a href="https://doi.org/10.1146/annurev.economics.102308.124324">doi:10.1146/annurev.economics.102308.124324</a></li>
+<li id="r8">Ashraf, N., Karlan, D., &amp; Yin, W. (2006). Tying Odysseus to the mast: Evidence from a commitment savings product in the Philippines. <i>Quarterly Journal of Economics</i>, 121(2), 635–672. <a href="https://doi.org/10.1162/qjec.2006.121.2.635">doi:10.1162/qjec.2006.121.2.635</a></li>
+<li id="r9">Laibson, D. (2015). Why don’t present-biased agents make commitments? <i>American Economic Review</i>, 105(5), 267–272. <a href="https://doi.org/10.1257/aer.p20151084">doi:10.1257/aer.p20151084</a></li>
+<li id="r10">John, A. (2020). When commitment fails: Evidence from a field experiment. <i>Management Science</i>. <a href="https://doi.org/10.1287/mnsc.2018.3236">doi:10.1287/mnsc.2018.3236</a></li>
+<li id="r11">Luca, M., Malhotra, D., &amp; Poliquin, C. (2017). Handgun waiting periods reduce gun deaths. <i>PNAS</i>, 114(46), 12162–12165. <a href="https://doi.org/10.1073/pnas.1619896114">doi:10.1073/pnas.1619896114</a></li>
+<li id="r12">Cox, A. L., Gould, S. J. J., Cecchinato, M. E., Iacovides, I., &amp; Renfree, I. (2016). Design frictions for mindful interactions: The case for microboundaries. <i>CHI EA ’16</i>, 1389–1397. <a href="https://doi.org/10.1145/2851581.2892410">doi:10.1145/2851581.2892410</a></li>
+<li id="r13">Lyngs, U., et al. (2019). Self-control in cyberspace: Applying dual systems theory to a review of digital self-control tools. <i>CHI ’19</i>. <a href="https://doi.org/10.1145/3290605.3300361">doi:10.1145/3290605.3300361</a></li>
+<li id="r14">Grüning, D. J., Riedel, F., &amp; Lorenz-Spreen, P. (2023). Directing smartphone use through the self-nudge app one sec. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.2213114120">doi:10.1073/pnas.2213114120</a></li>
+<li id="r15">Kim, J., et al. (2019). GoalKeeper: Exploring interaction lockout mechanisms for regulating smartphone use. <i>Proc. ACM IMWUT</i>, 3(1). <a href="https://doi.org/10.1145/3314403">doi:10.1145/3314403</a></li>
+<li id="r16">Allcott, H., Gentzkow, M., &amp; Song, L. (2022). Digital addiction. <i>American Economic Review</i>, 112(7), 2424–2463. <a href="https://doi.org/10.1257/aer.20210867">doi:10.1257/aer.20210867</a></li>
+<li id="r17">Regulation (EU) 2022/1925 (Digital Markets Act), Article 6(3). Designated gatekeepers: <a href="https://digital-markets-act.ec.europa.eu/gatekeepers_en">digital-markets-act.ec.europa.eu</a></li>
+<li id="r18">Commission Regulation (EU) 2023/1670 (ecodesign requirements for smartphones and tablets). <a href="https://eur-lex.europa.eu/eli/reg/2023/1670/2025-06-20/eng">eur-lex.europa.eu</a></li>
+<li id="r19">Android Developers. PackageManager: COMPONENT_ENABLED_STATE_DISABLED_USER. <a href="https://developer.android.com/reference/android/content/pm/PackageManager">developer.android.com</a></li>
+<li id="r20">Android Developers. UserManager: DISALLOW_INSTALL_APPS, DISALLOW_INSTALL_UNKNOWN_SOURCES_GLOBALLY. <a href="https://developer.android.com/reference/android/os/UserManager">developer.android.com</a></li>
+<li id="r21">Android Open Source Project. Preinstalled packages. <a href="https://source.android.com/docs/core/permissions/preinstalled-packages">source.android.com</a></li>
+<li id="r22">Phone Compass. Light Phone tool library. <a href="https://phonecompass.com/news/light-phone-tool-library-app-store/">phonecompass.com</a></li>
+<li id="r23">Punkt. MC03: Vault and Wild Web. <a href="https://www.punkt.ch/pages/mc03-vault-and-wild-web">punkt.ch</a></li>
+<li id="r24">Pause Gadget. Wisephone II review. <a href="https://pausegadget.com/wisephone-ii-review/">pausegadget.com</a></li>
+<li id="r25">9to5Google. Minimal Phone review, 4 June 2025. <a href="https://9to5google.com/2025/06/04/minimal-phone-review/">9to5google.com</a></li>
+<li id="r26">TechRadar. Balance Phone review. <a href="https://www.techradar.com/phones/i-swapped-my-iphone-for-the-distraction-free-balance-phone-to-curb-my-social-media-habit-and-it-wasnt-quite-the-digital-detox-i-expected">techradar.com</a></li>
+<li id="r27">gezimos. Reply in the “could” and “can’t” thread. <a href="https://forum.mudita.com/t/16287/3">forum.mudita.com/t/16287/3</a></li>
+<li id="r28">nilss. Reply in the “could” and “can’t” thread. <a href="https://forum.mudita.com/t/16287/5">forum.mudita.com/t/16287/5</a></li>
+<li id="r29">urszula (Mudita). Replies in the “could” and “can’t” thread. <a href="https://forum.mudita.com/t/16287/9">9</a>, <a href="https://forum.mudita.com/t/16287/20">20</a>.</li>
+<li id="r30">Mudita. Kompakt roadmap, upcoming updates. <a href="https://www.mudita.com/products/phones/mudita-kompakt-roadmap/upcoming-updates/">mudita.com</a></li>
+<li id="r31">mertgndz. Reply in the “could” and “can’t” thread. <a href="https://forum.mudita.com/t/16287/6">forum.mudita.com/t/16287/6</a></li>
+</ol>
+
+<h2 id="review">Peer review</h2>
+<div class="review">
+<h3>Reviewer 1</h3>
+<p>The authors address a real design problem with unusual care and an unusual mascot. The literature review is apt, though the authors should note that most commitment research concerns money, not phones. The forum sample is small and self-selected; the authors acknowledge this. I would ask that the proposal be tested with owners before any claim is made about uptake. Recommendation: minor revisions.</p>
+</div>
+<div class="review">
+<h3>Reviewer 2</h3>
+<p>I have not finished reading the manuscript. I am on page 1. It is a good page.</p>
+<p>The paper says a Closed mode should cost something to leave. I agree. I have never left my shell.</p>
+<p>Section 4 was coded by a turtle. I have checked, and it was not me. I would like to know which turtle.</p>
+<p>Recommendation: major revisions. Slower.</p>
+</div>
+<div class="review">
+<h3>Response from the authors</h3>
+<p>We thank Reviewer 1 and have added the caution on money (§2.1) and the absence of testing (§7). We thank Reviewer 2 and regret that the identity of the coding turtle must remain confidential. We have also added a discussion of the strongest objection in the corpus (§6). We have not made the paper slower. We have made it longer, which we hope is close.</p>
+</div>
+<div class="review">
+<h3>Editor’s decision</h3>
+<p>Accepted, at the moment.</p>
+</div>
+
+<div class="sign">Journal of Calm Studies is published by the Ministry of Calm. Peer review is by a turtle, and takes as long as it takes.<br><span class="stamp">PEER<br>REVIEWED</span></div>
+<p class="notes" style="margin-top:28px">A parody journal with a sincere paper in it. Not affiliated with Mudita or anyone in the thread. Forum usernames are given as they appear publicly.</p>
+</main>
+</body>
+</html>
