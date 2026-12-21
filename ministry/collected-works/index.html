@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Collected Works — Ministry of Calm</title>
+<meta name="description" content="The complete works of the thread, in a deluxe slipcase: the investigation, its record, its FAQ, the review of it, and everything that followed. With reading times at human and at turtle speed.">
+<meta property="og:title" content="The Collected Works of the Thread">
+<meta property="og:description" content="A deluxe box set, beginning with a 48-minute investigation. Reading times given at human and at turtle speed.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/collected-works/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.shelf{display:flex;align-items:flex-end;gap:3px;padding:18px 14px 0;border-bottom:10px solid #6b4a2b;background:var(--paper);overflow-x:auto;margin:8px 0 6px;min-height:250px}
+.spine{flex:0 0 auto;width:42px;color:#f4f1dc;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0;font:12px "Departure Mono",ui-monospace,monospace;border-radius:2px 2px 0 0;box-shadow:inset -3px 0 rgba(0,0,0,.25)}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;max-height:170px}
+.spine b{font-weight:400;font-size:13px}
+.spine:hover,.spine:focus-visible{transform:translateY(-6px)}
+.spine.blank{background:repeating-linear-gradient(0deg,#e9e6d6 0 6px,#dedbc9 6px 7px);color:#5c6455}
+.slip{border:3px solid var(--ink);padding:14px 18px;margin:22px 0;font:15px "Departure Mono",ui-monospace,monospace;text-align:center}
+.vol{border-top:1px solid var(--line);padding:16px 0}
+.vol h3{margin:0 0 2px}
+.vmeta{font:14px "Departure Mono",ui-monospace,monospace;color:var(--mute)}
+.times{display:flex;flex-wrap:wrap;gap:6px 22px;font:14px "Departure Mono",ui-monospace,monospace;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="top"><a href="../">Ministry of Calm</a><span><a href="../reading-notes/">Reading notes</a> · <a href="../ma/">MA in Calm Studies</a> · <a href="../conference/">Conference</a> · <a href="../wiki/">Calmipedia</a></span></header>
+<main>
+<div class="crest"><span>Ministry of Calm · Stationery Office</span><span>Deluxe edition · December 2026</span></div>
+<h1>The Collected Works of the Thread</h1>
+<p class="sub">complete in one slipcase, beginning with an investigation you can listen to for 48 minutes</p>
+
+<div class="box">
+<p>A thread on a phone forum produced, in three days, an investigation, its documentary record, a timeline, an FAQ, a review of the investigation, a store for reviews, a ring, a spirit level, a Ministry, a wiki, a white paper, a journal, a treaty, a degree and a conference. The Stationery Office has gathered them in one set, in the order they appeared, so that nothing need be read out of context. Everything need only be read.</p>
+<p>Reading times are given at two speeds. <b>Human speed</b> is 200 words a minute, about the pace the investigation itself suggests. <b>Turtle speed</b> is the Ministry’s standard: one word every twelve seconds.</p>
+</div>
+
+<div class="shelf" id="shelf" role="list" aria-label="The set, as it stands on the shelf"></div>
+<p class="notes">Select a spine to go to the volume.</p>
+
+<div class="slip">THE COLLECTED WORKS OF THE THREAD<br><span id="total">…</span><br>Not to be uninstalled</div>
+
+<div id="vols"></div>
+
+<h2>Editorial note</h2>
+<p>The first four volumes are the work of the investigation’s author, published at <a href="https://mudita.review/">mudita.review</a>, and appear here only as links: the Stationery Office has reprinted nothing, out of respect, and because it does not own a printer. Volumes V and VI are the work of kongeskog. The rest are the Ministry’s. Word counts are approximate and were taken on 21 December 2026; volumes that grow will be recounted slowly.</p>
+<p>Volume XIV is left blank on purpose. The Ministry’s <a href="../white-paper/">white paper</a> asks for one thing above all: a public, point-by-point reply. When it is written, the Stationery Office will bind it in, at no charge, and the set will be complete.</p>
+<p class="notes" style="margin-top:28px">A parody ministry, not affiliated with Mudita or with anyone in the thread.</p>
+</main>
+<script>
+{
+const V=[
+ ['I','Mudita: Big Tech, but Make It Calm','Allygirl · mudita.review',7000,'https://mudita.review/','The investigation. Also published as an audio edition of 48 minutes, which the Stationery Office recommends for long walks, at a turtle’s pace.','#1c4000'],
+ ['II','How We Got Here','Allygirl · mudita.review',1700,'https://mudita.review/timeline.html','The timeline: the shortest way in, in about six minutes at human speed.','#24500a'],
+ ['III','The Investigative Record','Allygirl · mudita.review',2700,'https://mudita.review/record.html','Nineteen documentary exhibits, each with a note on what it does not show. Read along with the <a href="../reading-notes/">turtle’s notes</a>.','#2d5e12'],
+ ['IV','Frequently Asked Questions','Allygirl · mudita.review',2450,'https://mudita.review/faq.html','The objections, and the answers to them, including the ones raised in Volume V.','#386b1a'],
+ ['V','A Review of the Review','kongeskog',5600,'https://mudita-review-review.vercel.app/','A sourced audit of Volume I, by an author who maintains throughout that they have not read it. The set’s straight man.','#6b2d1c'],
+ ['VI','The InkReviews Store','kongeskog',0,'https://inkreviews.vercel.app/','A store for reviews, which cannot be uninstalled. Not counted in words; counted in stars.','#7a3a26'],
+ ['VII','The Ministry of Calm','the Ministry',2200,'../','The Ministry’s founding page: the national level, the honours, the anthem, and the gazette.','#3a3a10'],
+ ['VIII','Calmipedia: Turtle Spirit Level','the Ministry',2400,'../wiki/','The encyclopedia of the thread, with its history, census and corrections, and <a href="../wiki/articles/">further articles</a>.','#4a4a14'],
+ ['IX','White Paper No. 1: A Middle Way','the Ministry',960,'../white-paper/','Third edition. Recommends no design, after recommending two.','#5a5a18'],
+ ['X','Where the Friction Lives','Journal of Calm Studies 1:1',2540,'../journal/','A study of two kinds of owner, with peer review by a turtle (major revisions; slower).','#245a5a'],
+ ['XI','Treaty of Calm and Reviews','the Ministry and, it hopes, the InkReviews Store',470,'../treaty/','Treaty Series No. 1. Open for signature.','#1c4a6b'],
+ ['XII','The Turtle’s Reading Notes','the turtle',1500,'../reading-notes/','One note an exhibit, one exhibit a day. Published in instalments, like Dickens, but slower.','#2b3a6b'],
+ ['XIII','Prospectus and Proceedings','School of Calm Studies; First International Conference on Calm',2600,'../ma/','The <a href="../ma/">MA in Calm Studies</a>, with the investigation as its core text, and the programme of the <a href="../conference/">conference</a>.','#4a2b6b'],
+ ['XIV','A Reply, Point by Point','forthcoming',0,null,'Blank pages, awaiting text. See the editorial note.',null]
+];
+const hm=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;if(h<48)return h+' h'+(r?' '+r+' min':'');return Math.round(h/24)+' days'};
+const shelf=document.getElementById('shelf'),vols=document.getElementById('vols');
+let words=0;
+V.forEach(([n,t,a,w,u,d,c],i)=>{
+  words+=w;
+  const h=170+((i*37)%60);
+  const s=document.createElement(u?'a':'div');
+  s.className='spine'+(u?'':' blank');s.setAttribute('role','listitem');
+  if(u){s.href='#v'+n;s.style.background=c}
+  s.style.height=h+'px';
+  s.innerHTML=`<span>${t}</span><b>${n}</b>`;
+  s.title=`Vol. ${n}: ${t}`;
+  shelf.appendChild(s);
+  const el=document.createElement('div');el.className='vol';el.id='v'+n;
+  const times=w?`<div class="times"><span>${w.toLocaleString('en')} words</span><span>Human speed: ${hm(w/200)}</span><span>Turtle speed: ${hm(w/5)}</span></div>`:'';
+  el.innerHTML=`<h3>Vol. ${n}. ${u?`<a href="${u}">${t}</a>`:t}</h3><div class="vmeta">${a} · catalogue no. MoC-${String(i+1).padStart(3,'0')}</div>${times}<p>${d}</p>`;
+  vols.appendChild(el);
+});
+document.getElementById('total').textContent=`${V.length} volumes · about ${words.toLocaleString('en')} words · ${hm(words/200)} at human speed · ${hm(words/5)} at turtle speed`;
+}
+</script>
+</body>
+</html>
