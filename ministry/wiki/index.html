@@ -274,6 +274,8 @@ footer p{max-width:70ch;opacity:.85}
 <ol class="refs">
 <li><a href="https://mudita.review/">Mudita: Big Tech, but Make It Calm</a>, the investigation, with <a href="https://mudita.review/record.html">its record</a> and <a href="https://mudita.review/faq.html">FAQ</a>, which answers the common objections to it.</li>
 <li><a href="https://forum.mudita.com/t/16884">The forum thread</a>, posts 1 to the present.</li>
+<li><a href="https://forum.mudita.com/t/16287/1">“Could” phones and “can’t” phones</a>, forum essay, 9 November 2026.</li>
+<li><a href="../white-paper/">White Paper No. 1, A Middle Way</a>, Ministry of Calm.</li>
 <li><a href="https://mudita-review-review.vercel.app/">mudita-review-review</a>, the review of the review.</li>
 <li><a href="https://claude.ai/artifact/2SeNaFCr1nJ5yeBYtCTDwc">Back the review-review-review</a>, the campaign. Funded.</li>
 <li><a href="https://inkreviews.vercel.app/">InkReviews Store</a>, with its <a href="https://inkreviews.vercel.app/ring">ring maker</a>, <a href="https://inkreviews.vercel.app/level">shell level</a> and <a href="https://github.com/kongeskog/inkreviews">source</a>.</li>
@@ -292,6 +294,7 @@ footer p{max-width:70ch;opacity:.85}
 const F='https://forum.mudita.com/t/16884/';
 const U='https://forum.mudita.com/uploads/default/original/2X/';
 const log=[
+[16287,'9 Nov','wander','Prehistory: could and can’t','Six weeks before the thread, a <a href="https://forum.mudita.com/t/16287/1">forum essay</a> argues that the InkApps conversation is two good ideas talking past each other: people who need a “can’t” phone, and people who want a calm phone they could shape. It proposes Closed and Open modes. The audit later cites it as the more balanced account. The Ministry’s white paper later adopts it, after being reminded.'],
 [1,'19 Dec','Allygirl','The investigation','A 6,800-word investigation is published at <a href="https://mudita.review/">mudita.review</a>, with 19 exhibits, <a href="https://mudita.review/record.html">a record</a>, <a href="https://mudita.review/faq.html">an FAQ</a> and an audiobook. It is the reason any of this exists. Founder of the thread.'],
 [2,'20 Dec','claytonevandavis','The disclosure question','The first reply asks whether the investigation was written with an AI. It was assisted, and says so at the end. The thread spends several posts on whether anyone had read that far. (<a href="'+F+'2">2</a>–<a href="'+F+'6">6</a>)'],
 [7,'20 Dec','Alfred','The best advice','“Sell your Mudita Kompakt. Have a nice day.” Later ratified by GP1 as the best advice the thread would receive (<a href="'+F+'13">13</a>).'],
@@ -321,7 +324,7 @@ const log=[
 [39,'20 Dec','janlo','The first citizen without translation','Without understanding the tribe’s language, janlo stands behind the turtle. No translation was required.']];
 const T={1: "2026-12-19T21:59Z", 2: "2026-12-19T23:55Z", 7: "2026-12-20T09:31Z", 8: "2026-12-20T12:33Z", 11: "2026-12-20T14:09Z", 12: "2026-12-20T14:44Z", 14: "2026-12-20T14:49Z", 15: "2026-12-20T15:08Z", 17: "2026-12-20T15:16Z", 19: "2026-12-20T15:31Z", 21: "2026-12-20T15:37Z", 22: "2026-12-20T16:57Z", 24: "2026-12-20T18:15Z", 25: "2026-12-20T18:39Z", 26: "2026-12-20T18:56Z", 29: "2026-12-20T20:36Z", 30: "2026-12-20T20:54Z", 31: "2026-12-20T21:00Z", 32: "2026-12-20T21:16Z", 33: "2026-12-20T21:26Z", 35: "2026-12-20T21:53Z", 36: "2026-12-20T22:02Z", 37: "2026-12-20T22:03Z", 38: "2026-12-20T22:48Z", 39: "2026-12-20T23:28Z"};
 const et=n=>T[n]?new Date(T[n]).toLocaleString('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ET':'20 Dec';
-document.getElementById('log').innerHTML=log.map(([n,d,who,t,x])=>typeof n==='string'?`<li id="p-faq"><div class="when"><a href="https://mudita.review/faq.html">FAQ</a><span>off the thread</span></div><div><h3>${t}</h3><p>${x}</p><p class="by">${who}</p></div></li>`:`<li id="p${n}"><div class="when"><a href="${F}${n}">#${n}</a><span>${et(n)}</span></div><div><h3>${t}</h3><p>${x}</p><p class="by">${who}</p></div></li>`).join('');
+document.getElementById('log').innerHTML=log.map(([n,d,who,t,x])=>typeof n==='string'?`<li id="p-faq"><div class="when"><a href="https://mudita.review/faq.html">FAQ</a><span>off the thread</span></div><div><h3>${t}</h3><p>${x}</p><p class="by">${who}</p></div></li>`:`<li id="p${n}"><div class="when">${n===16287?`<a href="https://forum.mudita.com/t/16287/1">essay</a><span>9 Nov 2026</span>`:`<a href="${F}${n}">#${n}</a><span>${et(n)}</span>`}</div><div><h3>${t}</h3><p>${x}</p><p class="by">${who}</p></div></li>`).join('');
 
 const gallery=[
 ['../badge.webp','The banner','wander, after the turtle',26,'A badge reading I stand with the turtle spirit level.'],
