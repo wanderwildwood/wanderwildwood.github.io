@@ -329,5 +329,25 @@
   "review_of_the_review": 5600,
   "ministry_pages_before_this_report": 12670
  },
- "notes": "No usernames are included. Clicks are counted by the forum only for links followed from the forum, roughly once per person. Reads count logged-in members whose screens showed a post. Views include guests and repeat visits."
+ "notes": "No usernames are included. Clicks are counted by the forum only for links followed from the forum, roughly once per person. Reads count logged-in members whose screens showed a post. Views include guests and repeat visits.",
+ "update_2026-12-21T14:20Z": {
+  "posts": 41,
+  "replies": 40,
+  "participants": 19,
+  "views": 284,
+  "likes": 158,
+  "slow_mode": "lifted early, 21 Dec",
+  "link_clicks": {
+   "mudita.review/ (the investigation)": 32,
+   "inkreviews.vercel.app (store)": 16,
+   "mudita-review-review.vercel.app (review of the review)": 16,
+   "wanderthe.dev/ministry/ (the Ministry)": 11,
+   "crowdfunding campaign artifact": 9,
+   "mudita.review/record.html": 7,
+   "mudita.review/faq.html": 4,
+   "inkreviews.vercel.app/ring": 1,
+   "inkreviews.vercel.app/level": 1
+  },
+  "note": "This report was posted as reply 40 (#44). Its own links are not yet counted."
+ }
 }

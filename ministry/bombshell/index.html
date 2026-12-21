@@ -27,6 +27,9 @@
 .bar{height:18px;background:var(--green);position:relative;min-width:2px}
 .bar.ev{background:#b3261e}
 .bar span{position:absolute;left:calc(100% + 6px);top:-2px;font:14px "Departure Mono",ui-monospace,monospace;white-space:nowrap}
+.bars{margin-right:10.5em}
+@media (max-width:560px){.bars{grid-template-columns:minmax(0,8em) 1fr;font-size:14px}.bar span{font-size:12px}}
+#sha{overflow-wrap:anywhere;word-break:break-all}
 .spark{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:2px solid var(--ink)}
 .spark i{flex:1;background:var(--green);min-width:2px}
 .cap{font-size:14px;color:var(--mute);margin:8px 0 0}
@@ -53,6 +56,7 @@
 </div>
 
 <div class="findings" id="findings">
+<div class="box" id="update"><p><b>Update, 21 December, 09:20 ET.</b> Since this report was filed, the thread has grown to 40 replies; the report itself was delivered as the 40th (<a href="https://forum.mudita.com/t/16884/44">#44</a>). The investigation’s link has still been followed 32 times. The store, the Ministry and the campaign, together, 38. The finding stands, and has been reinforced by the Office making it.</p></div>
 <h2 style="border:0">Findings</h2>
 <ol>
 <li><b>The thread has more replies than readers.</b> It contains 38 replies. Its link to the investigation has been followed 32 times.</li>
@@ -151,7 +155,7 @@
 </ul>
 
 <h2>The record</h2>
-<p><a href="data.json">data.json</a>: every figure in this report, with no usernames. SHA-256: <code id="sha">a14b7043118802d1756e727485ccebf63197f934b4be1eb40a1682a2670ef5f3</code></p>
+<p><a href="data.json">data.json</a>: every figure in this report, with no usernames. SHA-256: <code id="sha">fa436c91c3989b889ced47c36860474d1d7238cecfea66d1e911999907184d24</code></p>
 <p class="notes" style="margin-top:28px">Published by the Office of Investigations of the Ministry of Calm, a parody ministry, not affiliated with Mudita or with anyone in the thread. The investigation it concerns is the work of its author, at <a href="https://mudita.review/">mudita.review</a>, and is recommended in full.</p>
 <p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center">I stand with Turtle Spirit Level</p>
 </main>
