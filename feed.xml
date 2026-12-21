@@ -4,8 +4,26 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-20T22:47:59Z</updated>
+  <updated>2026-12-21T01:54:16Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Feeds 0.6.35</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.35"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.35</id>
+    <updated>2026-12-21T01:54:16Z</updated>
+    <content type="text"># Feeds 0.6.35
+
+- For the &#x27;crashing when fetching episodes&#x27; report (not reproduced). The Go feed parser kept a big feed&#x27;s memory for as long as Feeds ran: 130 MB after a 10.5 MB feed on the test Kompakt; with the rebuilt parser (gofeed-android 0.2.7 + one call to free memory, app/libs/GOFEED.md) 35 MB, the rest handed back. Library change, so it waits for works. Test Kompakt: 0.6.35 installed, opens; licences page still lists the parser (MIT)</content>
+  </entry>
+  <entry>
+    <title>Handset 0.1.48</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.48"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.48</id>
+    <updated>2026-12-21T00:55:23Z</updated>
+    <content type="text"># Handset 0.1.48
+
+- Blocking: contact groups, numbers that have texted you, and a list of numbers and patterns can each always ring. The block list takes ? for any one digit and * anywhere. On a phone with two SIMs, each SIM has its own rules. As the phone app, Handset is now allowed to read messages (Android grants it); it looks only at who sent them, and only while Texted you is on</content>
+  </entry>
   <entry>
     <title>Practice 0.2.17</title>
     <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.17"/>
@@ -549,24 +567,6 @@
     <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.34</id>
     <updated>2026-12-17T23:35:37Z</updated>
     <content type="text"># Detour 0.1.34
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.19</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.19"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.19</id>
-    <updated>2026-12-17T23:32:56Z</updated>
-    <content type="text"># Songbook 0.1.19
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Tarot 0.1.32</title>
-    <link href="https://github.com/wanderwildwood/tarot/releases/tag/v0.1.32"/>
-    <id>https://github.com/wanderwildwood/tarot/releases/tag/v0.1.32</id>
-    <updated>2026-12-17T23:28:44Z</updated>
-    <content type="text"># Tarot 0.1.32
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
