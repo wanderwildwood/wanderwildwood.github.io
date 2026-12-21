@@ -117,6 +117,9 @@ footer p{max-width:70ch;opacity:.85}
 .shelf2 a{display:block;border:1px solid var(--line);background:var(--paper);padding:12px 14px;text-decoration:none;min-height:44px}
 .shelf2 a b{display:block;font:15px "Departure Mono",ui-monospace,monospace;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 .shelf2 a span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.mp .mlink text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.mp .mlink:hover text,.mp .mlink:focus text{font-weight:700}
+.mp .mlink:focus{outline:2px solid #fcd50e}
 .mp svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto}
 .mp .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
 .mp .cols div{border-top:3px solid var(--ink);padding-top:10px}
@@ -183,47 +186,47 @@ footer p{max-width:70ch;opacity:.85}
 <section class="band mp" id="map"><div class="wrap">
 <h2>Map of the Ministry</h2>
 <p style="max-width:62ch">The Ministry has grown quickly, and the turtle has not. This is how the pages fit together: a serious core that does the checking, a ring of jokes that point back at it, and the departments, which are jokes with a job. If you only follow one arrow, follow the one into the core.</p>
-<figure style="margin:0"><svg viewBox="0 0 360 330" role="img" aria-label="Map of the Ministry of Calm. The Ministry hub at the top points to three groups. The serious core: Turtle Inquiry, Tone Audit, Journals and Timeline. The jokes: Bombshell, Treaty, Conference, MA, Collected works, Reading notes. The departments: Design Bureau, Product Manager, Forecast, Museum, Pet, Ladders, Budget, Peace talks. Dashed arrows run from the jokes and departments back to the core, and Calmipedia records all of it.">
+<figure style="margin:0"><svg viewBox="0 0 360 330" role="group" aria-label="Map of the Ministry of Calm, with a link to every page. The Ministry hub at the top points to three groups. The serious core: Turtle Inquiry, Tone Audit, Journals and Timeline. The jokes: Bombshell, Treaty, Conference, MA, Collected works, Reading notes. The departments: Design Bureau, Product Manager, Forecast, Museum, Pet, Ladders, Budget, Peace talks. Dashed arrows run from the jokes and departments back to the core, and Calmipedia records all of it.">
 <defs><marker id="mpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <g style="color:var(--ink)" font-family="Departure Mono,ui-monospace,monospace" font-size="9">
 <rect x="110" y="8" width="140" height="34" rx="4" fill="#1c4000" stroke="var(--ink)" stroke-width="2"/>
-<text x="180" y="29" text-anchor="middle" fill="#fcd50e" font-size="11">MINISTRY OF CALM</text>
+<a class="mlink" href="start/"><rect x="112.0" y="17.0" width="136" height="17" fill="transparent"/><text x="180" y="29" text-anchor="middle" fill="#fcd50e" font-size="11">MINISTRY OF CALM</text></a>
 <path d="M150 42L65 76M180 42V76M210 42L295 76" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#mpa)"/>
 <g>
 <rect x="6" y="78" width="110" height="156" rx="4" fill="var(--paper)" stroke="#1c4000" stroke-width="3"/>
 <text x="61" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">SERIOUS CORE</text>
-<text x="61" y="122" text-anchor="middle" fill="currentColor">Turtle Inquiry</text>
-<text x="61" y="146" text-anchor="middle" fill="currentColor">Tone Audit</text>
-<text x="61" y="170" text-anchor="middle" fill="currentColor">Journals 1(1-3)</text>
-<text x="61" y="194" text-anchor="middle" fill="currentColor">Timeline</text>
+<a class="mlink" href="inquiry/"><rect x="9.0" y="110.0" width="104" height="17" fill="transparent"/><text x="61" y="122" text-anchor="middle" fill="currentColor">Turtle Inquiry</text></a>
+<a class="mlink" href="tone/"><rect x="9.0" y="134.0" width="104" height="17" fill="transparent"/><text x="61" y="146" text-anchor="middle" fill="currentColor">Tone Audit</text></a>
+<a class="mlink" href="journal/"><rect x="9.0" y="158.0" width="104" height="17" fill="transparent"/><text x="61" y="170" text-anchor="middle" fill="currentColor">Journals 1(1-3)</text></a>
+<a class="mlink" href="timeline/"><rect x="9.0" y="182.0" width="104" height="17" fill="transparent"/><text x="61" y="194" text-anchor="middle" fill="currentColor">Timeline</text></a>
 <text x="61" y="218" text-anchor="middle" fill="currentColor" font-size="8">sourced, checkable</text>
 </g>
 <g>
 <rect x="126" y="78" width="108" height="156" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
 <text x="180" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">THE JOKES</text>
-<text x="180" y="116" text-anchor="middle" fill="currentColor">Bombshell</text>
-<text x="180" y="136" text-anchor="middle" fill="currentColor">Treaty</text>
-<text x="180" y="156" text-anchor="middle" fill="currentColor">Conference</text>
-<text x="180" y="176" text-anchor="middle" fill="currentColor">MA in Calm</text>
-<text x="180" y="196" text-anchor="middle" fill="currentColor">Collected works</text>
-<text x="180" y="216" text-anchor="middle" fill="currentColor">Reading notes</text>
+<a class="mlink" href="bombshell/"><rect x="128.0" y="104.0" width="104" height="17" fill="transparent"/><text x="180" y="116" text-anchor="middle" fill="currentColor">Bombshell</text></a>
+<a class="mlink" href="treaty/"><rect x="128.0" y="124.0" width="104" height="17" fill="transparent"/><text x="180" y="136" text-anchor="middle" fill="currentColor">Treaty</text></a>
+<a class="mlink" href="conference/"><rect x="128.0" y="144.0" width="104" height="17" fill="transparent"/><text x="180" y="156" text-anchor="middle" fill="currentColor">Conference</text></a>
+<a class="mlink" href="ma/"><rect x="128.0" y="164.0" width="104" height="17" fill="transparent"/><text x="180" y="176" text-anchor="middle" fill="currentColor">MA in Calm</text></a>
+<a class="mlink" href="collected-works/"><rect x="128.0" y="184.0" width="104" height="17" fill="transparent"/><text x="180" y="196" text-anchor="middle" fill="currentColor">Collected works</text></a>
+<a class="mlink" href="reading-notes/"><rect x="128.0" y="204.0" width="104" height="17" fill="transparent"/><text x="180" y="216" text-anchor="middle" fill="currentColor">Reading notes</text></a>
 </g>
 <g>
 <rect x="244" y="78" width="110" height="156" rx="4" fill="var(--paper)" stroke="#b3261e" stroke-width="2"/>
 <text x="299" y="94" text-anchor="middle" font-size="9.5" fill="currentColor">DEPARTMENTS</text>
-<text x="299" y="110" text-anchor="middle" fill="currentColor">Design Bureau</text>
-<text x="299" y="125" text-anchor="middle" fill="currentColor">Product Manager</text>
-<text x="299" y="140" text-anchor="middle" fill="currentColor">Calm Forecast</text>
-<text x="299" y="155" text-anchor="middle" fill="currentColor">Museum of Promises</text>
-<text x="299" y="170" text-anchor="middle" fill="currentColor">Turtle pet</text>
-<text x="299" y="185" text-anchor="middle" fill="currentColor">Snakes and Ladders</text>
-<text x="299" y="200" text-anchor="middle" fill="currentColor">Annual budget</text>
-<text x="299" y="215" text-anchor="middle" fill="currentColor">Peace talks</text>
+<a class="mlink" href="design-bureau/"><rect x="247.0" y="98.0" width="104" height="17" fill="transparent"/><text x="299" y="110" text-anchor="middle" fill="currentColor">Design Bureau</text></a>
+<a class="mlink" href="pm/"><rect x="247.0" y="113.0" width="104" height="17" fill="transparent"/><text x="299" y="125" text-anchor="middle" fill="currentColor">Product Manager</text></a>
+<a class="mlink" href="forecast/"><rect x="247.0" y="128.0" width="104" height="17" fill="transparent"/><text x="299" y="140" text-anchor="middle" fill="currentColor">Calm Forecast</text></a>
+<a class="mlink" href="museum/"><rect x="247.0" y="143.0" width="104" height="17" fill="transparent"/><text x="299" y="155" text-anchor="middle" fill="currentColor">Museum of Promises</text></a>
+<a class="mlink" href="pet/"><rect x="247.0" y="158.0" width="104" height="17" fill="transparent"/><text x="299" y="170" text-anchor="middle" fill="currentColor">Turtle pet</text></a>
+<a class="mlink" href="ladders/"><rect x="247.0" y="173.0" width="104" height="17" fill="transparent"/><text x="299" y="185" text-anchor="middle" fill="currentColor">Snakes and Ladders</text></a>
+<a class="mlink" href="budget/"><rect x="247.0" y="188.0" width="104" height="17" fill="transparent"/><text x="299" y="200" text-anchor="middle" fill="currentColor">Annual budget</text></a>
+<a class="mlink" href="peace-talks/"><rect x="247.0" y="203.0" width="104" height="17" fill="transparent"/><text x="299" y="215" text-anchor="middle" fill="currentColor">Peace talks</text></a>
 </g>
 <path d="M126 246Q95 250 70 238M244 246Q215 262 90 258Q70 256 62 238" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#mpa)"/>
 <text x="180" y="278" text-anchor="middle" fill="currentColor" font-size="9">every joke cites the core</text>
 <rect x="60" y="292" width="240" height="30" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
-<text x="180" y="311" text-anchor="middle" fill="currentColor">CALMIPEDIA records all of it</text>
+<a class="mlink" href="wiki/"><rect x="65.0" y="299.0" width="230" height="17" fill="transparent"/><text x="180" y="311" text-anchor="middle" fill="currentColor">CALMIPEDIA records all of it</text></a>
 </g></svg>
 <figcaption class="notes" style="text-align:center">Solid green: checked. Dashed: a joke. Red: a department, which is a joke with a job.</figcaption></figure>
 <div class="cols">
