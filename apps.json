@@ -487,13 +487,13 @@
    "name": "Speedometer",
    "summary": "How fast you are going, how high you are, and what the air is doing.",
    "core": false,
-   "versionName": "0.1.39",
-   "versionCode": 39,
-   "apk": "https://github.com/wanderwildwood/sokudokei/releases/download/v0.1.39/sokudokei.apk",
-   "sha256": "cb7ba801c5b96e02f27fe499e22e43932ecbf33909292f1aa2b0649dcbe685f3",
+   "versionName": "0.1.40",
+   "versionCode": 40,
+   "apk": "https://github.com/wanderwildwood/sokudokei/releases/download/v0.1.40/sokudokei.apk",
+   "sha256": "1159df41d10d75c052ad46779b6b0d74b84c108e8191d899b82972790b68a08b",
    "certSha256": "b5359275dc2e3fcad457461a984898c0d2f261643cdfb5f2f72348d5d42d400c",
    "minSdk": 31,
-   "size": 2349039
+   "size": 2365847
   },
   {
    "package": "com.wanderwildwood.soroban",
