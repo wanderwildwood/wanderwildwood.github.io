@@ -58,13 +58,13 @@
    "name": "Memo",
    "summary": "Notes, lists and scanned pages, as plain Markdown on your own Nextcloud or the phone.",
    "core": true,
-   "versionName": "0.3.43",
-   "versionCode": 68,
-   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.43/oboegaki.apk",
-   "sha256": "b6aba9229f65a08e0705f1e0d14d3a297d532607cada4e72c6c6089231038c63",
+   "versionName": "0.3.44",
+   "versionCode": 69,
+   "apk": "https://github.com/wanderwildwood/oboegaki/releases/download/v0.3.44/oboegaki.apk",
+   "sha256": "2161b3c10da6995d2d2df6e2be63baf396e71924904bc5e314db1a71d9feecbb",
    "certSha256": "20e289f7dcdd22e11dc4dfdb46ecd1b883615f3350904c7575afc1849632514e",
    "minSdk": 30,
-   "size": 66822177
+   "size": 66824309
   },
   {
    "package": "com.wanderwildwood.tayori",
@@ -227,13 +227,13 @@
    "name": "Recipes",
    "summary": "A recipe book that keeps a recipe page's words, not the life story above them.",
    "core": false,
-   "versionName": "0.2.32",
-   "versionCode": 34,
-   "apk": "https://github.com/wanderwildwood/kondate/releases/download/v0.2.32/kondate.apk",
-   "sha256": "b060df04cd6bf6075e6603cf1d10432cd419bc7a542453b4e3a4bfbacb47c92b",
+   "versionName": "0.2.33",
+   "versionCode": 35,
+   "apk": "https://github.com/wanderwildwood/kondate/releases/download/v0.2.33/kondate.apk",
+   "sha256": "d98859155c3f9a6c3a7a7896721fd8ec714c0faccb8d327f1a2f734905d29b96",
    "certSha256": "f886bee796090ba4f97dd8babe7616b347c4a86cbab5954ab34dc43ed4072bd2",
    "minSdk": 30,
-   "size": 3177590
+   "size": 3177586
   },
   {
    "package": "com.wanderwildwood.shoka",
@@ -461,10 +461,10 @@
    "name": "Star Chart",
    "summary": "The sky over you as a paper star atlas draws it, black on white: nine thousand stars, the constellations and planets, at any moment and place.",
    "core": false,
-   "versionName": "0.5.27",
-   "versionCode": 48,
-   "apk": "https://github.com/wanderwildwood/seizu/releases/download/v0.5.27/seizu.apk",
-   "sha256": "f24a69e5ed7aa8c4de81f2d977ccf89f9ea4e787c16c2f0ff703d2822af9a2c1",
+   "versionName": "0.5.28",
+   "versionCode": 49,
+   "apk": "https://github.com/wanderwildwood/seizu/releases/download/v0.5.28/seizu.apk",
+   "sha256": "532a5c14f2b6446c1f4d4d3e478f389eaad907c4ca751611ee1fd78266b6a53f",
    "certSha256": "3ea10477fa071491fa9075ba16d129b728431366cd37120c218f15836229e157",
    "minSdk": 31,
    "size": 3737939
@@ -565,10 +565,10 @@
    "name": "Hum",
    "summary": "Hum or sing a tune and it is written down as notes on a piano roll, to fix there and send to a computer as MIDI or sheet music.",
    "core": false,
-   "versionName": "0.1.31",
-   "versionCode": 32,
-   "apk": "https://github.com/wanderwildwood/hanauta/releases/download/v0.1.31/hanauta.apk",
-   "sha256": "6ac76f0946fd6a337edcea894bd36d069e55134dae9ebd362b4008386279f67d",
+   "versionName": "0.1.32",
+   "versionCode": 33,
+   "apk": "https://github.com/wanderwildwood/hanauta/releases/download/v0.1.32/hanauta.apk",
+   "sha256": "06cb0cbfd11f63b68c418d2897e5f757ed22efcfee6830e1bed2c36288cd61f9",
    "certSha256": "4385225cf326742bb98bb43fc146ba37346157a21dcbfb3736dee191f9cb5fad",
    "minSdk": 31,
    "size": 2826891
@@ -604,13 +604,13 @@
    "name": "Songbook",
    "summary": "Chords, words and tab saved from the page they were found on or typed in, to play from offline.",
    "core": false,
-   "versionName": "0.1.20",
-   "versionCode": 20,
-   "apk": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.20/utahon.apk",
-   "sha256": "5794fbcf19e9d3b895075752c02c58720462703304a2aa927a906de2e06c171c",
+   "versionName": "0.1.21",
+   "versionCode": 21,
+   "apk": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.21/utahon.apk",
+   "sha256": "93d098638c09f22ec77d4827db21699ebb69391599bc4f4036b9ec598dea5801",
    "certSha256": "b6f04691f0e4a0b75bad3ec496a8503661fc96c830082e7861495c1499dd3ae8",
    "minSdk": 30,
-   "size": 3248546
+   "size": 3249470
   }
  ]
 }
