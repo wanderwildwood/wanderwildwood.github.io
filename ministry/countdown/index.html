@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../remove.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Slow Countdown — Ministry of Calm</title>
+<meta name="description" content="Fourteen small doors until 4 January 2027, when the Treaty enters into force, the turtle finishes reading, and the conference opens.">
+<meta property="og:title" content="The Slow Countdown">
+<meta property="og:description" content="Fourteen small doors until 4 January 2027, when the Treaty enters into force, the turtle finishes reading, and the conference opens.">
+<meta property="og:url" content="https://wanderthe.dev/ministry/countdown/">
+<meta property="og:type" content="article">
+<link rel="icon" href="../turtle-icon.svg" type="image/svg+xml">
+<link rel="icon" href="../turtle-icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../calm.css">
+<style>
+.box>p:first-child{margin-top:0}
+.clk{background:#1c4000;color:#fcd50e;padding:20px;text-align:center;margin:0 0 18px}
+.clk b{display:block;font:clamp(54px,20vw,120px)/1 "Departure Mono",ui-monospace,monospace;font-weight:400}
+.clk span{font:17px/1.4 "Departure Mono",ui-monospace,monospace;color:#f4f1dc}
+.walk{position:relative;height:46px;border-bottom:4px solid var(--ink);margin:0 34px 26px 0}
+.walk i{position:absolute;bottom:-4px;font-style:normal;font-size:30px;line-height:1.2;transform:scaleX(-1)}
+.walk em{position:absolute;right:-34px;bottom:-2px;font-style:normal;font-size:26px}
+.doors{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.dr{width:100%;min-height:84px;padding:8px;background:var(--paper);color:var(--ink);border-width:3px}
+.dr.open{background:var(--yel);color:#1a1a00}
+.dr.shut{border-style:dashed;color:var(--mute)}
+.doors li:has(.in:not([hidden])){grid-column:1/-1}
+.doors .in{border:3px solid var(--ink);border-top:0;background:var(--paper);padding:4px 18px}
+.doors li:has(.in:not([hidden])) .dr{min-height:48px}
+#msg{min-height:1.7em;font-style:italic}
+</style>
+<link rel="stylesheet" href="../menu.css">
+</head>
+<body>
+<header class="top mbar"><a class="home" href="../"><img src="../turtle-icon.svg" alt="">Ministry of Calm</a><nav aria-label="Ministry"><a href="../hurry/"><span class="lg">In a hurry</span><span class="sm">Hurry</span></a><a href="../record/"><span class="lg">The record</span><span class="sm">Record</span></a><a href="../thread/"><span class="lg">The thread</span><span class="sm">Thread</span></a><a href="../departments/" aria-current="true"><span class="lg">Departments</span><span class="sm">Departments</span></a></nav></header>
+<p class="crumb"><a href="../departments/">Departments</a> / The Slow Countdown</p>
+<main>
+<h1>The Slow Countdown</h1>
+<p class="sub">To 4 January 2027, when three things happen at once, slowly.</p>
+<div class="clk"><b id="n">14</b><span id="u">days, or so</span></div>
+<div class="walk" role="img" aria-label="A turtle walking towards a flag"><i id="t">🐢</i><em>🚩</em></div>
+<ul><li>The <a href="../treaty/">Treaty of Calm and Reviews</a> enters into force.</li><li>The turtle finishes <a href="../reading-notes/">the nineteenth exhibit</a>.</li><li>The <a href="../conference/">Conference on Calm</a> opens.</li></ul>
+<p>The Treaty’s Article 10 says it begins when the second Party signs or when the turtle finishes reading, “whichever is slower”. The second Party has signed. So it is the turtle. It was always going to be the turtle.</p>
+<h2>Fourteen doors</h2>
+<p>One opens each day at midnight in New York. Inside: one article of the Treaty in plain words, and one small thing to do. No chocolate. There was a meeting about the chocolate.</p>
+<p id="msg" role="status"></p>
+<ul class="doors">
+<li><button type="button" class="dr" data-i="0" aria-expanded="false"><span>22 Dec</span></button><div class="in" hidden><p><b>Article 1, in plain words</b><br>We are both calm, at the moment.</p><p><b>One small thing:</b> Assume one person meant well. Pick a difficult one.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 6</a>: The campaign FAQ.</p></div></li>
+<li><button type="button" class="dr" data-i="1" aria-expanded="false"><span>23 Dec</span></button><div class="in" hidden><p><b>Article 2, in plain words</b><br>Your reviews are reviews. Our journal is a journal.</p><p><b>One small thing:</b> Tell somebody, in one line, what they did well.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 7</a>: The launch announcement.</p></div></li>
+<li><button type="button" class="dr" data-i="2" aria-expanded="false"><span>24 Dec</span></button><div class="in" hidden><p><b>Article 3, in plain words</b><br>Nobody uninstalls anybody.</p><p><b>One small thing:</b> Hide one thing you don’t need to see. It will not take it personally.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 8</a>: The success announcement.</p></div></li>
+<li><button type="button" class="dr" data-i="3" aria-expanded="false"><span>25 Dec</span></button><div class="in" hidden><p><b>Article 4, in plain words</b><br>We agree on what level means.</p><p><b>One small thing:</b> Put something straight. A picture, a cup, your back.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 9</a>: The North American bundle.</p></div></li>
+<li><button type="button" class="dr" data-i="4" aria-expanded="false"><span>26 Dec</span></button><div class="in" hidden><p><b>Article 5, in plain words</b><br>Your ring is good here too.</p><p><b>One small thing:</b> Wear something that makes you laugh. Hats count.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 10</a>: The global bundle.</p></div></li>
+<li><button type="button" class="dr" data-i="5" aria-expanded="false"><span>27 Dec</span></button><div class="in" hidden><p><b>Article 6, in plain words</b><br>We share one turtle. Please don’t move it.</p><p><b>One small thing:</b> Leave one thing exactly where it is.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 11</a>: The North American listing.</p></div></li>
+<li><button type="button" class="dr" data-i="6" aria-expanded="false"><span>28 Dec</span></button><div class="in" hidden><p><b>Article 7, in plain words</b><br>We will not mention the calendar again.</p><p><b>One small thing:</b> Let one old argument go. Do not announce it.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 12</a>: The global listing.</p></div></li>
+<li><button type="button" class="dr" data-i="7" aria-expanded="false"><span>29 Dec</span></button><div class="in" hidden><p><b>Article 8, in plain words</b><br>Nobody in the thread is the punchline.</p><p><b>One small thing:</b> Make a joke about yourself. Check that it is level.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 13</a>: The app rating system.</p></div></li>
+<li><button type="button" class="dr" data-i="8" aria-expanded="false"><span>30 Dec</span></button><div class="in" hidden><p><b>Article 9, in plain words</b><br>If we disagree, we ask the turtle.</p><p><b>One small thing:</b> Wait a day before answering something. The turtle does.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 14</a>: An article on choice, before.</p></div></li>
+<li><button type="button" class="dr" data-i="9" aria-expanded="false"><span>31 Dec</span></button><div class="in" hidden><p><b>Article 10, in plain words</b><br>It starts when the slower of us is ready.</p><p><b>One small thing:</b> Be the slower one, on purpose, once.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 15</a>: The same article, after.</p></div></li>
+<li><button type="button" class="dr" data-i="10" aria-expanded="false"><span>1 Jan</span></button><div class="in" hidden><p><b>Article 11, in plain words</b><br>This cannot be uninstalled.</p><p><b>One small thing:</b> Keep one promise. A small one is fine.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 16</a>: The shared account.</p></div></li>
+<li><button type="button" class="dr" data-i="11" aria-expanded="false"><span>2 Jan</span></button><div class="in" hidden><p><b>Article 12, in plain words</b><br>We have read the same thing.</p><p><b>One small thing:</b> Read one thing to the end. It may be short.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 17</a>: The founder’s statements.</p></div></li>
+<li><button type="button" class="dr" data-i="12" aria-expanded="false"><span>3 Jan</span></button><div class="in" hidden><p><b>The last quiet day</b><br>Everything is signed. Nothing is due. The turtle is on its second-to-last exhibit.</p><p><b>One small thing:</b> Pack for the conference. A level, a lettuce, nothing else.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 18</a>: Management on the store and on removal.</p></div></li>
+<li><button type="button" class="dr" data-i="13" aria-expanded="false"><span>4 Jan</span></button><div class="in" hidden><p><b>The Treaty is in force.</b><br>The turtle has finished reading. The conference is open. Nobody was in a hurry, and here we are.</p><p><b>One small thing:</b> Nothing. You are here. It is level.</p><p class="notes">The turtle finishes <a href="../reading-notes/">exhibit 19</a>: The certification.</p></div></li>
+</ul>
+<p class="notes">There are no seconds on this clock. Seconds are how it starts. If you miss a day, the door stays open; there is no streak, and nothing is counted, saved or sent.</p>
+<p class="nearby">Nearby: <a href="../quiet/">The Quiet Phone Guide</a> · <a href="../treaty/">The Treaty</a> · <a href="../conference/programme/">Conference programme</a></p>
+<p class="standwith" style="font:16px 'Departure Mono',ui-monospace,monospace;margin:22px 0 0;text-align:center"><a href="../manifesto/" style="color:inherit">I stand with Turtle Spirit Level</a></p>
+</main>
+<script>
+{
+const DAY=864e5,END=Date.UTC(2027,0,4,5),T0=Date.UTC(2026,11,21,5),$=i=>document.getElementById(i),now=()=>Date.now();
+const tick=()=>{const l=END-now(),d=Math.ceil(l/DAY);
+  $('n').textContent=l>0?d:'0.0°';$('u').textContent=l>0?(d===1?'day, or so':'days, or so'):'In force. Level, at the moment.';
+  $('t').style.left=Math.min(94,Math.max(0,94*(now()-T0)/(END-T0)))+'%';
+  document.querySelectorAll('.dr').forEach(b=>{const o=now()>=END-(13-b.dataset.i)*DAY;b.classList.toggle('open',o);b.classList.toggle('shut',!o)})};
+const no=['Not yet. The door is not stuck. It is early.','The turtle has the key, and is on its way.','You knocked. That was polite. It is still shut.','This door is in slow mode.'];let k=0;
+document.querySelectorAll('.dr').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('shut')){$('msg').textContent=b.textContent+': '+no[k++%no.length];return}
+  $('msg').textContent='';const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute('aria-expanded',!x.hidden)});
+tick();setInterval(tick,6e4);
+}
+</script>
+</body>
+</html>
