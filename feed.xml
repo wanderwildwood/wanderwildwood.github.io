@@ -4,8 +4,26 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-21T20:47:29Z</updated>
+  <updated>2026-12-22T00:58:33Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.75</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.75"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.75</id>
+    <updated>2026-12-22T00:58:33Z</updated>
+    <content type="text"># Messaging 1.35.75
+
+- A Google Maps link tapped in a message opens in Atlas, when Atlas 0.1.24 or later is on the phone. Without it the link opens in the browser as before</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.24</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.24"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.24</id>
+    <updated>2026-12-22T00:55:09Z</updated>
+    <content type="text">Atlas 0.1.24: share a Google Maps link to Atlas and it shows the place, or searches for it when the link holds only a name. An address shared as text is searched for.
+
+A long link is read on the phone. For a short one (maps.app.goo.gl) Atlas asks first, then asks Google&#x27;s link server where it leads; no Google page is opened. Settings, Navigation has the switch.</content>
+  </entry>
   <entry>
     <title>Handset 0.1.50</title>
     <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.50"/>
@@ -553,24 +571,6 @@
     <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.15</id>
     <updated>2026-12-18T00:36:12Z</updated>
     <content type="text"># Practice 0.2.15
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Mudita Kompakt 0.1.6</title>
-    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.6"/>
-    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.6</id>
-    <updated>2026-12-18T00:32:46Z</updated>
-    <content type="text"># Settle 0.1.6
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.43</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.43"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.43</id>
-    <updated>2026-12-18T00:29:37Z</updated>
-    <content type="text"># Level 0.1.43
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
