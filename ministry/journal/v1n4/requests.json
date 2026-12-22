@@ -1,0 +1,732 @@
+{
+ "as_of": "2026-12-22",
+ "note": "Post numbers refer to the forum topic. Outcomes read from release notes and roadmap.",
+ "2022": {
+  "topic": 5162,
+  "requests": [
+   {
+    "ask": "A network that holds a signal",
+    "posts": [
+     9,
+     44,
+     62,
+     64,
+     102
+    ],
+    "outcome": "on the phone",
+    "detail": "The ultra-low-radiation antenna was dropped",
+    "people": 5
+   },
+   {
+    "ask": "Group messaging",
+    "posts": [
+     2,
+     6,
+     44,
+     105
+    ],
+    "outcome": "on the phone",
+    "detail": "1.4, November 2025",
+    "people": 4
+   },
+   {
+    "ask": "Predictive text",
+    "posts": [
+     6,
+     7,
+     105,
+     107
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 4
+   },
+   {
+    "ask": "Your own ringtone",
+    "posts": [
+     28,
+     30
+    ],
+    "outcome": "on the phone",
+    "detail": "2.0, November 2026",
+    "people": 2
+   },
+   {
+    "ask": "Hotspot",
+    "posts": [
+     33,
+     41,
+     103,
+     127
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 4
+   },
+   {
+    "ask": "Maps and navigation",
+    "posts": [
+     12,
+     33,
+     133
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 3
+   },
+   {
+    "ask": "Notes",
+    "posts": [
+     10,
+     156,
+     159
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 3
+   },
+   {
+    "ask": "A calendar",
+    "posts": [
+     7,
+     10,
+     93,
+     155
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 4
+   },
+   {
+    "ask": "A proper music player",
+    "posts": [
+     43,
+     103,
+     155
+    ],
+    "outcome": "on the phone",
+    "detail": "Improved since; more promised for 2.1",
+    "people": 3
+   },
+   {
+    "ask": "Headphone jack",
+    "posts": [
+     154,
+     166
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "File transfer by cable",
+    "posts": [
+     19,
+     154
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "Room for a storage card",
+    "posts": [
+     33,
+     44
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "A switch that turns the radios off",
+    "posts": [
+     160,
+     166
+    ],
+    "outcome": "on the phone",
+    "detail": "Offline+: network and microphones in hardware, Wi-Fi in software",
+    "people": 2
+   },
+   {
+    "ask": "Android without Google, open to other apps",
+    "posts": [
+     96,
+     97
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "A camera",
+    "posts": [
+     12,
+     33
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "An E Ink screen",
+    "posts": [
+     56,
+     84,
+     133
+    ],
+    "outcome": "on the phone",
+    "detail": "",
+    "people": 3
+   },
+   {
+    "ask": "Physical keys",
+    "posts": [
+     12,
+     41,
+     46,
+     51,
+     110,
+     133
+    ],
+    "outcome": "no",
+    "detail": "",
+    "people": 5
+   },
+   {
+    "ask": "Ultra-low radiation kept",
+    "posts": [
+     31,
+     33,
+     46,
+     108,
+     133
+    ],
+    "outcome": "no",
+    "detail": "Traded for the signal, as the founder explained",
+    "people": 4
+   },
+   {
+    "ask": "A battery you can swap",
+    "posts": [
+     41,
+     130,
+     133,
+     151
+    ],
+    "outcome": "no",
+    "detail": "",
+    "people": 3
+   },
+   {
+    "ask": "Speech to text",
+    "posts": [
+     47,
+     103
+    ],
+    "outcome": "no",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "Not Android",
+    "posts": [
+     98,
+     133
+    ],
+    "outcome": "no",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "Calls and texts, nothing else",
+    "posts": [
+     35,
+     36
+    ],
+    "outcome": "no",
+    "detail": "",
+    "people": 2
+   }
+  ]
+ },
+ "june_2025": {
+  "topic": 9375,
+  "requests": [
+   {
+    "ask": "Faster, more accurate typing",
+    "posts": [
+     1,
+     2,
+     14,
+     40
+    ],
+    "outcome": "shipped",
+    "detail": "1.2",
+    "people": 4
+   },
+   {
+    "ask": "A text-based launcher",
+    "posts": [
+     1,
+     11
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 2
+   },
+   {
+    "ask": "A Cyrillic keyboard",
+    "posts": [
+     2,
+     36
+    ],
+    "outcome": "shipped",
+    "detail": "1.6",
+    "people": 2
+   },
+   {
+    "ask": "Group messaging",
+    "posts": [
+     5,
+     19
+    ],
+    "outcome": "shipped",
+    "detail": "1.4",
+    "people": 2
+   },
+   {
+    "ask": "Your own ringtone",
+    "posts": [
+     6,
+     14,
+     19,
+     41
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 4
+   },
+   {
+    "ask": "Voicemail notifications",
+    "posts": [
+     6,
+     11,
+     13,
+     19
+    ],
+    "outcome": "shipped",
+    "detail": "1.6",
+    "people": 4
+   },
+   {
+    "ask": "Point-to-point navigation",
+    "posts": [
+     10,
+     19,
+     34,
+     40
+    ],
+    "outcome": "shipped",
+    "detail": "1.2",
+    "people": 4
+   },
+   {
+    "ask": "A screen refresh button",
+    "posts": [
+     11
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 1
+   },
+   {
+    "ask": "An easier way to close apps",
+    "posts": [
+     13,
+     38
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 2
+   },
+   {
+    "ask": "No unlocking in the pocket",
+    "posts": [
+     16,
+     27
+    ],
+    "outcome": "shipped",
+    "detail": "1.3",
+    "people": 2
+   },
+   {
+    "ask": "Google calendar sync",
+    "posts": [
+     16
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 1
+   },
+   {
+    "ask": "Folders in the music player",
+    "posts": [
+     34,
+     40
+    ],
+    "outcome": "shipped",
+    "detail": "1.4",
+    "people": 2
+   },
+   {
+    "ask": "Music controls on the lock screen",
+    "posts": [
+     31
+    ],
+    "outcome": "shipped",
+    "detail": "1.4",
+    "people": 1
+   },
+   {
+    "ask": "Repeating events and reminders",
+    "posts": [
+     32,
+     37,
+     40
+    ],
+    "outcome": "shipped",
+    "detail": "2.0",
+    "people": 3
+   },
+   {
+    "ask": "Checklists in Notes",
+    "posts": [
+     37,
+     40
+    ],
+    "outcome": "shipped",
+    "detail": "1.6",
+    "people": 2
+   },
+   {
+    "ask": "Choosing your default apps",
+    "posts": [
+     41
+    ],
+    "outcome": "shipped",
+    "detail": "1.4",
+    "people": 1
+   },
+   {
+    "ask": "The logo off the lock screen",
+    "posts": [
+     14,
+     16
+    ],
+    "outcome": "shipped",
+    "detail": "1.2",
+    "people": 2
+   },
+   {
+    "ask": "Notifications from sideloaded apps",
+    "posts": [
+     5,
+     6,
+     21,
+     22,
+     41
+    ],
+    "outcome": "partly",
+    "detail": "2.0: shown in the Kalm Launcher, silently, by design",
+    "people": 5
+   },
+   {
+    "ask": "Arranging your own apps",
+    "posts": [
+     13,
+     20
+    ],
+    "outcome": "partly",
+    "detail": "2.0: folders, hiding and renaming in the Kalm Launcher",
+    "people": 2
+   },
+   {
+    "ask": "Hidden settings brought into the menus",
+    "posts": [
+     22
+    ],
+    "outcome": "partly",
+    "detail": "1.2: accessibility settings",
+    "people": 1
+   },
+   {
+    "ask": "Do Not Disturb",
+    "posts": [
+     7,
+     13
+    ],
+    "outcome": "has a date",
+    "detail": "2.1, early 2027",
+    "people": 2
+   },
+   {
+    "ask": "Your own lock or sleep screen",
+    "posts": [
+     2,
+     8,
+     13,
+     22,
+     34,
+     35
+    ],
+    "outcome": "on the radar",
+    "detail": "2027",
+    "people": 6
+   },
+   {
+    "ask": "Faster screen modes",
+    "posts": [
+     21,
+     35
+    ],
+    "outcome": "on the radar",
+    "detail": "2027",
+    "people": 2
+   },
+   {
+    "ask": "Flashlight without unlocking",
+    "posts": [
+     31
+    ],
+    "outcome": "on the radar",
+    "detail": "2027: quick access flashlight",
+    "people": 1
+   },
+   {
+    "ask": "Tap to pay",
+    "posts": [
+     18,
+     20
+    ],
+    "outcome": "told no, for now",
+    "detail": "“Currently that feature is not planned”",
+    "people": 2
+   },
+   {
+    "ask": "Radio",
+    "posts": [
+     39,
+     40
+    ],
+    "outcome": "told no, for now",
+    "detail": "“Not on our immediate roadmap”",
+    "people": 2
+   },
+   {
+    "ask": "Spam filtering",
+    "posts": [
+     5,
+     11
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "A built-in Signal or WhatsApp",
+    "posts": [
+     2,
+     20,
+     40
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 3
+   },
+   {
+    "ask": "Separate volume for alarms and notifications",
+    "posts": [
+     6
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Bookmarks in the e-reader",
+    "posts": [
+     10
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "A habit tracker",
+    "posts": [
+     10,
+     15
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "Steady line width in Notes",
+    "posts": [
+     12
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Text sounds while reading",
+    "posts": [
+     12
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Panorama photos",
+    "posts": [
+     12
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Dark mode or a warmer light",
+    "posts": [
+     13
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Another game",
+    "posts": [
+     13,
+     37
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "An official Readwise app",
+    "posts": [
+     18
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Support for a bank ID app",
+    "posts": [
+     18
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Device encryption",
+    "posts": [
+     22,
+     28
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 2
+   },
+   {
+    "ask": "A bell volume in Meditation",
+    "posts": [
+     27
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "The computer’s last move beside the chessboard",
+    "posts": [
+     27
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Photos separate from the camera",
+    "posts": [
+     31
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "An alarm that lights the screen",
+    "posts": [
+     35
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Folders in Notes",
+    "posts": [
+     37
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Chess against a person",
+    "posts": [
+     37
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Music that stops when unplugged",
+    "posts": [
+     38
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "A compass",
+    "posts": [
+     39
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   },
+   {
+    "ask": "Large type",
+    "posts": [
+     39
+    ],
+    "outcome": "no sign yet",
+    "detail": "",
+    "people": 1
+   }
+  ]
+ }
+}
