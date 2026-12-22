@@ -331,13 +331,13 @@
    "name": "Topo",
    "summary": "Maps for walking off the road: contours, trails and forest roads, offline once an area is downloaded.",
    "core": false,
-   "versionName": "0.2.27",
-   "versionCode": 42,
-   "apk": "https://github.com/wanderwildwood/chikei/releases/download/v0.2.27/chikei.apk",
-   "sha256": "1cedb5951cae682b239c28e4ad7bc02323f7f91f28ac3fabd87bab463019a80b",
+   "versionName": "0.2.28",
+   "versionCode": 43,
+   "apk": "https://github.com/wanderwildwood/chikei/releases/download/v0.2.28/chikei.apk",
+   "sha256": "93df239ba4ff3ec9c23bf2bc02ad185b5a245c89404c3d901f676ca739d587b4",
    "certSha256": "a8571008cc56ed3e64bdcf7de0fe999bdd85babe8dfc4fb6c1077e72bd5e6ced",
    "minSdk": 24,
-   "size": 12512927
+   "size": 12173190
   },
   {
    "package": "com.wanderwildwood.yorimichi",
