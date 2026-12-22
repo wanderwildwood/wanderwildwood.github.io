@@ -201,13 +201,13 @@
    "name": "Dictionary",
    "summary": "An English dictionary and thesaurus in the menu over selected text, in any app.",
    "core": true,
-   "versionName": "0.1.34",
-   "versionCode": 35,
-   "apk": "https://github.com/wanderwildwood/jibiki/releases/download/v0.1.34/jibiki.apk",
-   "sha256": "e255891c067e1faad2af426b34aa1011b24bd1e713964ec221758b244480c6df",
+   "versionName": "0.1.35",
+   "versionCode": 36,
+   "apk": "https://github.com/wanderwildwood/jibiki/releases/download/v0.1.35/jibiki.apk",
+   "sha256": "37cda7ea8ba027eba262c72239da37ecc2cf57d123ec4a846130cb730e3cf065",
    "certSha256": "85554e02a836b49469abbe4af4bedae533bf221e6dbd5dffe26444011a040b32",
    "minSdk": 31,
-   "size": 30025290
+   "size": 30045330
   },
   {
    "package": "com.wanderwildwood.tsuyaku",
