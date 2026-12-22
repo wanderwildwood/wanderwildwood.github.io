@@ -4,8 +4,28 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-22T00:58:33Z</updated>
+  <updated>2026-12-22T13:02:28Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Practice 0.2.19</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.19"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.19</id>
+    <updated>2026-12-22T13:02:28Z</updated>
+    <content type="text"># Practice 0.2.19
+
+- Settings can hide the tabs you do not use: Today, Sit, Breathe or Log. One always stays, and nothing in a hidden tab is lost
+- Dark mode in Settings is a choice: Follow the phone, On or Off</content>
+  </entry>
+  <entry>
+    <title>Dictionary 0.1.35</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.35"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.35</id>
+    <updated>2026-12-22T12:34:34Z</updated>
+    <content type="text"># Dictionary 0.1.35
+
+- A word of the day under the search field, with its meaning. Off until you turn it on in the new Settings, behind the cog
+- About is now in Settings</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.75</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.75"/>
@@ -549,28 +569,6 @@ A long link is read on the phone. For a short one (maps.app.goo.gl) Atlas asks f
     <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.23</id>
     <updated>2026-12-18T00:39:11Z</updated>
     <content type="text"># Parked 0.2.23
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>komadori 0.32.2</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.2"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.2</id>
-    <updated>2026-12-18T00:38:21Z</updated>
-    <content type="text">- **A new icon.** The robin, komadori, drawn in pixels.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.1...v0.32.2
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.1...v0.32.2</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.15</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.15"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.15</id>
-    <updated>2026-12-18T00:36:12Z</updated>
-    <content type="text"># Practice 0.2.15
 
 - Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
