@@ -4,8 +4,233 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-22T22:22:32Z</updated>
+  <updated>2026-12-23T03:32:46Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Detour 0.1.35</title>
+    <link href="https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.35"/>
+    <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.35</id>
+    <updated>2026-12-23T03:32:46Z</updated>
+    <content type="text"># Detour 0.1.35
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Herbal 0.1.6</title>
+    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.6"/>
+    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.6</id>
+    <updated>2026-12-23T03:29:06Z</updated>
+    <content type="text"># Herbal 0.1.6
+
+- The name of what is brewing takes a second line when it is long
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.22</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.22"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.22</id>
+    <updated>2026-12-23T03:25:42Z</updated>
+    <content type="text"># Songbook 0.1.22
+
+- A button with one long word, such as Mandolin, makes it a little smaller instead of breaking it
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Car Check 0.1.30</title>
+    <link href="https://github.com/wanderwildwood/tenken/releases/tag/v0.1.30"/>
+    <id>https://github.com/wanderwildwood/tenken/releases/tag/v0.1.30</id>
+    <updated>2026-12-23T03:21:43Z</updated>
+    <content type="text"># Car Check 0.1.30
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Tarot 0.1.33</title>
+    <link href="https://github.com/wanderwildwood/tarot/releases/tag/v0.1.33"/>
+    <id>https://github.com/wanderwildwood/tarot/releases/tag/v0.1.33</id>
+    <updated>2026-12-23T03:17:31Z</updated>
+    <content type="text"># Tarot 0.1.33
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Birding 1.7.52</title>
+    <link href="https://github.com/wanderwildwood/tancho/releases/tag/v1.7.52"/>
+    <id>https://github.com/wanderwildwood/tancho/releases/tag/v1.7.52</id>
+    <updated>2026-12-23T03:13:25Z</updated>
+    <content type="text"># Birding 1.7.52
+
+- The four words at the foot of the screen stay whole in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Sky 0.13.24</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.24"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.24</id>
+    <updated>2026-12-23T03:09:12Z</updated>
+    <content type="text"># Sky 0.13.24
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.47</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.47"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.47</id>
+    <updated>2026-12-23T03:04:59Z</updated>
+    <content type="text"># Shelf 0.1.47
+
+- Read the number and Search by title show their whole label in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Wallet 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.36</id>
+    <updated>2026-12-23T03:00:33Z</updated>
+    <content type="text"># Wallet 0.1.36
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Tuner 0.1.61</title>
+    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.61"/>
+    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.61</id>
+    <updated>2026-12-23T02:56:09Z</updated>
+    <content type="text"># Tuner 0.1.61
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.45</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.45"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.45</id>
+    <updated>2026-12-23T02:52:18Z</updated>
+    <content type="text"># Memo 0.3.45
+
+- Settings has a switch for Note in the menu over selected text in other apps. Sharing to Memo works either way
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Level 0.1.47</title>
+    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.47"/>
+    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.47</id>
+    <updated>2026-12-23T02:47:19Z</updated>
+    <content type="text"># Level 0.1.47
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Go 1.2.33</title>
+    <link href="https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.33"/>
+    <id>https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.33</id>
+    <updated>2026-12-23T02:43:32Z</updated>
+    <content type="text"># Go 1.2.33
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Recipes 0.2.34</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.34"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.34</id>
+    <updated>2026-12-23T02:39:41Z</updated>
+    <content type="text"># Recipes 0.2.34
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Dictionary 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.36</id>
+    <updated>2026-12-23T02:35:19Z</updated>
+    <content type="text"># Dictionary 0.1.36
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Hum 0.1.33</title>
+    <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.33"/>
+    <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.33</id>
+    <updated>2026-12-23T02:31:24Z</updated>
+    <content type="text"># Hum 0.1.33
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Remote 0.2.35</title>
+    <link href="https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.35"/>
+    <id>https://github.com/wanderwildwood/enkaku/releases/tag/v0.2.35</id>
+    <updated>2026-12-23T02:27:27Z</updated>
+    <content type="text"># Remote 0.2.35
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Connections 0.2.47</title>
+    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.47"/>
+    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.47</id>
+    <updated>2026-12-23T02:24:51Z</updated>
+    <content type="text"># Connections 0.2.47
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Typewriter 0.1.54</title>
+    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.54"/>
+    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.54</id>
+    <updated>2026-12-23T02:20:25Z</updated>
+    <content type="text"># Typewriter 0.1.54
+
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action on KompaktOS
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Chess+ 1.3.34-chessplus</title>
+    <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.34-chessplus"/>
+    <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.34-chessplus</id>
+    <updated>2026-12-23T02:16:04Z</updated>
+    <content type="text"># Chess+ 1.3.34
+
+- The board fills the width of the screen on phones set to a smaller display size
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
+  <entry>
+    <title>Mesh 0.3.29</title>
+    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.29"/>
+    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.29</id>
+    <updated>2026-12-23T02:10:33Z</updated>
+    <content type="text"># Mesh 0.3.29
+
+- A button label too long for one line now takes a second line instead of being cut
+- A long description in the About box turns pages at whole lines</content>
+  </entry>
   <entry>
     <title>Topo 0.2.28</title>
     <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.28"/>
@@ -453,206 +678,5 @@
     <content type="text"># Songbook 0.1.21
 
 - A song you add, change or delete is sent to your Nextcloud as soon as you leave Songbook. Reading in a list of songs goes on after you leave the app, with a quiet notification while it works</content>
-  </entry>
-  <entry>
-    <title>Recipes 0.2.33</title>
-    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.33"/>
-    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.33</id>
-    <updated>2026-12-22T19:24:33Z</updated>
-    <content type="text"># Recipes 0.2.33
-
-- A recipe you add, change or delete is sent to your Nextcloud as soon as you leave Recipes. Before, on some phones, it could wait until the next time the app was opened</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.19</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.19"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.19</id>
-    <updated>2026-12-22T13:02:28Z</updated>
-    <content type="text"># Practice 0.2.19
-
-- Settings can hide the tabs you do not use: Today, Sit, Breathe or Log. One always stays, and nothing in a hidden tab is lost
-- Dark mode in Settings is a choice: Follow the phone, On or Off</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.35</id>
-    <updated>2026-12-22T12:34:34Z</updated>
-    <content type="text"># Dictionary 0.1.35
-
-- A word of the day under the search field, with its meaning. Off until you turn it on in the new Settings, behind the cog
-- About is now in Settings</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.75</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.75"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.75</id>
-    <updated>2026-12-22T00:58:33Z</updated>
-    <content type="text"># Messaging 1.35.75
-
-- A Google Maps link tapped in a message opens in Atlas, when Atlas 0.1.24 or later is on the phone. Without it the link opens in the browser as before</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.24</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.24"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.24</id>
-    <updated>2026-12-22T00:55:09Z</updated>
-    <content type="text">Atlas 0.1.24: share a Google Maps link to Atlas and it shows the place, or searches for it when the link holds only a name. An address shared as text is searched for.
-
-A long link is read on the phone. For a short one (maps.app.goo.gl) Atlas asks first, then asks Google&#x27;s link server where it leads; no Google page is opened. Settings, Navigation has the switch.</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.50</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.50"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.50</id>
-    <updated>2026-12-21T20:47:29Z</updated>
-    <content type="text"># Handset 0.1.50
-
-- A contact card holding a call-forwarding or other service code (such as **21*...#) no longer gives its name to the person whose number sits inside the code, in Speed dial, Recents or on a call</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.37</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.37"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.37</id>
-    <updated>2026-12-21T20:45:10Z</updated>
-    <content type="text"># Feeds 0.6.37
-
-- Sync no longer stops Feeds on phones with Android 14 or later
-- A sync asked for while another runs now follows it in the same service, so it no longer fails when Feeds is in the background
-- If the phone will not let a sync run in the foreground, it runs in the background instead</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.81</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.81"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.81</id>
-    <updated>2026-12-21T20:42:34Z</updated>
-    <content type="text"># Audio Reader 1.3.81
-
-- While the sleep timer fades out, a headset or earbud button sets it back to full instead of pausing, with a soft chime (can be turned off in Settings)
-- Pressing play after the timer has stopped the book starts again where the fade began
-- Bookmarks can be named: tap the three dots on a bookmark</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.36</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.36"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.36</id>
-    <updated>2026-12-21T18:29:40Z</updated>
-    <content type="text"># Feeds 0.6.36
-
-- When Feeds stops, it keeps a note of the error on the phone. Settings then shows Share the last crash, which sends that note wherever you choose; nothing is sent by itself
-- This is to find the crash some see when refreshing a podcast, which I have not been able to make happen here</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.49</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.49"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.49</id>
-    <updated>2026-12-21T18:22:10Z</updated>
-    <content type="text"># Handset 0.1.49
-
-- Blocking no longer says another app screened the last call once no other app can screen calls
-- Notes on the Blocking page are shown in full
-- Silence and Decline now say when a call goes to voicemail</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.18</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.18"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.18</id>
-    <updated>2026-12-21T13:02:26Z</updated>
-    <content type="text"># Practice 0.2.18
-
-- The tabs sit in the top bar beside the cog, Today first, and the app opens on Today. Breathe shows its pattern in the circle, and a sitting under way keeps the circle with the light down
-- Settings is in sections (Sit, Breathe, Today, Display); the length of a sitting is 5, 10, 15 or 30 minutes, or Other
-- The log holds every habit, day by day: each day the sittings, then the habits done or rested</content>
-  </entry>
-  <entry>
-    <title>Wallet 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.35</id>
-    <updated>2026-12-21T12:48:43Z</updated>
-    <content type="text"># Wallet 0.1.35
-
-- Dragging the list of years in the date picker no longer closes the app</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.43</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.43"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.43</id>
-    <updated>2026-12-21T12:45:56Z</updated>
-    <content type="text"># Memo 0.3.43
-
-- Dragging the list of years in the date picker no longer closes the app</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.85</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.85"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.85</id>
-    <updated>2026-12-21T12:42:39Z</updated>
-    <content type="text"># Datebook 0.1.85
-
-- Dragging the list of years in the date picker no longer closes the app</content>
-  </entry>
-  <entry>
-    <title>Medicine 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.44</id>
-    <updated>2026-12-21T12:40:10Z</updated>
-    <content type="text"># Medicine 0.1.44
-
-- Dragging the list of years in the date picker no longer closes the app</content>
-  </entry>
-  <entry>
-    <title>Abacus 0.2.39</title>
-    <link href="https://github.com/wanderwildwood/soroban/releases/tag/v0.2.39"/>
-    <id>https://github.com/wanderwildwood/soroban/releases/tag/v0.2.39</id>
-    <updated>2026-12-21T12:37:20Z</updated>
-    <content type="text"># Abacus 0.2.39
-
-- Dragging the list of years in the date picker no longer closes the app</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.74</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.74"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.74</id>
-    <updated>2026-12-21T12:30:19Z</updated>
-    <content type="text"># Messaging 1.35.74
-
-- A message can no longer be lost when the connection drops while messages are being received. Storage sync no longer keeps Signal&#x27;s deleted-contact placeholder as a contact</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.35</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.35"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.35</id>
-    <updated>2026-12-21T01:54:16Z</updated>
-    <content type="text"># Feeds 0.6.35
-
-- For the &#x27;crashing when fetching episodes&#x27; report (not reproduced). The Go feed parser kept a big feed&#x27;s memory for as long as Feeds ran: 130 MB after a 10.5 MB feed on the test Kompakt; with the rebuilt parser (gofeed-android 0.2.7 + one call to free memory, app/libs/GOFEED.md) 35 MB, the rest handed back. Library change, so it waits for works. Test Kompakt: 0.6.35 installed, opens; licences page still lists the parser (MIT)</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.48</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.48"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.48</id>
-    <updated>2026-12-21T00:55:23Z</updated>
-    <content type="text"># Handset 0.1.48
-
-- Blocking: contact groups, numbers that have texted you, and a list of numbers and patterns can each always ring. The block list takes ? for any one digit and * anywhere. On a phone with two SIMs, each SIM has its own rules. As the phone app, Handset is now allowed to read messages (Android grants it); it looks only at who sent them, and only while Texted you is on</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.17</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.17"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.17</id>
-    <updated>2026-12-20T22:47:59Z</updated>
-    <content type="text"># Practice 0.2.17
-
-- The Sit tab is calmer: the length sits in a circle (tap it to change), a line says when the bells ring, and Start
-- The warm-up, the interval bell and the exact-alarm notice have moved to Settings</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.46</id>
-    <updated>2026-12-20T21:21:18Z</updated>
-    <content type="text"># Level 0.1.46
-
-- Calm mode, on a phone with a colour screen: while the level reads level, the whole screen goes slowly round the rainbow. On E Ink nothing changes.</content>
   </entry>
 </feed>
