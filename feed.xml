@@ -4,8 +4,40 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-23T03:32:46Z</updated>
+  <updated>2026-12-23T18:49:21Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.27</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27</id>
+    <updated>2026-12-23T18:49:21Z</updated>
+    <content type="text">Atlas 0.1.27: search understands the words you&#x27;d use.
+
+- Names run together (cookout), nicknames of chains, and everyday words like &quot;gas near me&quot; or &quot;grocery store&quot; now find the place. So does a chain with a street or town after it.
+- Places come before street suggestions in the results.
+- Search says when it&#x27;s still looking, and says at the top of the list when it found nothing.
+- An address looked up online can now be used as a stop on a route.
+
+Search still happens on the phone. Only the online address lookup sends anything, and only when you press it. The names of chains come from the name-suggestion-index project.</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.63</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.63"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.63</id>
+    <updated>2026-12-23T14:19:59Z</updated>
+    <content type="text"># Music Box 2.18.63
+
+- Songs, Albums and Artists each have a sort button: by name, artist, year, number of songs or last added. Music already there goes by its file&#x27;s date, and a music server&#x27;s songs by the server&#x27;s dates. Long station, folder and download names that are cut now end in an ellipsis</content>
+  </entry>
+  <entry>
+    <title>Audio Reader 1.3.83</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.83"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.83</id>
+    <updated>2026-12-23T14:17:28Z</updated>
+    <content type="text"># Audio Reader 1.3.83
+
+- The sleep timer&#x27;s chime is a softer, longer one. It rings only when a shake or a headset button brings the book back while it is fading out; before that the timer restarts silently</content>
+  </entry>
   <entry>
     <title>Detour 0.1.35</title>
     <link href="https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.35"/>
@@ -651,32 +683,5 @@
 - **Audio widget:** it can sit under the date line instead of at the bottom.
 - **Brightness gesture:** the light stays off when automatic brightness is on.
 - **On KompaktOS:** Auto E-ink refresh uses the phone&#x27;s own refresh, once for each page, and the guide says where the notifications are. MuditaOS works as before.</content>
-  </entry>
-  <entry>
-    <title>Herbal 0.1.5</title>
-    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.5"/>
-    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.5</id>
-    <updated>2026-12-22T19:42:18Z</updated>
-    <content type="text"># Herbal 0.1.5
-
-- On Android 13 and later, the question about notifications comes when Herbs opens, so the first brew timer is not missed. The tabs show their whole word in a wide phone font</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.44</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.44"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.44</id>
-    <updated>2026-12-22T19:33:18Z</updated>
-    <content type="text"># Memo 0.3.44
-
-- Turning a recording into words, and downloading another language for it, go on after you leave Memo. On Android 13 and later Memo asks to allow notifications when you set a reminder, and says so when they are off. The Battery Manager directions show only on MuditaOS, where that menu is</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.21</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.21"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.21</id>
-    <updated>2026-12-22T19:28:57Z</updated>
-    <content type="text"># Songbook 0.1.21
-
-- A song you add, change or delete is sent to your Nextcloud as soon as you leave Songbook. Reading in a list of songs goes on after you leave the app, with a quiet notification while it works</content>
   </entry>
 </feed>
