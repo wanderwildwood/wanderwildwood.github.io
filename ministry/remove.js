@@ -15,12 +15,16 @@
     document.documentElement.style.visibility='';
   });
 })();
-/* The turtle pet (/ministry/pet/) grows calmer as you read. This browser remembers which Ministry pages you opened; nothing is sent anywhere. */
+/* The turtle (turtle.js, on every page; at home in /ministry/pet/) grows calmer as you read. This browser remembers
+   which Ministry pages you opened and finished; nothing is sent anywhere. */
 (function(){
+  var src=(document.currentScript||{}).src||'/ministry/remove.js';
   try{
+    if(localStorage.getItem('ministry-removed')==='1')return;
     var p=location.pathname.replace(/index\.html$/,'');
     var v=JSON.parse(localStorage.getItem('ministryVisited')||'[]');
     if(!Array.isArray(v))v=[];
     if(v.indexOf(p)<0){v.push(p);localStorage.setItem('ministryVisited',JSON.stringify(v.slice(-100)))}
   }catch(e){}
+  var s=document.createElement('script');s.src=src.replace(/remove\.js.*$/,'turtle.js');s.async=false;document.head.appendChild(s);
 })();
