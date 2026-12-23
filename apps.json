@@ -175,13 +175,13 @@
    "name": "Music Box",
    "summary": "A music player for a folder of your own music, a music server you run, internet radio and YouTube Music.",
    "core": true,
-   "versionName": "2.18.62",
-   "versionCode": 136,
-   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.62/jimeikin.apk",
-   "sha256": "f67db1ea834b307ce8758128946eeda68935007e971e585826f6f8fd9e04340a",
+   "versionName": "2.18.63",
+   "versionCode": 137,
+   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.63/jimeikin.apk",
+   "sha256": "c7f14a3ef6d679b10a4fb8aa465e7d138ae02c4e320d0adf546c7a21b5705c68",
    "certSha256": "1c65d9181220aa301ee081d172afad194763712ae9e0da634f6596ae1e20764f",
    "minSdk": 28,
-   "size": 10380705
+   "size": 10399489
   },
   {
    "package": "com.wanderwildwood.kirinuki",
@@ -253,13 +253,13 @@
    "name": "Audio Reader",
    "summary": "An audiobook player.",
    "core": false,
-   "versionName": "1.3.82",
-   "versionCode": 212,
-   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.82/mimidoku.apk",
-   "sha256": "1b8b22bad92d2d4e0cefc190f975d0fc02df8f67efa4f704635add57da47ad82",
+   "versionName": "1.3.83",
+   "versionCode": 213,
+   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.83/mimidoku.apk",
+   "sha256": "073a193da8cd6dd81f2da3e07ac3dbfb9b4604cba8e2cbacf994b2e0f20d27f3",
    "certSha256": "dd932da2650dfc58b52ac6897648eb2a2e9ee8ae67d750c3869ddd3ca0d83f0e",
    "minSdk": 28,
-   "size": 5840928
+   "size": 6079068
   },
   {
    "package": "com.wanderwildwood.yumecho",
