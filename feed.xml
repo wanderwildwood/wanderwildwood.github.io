@@ -4,8 +4,465 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-22T13:02:28Z</updated>
+  <updated>2026-12-22T22:22:32Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Topo 0.2.28</title>
+    <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.28"/>
+    <id>https://github.com/wanderwildwood/chikei/releases/tag/v0.2.28</id>
+    <updated>2026-12-22T22:22:32Z</updated>
+    <content type="text"># Topo 0.2.28
+
+- The screen stays on while a map region is downloaded
+- Text follows the phone&#x27;s own font
+- Tool names and tab labels stay whole in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row
+- The map&#x27;s scale bar is drawn above the map credit and clear of the buttons, so it can be read in a large phone font</content>
+  </entry>
+  <entry>
+    <title>Speedometer 0.1.40</title>
+    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.40"/>
+    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.40</id>
+    <updated>2026-12-22T22:02:02Z</updated>
+    <content type="text"># Speedometer 0.1.40
+
+- Height is given above sea level where the phone can work it out, and the app says so
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.76</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.76"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.76</id>
+    <updated>2026-12-22T21:56:32Z</updated>
+    <content type="text"># Messaging 1.35.76
+
+- A tap anywhere on or near the reactions under a message shows who gave which
+- A backup, a Signal message and a scheduled text finish even if you leave the app right away
+- A scheduled message is no longer held back by an earlier one with the same id and time, and scheduling a text no longer needs the Alarms &amp; reminders permission
+- A block filter that cannot work is not saved, and blocking a conversation always uses its latest numbers
+- Taking a photo from a conversation asks for the camera first
+- Text follows the phone&#x27;s own font
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.75</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.75"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.75</id>
+    <updated>2026-12-22T21:52:15Z</updated>
+    <content type="text"># Mailbox 0.1.75
+
+- Sending mail finishes after you leave the app
+- Mail sent without a network goes when the network is back
+- The Outbox no longer says Not sent about a mail the server may already have
+- Folder settings say when push is waiting for the alarms permission, and open the page that allows it
+- Text follows the phone&#x27;s own font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.38</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.38"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.38</id>
+    <updated>2026-12-22T21:47:51Z</updated>
+    <content type="text"># Feeds 0.6.38
+
+- A web link in a story opens inside Feeds, and a footnote moves to its place in the story
+- On a phone with a browser, a story has an Open in browser button at its foot
+- Code and the current transcript line stay readable in the dark theme
+- Chapter times past an hour stay whole in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>komadori 0.34.1</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.1"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.1</id>
+    <updated>2026-12-22T21:43:36Z</updated>
+    <content type="text"># Stop Motion 0.34.1
+
+- An export goes on after you leave the app
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Medicine 0.1.45</title>
+    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.45"/>
+    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.45</id>
+    <updated>2026-12-22T21:40:09Z</updated>
+    <content type="text"># Medicine 0.1.45
+
+- The first page can be read and closed in a wide or large phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Audio Reader 1.3.82</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.82"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.82</id>
+    <updated>2026-12-22T21:37:50Z</updated>
+    <content type="text"># Audio Reader 1.3.82
+
+- Lock-screen controls are offered only on phones that have none of their own
+- The empty library page scrolls with large text
+- A button label too long for one line now takes a second line instead of being cut
+- In the library, a long author&#x27;s or folder&#x27;s name takes a second line instead of losing its last word</content>
+  </entry>
+  <entry>
+    <title>Passwords 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.36</id>
+    <updated>2026-12-22T21:35:45Z</updated>
+    <content type="text"># Passwords 0.1.36
+
+- Passwords can be filled in Jelly, the browser built into KompaktOS and LineageOS
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Torrents 0.1.33</title>
+    <link href="https://github.com/wanderwildwood/honryu/releases/tag/v0.1.33"/>
+    <id>https://github.com/wanderwildwood/honryu/releases/tag/v0.1.33</id>
+    <updated>2026-12-22T21:29:57Z</updated>
+    <content type="text"># Torrents 0.1.33
+
+- The notification is redrawn only when its words change, and at most every five seconds
+- A scheduled shutdown keeps its own time
+- Text follows the phone&#x27;s own font
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Field Kit 0.1.37</title>
+    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.37"/>
+    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.37</id>
+    <updated>2026-12-22T21:26:31Z</updated>
+    <content type="text"># Field Kit 0.1.37
+
+- The monitoring page says so when notifications are off, with a way to turn them on
+- A reassessment reminder asks for the notification light
+- Card labels and lightning times stay whole in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Cabinet 0.9.33</title>
+    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.33"/>
+    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.33</id>
+    <updated>2026-12-22T21:21:53Z</updated>
+    <content type="text"># Cabinet 0.9.33
+
+- A Nearby transfer goes on after you leave the app, with a notification that can stop it
+- A file saved to a server is sent to the end after you leave
+- A save that did not reach the server blinks the notification light, on phones that have one
+- On Android 13 and later, the question about notifications comes when the app first opens
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Handset 0.1.51</title>
+    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.51"/>
+    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.51</id>
+    <updated>2026-12-22T21:19:07Z</updated>
+    <content type="text"># Handset 0.1.51
+
+- The question about notifications comes when Handset opens, not at the first missed call
+- The line under a caller&#x27;s name takes two lines instead of being cut
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Bitcoin 0.1.22</title>
+    <link href="https://github.com/wanderwildwood/zeni/releases/tag/v0.1.22"/>
+    <id>https://github.com/wanderwildwood/zeni/releases/tag/v0.1.22</id>
+    <updated>2026-12-22T21:16:33Z</updated>
+    <content type="text"># Bitcoin 0.1.22
+
+- The wallet locks after its time away, even when the phone paused the app
+- Your wallets are in sight when the app opens
+- The recovery phrase pages show the longest words whole in a wide phone font
+- Text follows the phone&#x27;s own font
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.62</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.62"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.62</id>
+    <updated>2026-12-22T21:11:29Z</updated>
+    <content type="text"># Music Box 2.18.62
+
+- Collections: group albums under a name of your own. They are at the top of Albums, and they are kept in the backup
+- Music goes on when the app is swiped out of the recent apps
+- Lock-screen controls are offered only on phones that have none of their own
+- The empty library page scrolls with large text
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Pictures 0.8.36</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.36"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.36</id>
+    <updated>2026-12-22T21:09:16Z</updated>
+    <content type="text"># Pictures 0.8.36
+
+- The private album opens with a fingerprint as well as the screen lock
+- The turned viewer&#x27;s buttons show their whole word in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Glance 0.1.66</title>
+    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.66"/>
+    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.66</id>
+    <updated>2026-12-22T21:06:42Z</updated>
+    <content type="text"># Glance 0.1.66
+
+- Quiet hours keep the notification light dark too. On KompaktOS a switch, Light during quiet hours, lets it blink
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Practice 0.2.20</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.20"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.20</id>
+    <updated>2026-12-22T21:04:16Z</updated>
+    <content type="text"># Practice 0.2.20
+
+- Settings has a text size: Normal, Large or Larger
+- Do not disturb while sitting ends only its own quiet and leaves the phone&#x27;s own schedules alone
+- Settings says so when the bells cannot be heard because the phone is on total silence
+- The habit and breathing windows keep Save in view with large text
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Datebook 0.1.86</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.86"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.86</id>
+    <updated>2026-12-22T21:01:43Z</updated>
+    <content type="text"># Datebook 0.1.86
+
+- On Android 14 and later, every reminder of the day now comes, not only the first
+- With another calendar app on the phone, each reminder is shown once: none is missed and none comes twice
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Dream Log 0.1.46</title>
+    <link href="https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.46"/>
+    <id>https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.46</id>
+    <updated>2026-12-22T20:59:01Z</updated>
+    <content type="text"># Dream Log 0.1.46
+
+- A spoken dream goes on being turned into words after you leave the app
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Handheld Games 0.1.46</title>
+    <link href="https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.46"/>
+    <id>https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.46</id>
+    <updated>2026-12-22T20:56:08Z</updated>
+    <content type="text"># Handheld Games 0.1.46
+
+- Games open even when notifications are not allowed
+- A button label too long for one line now takes a second line instead of being cut
+- Favorites stays on one line in the bottom bar in a wide phone font</content>
+  </entry>
+  <entry>
+    <title>Time 0.2.36</title>
+    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.36"/>
+    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.36</id>
+    <updated>2026-12-22T20:52:31Z</updated>
+    <content type="text"># Time 0.2.36
+
+- A long stopwatch time stays on one line in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row
+- A timer&#x27;s Start, Pause and Resume buttons show their whole word in a wide phone font</content>
+  </entry>
+  <entry>
+    <title>Mudita Kompakt 0.1.7</title>
+    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.7"/>
+    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.7</id>
+    <updated>2026-12-22T20:49:20Z</updated>
+    <content type="text"># Settle 0.1.7
+
+- A button label too long for one line now takes a second line instead of being cut
+- The credits page is in the phone&#x27;s own font</content>
+  </entry>
+  <entry>
+    <title>Mushroom Journal 0.3.49</title>
+    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.49"/>
+    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.49</id>
+    <updated>2026-12-22T20:46:56Z</updated>
+    <content type="text"># Mushroom Journal 0.3.49
+
+- The first page can be read and closed in a wide or large phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Parked 0.2.24</title>
+    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.24"/>
+    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.24</id>
+    <updated>2026-12-22T20:42:57Z</updated>
+    <content type="text"># Parked 0.2.24
+
+- A missed meter&#x27;s notice asks for the notification light
+- Meter buttons show their whole label in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Lens 0.1.54</title>
+    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.54"/>
+    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.54</id>
+    <updated>2026-12-22T20:40:35Z</updated>
+    <content type="text"># Lens 0.1.54
+
+- The camera opened from the lock screen shows over the lock
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Cycle 0.3.22</title>
+    <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.22"/>
+    <id>https://github.com/wanderwildwood/cycle/releases/tag/v0.3.22</id>
+    <updated>2026-12-22T20:37:53Z</updated>
+    <content type="text"># Cycle 0.3.22
+
+- Screens stay clear of the status and navigation bars on Android 15 and later
+- The first page can be read and closed with large text
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Engraver 0.0.22</title>
+    <link href="https://github.com/wanderwildwood/josho/releases/tag/v0.0.22"/>
+    <id>https://github.com/wanderwildwood/josho/releases/tag/v0.0.22</id>
+    <updated>2026-12-22T20:35:48Z</updated>
+    <content type="text"># Engraver 0.0.22
+
+- When the phone pauses the app during a compile, that time no longer counts toward the compile&#x27;s limit
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Translate 0.9.33</title>
+    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.33"/>
+    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.33</id>
+    <updated>2026-12-22T20:33:08Z</updated>
+    <content type="text"># Translate 0.9.33
+
+- A language download goes on after you leave the app
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.26</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.26"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.26</id>
+    <updated>2026-12-22T20:31:12Z</updated>
+    <content type="text">Atlas 0.1.26: a house number and street are enough to find an address online.
+
+- The online address lookup no longer needs the town. It asks which towns have the street, then whether the house is there. If you allow it, a rough position is sent too, so nearby streets come first. Settings, Navigation has the switch.
+- Text follows the phone&#x27;s own font, and a long button label takes a second line instead of being cut.
+- Map downloads stop cleanly at Android&#x27;s daily limit.
+- Atlas left while it is still opening stays left, rather than coming back in front.</content>
+  </entry>
+  <entry>
+    <title>I Ching 0.1.16</title>
+    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.16"/>
+    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.16</id>
+    <updated>2026-12-22T20:25:02Z</updated>
+    <content type="text"># I Ching 0.1.16
+
+- The line over a reading takes two lines instead of being cut
+- A button label too long for one line now takes a second line instead of being cut
+- The menu over selected text shows every action, also when they do not fit in one row</content>
+  </entry>
+  <entry>
+    <title>Solitaire 0.1.29</title>
+    <link href="https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.29"/>
+    <id>https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.29</id>
+    <updated>2026-12-22T20:22:41Z</updated>
+    <content type="text"># Solitaire 0.1.29
+
+- A FreeCell deal&#x27;s number stays in the title in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Abacus 0.2.40</title>
+    <link href="https://github.com/wanderwildwood/soroban/releases/tag/v0.2.40"/>
+    <id>https://github.com/wanderwildwood/soroban/releases/tag/v0.2.40</id>
+    <updated>2026-12-22T20:17:49Z</updated>
+    <content type="text"># Abacus 0.2.40
+
+- Word keys, long sums and long answers fit in a wide phone font
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Star Chart 0.5.28</title>
+    <link href="https://github.com/wanderwildwood/seizu/releases/tag/v0.5.28"/>
+    <id>https://github.com/wanderwildwood/seizu/releases/tag/v0.5.28</id>
+    <updated>2026-12-22T19:47:09Z</updated>
+    <content type="text"># Star Chart 0.5.28
+
+- Long settings titles take two lines instead of being cut
+- A button label too long for one line now takes a second line instead of being cut</content>
+  </entry>
+  <entry>
+    <title>Hum 0.1.32</title>
+    <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.32"/>
+    <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.32</id>
+    <updated>2026-12-22T19:44:43Z</updated>
+    <content type="text"># Hum 0.1.32
+
+- On Android 13 and later, the question about notifications comes when Hum opens, not over a take. The names of the tools show whole in a wide phone font</content>
+  </entry>
+  <entry>
+    <title>Home 1.0.5</title>
+    <link href="https://github.com/wanderwildwood/iori/releases/tag/v1.0.5"/>
+    <id>https://github.com/wanderwildwood/iori/releases/tag/v1.0.5</id>
+    <updated>2026-12-22T19:44:19Z</updated>
+    <content type="text"># Home 1.0.5
+
+- **Dialogs in dark mode:** a long dialog, such as Default apps, keeps its whole rounded rim in dark mode. Before, its top and bottom were cut off and the sides ran off the screen.
+
+- **Clock:** the time turns with the minute, and at once when the phone&#x27;s time or time zone changes.
+- **System font:** Home follows the font the phone is set to, instead of always using Roboto.
+- **Audio widget:** it can sit under the date line instead of at the bottom.
+- **Brightness gesture:** the light stays off when automatic brightness is on.
+- **On KompaktOS:** Auto E-ink refresh uses the phone&#x27;s own refresh, once for each page, and the guide says where the notifications are. MuditaOS works as before.</content>
+  </entry>
+  <entry>
+    <title>Herbal 0.1.5</title>
+    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.5"/>
+    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.5</id>
+    <updated>2026-12-22T19:42:18Z</updated>
+    <content type="text"># Herbal 0.1.5
+
+- On Android 13 and later, the question about notifications comes when Herbs opens, so the first brew timer is not missed. The tabs show their whole word in a wide phone font</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.44</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.44"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.44</id>
+    <updated>2026-12-22T19:33:18Z</updated>
+    <content type="text"># Memo 0.3.44
+
+- Turning a recording into words, and downloading another language for it, go on after you leave Memo. On Android 13 and later Memo asks to allow notifications when you set a reminder, and says so when they are off. The Battery Manager directions show only on MuditaOS, where that menu is</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.21</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.21"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.21</id>
+    <updated>2026-12-22T19:28:57Z</updated>
+    <content type="text"># Songbook 0.1.21
+
+- A song you add, change or delete is sent to your Nextcloud as soon as you leave Songbook. Reading in a list of songs goes on after you leave the app, with a quiet notification while it works</content>
+  </entry>
+  <entry>
+    <title>Recipes 0.2.33</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.33"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.33</id>
+    <updated>2026-12-22T19:24:33Z</updated>
+    <content type="text"># Recipes 0.2.33
+
+- A recipe you add, change or delete is sent to your Nextcloud as soon as you leave Recipes. Before, on some phones, it could wait until the next time the app was opened</content>
+  </entry>
   <entry>
     <title>Practice 0.2.19</title>
     <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.19"/>
@@ -197,379 +654,5 @@ A long link is read on the phone. For a short one (maps.app.goo.gl) Atlas asks f
     <content type="text"># Level 0.1.46
 
 - Calm mode, on a phone with a colour screen: while the level reads level, the whole screen goes slowly round the rainbow. On E Ink nothing changes.</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.45</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.45"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.45</id>
-    <updated>2026-12-20T21:08:09Z</updated>
-    <content type="text"># Level 0.1.45
-
-- Calm mode: stand the phone on an edge and tap the level seven times quickly. It comes to rest on a tortoise&#x27;s back, and the tortoise chews a little when it arrives and each time the reading comes level. Seven more taps put it away.</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.73</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.73"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.73</id>
-    <updated>2026-12-20T19:03:58Z</updated>
-    <content type="text"># Messaging 1.35.73
-
-- In a new message, groups are listed by name, like the people below them. A group text whose people are exactly one of your contact groups is titled with the group&#x27;s name, however the numbers were written; a name you give a conversation still comes first</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.16</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.16"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.16</id>
-    <updated>2026-12-20T15:17:33Z</updated>
-    <content type="text"># Practice 0.2.16
-
-- A sitting can be paused: hold the screen, and the bells wait while the clock stops
-- Ending a sitting early is now a button on the paused screen, so a long press no longer ends one by accident</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.44</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.44"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.44</id>
-    <updated>2026-12-20T15:17:01Z</updated>
-    <content type="text"># Level 0.1.44
-
-- Buzz when level: one short buzz the moment it comes level (on by default, in Settings)
-- On a phone with a colour screen, the bubble and the word Level turn green when level; on E Ink it stays black and white</content>
-  </entry>
-  <entry>
-    <title>Tuner 0.1.60</title>
-    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.60"/>
-    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.60</id>
-    <updated>2026-12-20T15:14:42Z</updated>
-    <content type="text"># Tuner 0.1.60
-
-- The reference note dialog always opens on a note the tuner can use (a fix from upstream)</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.80</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.80"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.80</id>
-    <updated>2026-12-20T14:57:33Z</updated>
-    <content type="text"># Audio Reader 1.3.80
-
-- A LibriVox book played from the internet keeps the wifi awake with the screen off, so it no longer stops where its buffer runs out</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.79</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.79"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.79</id>
-    <updated>2026-12-20T00:27:29Z</updated>
-    <content type="text"># Audio Reader 1.3.79
-
-- LibriVox: free public-domain audiobooks, found in Search under your own books and played from the internet, or downloaded to listen without it. Off until you turn it on in Settings</content>
-  </entry>
-  <entry>
-    <title>komadori 0.34.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.0</id>
-    <updated>2026-12-19T23:20:09Z</updated>
-    <content type="text">Many fixes from a full review of the app. Review plays at the film&#x27;s own speed, and copy, cut, paste, reorder, import, Undo and Redo run in the background, so a long film no longer freezes the screen. Do Not Disturb uses a rule of komadori&#x27;s own and never changes yours. Whole-film scans can be stopped, a film held by an edit that could not be saved can be released, a lens without manual exposure lets the camera hold its own, and a new font size keeps Review open.</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.61</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.61"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.61</id>
-    <updated>2026-12-19T13:47:40Z</updated>
-    <content type="text"># Music Box 2.18.61
-
-- Artists can sort past a leading “The”: turn on Sort artists past “The” in Settings, and The Beatles sorts with the Bs while still showing as written. It is off to begin with, so the list stays as it was until you turn it on</content>
-  </entry>
-  <entry>
-    <title>Tuner 0.1.59</title>
-    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59"/>
-    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59</id>
-    <updated>2026-12-19T13:20:24Z</updated>
-    <content type="text"># Tuner 0.1.59
-
-- 78 more tunings: the guitar has 58 in seven families, plus mandolin and lap steel. Chromatic can read in B flat, E flat or F for transposing instruments. Hold a note to hear it. The tuner no longer names the hum of a quiet room; a reading kept after the note has gone says last heard; a string last heard in tune carries a tick</content>
-  </entry>
-  <entry>
-    <title>Connections 0.2.46</title>
-    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.46"/>
-    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.46</id>
-    <updated>2026-12-19T04:47:24Z</updated>
-    <content type="text"># Connections 0.2.46
-
-- Groups can now be made in the app: New group is the first row of the Groups tab. On a group page, + adds people, the pencil renames or deletes the group, and a long press chooses people to take out. Nobody is deleted with a group</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.53</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.53"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.53</id>
-    <updated>2026-12-18T21:56:58Z</updated>
-    <content type="text"># Lens 0.1.53
-
-- One Mode button names the mode in use and opens a list of them all: Photo, Shadows, HDR, Night, Video and Code, each with a sentence saying what it does
-- A mode is picked with one press, instead of pressing through Shadows and HDR
-- Nothing on the camera screen runs off the edge any more</content>
-  </entry>
-  <entry>
-    <title>komadori 0.33.0</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.33.0"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.33.0</id>
-    <updated>2026-12-18T20:54:39Z</updated>
-    <content type="text">- **Narration.** In Review, record a line while the film plays from a frame. Each line stays with its frame, is heard in Review, and is mixed with the film&#x27;s sound in the movie, each at its own loudness. The phone asks for the microphone before the first line; it is used for nothing else.
-- **Scenes.** Name the frame a scene starts at. Review&#x27;s More lists the scenes to go to, rename, move earlier or later, join, or export alone as a movie or a GIF with its part of the sound.
-- **Three reference pictures.** A film holds up to three, each with its own strength and its own shown or hidden.
-- **Frame notes.** The dope sheet opens for a film with no sound, its labels grow into notes, and the camera counts down to the next one.
-- **Do Not Disturb while shooting.** A switch in Tools keeps the phone quiet while komadori is in front and puts it back as it was on the way out.
-- On the Mudita Kompakt, the words inside dialogs can now be read.
-- Fixed: Undo shot from the camera left the frame count stale.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.3...v0.33.0</content>
-  </entry>
-  <entry>
-    <title>Chess+ 1.3.33-chessplus</title>
-    <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.33-chessplus"/>
-    <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.33-chessplus</id>
-    <updated>2026-12-18T14:00:08Z</updated>
-    <content type="text"># Chess+ 1.3.33
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.60</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.60"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.60</id>
-    <updated>2026-12-18T13:57:28Z</updated>
-    <content type="text"># Music Box 2.18.60
-
-- Replaces i401 (same radio features, plus radio.garden removed). Checked on the test Kompakt 12-18: places by country and region, a region list, SWR3 played, postcode 10001 near, search jazz; unit tests pass; privacy scan clean. Music Box K 1.0.3 then goes to InkApps</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.20</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.20"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.20</id>
-    <updated>2026-12-18T13:52:01Z</updated>
-    <content type="text"># Songbook 0.1.20
-
-- His pick 12-18 (session): ship tonight. Passed the test Kompakt (upgrade over 0.1.18, opens, a sheetless page opens the form with its title) and unit tests. Not for InkApps</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.72</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.72"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.72</id>
-    <updated>2026-12-18T12:05:39Z</updated>
-    <content type="text"># Messaging 1.35.72
-
-- Larger text is now a clear step between Large and Super: bigger messages, names, top bar and tabs (#15)
-- The filter tabs shrink a little at Larger so they all still fit</content>
-  </entry>
-  <entry>
-    <title>Topo 0.2.27</title>
-    <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.27"/>
-    <id>https://github.com/wanderwildwood/chikei/releases/tag/v0.2.27</id>
-    <updated>2026-12-18T11:55:28Z</updated>
-    <content type="text"># Topo 0.2.27
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Passwords 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.35</id>
-    <updated>2026-12-18T11:45:43Z</updated>
-    <content type="text"># Passwords 0.1.35
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.42</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.42"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.42</id>
-    <updated>2026-12-18T11:42:48Z</updated>
-    <content type="text"># Memo 0.3.42
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato
-- The desktop page uses the computer&#x27;s own font too</content>
-  </entry>
-  <entry>
-    <title>Car Check 0.1.29</title>
-    <link href="https://github.com/wanderwildwood/tenken/releases/tag/v0.1.29"/>
-    <id>https://github.com/wanderwildwood/tenken/releases/tag/v0.1.29</id>
-    <updated>2026-12-18T02:19:10Z</updated>
-    <content type="text"># Car Check 0.1.29
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato
-- Connecting: a car that answers NO DATA while the adapter is being set up no longer leaves Car Check waiting for good</content>
-  </entry>
-  <entry>
-    <title>Time 0.2.35</title>
-    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.35"/>
-    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.35</id>
-    <updated>2026-12-18T02:17:05Z</updated>
-    <content type="text"># Time 0.2.35
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.74</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.74"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.74</id>
-    <updated>2026-12-18T02:14:08Z</updated>
-    <content type="text"># Mailbox 0.1.74
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Wallet 0.1.34</title>
-    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.34"/>
-    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.34</id>
-    <updated>2026-12-18T02:10:19Z</updated>
-    <content type="text"># Wallet 0.1.34
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.84</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.84"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.84</id>
-    <updated>2026-12-18T02:07:20Z</updated>
-    <content type="text"># Datebook 0.1.84
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.34</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.34"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.34</id>
-    <updated>2026-12-18T02:04:04Z</updated>
-    <content type="text"># Feeds 0.6.34
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.47</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.47"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.47</id>
-    <updated>2026-12-18T01:59:22Z</updated>
-    <content type="text"># Handset 0.1.47
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Medicine 0.1.43</title>
-    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.43"/>
-    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.43</id>
-    <updated>2026-12-18T01:56:39Z</updated>
-    <content type="text"># Medicine 0.1.43
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.23</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.23"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.23</id>
-    <updated>2026-12-18T01:54:27Z</updated>
-    <content type="text">Atlas 0.1.23: text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato.</content>
-  </entry>
-  <entry>
-    <title>Connections 0.2.45</title>
-    <link href="https://github.com/wanderwildwood/enishi/releases/tag/v0.2.45"/>
-    <id>https://github.com/wanderwildwood/enishi/releases/tag/v0.2.45</id>
-    <updated>2026-12-18T01:53:55Z</updated>
-    <content type="text"># Connections 0.2.45
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Mesh 0.3.28</title>
-    <link href="https://github.com/wanderwildwood/amime/releases/tag/v0.3.28"/>
-    <id>https://github.com/wanderwildwood/amime/releases/tag/v0.3.28</id>
-    <updated>2026-12-18T01:50:46Z</updated>
-    <content type="text"># Mesh 0.3.28
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>komadori 0.32.3</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.32.3"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.32.3</id>
-    <updated>2026-12-18T01:45:34Z</updated>
-    <content type="text">- **Ready for F-Droid.** The source now carries its store listing, and the APK no longer has Google&#x27;s dependency block. Nothing in the app changes.
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.2...v0.32.3
-
-
-**Full Changelog**: https://github.com/wanderwildwood/komadori/compare/v0.32.2...v0.32.3</content>
-  </entry>
-  <entry>
-    <title>Torrents 0.1.32</title>
-    <link href="https://github.com/wanderwildwood/honryu/releases/tag/v0.1.32"/>
-    <id>https://github.com/wanderwildwood/honryu/releases/tag/v0.1.32</id>
-    <updated>2026-12-18T01:34:46Z</updated>
-    <content type="text"># Torrents 0.1.32
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.59</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.59"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.59</id>
-    <updated>2026-12-18T00:59:33Z</updated>
-    <content type="text"># Music Box 2.18.59
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Solitaire 0.1.28</title>
-    <link href="https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.28"/>
-    <id>https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.28</id>
-    <updated>2026-12-18T00:56:27Z</updated>
-    <content type="text"># Solitaire 0.1.28
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Speedometer 0.1.39</title>
-    <link href="https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.39"/>
-    <id>https://github.com/wanderwildwood/sokudokei/releases/tag/v0.1.39</id>
-    <updated>2026-12-18T00:53:41Z</updated>
-    <content type="text"># Speedometer 0.1.39
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Shelf 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.46</id>
-    <updated>2026-12-18T00:51:08Z</updated>
-    <content type="text"># Shelf 0.1.46
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Star Chart 0.5.27</title>
-    <link href="https://github.com/wanderwildwood/seizu/releases/tag/v0.5.27"/>
-    <id>https://github.com/wanderwildwood/seizu/releases/tag/v0.5.27</id>
-    <updated>2026-12-18T00:48:14Z</updated>
-    <content type="text"># Star Chart 0.5.27
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Tuner 0.1.58</title>
-    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.58"/>
-    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.58</id>
-    <updated>2026-12-18T00:45:13Z</updated>
-    <content type="text"># Tuner 0.1.58
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
-  </entry>
-  <entry>
-    <title>Parked 0.2.23</title>
-    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.23"/>
-    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.23</id>
-    <updated>2026-12-18T00:39:11Z</updated>
-    <content type="text"># Parked 0.2.23
-
-- Text is set in the phone&#x27;s own font (Roboto on the Kompakt) instead of Lato</content>
   </entry>
 </feed>
