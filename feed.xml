@@ -4,8 +4,28 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-24T00:43:35Z</updated>
+  <updated>2026-12-24T04:44:34Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>komadori 0.34.3</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.3"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.3</id>
+    <updated>2026-12-24T04:44:34Z</updated>
+    <content type="text"># Stop Motion 0.34.3
+
+- The lens picker and Lock are at the bottom left now, near your thumb, with the status line just above them
+- Onion is at the top left, with a longer slider where the screen has room
+- The film&#x27;s rate and length are easier to read over a bright picture</content>
+  </entry>
+  <entry>
+    <title>komadori 0.34.2</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.2"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.2</id>
+    <updated>2026-12-24T02:52:29Z</updated>
+    <content type="text"># Stop Motion 0.34.2
+
+- A guide, under About: your first film step by step, then the deeper tools. It works with no connection</content>
+  </entry>
   <entry>
     <title>Recipes 0.2.35</title>
     <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.35"/>
@@ -657,26 +677,5 @@ Search still happens on the phone. Only the online address lookup sends anything
 - Text follows the phone&#x27;s own font, and a long button label takes a second line instead of being cut.
 - Map downloads stop cleanly at Android&#x27;s daily limit.
 - Atlas left while it is still opening stays left, rather than coming back in front.</content>
-  </entry>
-  <entry>
-    <title>I Ching 0.1.16</title>
-    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.16"/>
-    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.16</id>
-    <updated>2026-12-22T20:25:02Z</updated>
-    <content type="text"># I Ching 0.1.16
-
-- The line over a reading takes two lines instead of being cut
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Solitaire 0.1.29</title>
-    <link href="https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.29"/>
-    <id>https://github.com/wanderwildwood/solitaire/releases/tag/v0.1.29</id>
-    <updated>2026-12-22T20:22:41Z</updated>
-    <content type="text"># Solitaire 0.1.29
-
-- A FreeCell deal&#x27;s number stays in the title in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut</content>
   </entry>
 </feed>
