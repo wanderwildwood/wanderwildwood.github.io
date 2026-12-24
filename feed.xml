@@ -4,8 +4,110 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-24T04:44:34Z</updated>
+  <updated>2026-12-24T16:46:10Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Recipes 0.2.36</title>
+    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.36"/>
+    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.36</id>
+    <updated>2026-12-24T16:46:10Z</updated>
+    <content type="text"># Recipes 0.2.36
+
+- **On KompaktOS:** Recipes follows the dark mode set for the whole phone, so its own switch is gone there. On MuditaOS it stays as it was.</content>
+  </entry>
+  <entry>
+    <title>Home 1.0.6</title>
+    <link href="https://github.com/wanderwildwood/iori/releases/tag/v1.0.6"/>
+    <id>https://github.com/wanderwildwood/iori/releases/tag/v1.0.6</id>
+    <updated>2026-12-24T16:46:06Z</updated>
+    <content type="text"># Home 1.0.6
+
+- **On KompaktOS:** Home leaves to the phone what the phone does itself. Its own rows for dark mode, Auto E-ink refresh, Simple Tray and Edge swipe back are gone there, and a gesture that opened the tray opens the phone&#x27;s notifications. On MuditaOS they all stay.</content>
+  </entry>
+  <entry>
+    <title>Cabinet 0.9.34</title>
+    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.34"/>
+    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.34</id>
+    <updated>2026-12-24T16:46:04Z</updated>
+    <content type="text"># Cabinet 0.9.34
+
+- **On KompaktOS:** Cabinet&#x27;s reader follows the text size set for the whole phone, so its own size buttons are gone there. On MuditaOS they stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Topo 0.2.29</title>
+    <link href="https://github.com/wanderwildwood/chikei/releases/tag/v0.2.29"/>
+    <id>https://github.com/wanderwildwood/chikei/releases/tag/v0.2.29</id>
+    <updated>2026-12-24T16:45:58Z</updated>
+    <content type="text"># Topo 0.2.29
+
+- **On KompaktOS:** Topo follows the dark mode and the 12 or 24-hour time set for the whole phone, so its own two switches are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.46</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.46"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.46</id>
+    <updated>2026-12-24T16:45:54Z</updated>
+    <content type="text"># Memo 0.3.46
+
+- **On KompaktOS:** Memo follows the text size and dark mode set for the whole phone, so its own two settings are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Mailbox 0.1.76</title>
+    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.76"/>
+    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.76</id>
+    <updated>2026-12-24T16:45:49Z</updated>
+    <content type="text"># Mailbox 0.1.76
+
+- **On KompaktOS:** Mailbox follows the text size and dark mode set for the whole phone, so its own settings for them are gone there, also from an open message&#x27;s menu. On MuditaOS they stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Typewriter 0.1.55</title>
+    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.55"/>
+    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.55</id>
+    <updated>2026-12-24T16:45:46Z</updated>
+    <content type="text"># Typewriter 0.1.55
+
+- **On KompaktOS:** Typewriter follows the text size and dark mode set for the whole phone, so its own two settings are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Practice 0.2.21</title>
+    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.21"/>
+    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.21</id>
+    <updated>2026-12-24T16:45:40Z</updated>
+    <content type="text"># Practice 0.2.21
+
+- **On KompaktOS:** Practice follows the text size and dark mode set for the whole phone, so its own two settings are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Glance 0.1.67</title>
+    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.67"/>
+    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.67</id>
+    <updated>2026-12-24T16:45:35Z</updated>
+    <content type="text"># Glance 0.1.67
+
+- **On KompaktOS:** Glance follows the text size and dark mode set for the whole phone, so its own two settings are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.78</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.78"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.78</id>
+    <updated>2026-12-24T14:50:21Z</updated>
+    <content type="text"># Messaging 1.35.78
+
+- **On KompaktOS:** Messaging follows the text size and dark mode set for the whole phone, so its own two settings are gone there. On MuditaOS both stay as they were.</content>
+  </entry>
+  <entry>
+    <title>komadori 0.34.4</title>
+    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.4"/>
+    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.4</id>
+    <updated>2026-12-24T11:13:46Z</updated>
+    <content type="text"># Stop Motion 0.34.4
+
+- The status line (lens, exposure, focus) is at the bottom center of the screen now, with the film&#x27;s rate and length just above it
+- With the phone upright they stand over the lens picker and Lock, still in the middle
+- The onion slider is longer with the phone on its side
+- With the phone on its side, the buttons on the right go all the way to the edge of the screen</content>
+  </entry>
   <entry>
     <title>komadori 0.34.3</title>
     <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.3"/>
@@ -555,127 +657,5 @@ Search still happens on the phone. Only the online address lookup sends anything
 - With another calendar app on the phone, each reminder is shown once: none is missed and none comes twice
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Dream Log 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.46</id>
-    <updated>2026-12-22T20:59:01Z</updated>
-    <content type="text"># Dream Log 0.1.46
-
-- A spoken dream goes on being turned into words after you leave the app
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Handheld Games 0.1.46</title>
-    <link href="https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.46"/>
-    <id>https://github.com/wanderwildwood/keitaiyugi/releases/tag/v0.1.46</id>
-    <updated>2026-12-22T20:56:08Z</updated>
-    <content type="text"># Handheld Games 0.1.46
-
-- Games open even when notifications are not allowed
-- A button label too long for one line now takes a second line instead of being cut
-- Favorites stays on one line in the bottom bar in a wide phone font</content>
-  </entry>
-  <entry>
-    <title>Time 0.2.36</title>
-    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.36"/>
-    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.36</id>
-    <updated>2026-12-22T20:52:31Z</updated>
-    <content type="text"># Time 0.2.36
-
-- A long stopwatch time stays on one line in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row
-- A timer&#x27;s Start, Pause and Resume buttons show their whole word in a wide phone font</content>
-  </entry>
-  <entry>
-    <title>Mudita Kompakt 0.1.7</title>
-    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.7"/>
-    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.7</id>
-    <updated>2026-12-22T20:49:20Z</updated>
-    <content type="text"># Settle 0.1.7
-
-- A button label too long for one line now takes a second line instead of being cut
-- The credits page is in the phone&#x27;s own font</content>
-  </entry>
-  <entry>
-    <title>Mushroom Journal 0.3.49</title>
-    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.49"/>
-    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.49</id>
-    <updated>2026-12-22T20:46:56Z</updated>
-    <content type="text"># Mushroom Journal 0.3.49
-
-- The first page can be read and closed in a wide or large phone font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Parked 0.2.24</title>
-    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.24"/>
-    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.24</id>
-    <updated>2026-12-22T20:42:57Z</updated>
-    <content type="text"># Parked 0.2.24
-
-- A missed meter&#x27;s notice asks for the notification light
-- Meter buttons show their whole label in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.54</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.54"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.54</id>
-    <updated>2026-12-22T20:40:35Z</updated>
-    <content type="text"># Lens 0.1.54
-
-- The camera opened from the lock screen shows over the lock
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Cycle 0.3.22</title>
-    <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.22"/>
-    <id>https://github.com/wanderwildwood/cycle/releases/tag/v0.3.22</id>
-    <updated>2026-12-22T20:37:53Z</updated>
-    <content type="text"># Cycle 0.3.22
-
-- Screens stay clear of the status and navigation bars on Android 15 and later
-- The first page can be read and closed with large text
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Engraver 0.0.22</title>
-    <link href="https://github.com/wanderwildwood/josho/releases/tag/v0.0.22"/>
-    <id>https://github.com/wanderwildwood/josho/releases/tag/v0.0.22</id>
-    <updated>2026-12-22T20:35:48Z</updated>
-    <content type="text"># Engraver 0.0.22
-
-- When the phone pauses the app during a compile, that time no longer counts toward the compile&#x27;s limit
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Translate 0.9.33</title>
-    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.33"/>
-    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.33</id>
-    <updated>2026-12-22T20:33:08Z</updated>
-    <content type="text"># Translate 0.9.33
-
-- A language download goes on after you leave the app
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.26</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.26"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.26</id>
-    <updated>2026-12-22T20:31:12Z</updated>
-    <content type="text">Atlas 0.1.26: a house number and street are enough to find an address online.
-
-- The online address lookup no longer needs the town. It asks which towns have the street, then whether the house is there. If you allow it, a rough position is sent too, so nearby streets come first. Settings, Navigation has the switch.
-- Text follows the phone&#x27;s own font, and a long button label takes a second line instead of being cut.
-- Map downloads stop cleanly at Android&#x27;s daily limit.
-- Atlas left while it is still opening stays left, rather than coming back in front.</content>
   </entry>
 </feed>
