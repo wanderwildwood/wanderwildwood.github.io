@@ -57,11 +57,14 @@ CORE = ["Handset", "Messaging", "Connections", "Datebook", "Memo", "Mail", "Pict
         "Translate"]
 # The extras, offered unticked.
 EXTRAS = ["Recipes", "Shelf", "Audio Reader", "Dream Log", "Medicine", "Cycle", "Practice",
-          "Whereabouts", "Topo", "Detour", "Field Kit", "Wallet", "Remote", "Car Check", "Tuner",
-          "Typewriter", "Birding", "Mushroom Journal", "Star Chart", "Level", "Speedometer",
-          "Abacus", "Go", "Solitaire", "I Ching", "Tarot", "Hum", "Mesh", "Bitcoin"]
+          "Whereabouts", "Topo", "Atlas", "Detour", "Parked", "Field Kit", "Wallet", "Remote",
+          "Car Check", "Tuner", "Engraver", "Typewriter", "Birding", "Mushroom Journal",
+          "Star Chart", "Level", "Speedometer", "Abacus", "Go", "Chess+", "Solitaire",
+          "Handheld Games", "I Ching", "Tarot", "Hum", "Mesh", "Bitcoin", "Torrents"]
 # Where the plan's name is not the one on the site.
 ALIASES = {"Mail": "Mailbox"}
+# Where the card's id on index.html is not the repository's name.
+REPOS = {"chess": "MuditaOS-K-Chess-opensource"}
 
 
 def warn(msg):
@@ -81,12 +84,12 @@ def cards():
     text = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
     out = {}
     for m in re.finditer(r'<div class="app" id="([^"]+)">(.*?)</div>', text, re.S):
-        repo, body = m.group(1), m.group(2)
+        repo, body = REPOS.get(m.group(1), m.group(1)), m.group(2)
         # The shown name is the text before the h4's first <span>; an app with its own page wraps
         # that name in a link (<h4><a href="messaging/">Messaging</a> <span ...), so tags are dropped.
         h4 = re.search(r"<h4>(.*?)(?:<span|</h4>)", body, re.S)
         name = html.unescape(re.sub(r"<[^>]+>", "", h4.group(1))).strip() if h4 else ""
-        en = re.search(r'<p class="en">(.*?)</p>', body, re.S)
+        en = re.search(r'<p(?: class="en")?>(.*?)</p>', body, re.S)
         if not name:
             continue
         summary = ""

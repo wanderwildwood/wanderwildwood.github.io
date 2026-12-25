@@ -290,7 +290,7 @@
   {
    "package": "com.wanderwildwood.cycle",
    "name": "Cycle",
-   "summary": "",
+   "summary": "A cycle tracker with no permissions at all.",
    "core": false,
    "versionName": "0.3.22",
    "versionCode": 46,
@@ -340,6 +340,19 @@
    "size": 12171194
   },
   {
+   "package": "com.wanderwildwood.chizu",
+   "name": "Atlas",
+   "summary": "A map of the world for E Ink, built from CoMaps.",
+   "core": false,
+   "versionName": "0.1.29",
+   "versionCode": 26122402,
+   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.29/chizu.apk",
+   "sha256": "d5401595126fbba739f16b9c040cd2b7c2a4038b26d9c7c8c3d03c68c563c0c6",
+   "certSha256": "5a70b5e59d7948322897a032382b85d36556f3fe1ace7ad894e788c35265d2b2",
+   "minSdk": 30,
+   "size": 108475856
+  },
+  {
    "package": "com.wanderwildwood.yorimichi",
    "name": "Detour",
    "summary": "Press once and it picks somewhere near you to walk to, inside the distance you chose, with no particular reason to go there, and gives you an arrow and a distance to follow.",
@@ -351,6 +364,19 @@
    "certSha256": "f28551f6ba160850f930cc966031475c9152bbc2aaf30f8972497853b7fc28af",
    "minSdk": 31,
    "size": 2375887
+  },
+  {
+   "package": "com.wanderwildwood.okiba",
+   "name": "Parked",
+   "summary": "Remembers where you left the car.",
+   "core": false,
+   "versionName": "0.2.24",
+   "versionCode": 26,
+   "apk": "https://github.com/wanderwildwood/okiba/releases/download/v0.2.24/okiba.apk",
+   "sha256": "29facc031ac8df0e48f1a3f53574cb0132df2f3027459d5d3da83d0abe76d1d4",
+   "certSha256": "56a20627cdef76887e735168ec2bc3a11b024f8ca7a4c699354573794d38e5ca",
+   "minSdk": 31,
+   "size": 2765543
   },
   {
    "package": "com.wanderwildwood.zatsuno",
@@ -416,6 +442,19 @@
    "certSha256": "9576fa799934795c26d036b2af8a774d69a9c22190cd44e4190ec6d31e0cf3db",
    "minSdk": 23,
    "size": 3663950
+  },
+  {
+   "package": "com.wanderwildwood.josho",
+   "name": "Engraver",
+   "summary": "Type LilyPond and get an engraved score: LilyPond itself runs on the phone, offline, in well under a second once warm.",
+   "core": false,
+   "versionName": "0.0.22",
+   "versionCode": 22,
+   "apk": "https://github.com/wanderwildwood/josho/releases/download/v0.0.22/josho.apk",
+   "sha256": "cd6e2bafa61e26bb38207d57d19cb3c286b38859e84053a32cf1461e5b25897b",
+   "certSha256": "c2df56acc6ee8bfae8972397de81653de1800357324cb7c891bf934f90ee949c",
+   "minSdk": 30,
+   "size": 23604061
   },
   {
    "package": "com.wanderwildwood.dajiki",
@@ -522,9 +561,22 @@
    "size": 3655494
   },
   {
+   "package": "com.wanderwildwood.chessplus",
+   "name": "Chess+",
+   "summary": "The phone's own chess app, with a second player added: two people on one board, passing the phone back and forth between moves.",
+   "core": false,
+   "versionName": "1.3.34",
+   "versionCode": 39,
+   "apk": "https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/download/v1.3.34-chessplus/chessplus-1.3.34.apk",
+   "sha256": "985cadfcf2a8aa76d432396abf37c7bec38c2d14abd282d13ac6c8b323ebfdb0",
+   "certSha256": "30ead42dd3c02414067c31a0693e803a0a5cb18bbdd951a6bcd525d9fa9b8f3b",
+   "minSdk": 30,
+   "size": 32092683
+  },
+  {
    "package": "com.wanderwildwood.solitaire",
    "name": "Solitaire",
-   "summary": "",
+   "summary": "Klondike, FreeCell and Spider.",
    "core": false,
    "versionName": "0.1.29",
    "versionCode": 30,
@@ -533,6 +585,19 @@
    "certSha256": "608921d5af7d0d8121422d16579e48a4d8ace11758c39c2b345d6e529b11283a",
    "minSdk": 30,
    "size": 2697419
+  },
+  {
+   "package": "com.wanderwildwood.keitaiyugi",
+   "name": "Handheld Games",
+   "summary": "Game Boy games, drawn in four grays for a screen that has no color.",
+   "core": false,
+   "versionName": "0.1.46",
+   "versionCode": 146,
+   "apk": "https://github.com/wanderwildwood/keitaiyugi/releases/download/v0.1.46/keitaiyugi.apk",
+   "sha256": "2f40832f3c34454ce0d6252a886d8912767f3fda75dc5011ce887984fb136fe6",
+   "certSha256": "813e7847802726274c4ba901b665994149efa53f253667f6281c7c1f63009b78",
+   "minSdk": 23,
+   "size": 8382879
   },
   {
    "package": "com.wanderwildwood.ekikyo",
@@ -550,7 +615,7 @@
   {
    "package": "com.wanderwildwood.tarot",
    "name": "Tarot",
-   "summary": "",
+   "summary": "A card for the day, three spreads and a journal of readings, with Pamela Colman Smith's 1909 pictures in grays and a short meaning for each card, upright and reversed.",
    "core": false,
    "versionName": "0.1.33",
    "versionCode": 34,
@@ -598,6 +663,19 @@
    "certSha256": "f2e0f1ecd2a26920fa4872fb114cc174b1ee5f7badb894c36af02487000d8b5f",
    "minSdk": 24,
    "size": 124836342
+  },
+  {
+   "package": "com.wanderwildwood.honryu",
+   "name": "Torrents",
+   "summary": "Magnet links and torrent files, choosing which files to fetch, RSS feeds, a scheduler and a proxy with a kill switch.",
+   "core": false,
+   "versionName": "0.1.33",
+   "versionCode": 1033,
+   "apk": "https://github.com/wanderwildwood/honryu/releases/download/v0.1.33/honryu.apk",
+   "sha256": "14030216452534a6169fe7f1a13044852d184000073aa727a6fa66bdd792e557",
+   "certSha256": "2724c8c1bd77cf8888036eff5bb07195a3532adc94e99f46827c32ec9f709630",
+   "minSdk": 28,
+   "size": 27959767
   },
   {
    "package": "com.wanderwildwood.utahon",
