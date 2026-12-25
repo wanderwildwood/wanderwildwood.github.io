@@ -4,8 +4,18 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-24T16:46:10Z</updated>
+  <updated>2026-12-24T18:57:26Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.29</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29</id>
+    <updated>2026-12-24T18:57:26Z</updated>
+    <content type="text">Atlas 0.1.29: a small tidy-up for large text.
+
+- A word too wide for its button is written a little smaller instead of being broken in the middle.
+- Long text in the About box turns pages at whole lines.</content>
+  </entry>
   <entry>
     <title>Recipes 0.2.36</title>
     <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.36"/>
@@ -643,18 +653,6 @@ Search still happens on the phone. Only the online address lookup sends anything
 - Do not disturb while sitting ends only its own quiet and leaves the phone&#x27;s own schedules alone
 - Settings says so when the bells cannot be heard because the phone is on total silence
 - The habit and breathing windows keep Save in view with large text
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.86</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.86"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.86</id>
-    <updated>2026-12-22T21:01:43Z</updated>
-    <content type="text"># Datebook 0.1.86
-
-- On Android 14 and later, every reminder of the day now comes, not only the first
-- With another calendar app on the phone, each reminder is shown once: none is missed and none comes twice
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
