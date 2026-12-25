@@ -4,8 +4,84 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-24T18:57:26Z</updated>
+  <updated>2026-12-25T18:04:06Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.32</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.32"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.32</id>
+    <updated>2026-12-25T18:04:06Z</updated>
+    <content type="text"># Atlas 0.1.32
+
+Atlas 0.1.32: long titles are shown whole.
+
+- Long titles in Atlas&#x27;s messages are shown whole. With large text, a title such as &quot;Navigation is only available from your current location&quot; could lose its last words.</content>
+  </entry>
+  <entry>
+    <title>Tuner 0.1.62</title>
+    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.62"/>
+    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.62</id>
+    <updated>2026-12-25T17:33:35Z</updated>
+    <content type="text"># Tuner 0.1.62
+
+- With a large text size, the hint under the reading is no longer cut off at the bottom</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.31</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.31"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.31</id>
+    <updated>2026-12-25T17:28:33Z</updated>
+    <content type="text"># Atlas 0.1.31
+
+Atlas 0.1.31: an address looked up online shows the house itself.
+
+- &quot;Look up … online&quot; now shows the house&#x27;s own point where OpenStreetMap or the National Address Database has it, and lists the house before its street. Where there is only an estimate, Atlas says so. If you use the lookup already, Atlas asks you once before it uses the new database.
+- New in Settings, Navigation: Look up while typing. It sends the address each time you pause, and is off until you turn it on.
+- New in Settings, Navigation: Your own HERE key, for people with an account at HERE. HERE then sees the addresses you look up, and may charge you past its free amount. Atlas works without one.
+- While driving, the Map button is whole on phones with a bar at the bottom of the screen.</content>
+  </entry>
+  <entry>
+    <title>Audio Reader 1.3.84</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.84"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.84</id>
+    <updated>2026-12-25T17:11:59Z</updated>
+    <content type="text"># Audio Reader 1.3.84
+
+- The player leaves room for the status bar on Android 15 and later. Its top row used to cover the clock and the battery
+- With a large text size, the word Unlock is no longer cut off</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.64</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.64"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.64</id>
+    <updated>2026-12-25T17:09:39Z</updated>
+    <content type="text"># Music Box 2.18.64
+
+- Now Playing leaves room for the status bar on Android 15 and later. Its top row used to cover the clock and the battery</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.30</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.30"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.30</id>
+    <updated>2026-12-25T15:17:06Z</updated>
+    <content type="text"># Atlas 0.1.30
+
+Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
+
+- On a place&#x27;s page, the icons above Route from, Save, Route to and Set as Home are whole again, and the words stay on one line.
+- In the route planner, the times under Fastest and No highways have room, and a long trip shows its miles too.
+- While driving, a long street name in the next turns keeps its second line, and the numbers of a long trip no longer push the X to the edge of the screen.
+- Manage route, Map, Turns and Stop have room for larger text.</content>
+  </entry>
+  <entry>
+    <title>Home 1.0.7</title>
+    <link href="https://github.com/wanderwildwood/iori/releases/tag/v1.0.7"/>
+    <id>https://github.com/wanderwildwood/iori/releases/tag/v1.0.7</id>
+    <updated>2026-12-25T11:58:32Z</updated>
+    <content type="text"># Home 1.0.7
+
+- **Nextcloud account:** Garden, an app still to come, may use the account you sign in to in Home. As with the others, Home checks the certificate it is signed with before handing anything over.</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.29</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29"/>
@@ -180,22 +256,6 @@ Atlas 0.1.28: addresses in the usual order, and a better emergency room search.
 
 - In the US, Canada, the UK, Ireland, Australia and New Zealand, addresses now read the way they&#x27;re written there: 12345 Main Street, Anytown, North Carolina, USA. Other countries stay as they were.
 - &quot;Emergency room&quot; looks past the nearest doctors&#x27; offices, so larger hospitals farther away show up too.</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.27</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27</id>
-    <updated>2026-12-23T18:49:21Z</updated>
-    <content type="text"># Atlas 0.1.27
-
-Atlas 0.1.27: search understands the words you&#x27;d use.
-
-- Names run together (cookout), nicknames of chains, and everyday words like &quot;gas near me&quot; or &quot;grocery store&quot; now find the place. So does a chain with a street or town after it.
-- Places come before street suggestions in the results.
-- Search says when it&#x27;s still looking, and says at the top of the list when it found nothing.
-- An address looked up online can now be used as a stop on a route.
-
-Search still happens on the phone. Only the online address lookup sends anything, and only when you press it. The names of chains come from the name-suggestion-index project.</content>
   </entry>
   <entry>
     <title>Music Box 2.18.63</title>
@@ -589,77 +649,5 @@ Search still happens on the phone. Only the online address lookup sends anything
 - A save that did not reach the server blinks the notification light, on phones that have one
 - On Android 13 and later, the question about notifications comes when the app first opens
 - A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Handset 0.1.51</title>
-    <link href="https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.51"/>
-    <id>https://github.com/wanderwildwood/itodenwa/releases/tag/v0.1.51</id>
-    <updated>2026-12-22T21:19:07Z</updated>
-    <content type="text"># Handset 0.1.51
-
-- The question about notifications comes when Handset opens, not at the first missed call
-- The line under a caller&#x27;s name takes two lines instead of being cut
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Bitcoin 0.1.22</title>
-    <link href="https://github.com/wanderwildwood/zeni/releases/tag/v0.1.22"/>
-    <id>https://github.com/wanderwildwood/zeni/releases/tag/v0.1.22</id>
-    <updated>2026-12-22T21:16:33Z</updated>
-    <content type="text"># Bitcoin 0.1.22
-
-- The wallet locks after its time away, even when the phone paused the app
-- Your wallets are in sight when the app opens
-- The recovery phrase pages show the longest words whole in a wide phone font
-- Text follows the phone&#x27;s own font
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Music Box 2.18.62</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.62"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.62</id>
-    <updated>2026-12-22T21:11:29Z</updated>
-    <content type="text"># Music Box 2.18.62
-
-- Collections: group albums under a name of your own. They are at the top of Albums, and they are kept in the backup
-- Music goes on when the app is swiped out of the recent apps
-- Lock-screen controls are offered only on phones that have none of their own
-- The empty library page scrolls with large text
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.36</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.36"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.36</id>
-    <updated>2026-12-22T21:09:16Z</updated>
-    <content type="text"># Pictures 0.8.36
-
-- The private album opens with a fingerprint as well as the screen lock
-- The turned viewer&#x27;s buttons show their whole word in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Glance 0.1.66</title>
-    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.66"/>
-    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.66</id>
-    <updated>2026-12-22T21:06:42Z</updated>
-    <content type="text"># Glance 0.1.66
-
-- Quiet hours keep the notification light dark too. On KompaktOS a switch, Light during quiet hours, lets it blink
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.20</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.20"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.20</id>
-    <updated>2026-12-22T21:04:16Z</updated>
-    <content type="text"># Practice 0.2.20
-
-- Settings has a text size: Normal, Large or Larger
-- Do not disturb while sitting ends only its own quiet and leaves the phone&#x27;s own schedules alone
-- Settings says so when the bells cannot be heard because the phone is on total silence
-- The habit and breathing windows keep Save in view with large text
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
 </feed>
