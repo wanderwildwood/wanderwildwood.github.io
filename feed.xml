@@ -11,7 +11,9 @@
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29"/>
     <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29</id>
     <updated>2026-12-24T18:57:26Z</updated>
-    <content type="text">Atlas 0.1.29: a small tidy-up for large text.
+    <content type="text"># Atlas 0.1.29
+
+Atlas 0.1.29: a small tidy-up for large text.
 
 - A word too wide for its button is written a little smaller instead of being broken in the middle.
 - Long text in the About box turns pages at whole lines.</content>
@@ -172,7 +174,9 @@
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.28"/>
     <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.28</id>
     <updated>2026-12-23T21:16:19Z</updated>
-    <content type="text">Atlas 0.1.28: addresses in the usual order, and a better emergency room search.
+    <content type="text"># Atlas 0.1.28
+
+Atlas 0.1.28: addresses in the usual order, and a better emergency room search.
 
 - In the US, Canada, the UK, Ireland, Australia and New Zealand, addresses now read the way they&#x27;re written there: 12345 Main Street, Anytown, North Carolina, USA. Other countries stay as they were.
 - &quot;Emergency room&quot; looks past the nearest doctors&#x27; offices, so larger hospitals farther away show up too.</content>
@@ -182,7 +186,9 @@
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27"/>
     <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.27</id>
     <updated>2026-12-23T18:49:21Z</updated>
-    <content type="text">Atlas 0.1.27: search understands the words you&#x27;d use.
+    <content type="text"># Atlas 0.1.27
+
+Atlas 0.1.27: search understands the words you&#x27;d use.
 
 - Names run together (cookout), nicknames of chains, and everyday words like &quot;gas near me&quot; or &quot;grocery store&quot; now find the place. So does a chain with a street or town after it.
 - Places come before street suggestions in the results.
