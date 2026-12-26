@@ -19,13 +19,13 @@
    "name": "Messaging",
    "summary": "SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer so you can text from a keyboard.",
    "core": true,
-   "versionName": "1.35.78",
-   "versionCode": 10350078,
-   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.78/kotozute.apk",
-   "sha256": "cfd994b918ef7c151bf30a8156862ebb9838cb7be5f1f353aa21c454d22dbd22",
+   "versionName": "1.35.80",
+   "versionCode": 10350080,
+   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.80/kotozute.apk",
+   "sha256": "e45d386b14acc9eac26a4592fb9d19de5567b18dd41df3a3a8bfe22aaec0ad1f",
    "certSha256": "f4adf9a4ba3644c7ee15e0fb3619bd9c6f25073acd36d69d3bad9cd7f1a2fbcf",
    "minSdk": 26,
-   "size": 60134929
+   "size": 60135361
   },
   {
    "package": "com.wanderwildwood.enishi",
@@ -344,13 +344,13 @@
    "name": "Atlas",
    "summary": "A map of the world for E Ink, built from CoMaps.",
    "core": false,
-   "versionName": "0.1.31",
-   "versionCode": 26122510,
-   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.31/chizu.apk",
-   "sha256": "6d315b2d3d6dc4067ceebc363c29f3d18bf5f8738b4c2b417c20a438337a4812",
+   "versionName": "0.1.34",
+   "versionCode": 26122522,
+   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.34/chizu.apk",
+   "sha256": "77cc34fd96980c6982a1c1a52d119a9400ca0f58ec2b03ec4285550eb4da7c51",
    "certSha256": "5a70b5e59d7948322897a032382b85d36556f3fe1ace7ad894e788c35265d2b2",
    "minSdk": 30,
-   "size": 108500340
+   "size": 108526928
   },
   {
    "package": "com.wanderwildwood.yorimichi",
