@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-26T01:39:24Z</updated>
+  <updated>2026-12-26T12:53:07Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Datebook 0.1.88</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.88"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.88</id>
+    <updated>2026-12-26T12:53:07Z</updated>
+    <content type="text"># Datebook 0.1.88
+
+- **Month view:** event names are no longer cut off when the phone&#x27;s text size is set larger</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.80</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.80"/>
@@ -629,17 +638,5 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - Passwords can be filled in Jelly, the browser built into KompaktOS and LineageOS
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Torrents 0.1.33</title>
-    <link href="https://github.com/wanderwildwood/honryu/releases/tag/v0.1.33"/>
-    <id>https://github.com/wanderwildwood/honryu/releases/tag/v0.1.33</id>
-    <updated>2026-12-22T21:29:57Z</updated>
-    <content type="text"># Torrents 0.1.33
-
-- The notification is redrawn only when its words change, and at most every five seconds
-- A scheduled shutdown keeps its own time
-- Text follows the phone&#x27;s own font
-- A button label too long for one line now takes a second line instead of being cut</content>
   </entry>
 </feed>
