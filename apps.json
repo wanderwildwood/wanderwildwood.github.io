@@ -45,13 +45,13 @@
    "name": "Datebook",
    "summary": "Month, week, day and agenda, with repeats of every ordinary shape and reminders that light the screen.",
    "core": true,
-   "versionName": "0.1.88",
-   "versionCode": 89,
-   "apk": "https://github.com/wanderwildwood/koyomi/releases/download/v0.1.88/koyomi.apk",
-   "sha256": "f4489b1a390c5da71ce42aa06da2639e0282936ca4b388ed9d39c987270a6421",
+   "versionName": "0.1.89",
+   "versionCode": 90,
+   "apk": "https://github.com/wanderwildwood/koyomi/releases/download/v0.1.89/koyomi.apk",
+   "sha256": "6b7e1ecb29ba6a3152095fe4bd22a8cb162328dd514834762e07bd00876207b8",
    "certSha256": "96f0e571a4e14ce861d40e4f6c536adac2026fa271b8a4ec932eb922351957bd",
    "minSdk": 25,
-   "size": 4918938
+   "size": 4921190
   },
   {
    "package": "com.wanderwildwood.oboegaki",
