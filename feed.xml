@@ -4,8 +4,41 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-25T18:04:06Z</updated>
+  <updated>2026-12-25T23:32:11Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.34</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.34"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.34</id>
+    <updated>2026-12-25T23:32:11Z</updated>
+    <content type="text"># Atlas 0.1.34
+
+- **US addresses come up sooner:** While you type, Atlas now asks for the houses closest to you first. In a city that takes seconds, where 0.1.33 could wait so long that nothing showed.
+- **Houses near the map:** When you move the map away from where you are, the online search looks around the middle of the map. While you are on the screen it looks around you, as before.
+- **Nine-digit ZIP codes:** Shown for the few places where the National Address Database has them. Everywhere else you see five digits. You can type all nine, too.
+- **The whole address on its card:** The town and ZIP code now stand below the street, and are no longer cut off.</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.33</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.33"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.33</id>
+    <updated>2026-12-25T22:05:44Z</updated>
+    <content type="text"># Atlas 0.1.33
+
+- **Online from the start:** Where no map is on your phone, the map, search and directions now work online without asking first. To save data, switch off Streamed map, Online routes or Online search in Settings, Navigation; Atlas then offers to download the map, as before. If you already said no to one of them, it stays off.
+- **US addresses while you type:** A house number and the start of a street find houses near you, with the town and ZIP code. They come from the National Address Database and the US Census. What is sent, and to whom, is described under Privacy in About.
+- **Places by name:** &quot;Look up … online&quot; now finds places by their name too, not only addresses.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.79</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.79"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.79</id>
+    <updated>2026-12-25T21:33:09Z</updated>
+    <content type="text"># Messaging 1.35.79
+
+- **Phone numbers in one form:** The details of a message and of a group write every phone number the same way, however the sender&#x27;s phone or carrier wrote it. A number from another country keeps its country code.
+- **Sent group messages:** Their details no longer show a placeholder as the sender.</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.32</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.32"/>
@@ -81,18 +114,6 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
     <content type="text"># Home 1.0.7
 
 - **Nextcloud account:** Garden, an app still to come, may use the account you sign in to in Home. As with the others, Home checks the certificate it is signed with before handing anything over.</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.29</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.29</id>
-    <updated>2026-12-24T18:57:26Z</updated>
-    <content type="text"># Atlas 0.1.29
-
-Atlas 0.1.29: a small tidy-up for large text.
-
-- A word too wide for its button is written a little smaller instead of being broken in the middle.
-- Long text in the About box turns pages at whole lines.</content>
   </entry>
   <entry>
     <title>Recipes 0.2.36</title>
@@ -244,18 +265,6 @@ Atlas 0.1.29: a small tidy-up for large text.
     <content type="text"># Messaging 1.35.77
 
 - On MuditaOS, the settings for buttons on a notification are left out: its panel never shows those buttons. On other systems they are where they were.</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.28</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.28"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.28</id>
-    <updated>2026-12-23T21:16:19Z</updated>
-    <content type="text"># Atlas 0.1.28
-
-Atlas 0.1.28: addresses in the usual order, and a better emergency room search.
-
-- In the US, Canada, the UK, Ireland, Australia and New Zealand, addresses now read the way they&#x27;re written there: 12345 Main Street, Anytown, North Carolina, USA. Other countries stay as they were.
-- &quot;Emergency room&quot; looks past the nearest doctors&#x27; offices, so larger hospitals farther away show up too.</content>
   </entry>
   <entry>
     <title>Music Box 2.18.63</title>
@@ -636,18 +645,5 @@ Atlas 0.1.28: addresses in the usual order, and a better emergency room search.
 - Card labels and lightning times stay whole in a wide phone font
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Cabinet 0.9.33</title>
-    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.33"/>
-    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.33</id>
-    <updated>2026-12-22T21:21:53Z</updated>
-    <content type="text"># Cabinet 0.9.33
-
-- A Nearby transfer goes on after you leave the app, with a notification that can stop it
-- A file saved to a server is sent to the end after you leave
-- A save that did not reach the server blinks the notification light, on phones that have one
-- On Android 13 and later, the question about notifications comes when the app first opens
-- A button label too long for one line now takes a second line instead of being cut</content>
   </entry>
 </feed>
