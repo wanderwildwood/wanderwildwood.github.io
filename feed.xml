@@ -4,8 +4,17 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-25T23:32:11Z</updated>
+  <updated>2026-12-26T01:39:24Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.80</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.80"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.80</id>
+    <updated>2026-12-26T01:39:24Z</updated>
+    <content type="text"># Messaging 1.35.80
+
+- With two SIMs in use, tap any message to see which SIM it went through</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.34</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.34"/>
@@ -632,18 +641,5 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - A scheduled shutdown keeps its own time
 - Text follows the phone&#x27;s own font
 - A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Field Kit 0.1.37</title>
-    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.37"/>
-    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.37</id>
-    <updated>2026-12-22T21:26:31Z</updated>
-    <content type="text"># Field Kit 0.1.37
-
-- The monitoring page says so when notifications are off, with a way to turn them on
-- A reassessment reminder asks for the notification light
-- Card labels and lightning times stay whole in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
 </feed>
