@@ -4,8 +4,18 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-26T22:51:30Z</updated>
+  <updated>2026-12-27T12:19:12Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Chess+ 1.3.35-chessplus</title>
+    <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.35-chessplus"/>
+    <id>https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.35-chessplus</id>
+    <updated>2026-12-27T12:19:12Z</updated>
+    <content type="text"># Chess+ 1.3.35
+
+- A chess clock for two-player games. Turn on Clock in the options, choose the time for each player (1 to 120 minutes) and, if you like, seconds added after each move
+- The clock starts with the first move, stops when you pause, and is kept with a saved game</content>
+  </entry>
   <entry>
     <title>Datebook 0.1.89</title>
     <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.89"/>
@@ -626,17 +636,5 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - The first page can be read and closed in a wide or large phone font
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.82</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.82"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.82</id>
-    <updated>2026-12-22T21:37:50Z</updated>
-    <content type="text"># Audio Reader 1.3.82
-
-- Lock-screen controls are offered only on phones that have none of their own
-- The empty library page scrolls with large text
-- A button label too long for one line now takes a second line instead of being cut
-- In the library, a long author&#x27;s or folder&#x27;s name takes a second line instead of losing its last word</content>
   </entry>
 </feed>
