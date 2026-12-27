@@ -4,8 +4,19 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-26T12:53:07Z</updated>
+  <updated>2026-12-26T22:51:30Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Datebook 0.1.89</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.89"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.89</id>
+    <updated>2026-12-26T22:51:30Z</updated>
+    <content type="text"># Datebook 0.1.89
+
+- **Month view:** a day has room for three events at larger text sizes too, and each event keeps to one line
+- **Settings, Month view shows:** choose all events that fit, two, one, or just a dot
+- **Dark mode:** on KompaktOS the phone&#x27;s own dark setting decides, so the switch is no longer shown there</content>
+  </entry>
   <entry>
     <title>Datebook 0.1.88</title>
     <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.88"/>
@@ -627,16 +638,5 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - The empty library page scrolls with large text
 - A button label too long for one line now takes a second line instead of being cut
 - In the library, a long author&#x27;s or folder&#x27;s name takes a second line instead of losing its last word</content>
-  </entry>
-  <entry>
-    <title>Passwords 0.1.36</title>
-    <link href="https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.36"/>
-    <id>https://github.com/wanderwildwood/aikotoba/releases/tag/v0.1.36</id>
-    <updated>2026-12-22T21:35:45Z</updated>
-    <content type="text"># Passwords 0.1.36
-
-- Passwords can be filled in Jelly, the browser built into KompaktOS and LineageOS
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
 </feed>
