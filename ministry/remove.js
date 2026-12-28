@@ -28,3 +28,25 @@
   }catch(e){}
   var s=document.createElement('script');s.src=src.replace(/remove\.js.*$/,'turtle.js');s.async=false;document.head.appendChild(s);
 })();
+/* The turtle reads one exhibit a day from 16 December 2026, midnight Eastern, nineteen in all. Lines marked data-turtle
+   keep up with it; the text in the page is what shows without scripts. */
+(function(){
+  var START=Date.UTC(2026,11,16,5),DAY=864e5,N=19,done=Math.floor((Date.now()-START)/DAY);
+  if(done<1)return;
+  var W='one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  var O='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(' ');
+  var end=done>=N,d=new Date(START+Math.min(done,N)*DAY),jan=d.getUTCMonth()===0,day=d.getUTCDate();
+  var date=day+(jan?' January':' December');
+  var T=end?{
+    inquiry:'Done. The turtle finished all nineteen exhibits on 4 January.',
+    update:'The Ministry was still reading. Fixed on 4 January: the turtle has finished all nineteen exhibits.',
+    press:'The turtle has finished all nineteen exhibits (4 January).'
+  }:{
+    inquiry:'In progress. The turtle has finished '+W[done-1]+' of the nineteen exhibits and is on the '+O[done]+'. It expects to finish on 4 January.',
+    update:'The Ministry is still reading. It is on exhibit '+(done+1)+' of 19 ('+date+'). A fix is expected on 4 January.',
+    press:'The turtle is on exhibit '+(done+1)+' ('+date+').'
+  };
+  T.date=day+(jan?' Jan':' Dec');
+  function put(){document.querySelectorAll('[data-turtle]').forEach(function(e){var t=T[e.getAttribute('data-turtle')];if(t)e.textContent=t})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put();
+})();
