@@ -4,8 +4,29 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-27T22:35:23Z</updated>
+  <updated>2026-12-28T11:29:31Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Audio Reader 1.3.86</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.86"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.86</id>
+    <updated>2026-12-28T11:29:31Z</updated>
+    <content type="text"># Audio Reader 1.3.86
+
+- The Privacy text in About, and the privacy page, now say what LibriVox does when it is turned on: what you type in Search goes to librivox.org, and its books come from the Internet Archive
+- The privacy page also describes the notes file you can save</content>
+  </entry>
+  <entry>
+    <title>Audio Reader 1.3.85</title>
+    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.85"/>
+    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.85</id>
+    <updated>2026-12-28T03:52:05Z</updated>
+    <content type="text"># Audio Reader 1.3.85
+
+- While a book plays, More &gt; Note at this place pauses it, marks where you are and opens a box to write in, or to speak into with a keyboard that has a microphone
+- A book&#x27;s bookmarks page has Save notes as Markdown: one file with your marks and notes by chapter and time, for Obsidian or any other notes app
+- Notes are kept in the Save places and bookmarks file too</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.82</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.82"/>
@@ -614,27 +635,6 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - On a phone with a browser, a story has an Open in browser button at its foot
 - Code and the current transcript line stay readable in the dark theme
 - Chapter times past an hour stay whole in a wide phone font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>komadori 0.34.1</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.1"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.1</id>
-    <updated>2026-12-22T21:43:36Z</updated>
-    <content type="text"># Stop Motion 0.34.1
-
-- An export goes on after you leave the app
-- A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Medicine 0.1.45</title>
-    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.45"/>
-    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.45</id>
-    <updated>2026-12-22T21:40:09Z</updated>
-    <content type="text"># Medicine 0.1.45
-
-- The first page can be read and closed in a wide or large phone font
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
