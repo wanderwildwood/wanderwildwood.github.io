@@ -4,8 +4,24 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-27T12:19:12Z</updated>
+  <updated>2026-12-27T22:35:23Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.82</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.82"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.82</id>
+    <updated>2026-12-27T22:35:23Z</updated>
+    <content type="text"># Messaging 1.35.82
+
+- Hold a message in a Signal group and choose Reply privately to answer that person alone. A private reply shows who said it, in which group, and what they said. Tap it to open the group at that message
+- An admin can end a Signal group from its Details. When ending a group or removing somebody, you can also delete its messages from their phones, if their Signal can do that
+- When somebody else ends a group, or removes you and deletes its messages, Messaging does the same here and says who did it
+- Very large pictures are shown scaled down, and one too large to open says so. Saving still keeps the full picture
+- Tapping a full-screen picture hides its bar, and a second tap brings it back
+- A view-once photo you send to a group from your phone shows as your view-once message instead of &quot;Updated the group.&quot;
+- When somebody new writes in a group you have open, their name shows right away instead of &quot;Unknown.&quot;
+- The people in a group&#x27;s Details are listed by first name. The Details of a message show names with the numbers, in the same order</content>
+  </entry>
   <entry>
     <title>Chess+ 1.3.35-chessplus</title>
     <link href="https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/tag/v1.3.35-chessplus"/>
@@ -571,21 +587,6 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 
 - Height is given above sea level where the phone can work it out, and the app says so
 - A button label too long for one line now takes a second line instead of being cut</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.76</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.76"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.76</id>
-    <updated>2026-12-22T21:56:32Z</updated>
-    <content type="text"># Messaging 1.35.76
-
-- A tap anywhere on or near the reactions under a message shows who gave which
-- A backup, a Signal message and a scheduled text finish even if you leave the app right away
-- A scheduled message is no longer held back by an earlier one with the same id and time, and scheduling a text no longer needs the Alarms &amp; reminders permission
-- A block filter that cannot work is not saved, and blocking a conversation always uses its latest numbers
-- Taking a photo from a conversation asks for the camera first
-- Text follows the phone&#x27;s own font
-- The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
   <entry>
     <title>Mailbox 0.1.75</title>
