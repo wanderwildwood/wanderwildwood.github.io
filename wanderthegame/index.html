@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>wander: the game</title>
-<meta name="description" content="A walking game: one day in the redwoods with an old man and Kumo the llama. For the Mudita Kompakt and any phone with Android 12 or later.">
+<meta name="description" content="A walking game: one day at a time on the redwood coast, with an old man and Kumo the llama. For the Mudita Kompakt and any phone with Android 12 or later.">
 <link rel="canonical" href="https://wanderthe.dev/wanderthegame/">
 <meta name="theme-color" content="#c8c8c8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wanderthe.dev/wanderthegame/">
 <meta property="og:title" content="wander: the game">
-<meta property="og:description" content="A walking game: one day in the redwoods with an old man and Kumo the llama. For the Mudita Kompakt and any phone with Android 12 or later.">
+<meta property="og:description" content="A walking game: one day at a time on the redwood coast, with an old man and Kumo the llama. For the Mudita Kompakt and any phone with Android 12 or later.">
 <meta property="og:image" content="https://wanderthe.dev/wanderthegame/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image:alt" content="An old man and Kumo the llama, small on a path under the trunks of tall redwoods, in morning mist">
+<meta property="og:image:alt" content="An old man leads Kumo the llama, two bags on its back, through tall grass on an open hillside, hills and the sea behind them">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Wander","alternateName":"散歩 sanpo","url":"https://wanderthe.dev/wanderthegame/","image":"https://wanderthe.dev/wanderthegame/og.png","description":"A walking game: one day in the redwoods with an old man and Kumo the llama.","genre":"Walking game","gamePlatform":"Android","operatingSystem":"Android 12 or later","applicationCategory":"Game","inLanguage":["en","ja"],"author":{"@type":"Person","name":"wander wildwood","url":"https://wanderthe.dev/"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Wander","alternateName":"散歩 sanpo","url":"https://wanderthe.dev/wanderthegame/","image":"https://wanderthe.dev/wanderthegame/og.png","description":"A walking game: one day at a time on the redwood coast, with an old man and Kumo the llama.","genre":"Walking game","gamePlatform":"Android","operatingSystem":"Android 12 or later","applicationCategory":"Game","inLanguage":["en","ja"],"author":{"@type":"Person","name":"wander wildwood","url":"https://wanderthe.dev/"}}
 </script>
 <link rel="icon" type="image/svg+xml" href="seal-tab.svg">
 <link rel="icon" type="image/png" href="seal-32.png" sizes="32x32">
@@ -25,9 +25,8 @@
 <link rel="preload" href="../fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* The page is one day's walk. The wood behind is drawn the way the game draws it: a small picture in
-     16 greys, dithered, scaled up in whole pixels. The words sit on notebook pages (the game's paper, 232,
-     and its ruled edge, 196) that pass by as you walk. */
+  /* The page is one day's walk, drawn the way the game draws it: a small picture in 16 greys, scaled up in whole
+     pixels. A few words sit on notebook pages (the game's paper, 232, and its ruled edge, 196) that pass by on the way. */
   :root { --paper: #e8e8e8; --rule: #c4c4c4; --ink: #222; --quiet: #555; --day: #c8c8c8; }
   * { box-sizing: border-box; }
   html { background: var(--day); scroll-padding-bottom: calc(var(--strip, 0px) + 1.5rem); }
@@ -48,11 +47,9 @@
   [hidden] { display: none !important; }
   .page {
     background: var(--paper); border: 2px solid var(--rule); max-width: 34rem;
-    padding: 1.4rem 1.5rem 1.2rem; margin: 0 0 var(--gap, 120vh);
+    padding: 1.4rem 1.5rem 1.2rem; margin: 0;
     box-shadow: 4px 4px 0 rgba(0,0,0,.18);
   }
-  .page.right { margin-left: auto; }
-  .page:last-of-type { margin-bottom: 0; }
   .home { font-size: 0.9rem; margin: 0 0 1rem; }
   .home a { color: var(--ink); background: var(--paper); padding: 0.1rem 0.4rem; border: 2px solid var(--rule); text-decoration: none; }
   h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 0.8rem; letter-spacing: -0.01em; }
@@ -71,16 +68,26 @@
   .note li:last-child { border-bottom: 0; }
   .note img { flex: none; width: 40%; max-width: 192px; height: auto; image-rendering: pixelated; }
   /* a piece of the game set into a page: its own frames, in whole pixels */
-  .fig { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 2px solid var(--rule); margin: 0 0 1.1rem; background: #d6d6d6; }
-  picture { display: block; }
-  .fig.tall { width: min(100%, 12rem); margin-inline: auto; }   /* an upright piece (the blanket from above), in whole pixels */
-  .fig.crop { aspect-ratio: 396 / 174; object-fit: cover; object-position: 50% 100%; }   /* a taller scene, cut to the others' shape from the top */
-  .kinds { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 2px solid var(--rule); margin: 0 0 0.9rem; }
+  .fig { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 2px solid var(--rule); margin: 0 auto 1.1rem; background: #d6d6d6; }
+  .fig.near { max-width: 312px; }                                   /* a close look, 77 across, at four */
+  .fig.tall { max-width: 196px; image-rendering: auto; }            /* the blanket from above, drawn smaller than it is */
+  .fig.fine { image-rendering: auto; }
+  /* the walk: as long as so many windows, the pages where they belong along it (--at, in hundredths of the way) */
+  .walk { position: relative; height: 2000vh; height: max(2000lvh, 14000px); }
+  .walk .page { position: absolute; right: 0; top: calc(var(--at) * 1%); width: 25rem; max-width: 100%; margin: 0; }
+  .walk .page p { margin: 0; font-size: 1.05em; }
+  .walk .page { padding: 1.1rem 1.3rem; } .walk .page p { text-wrap: balance; } .walk .page img { margin-bottom: 0.9rem; } 
+  .walk .page.pic p { text-align: center; font-size: 1em; }
+  /* (the plain things, as evenly along the way as the rest) */
+  .walk .page.told { padding: 1.3rem 1.4rem 1.1rem; } .walk .page.told p { margin: 0 0 0.9rem; font-size: 1em; text-wrap: pretty; } .walk .page.told p:last-child { margin-bottom: 0; }
+  .walk .page.told .note img { margin-bottom: 0; } .walk .page.told .maker { margin-bottom: 0.6rem; }
+  /* (a middling window: the page stands at its right side, clear of the two of them when they turn to go back) */
+  @media (min-width: 1100px) and (max-width: 1559px) { .walk .page { right: calc(30.5rem - 50vw); width: min(25rem, 72vw - 400px - 1.75rem); } }
+  .walk .page.pic { width: calc(196px + 1.8rem + 4px); padding: 0.9rem; } .walk .page.pic.wide { width: 25rem; }
   code { font-size: 0.8rem; word-break: break-all; }
   /* the maker, drawn as the game draws */
   .maker { float: left; width: 160px; height: 184px; margin: 0.1rem 1.2rem 0.6rem 0; image-rendering: pixelated; border: 2px solid var(--rule); }
   @media (max-width: 560px) { .maker { width: 120px; height: 138px; margin-right: 1rem; } }
-  .grays { display: block; width: 100%; height: 12px; margin-top: 0.7rem; border: 1px solid var(--rule); background: linear-gradient(to right, rgb(0,0,0) 0.00% 6.25%,rgb(17,17,17) 6.25% 12.50%,rgb(34,34,34) 12.50% 18.75%,rgb(51,51,51) 18.75% 25.00%,rgb(68,68,68) 25.00% 31.25%,rgb(85,85,85) 31.25% 37.50%,rgb(102,102,102) 37.50% 43.75%,rgb(119,119,119) 43.75% 50.00%,rgb(136,136,136) 50.00% 56.25%,rgb(153,153,153) 56.25% 62.50%,rgb(170,170,170) 62.50% 68.75%,rgb(187,187,187) 68.75% 75.00%,rgb(204,204,204) 75.00% 81.25%,rgb(221,221,221) 81.25% 87.50%,rgb(238,238,238) 87.50% 93.75%,rgb(255,255,255) 93.75% 100.00%); }
   /* a short screen: the last page drawn tighter, so all of it shows over the camp */
   @media (max-height: 700px) {
     main { padding-bottom: calc(var(--strip, 30vh) + 1rem); }
@@ -119,15 +126,16 @@
   #soon a.btn { min-height: 3.9rem; }
   a.btn .mail { flex: none; width: 1.3em; height: 1em; }   /* a pixel envelope: the button ends in an email */
 
-  .foot { height: 230vh; }         /* the night's camp, made as you scroll to the foot (and undone back up) */
-  /* the last page comes up over the sleeping camp as the light goes out, as the first sat up in the crowns */
-  .page.end { margin: 0 auto; }
   .look { height: 220vh; }         /* the page opens up in the crowns; scrolling comes down the trunks to the path */
-  .look { margin-bottom: 120vh; }   /* and on the path they walk a while before the first page comes up */
+  .foot { height: 270vh; }         /* the night's camp, made as you scroll (and undone back up) */
+  .after .page { margin: 0 0 20vh auto; }                           /* and the last page, by the lit tent */
+  .after .page.end { margin-bottom: 0; }
+  @media (min-width: 1180px) { .after .page { margin-right: -4.5rem; } }   /* (clear of the tent) */
   /* without the drawn wood (its art didn't load) the pages just follow one another */
-  .plain .look, .plain .foot { height: 3rem; margin-bottom: 0; }
-  .plain .page { margin-bottom: 2rem; }
-  .plain .cue { display: none; }
+  .plain .look, .plain .foot { height: 2rem; } .plain .walk { height: auto; }
+  .plain .page, .plain .walk .page, .plain .after .page { position: static; width: auto; margin: 0 0 2rem; }
+  .plain .walk .page { max-width: 34rem; }
+  .plain .cue, .plain .corner-seal { display: none; }
   @media (max-width: 26rem) {
     main { padding-left: 0.75rem; padding-right: 0.75rem; }
     .page { padding: 1.1rem 1.1rem 1rem; }
@@ -160,7 +168,7 @@
   @media (max-width: 22rem) { h1 { font-size: 22px; } }
 </style>
 <noscript><style>
-  .look, .foot { height: 3rem; margin-bottom: 0; } .page { margin-bottom: 2rem; } .cue { display: none; }
+  .look, .foot { height: 2rem; } .walk { height: auto; } .page, .walk .page, .after .page { position: static; width: auto; margin: 0 0 2rem; } .walk .page { max-width: 34rem; } .cue, .corner-seal { display: none; }
 </style></noscript>
 </head>
 <body>
@@ -172,164 +180,73 @@
 <main>
   <p class="home"><a href="../">wander 彷徨う</a></p>
 
-  <section class="page" id="top" style="--gap: 0">
+  <section class="page" id="top">
     <h1>Wander <span class="jp">/ 散歩 sanpo</span></h1>
-    <div class="en">
-      <img class="seal" src="../seal-pixel.png" width="30" height="48" alt="The game's seal: WANDER in two columns, WAN and DER, stamped in rough ink." data-alt-ja="ゲームの印。WANDER の文字を二列（WAN と DER）に、かすれたインクで押した判。">
-      <p>Wander is a walking game. You guide an old man and his llama, Kumo, through the coast redwoods.
-      Each time you play is one day: out in the morning mist, into the tent by lantern light.</p>
-      <p>Nothing on the screen tells you what to do. There's no score and nothing to win. The game is
-      whatever you stop to look at.</p>
-      <p class="buttons"><a class="btn small" href="#soon"><svg class="mail" viewBox="0 0 13 10" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM0,1h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM3,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM4,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM6,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1z"/></svg>Tell me when it's out</a></p>
-    </div>
+    <img class="seal" src="../seal-pixel.png" width="30" height="48" alt="The game's seal: WANDER in two columns, WAN and DER, stamped in rough ink.">
+    <p>A walking game. You guide an old man and his llama, Kumo, along the trails of the redwood coast,
+    one day at a time.</p>
+    <p class="buttons"><a class="btn small" href="#soon"><svg class="mail" viewBox="0 0 13 10" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM0,1h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM3,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM4,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM6,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1z"/></svg>Tell me when it's out</a></p>
   </section>
   <div class="look" data-look aria-hidden="true"></div>
 
-  <section class="page right" data-thing="slug">
-    <picture><img class="fig" src="stopping.gif" width="396" height="174" loading="lazy"
-         alt="They stop on the path. Kumo grazes, a mushroom comes up, the old man sits down and then lies back with his hat over his eyes, and a slug crosses the path."
-         data-alt-ja="道で立ち止まるふたり。クモは草を食み、きのこが顔を出し、おじいさんは腰をおろして、やがて帽子を顔にのせて寝ころぶ。ナメクジが道を渡っていく。"></picture>
-    <div class="en">
-      <h2>It's a game about stopping</h2>
-      <p>Keep walking and you'll see the path, and not much else. Stop, and the wood gets on with its day
-      around you. A mushroom pushes up where there wasn't one. A slug sets out across the path.</p>
-      <p>Stay put long enough and the old man sits down. A while after that he lies back and tips his
-      hat over his eyes. The daylight hardly moves while you rest, so there's never a reason to hurry.</p>
-    </div>
-  </section>
-
-  <section class="page" data-thing="deer">
-    <picture><img class="fig" src="finding.gif" width="396" height="174" loading="lazy"
-         alt="Kumo stops and tugs the lead. The old man looks back, walks back to it, brushes a fern aside and picks the chanterelles underneath."
-         data-alt-ja="クモが立ち止まって引き綱を引く。おじいさんは振り返って戻り、シダをよけて、その下のアンズタケを摘む。"></picture>
-    <div class="en">
-      <h2>Kumo knows where the mushrooms are</h2>
-      <p>Kumo walks behind him on a lead and can't be hurried. Mostly it grazes. But keep an eye on its
-      ears: they swing toward things you haven't noticed yet.</p>
-      <p>Now and then Kumo stops and tugs the lead. The old man turns and walks back, and there's
-      something under the fern Kumo is looking at.</p>
-    </div>
-  </section>
-
-  <section class="page right">
-    <picture><img class="fig" src="fire.gif" width="396" height="174" loading="lazy"
-         alt="At an old ring of stones he kneels, strikes a light with flint and steel and blows it into a fire. He puts the kettle on, pours a cup, and sits drinking tea, Kumo lying beside him."
-         data-alt-ja="古い石の輪のそばで膝をつき、火打ち石で火をおこす。やかんをかけ、お茶を一杯ついで、座って飲む。となりにクモが寝そべっている。"></picture>
-    <div class="en">
-      <h2>A basket, a fire, a cup of tea</h2>
-      <p>The basket only holds so much. Once it's heaped, you leave the rest, and what you leave keeps
-      growing for another day.</p>
-      <img class="kinds" src="kinds.png" width="62" height="15" loading="lazy"
-           alt="Five mushrooms on the forest floor, as the game draws them: chanterelle, bolete, fly agaric, morel and button.">
-      <p>Now and then you'll come across an old ring of stones. Hold your thumb on it and he kneels,
-      strikes a light with flint and steel, and blows it into a fire. Hold your thumb on the fire and the kettle goes
-      on. After that there's nothing to do but drink the tea.</p>
-    </div>
-  </section>
-
-  <section class="page">
-    <picture><img class="fig tall" src="blanket.png" width="96" height="160" loading="lazy"
-         alt="His blanket spread on the ground, seen from above, with everything from the basket laid out on it: the kettle, a little iron pot, a cup of tea with a leaf in it, the notebook and two older ones tied with cord, an open fly box with three fish drawn in the lid, mushrooms of six kinds, a double ocarina, a carved wren with his knife beside it, two skeins of wool and a spindle, a coil of cord, a bundle of drying herbs, a few rose hips, and the tent, rolled and strapped."
-         data-alt-ja="地面に広げた毛布を上から見たところ。籠の中身がすべて並んでいる：やかん、小さな鉄の鍋、葉の浮いたお茶、ノートと紐で結んだ古いノート二冊、ふたの裏に三匹の魚が描かれた毛ばりの箱、六種類のきのこ、二連のオカリナ、彫ったミソサザイとそのそばのナイフ、毛糸の綛二つと紡錘、ひと巻きの紐、乾かしている薬草の束、ローズヒップがいくつか、そして巻いて紐でしばったテント。"></picture>
-    <div class="en">
-      <h2>Everything he carries</h2>
-      <p>Tap him and he spreads his blanket out and empties the basket onto it. The day's mushrooms,
-      the kettle, the fly box, a half-carved wren, the wool he's been spinning.</p>
-      <p>Nothing on it is there for show. By the creek, pick the fly box and he goes fishing. At camp,
-      pick a mushroom or a sprig of herbs and he drops it in his little pot for supper. Each thing is something he made, found or kept, and the blanket fills up
-      slowly over the year.</p>
-    </div>
-  </section>
-
-  <section class="page right">
-    <picture><img class="fig" src="notebook.png" width="768" height="424" loading="lazy"
-         alt="Three pages of his notebook, a year in, each inside a worn leather cover with an elastic band: a page of mushrooms and finds drawn small, a chart of the year's moons from new to full, and a map of the walk, unfolded, with the places he has been marked along the path."
-         data-alt-ja="一年たったノートの三ページ。どれも使いこんだ革の表紙とゴムバンドの内側にある：小さく描いたきのこと見つけたもののページ、新月から満月までの一年の月の表、そして広げた散歩道の地図。道沿いに、行ったことのある場所が印されている。"></picture>
-    <div class="en">
-      <h2>The notebook</h2>
-      <p>He keeps a small leather notebook in the basket, and you can open it any time. What you found
-      goes in on its own, drawn the way he'd draw it, never written as a list of things still missing.</p>
-      <p>There's a page for what grows, one for what moves, the year and its moons, and a map that starts
-      folded small and opens out as the walk gets longer. The last page is for the things nobody can explain.</p>
-    </div>
-  </section>
-
-  <section class="page" data-thing="creek">
-    <picture><img class="fig crop" src="heron.gif" width="288" height="174" loading="lazy"
-         alt="A great blue heron standing in the creek's shallows. It looks about, stalks forward, strikes, comes up with a fish, and preens."
-         data-alt-ja="小川の浅瀬に立つオオアオサギ。あたりを見回し、そっと歩み、くちばしを突き入れて魚をとり、羽づくろいをする。"></picture>
-    <div class="en">
-      <h2>Who lives here</h2>
-      <p>This is the redwood forest of the northern California coast, and everything living in it belongs here. A heron fishes the creek. A dipper bobs on its stone. Ravens talk somewhere overhead, and after
-      dark there are glowworms.</p>
-      <p>Nothing here is fought or hunted. You watch, and then you leave them be.</p>
-      <p>The seasons follow your own calendar, turned around if you live south of the equator. If you use
-      <a href="../#soramoyo">Sky</a>, today's weather turns up in the wood as well.</p>
-    </div>
-  </section>
-
-  <section class="page right">
-    <picture><img class="fig" src="../shots/sanpo.gif" width="960" height="480" loading="lazy"
-         alt="Recorded from the game: supper by the fire at nightfall, the dark wood all around, a cup of tea, Kumo lying beside him."
-         data-alt-ja="ゲームの録画：日暮れの焚き火のそばの夕食。まわりは暗い森、お茶が一杯、そばにクモが寝そべっている。"></picture>
-    <div class="en">
-      <h2>One walk a day</h2>
-      <p>A day is about twelve minutes of walking, and as much sitting as you like. When the light goes he
-      unhooks the lantern, and the two of them walk on inside its small circle until it's time to pitch
-      the tent.</p>
-      <p>That's the day. Open the game again that night and they're asleep, and the notebook is
-      there to read, with everything you met drawn in it. The next walk starts tomorrow morning.</p>
-    </div>
-  </section>
-
-  <section class="page" id="note">
-    <div class="en">
-      <h2>How to play</h2>
-      <ul class="note">
-        <li><img src="note-1.png" width="192" height="82" alt="" loading="lazy"><span>Tap the path ahead to walk on.</span></li>
-        <li><img src="note-2.png" width="192" height="66" alt="" loading="lazy"><span>Hold near a thing, and he does what it is for.</span></li>
-        <li><img src="note-3.png" width="192" height="96" alt="" loading="lazy"><span>Press and hold till it buzzes, then drag to look around.</span></li>
-        <li><img src="note-4.png" width="192" height="64" alt="" loading="lazy"><span>The notebook is at camp: at night, tap to open it.</span></li>
-        <li><img src="note-5.png" width="192" height="78" alt="" loading="lazy"><span>Walk with someone: at the night camp, hold your two phones back to back.</span></li>
-        <li><img src="note-6.png" width="192" height="64" alt="" loading="lazy"><span>Nothing is lost by going slowly.</span></li>
-      </ul>
-      <p><small>That's the whole manual. It also comes as <a href="field-guide.png">one page for the phone</a>,
-      or <a href="field-guide-print.png">larger, to print</a>. Walking with someone needs NFC on in both
-      phones, Wander open on both, and the notebook shut.</small></p>
-    </div>
-  </section>
-
-  <section class="page right">
-    <picture><img class="fig" src="screen.png" width="396" height="174" loading="lazy"
-         alt="A frame of the game itself: the old man and Kumo on the path in morning mist, under pale trunks, a young conifer and sword ferns beside them."
-         data-alt-ja="ゲームの一場面。朝霧の中、淡い幹の下の道に立つおじいさんとクモ。そばに若い針葉樹とシダ。"></picture>
-    <div class="en">
-      <h2>On your phone</h2>
-      <p>Wander runs on any Android phone from version 12 up, held upright. It was drawn for the Mudita
-      Kompakt's E Ink screen, in sixteen grays.<span class="grays" aria-hidden="true"></span></p>
-      <p>It never goes online: no account, nothing collected. It asks for two permissions. One is vibration,
-      for the small buzz when you press and hold. The other is NFC, which is only used to walk with someone.</p>
-      <p>Play it with the sound on. His boots sound different on roots, stone, mud, snow and water. There are
-      no words in the game, so there's nothing to translate.</p>
-      <p>Your notebook is kept in your phone's backup, and the game saves a copy to Documents/Wander every
-      night. While he's sitting, the screen stays awake for up to fifteen minutes, so a long rest isn't cut short.</p>
-    </div>
-  </section>
-
-  <section class="page" style="--gap: 30vh">
-    <div class="en">
-      <h2>Who made it</h2>
-      <img class="maker" src="maker.png" width="40" height="46" loading="lazy" alt="wander wildwood, as the game would draw him: head and shoulders among pale trunks, in a tall pointed hat with a wide tilted brim, oval glasses and a bushy beard.">
-      <p>Wander the game is made by wander the dev, who also makes <a href="../">a shelf of small apps</a>.</p>
-      <p>It owes a great deal to <a href="https://en.wikipedia.org/wiki/Fumito_Ueda">Fumito Ueda</a>'s <a href="https://en.wikipedia.org/wiki/Ico">ICO</a>, to <a href="https://www.bookoftravels.com/">Book of Travels</a> by <a href="https://www.mightanddelight.com/">Might and Delight</a>, to
-      <a href="https://superbrothershq.com/">Superbrothers</a>' <a href="https://en.wikipedia.org/wiki/Superbrothers:_Sword_%26_Sworcery_EP">Sword &amp; Sworcery</a>, and to <a href="https://hcsoftware.sourceforge.net/jason-rohrer/">Jason Rohrer</a>, whose games let the rules do the talking.</p>
-      <p>If you have a question, or you found something in the wood and want to tell someone, write to
-      <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or come by the <a href="https://discord.gg/UMW8yJg7dQ">Discord</a>.</p>
-    </div>
-  </section>
+  <!-- the walk: the pages all as far from one another, with nothing but the two of them walking in between -->
+  <div class="walk" data-walk>
+    <section class="page" style="--at: 7">
+      <p>The game is whatever you stop to look at.</p>
+    </section>
+    <section class="page pic" style="--at: 21">
+      <img class="fig tall" src="blanket.png" width="480" height="800" loading="lazy"
+           alt="His blanket spread on the ground, seen from above over his own two hands, with what's of use just there laid out on it: the rolled tent, the kettle, his birch cup, the notebook with the map tucked in, an ocarina, a pipe, and the day's mushrooms. His tools are rolled up in the near corner.">
+      <p>Everything he needs fits on one blanket.</p>
+    </section>
+    <section class="page" style="--at: 35">
+      <img class="fig near" src="fire.gif" width="77" height="58" loading="lazy"
+           alt="Close up, at an old ring of stones: he kneels, strikes a light with flint and steel and blows it into a fire. He puts the kettle on, pours a cup, and sits drinking tea.">
+      <p>Once the kettle's on, there's nothing to do but drink the tea.</p>
+    </section>
+    <section class="page pic wide" style="--at: 49">
+        <img class="fig fine" src="notebook-pages.png" width="488" height="400" loading="lazy"
+             alt="Two pages of his notebook: a squirrel, bats, a butterfly, ravens and a hummingbird by a redwood on one, and gulls, a whale, a seal, a crab and a starfish by the sea on the other, each with pencil strokes under it.">
+        <p>What you find, he draws.</p>
+    </section>
+    <section class="page told" style="--at: 63" id="note">
+        <h2>How to play</h2>
+        <ul class="note">
+          <li><img src="note-1.png" width="192" height="82" alt="" loading="lazy"><span>Tap the path ahead to walk on.</span></li>
+          <li><img src="note-2.png" width="192" height="66" alt="" loading="lazy"><span>Hold near a thing, and he does what it is for.</span></li>
+          <li><img src="note-3.png" width="192" height="96" alt="" loading="lazy"><span>Hold at his head or higher till it buzzes, then drag to look around.</span></li>
+          <li><img src="note-4.png" width="192" height="64" alt="" loading="lazy"><span>At the night camp, tap the tent: first the map, then the notebook.</span></li>
+          <li><img src="note-5.png" width="192" height="78" alt="" loading="lazy"><span>Walk with someone: at the night camp, hold your two phones back to back, NFC on, notebook shut.</span></li>
+          <li><img src="note-6.png" width="192" height="64" alt="" loading="lazy"><span>Hold on him to open his basket.</span></li>
+        </ul>
+        <p><small>A day is about twelve minutes with a few stops, and longer if you sit. The next one starts tomorrow morning.</small></p>
+    </section>
+    <section class="page told" style="--at: 77">
+        <h2>On your phone</h2>
+        <p>Any Android phone from version 12 up, held upright. It was drawn for the Mudita Kompakt's E Ink
+        screen, in sixteen grays. On a color screen it's in color. It never goes online, and there's no account.</p>
+        <p><small>With the screen off, the sounds of the wood go on for up to half an hour.<br>
+        The notebook goes into your phone's backup, if that's on, and a copy into Documents/Wander each night they camp.</small></p>
+    </section>
+    <section class="page told" style="--at: 91">
+      <div class="en">
+        <h2>Who made it</h2>
+        <img class="maker" src="maker.png" width="40" height="46" loading="lazy" alt="wander wildwood, as the game would draw him: head and shoulders among pale trunks, in a tall pointed hat with a wide tilted brim, oval glasses and a bushy beard.">
+        <p>Wander the game is made by wander the dev, who also makes <a href="../">a shelf of small apps</a>.</p>
+        <p>It owes a great deal to <a href="https://en.wikipedia.org/wiki/Fumito_Ueda">Fumito Ueda</a>'s <a href="https://en.wikipedia.org/wiki/Ico">ICO</a>, to <a href="https://www.bookoftravels.com/">Book of Travels</a> by <a href="https://www.mightanddelight.com/">Might and Delight</a>, to
+        <a href="https://superbrothershq.com/">Superbrothers</a>' <a href="https://en.wikipedia.org/wiki/Superbrothers:_Sword_%26_Sworcery_EP">Sword &amp; Sworcery</a>, and to <a href="https://hcsoftware.sourceforge.net/jason-rohrer/">Jason Rohrer</a>, whose games let the rules do the talking.</p>
+        <p><small>The coast, rivers and trails are drawn from OpenStreetMap,
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, and the hills from the
+        U.S. Geological Survey's elevation data.</small></p>
+        <p>A question, or something you found in the wood:
+        <a href="mailto:email@wanderthe.dev">email@wanderthe.dev</a>, or the <a href="https://discord.gg/UMW8yJg7dQ">Discord</a>.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="foot" data-camp aria-hidden="true"></div>
-  <section class="page end" id="soon" style="--gap: 0">
+  <div class="after">
+  <section class="page end" id="soon">
     <div class="en">
       <h2>Coming soon</h2>
       <p>Wander isn't out yet. Send an email and you'll get one short note the day it is, and now and
@@ -341,29 +258,27 @@
       <p><a href="{APK_URL}">sanpo-v{VERSION}.apk</a> · {SIZE} MB<br>
       <small>SHA-256: <code>{SHA256}</code></small></p>
       -->
-      <p>It will be free. If you'd like to pay something for it, pay what you want straight to
-      <a href="https://square.link/u/AGu8oT10">the llamas</a>.</p>
+      <p>It will be free. If you'd like to pay something, pay the llamas what you want.</p>
       <p class="buttons"><a class="btn" href="https://square.link/u/AGu8oT10"><img src="llama.png" width="22" height="22" alt=""> Feed the llamas</a></p>
       <p><small>Shared under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>:
       pass it on as it is, with credit, and not for money.</small></p>
     </div>
   </section>
+  </div>
 </main>
 <script src="art.js"></script>
 <script>
-var figs = document.querySelectorAll('img[data-alt-ja]');
-figs.forEach(function (i) { i.dataset.altEn = i.alt; });
-
 /* ---- The walk ---------------------------------------------------------------------------------------
-   One small grey picture (W x H game pixels), scaled up S times. Scrolling down walks them on: the wood
-   slides past, the day goes from the morning mist to dusk, and things wait along the way where the pages
-   say (data-thing). Stop scrolling and they stop: Kumo grazes, the slug comes out. */
+   One small grey picture (W x H game pixels), scaled up S times. Scrolling down walks them on, through the
+   country the game is made of: up in the crowns, down to the misty wood, up a hill, out onto the ridges and
+   through the tall grass, down into the fog, to the sea in the evening, and to the tent by lantern light.
+   Where a thing stands is given in shares of the whole walk (u, 0 .. 1), so it's the same walk on any
+   screen. Stop scrolling and they stop: Kumo grazes, a mushroom comes up, he sits down, he lies back. */
 (function () {
   if (typeof ART === 'undefined') { document.documentElement.classList.add('plain'); return; }
   var back = document.querySelector('canvas.back'), front = document.querySelector('canvas.front');
   var bx = back.getContext('2d'), fx = front.getContext('2d');
-  var still = false;                                       // (the page moves for everyone: decided 2026-11-10, a request for reduced motion isn't followed)
-  var S, W, H, STRIP, GROUND, PATH, buf, img, fimg;
+  var S, W, H, STRIP, GROUND, PATH, buf, img, fimg, out32, fout32;
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   var F = ART.figures, CW = F.cell[0], CH = F.cell[1];
   var cells = null;                                         // figures.png as grey + alpha, per pixel
@@ -379,80 +294,152 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   function hash(n) { n = (n * 374761393 + 668265263) | 0; n = (n ^ (n >>> 13)) * 1274126177 | 0; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }
   function mix(a, b, t) { return a + (b - a) * t; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-
-  // The day, by how far down the page: the ground's light, the mist, and the dark.
-  var DAY = [ // t, light, mist, dark
-    [0.00, 206, 0.70, 0.00], [0.25, 218, 0.30, 0.00], [0.50, 200, 0.10, 0.00],
-    [0.80, 170, 0.05, 0.12], [0.92, 120, 0.00, 0.55], [1.00, 70, 0.00, 0.85]];
-  function day(t) {
-    for (var i = 1; i < DAY.length; i++) if (t <= DAY[i][0]) {
-      var a = DAY[i - 1], b = DAY[i], u = (t - a[0]) / (b[0] - a[0]);
-      return { light: mix(a[1], b[1], u), mist: mix(a[2], b[2], u), dark: mix(a[3], b[3], u) };
-    }
-    var l = DAY[DAY.length - 1]; return { light: l[1], mist: l[2], dark: l[3] };
+  function ease(v, a, b) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+  function knot(i, s) { return hash(i * 131 + s * 7919) * 2 - 1; }
+  function wave(x, s) { var i = Math.floor(x), f = x - i, a = knot(i, s); return a + (knot(i + 1, s) - a) * f * f * (3 - 2 * f); }   // a long soft wave with no end to it, -1 .. 1
+  function lev(v, k, x, y) {                                 // a level of the sixteen, flat, dotted only near the turn to the next (Ridges.lev)
+    var f = Math.floor(v), r = (v - f - 0.5) * k + 0.5;
+    return r <= 0 ? f : r >= 1 ? f + 1 : r > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 ? f + 1 : f;
   }
+  function table(T, u, c) {                                  // a row of numbers by u, straight between the ones given
+    if (u <= T[0][0]) return T[0][c];
+    for (var i = 1; i < T.length; i++) if (u <= T[i][0]) return mix(T[i - 1][c], T[i][c], (u - T[i - 1][0]) / (T[i][0] - T[i - 1][0]));
+    return T[T.length - 1][c];
+  }
+
+  // A thing's tone is a tile of 4 x 4, laid from its own foot: one gray, but where it's turning into the next, the one that was and the
+  // one to come in dots, over some 200 px of scroll (a middle trunk 300), so none of it ever changes at once.
+  function flatTile(v) { var t = new Array(16).fill(v); t.flat = true; return t; }
+  function tile(u, wide, tone) {
+    for (var t = [], i = 0, f = true; i < 16; i++) { t[i] = tone(u + (BAYER[i] - 7.5) / 16 * wide * RATE / WT); if (t[i] !== t[0]) f = false; }
+    t.flat = f; return t;
+  }
+  function q17(v) { return Math.round(v / 17) * 17; }
+  var landed = 0;                                            // (0 up in the crowns, 1 well before the path is in the picture)
+  function toneAt(li, u) {                                   // a layer's gray by how far along they are: 0 far, 1 middle, 2 near
+    if (li === 2) u += 0.028 * landed * (1 - ease(u, 0.03, 0.10));   // (the near trunks' first turn done with on the way down, not just as he comes into sight)
+    var L = table(DAY, u, 1), mist = table(DAY, u, 2), deep = table(DAY, u, 3), sky = mix(L, 232, mist * 0.6), body = q17(mix(L - 95, sky, clamp(LAYERS[li][3] + mist * (0.9 - li * 0.3), 0, 0.95)) - (li === 2 ? 56 * deep : li === 1 ? 22 * deep : 0));
+    if (li === 2) return body;
+    if (li === 0) return Math.min(body, q17(sky) - 17);      // (far: one level off the air)
+    var far = toneAt(0, u); body = Math.min(body, far - 17); return body === 153 ? far >= 187 ? 170 : 136 : body;   // (middle: never Kumo's own gray)
+  }
+  // the young wood's front row, by u: a gray at a time, each away from where the near trunks turn
+  var YOUNG = [[0.175, 136], [0.583, 119], [0.648, 136], [0.736, 119], [9, 102]];
+  function youngAt(u) { for (var i = 0; u > YOUNG[i][0]; ) i++; return YOUNG[i][1]; }
+
+  // The way, by u. The day: the ground's light, the mist, how deep the near things' tones are, the dark, and the sky's level
+  // overhead and low down.
+  var DAY = [ // u, light, mist, deep, dark, sky, low
+    [0.00, 206, 0.70, 0.0, 0, 13, 14], [0.10, 212, 0.42, 0.45, 0, 13, 14.4], [0.20, 218, 0.22, 0.9, 0, 13.2, 15], [0.33, 226, 0.05, 0.8, 0, 13, 15],
+    [0.50, 224, 0.00, 0.8, 0, 13, 15], [0.57, 216, 0.20, 0.8, 0, 13, 15], [0.62, 214, 0.45, 0.6, 0, 13, 14.6], [0.67, 212, 0.20, 1.0, 0, 13, 14],
+    [0.76, 206, 0.00, 1.0, 0, 11.6, 12.4], [0.88, 204, 0.00, 1.0, 0, 10, 12], [0.92, 200, 0.00, 1.0, 0.10, 10, 12], [0.96, 190, 0.00, 1.0, 0.45, 10.4, 12], [1.00, 180, 0.00, 1.0, 0.68, 11.6, 12]];
+  var SLOPE = [[0.17, 0], [0.205, 0.15], [0.315, 0.16], [0.355, 0.03], [0.385, -0.05], [0.42, 0.05], [0.455, 0.06], [0.49, -0.04], [0.53, -0.15], [0.575, -0.13], [0.605, 0]];
+  var TREES = [[0.30, 1], [0.35, 0], [0.545, 0], [0.59, 0.95], [0.735, 0.95], [0.775, 0], [0.925, 0], [0.955, 0.95]];
+  var OPENS = [[0.41, 0.47], [0.82, 0.875]];                  // (where nothing of the wood is left standing in the picture)
+  var WOODS = [[-1, 0.345], [0.575, 0.735], [0.955, 9]];     // (where there's a far wood behind)
+  var AT = { find: 0.128, deer: 0.245, creek: 0.690, fog: 0.612, slug: [0.088, 0.20, 0.655], oaks: [0.338, 0.552], pines: [0.795, 0.875], meadow: [0.352, 0.552], sand: [0.765, 0.94] };
 
   function size() {
     S = clamp(Math.round(Math.min(innerWidth / 230, innerHeight / 240)), 2, 4);   // (a short window gets smaller pixels, so the pages keep some room)
     W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S);
-    STRIP = 52; GROUND = H - 30; PATH = H - 18;
+    veiled = innerWidth < 1100;
+    GROUND = H - 30; PATH = H - 18; STRIP = veiled ? 82 : 52;
     [back, front].forEach(function (c) { c.width = W; c.height = H; c.style.width = W * S + 'px'; c.style.height = H * S + 'px'; });
     document.documentElement.style.setProperty('--strip', STRIP * S + 'px');
-    buf = new Float32Array(W * H);
+    buf = new Float32Array(W * H); strip = new Float32Array(W * GD); fgm = new Uint8Array(W * H); skyLev = new Float32Array(H); skyRow = new Float32Array(H); sh = new Int16Array(W); shade = new Uint8Array(W * GD); cls = new Uint8Array(W * H); dim = new Float32Array(W);
     img = bx.createImageData(W, H); fimg = fx.createImageData(W, H);
+    out32 = new Uint32Array(img.data.buffer); fout32 = new Uint32Array(fimg.data.buffer);
     place();
   }
 
-  // Where the things along the way stand, in the wood's own pixels; and the two stretches of the page that
-  // aren't walking: the look up the trunks (data-look) and the night's camp at the foot (data-camp).
-  var K = 0.45;                                             // game px walked per CSS px scrolled
+  // The page's stretches: the look up the trunks (data-look), the walk (data-walk) with one place on it where they stand
+  // while the scroll plays a small scene through (Kumo's find), and the night's camp (data-camp).
+  var RATE = 0.2;                                           // game px walked per CSS px scrolled
   var skipS = { from: 0, to: null, t0: 0 };
   var STONE = 12, HOP = [0, 0, 0, 0, -3, -2];               // the stepping stones' pitch; over the creek, both feet off between them
-  var things = {}, firstEnd = 0, lookA = 1e9, lookB = 1e9, campA = 1e9, campB = 1e9;
+  var things = {}, firstEnd = 0, footY = 1e9, walkA = 1e9, lookA = 1e9, lookB = 1e9, campA = 1e9, campB = 1e9, findA = 1e9, findB = 1e9, WT = 1000, veiled = false;
+  var GD = 84, HM = 500, strip, shade, skyLev, sh, land = null, sums = null;   // the ground's rows; the height of the land by the px walked, and its running sum
   function walkerX() { return Math.round(W * 0.28); }
-  function walked(y) {                                      // the scroll that went into walking, up to y
-    var w = y;
-    w -= clamp(y, lookA, lookB) - lookA;                    // (stood still, looking up)
-    w -= Math.max(0, y - campA);                            // (camp)
-    return w;
+  function worldX(u) { return u * WT + walkerX() + 30; }     // the wood's x they stand at, u of the way along
+  function uAt(wx) { return (wx - walkerX() - 30) / WT; }
+  function walked(y) {                                      // game px walked at scroll y
+    if (campA >= 1e9) return 0;
+    var v = clamp(y, walkA, campA) - walkA - (clamp(y, findA, findB) - findA);
+    if (doneY !== null && y > doneY) v += (Math.min(y, findB) - doneY) * clamp(1 - (y - findB) / (findB - findA) / 6, 0, 1);   // (the find already played out: they walk on from there at once, and the scroll it would have taken is given back a little at a time)
+    return v * RATE;
   }
   function place() {
-    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    var look = document.querySelector('[data-look]'), camp = document.querySelector('[data-camp]');
-    if (look) { lookA = 0; lookB = look.getBoundingClientRect().top + scrollY + look.offsetHeight - innerHeight * 0.5; }
-    if (camp) { campA = camp.getBoundingClientRect().top + scrollY - innerHeight * 0.55; campB = max; }
+    var look = document.querySelector('[data-look]'), camp = document.querySelector('[data-camp]'), r;
+    if (look) { lookA = 0; lookB = look.getBoundingClientRect().top + scrollY + look.offsetHeight - innerHeight * 0.5; walkA = lookA + 0.8 * (lookB - lookA); }   // (they're walking already when his hat comes into the picture)
+    if (camp) {
+      r = camp.getBoundingClientRect(); campA = r.top + scrollY - innerHeight * 0.55; campB = r.bottom + scrollY - innerHeight;
+      var fl = innerHeight * 1.2; WT = Math.max(400, (campA - walkA - fl) * RATE);
+      findA = walkA + AT.find * WT / RATE; findB = findA + fl;
+    }
+    footY = document.documentElement.scrollHeight - innerHeight; farSpans = {}; doneY = null;
     var first = document.querySelector('section.page');     // (the first page lies up in the crowns: no ground drawn over it)
     if (first) firstEnd = first.getBoundingClientRect().bottom + scrollY;
     var c = document.querySelector('.cue');                 // (no cue where the first page itself runs off the foot)
     if (c) c.classList.toggle('crowded', firstEnd > innerHeight - 72);
-    document.querySelectorAll('[data-thing]').forEach(function (el) {
-      var top = el.getBoundingClientRect().top + scrollY;
-      things[el.dataset.thing] = walked(top - innerHeight * 0.35) / S * K + W * 0.75;
-    });
-    roost(); plant();
+    things = { find: AT.find * WT + walkerX() + 7, deer: worldX(AT.deer) + 120, creek: worldX(AT.creek), slugs: AT.slug.map(function (u) { return { x: worldX(u) + 58, off: 0 }; }) };
+    // the land under the path, its slopes laid end to end: never steeper than the game's, gentler on a very wide window
+    var n = Math.ceil(WT + W + HM * 2), g = clamp(320 / W, 0.55, 1); land = new Float32Array(n); sums = new Float32Array(n + 1);
+    for (var i = 0, h = 0; i < n; i++) {
+      var x = i - HM, u = uAt(x), hilly = ease(u, 0.18, 0.23) * (1 - ease(u, 0.55, 0.60));
+      h += (table(SLOPE, u, 1) + hilly * (0.055 * Math.sin(x / 41) + 0.03 * Math.sin(x / 17 + 1))) * g; land[i] = h; sums[i + 1] = sums[i] + h;
+    }
+    roost(); plant(); letIn();
   }
+  // How far down the picture the ground is at column x, against flat: the view goes up and down with them, so on a climb the
+  // land falls away behind and stands up ahead.
+  var viewH = 0, raise = 0;
+  function shAt(x, cam) { var i = clamp(Math.round(cam + x) + HM, 0, land.length - 1); return Math.round(viewH - land[i]) - raise; }
+  function slopeAt(x, cam) { var i = clamp(Math.round(cam + x) + HM, 6, land.length - 7); return (land[i + 6] - land[i - 6]) / 12; }
 
   // state
   var lastY = scrollY, dir = 1, lastMove = 0, now = 0, wake = performance.now();   // (lastMove sets their poses; wake keeps the frames coming)
-  var heron = { flew: -1, x: 0, y: 0, cam: 0 }, deer = { off: 0 }, slug = { off: 0 };
+  var heron = { flew: -1, x: 0, y: 0, cam: 0 };
+  var rest = { at: 0, up: -1e9, from: 0, kd: -1, kfrom: -1 }, grown = null;     // how far he's settled (0 stood, 1 sat, 2 lying back), when he got up; the mushroom that came up while they stood
 
   var figQ = 0;                                            // the figures taken down with the day's light, as the wood is
   var FG = false, fgm = null;                              // what's drawn while FG is on stands in front of the pages
-  function px(x, y, v) { if (x >= 0 && x < W && y >= 0 && y < H) { buf[y * W + x] = v; if (FG) fgm[y * W + x] = 1; } }
+  // Toward night, what each pixel is, so the dark can keep them apart: 0 a thing, by its own grey; 1 the sky, 2 a cloud on it,
+  // 3 a far trunk (one step off the sky, always); 4 what grows at the path's back; 5 the two of them and their camp; 6 a middle trunk.
+  var NT = false, KC = 0, cls = null;
+  function px(x, y, v) { if (x >= 0 && x < W && y >= 0 && y < H) { buf[y * W + x] = v; if (FG) fgm[y * W + x] = 1; if (NT) cls[y * W + x] = KC; } }
   function rows(r, tone, x0, yb, flip, q) {   // a Kotlin pixel table, feet on yb (q: taken down with the day's light)
     for (var y = 0; y < r.length; y++) for (var x = 0; x < r[y].length; x++) {
       var c = r[y][x]; if (tone[c] === undefined) continue;
       px(Math.round(x0 + (flip ? r[y].length - 1 - x : x)), Math.round(yb - r.length + 1 + y), q ? Math.max(0, tone[c] + q) : tone[c]);
     }
   }
-  function cell(n, x0, y0, flip) {                          // a figure frame from figures.png
-    if (!cells) return;
-    var cx = (n % F.cols) * CW, cy = Math.floor(n / F.cols) * CH;
+  var parts = [];                                           // each figure frame as its own pixels (x, y, grey), taken from the sheet once
+  function part(n) {
+    if (parts[n]) return parts[n];
+    var cx = (n % F.cols) * CW, cy = Math.floor(n / F.cols) * CH, P = [];
     for (var y = 0; y < CH; y++) for (var x = 0; x < CW; x++) {
-      var i = ((cy + y) * cells.w + cx + x) * 4;
-      var v = cells.d[i]; if (v >= 148 && v <= 153) v = 153;      // (Kumo's coat on a grey of the sixteen, flat: no dots across it)
-      if (cells.d[i + 3] > 128) px(x0 + (flip ? CW - 1 - x : x), y0 + y, Math.max(0, v + figQ));
+      var i = ((cy + y) * cells.w + cx + x) * 4, v = cells.d[i]; if (cells.d[i + 3] <= 128) continue;
+      P.push(x, y, v >= 148 && v <= 153 ? 153 : v);           // (Kumo's coat on a grey of the sixteen, flat: no dots across it)
     }
+    return (parts[n] = new Int16Array(P));
+  }
+  // A frame at (x0, y0). [lean]: so many px over at the hat, into the hill. [cam]: its columns down on the slope, each where the
+  // ground is there (Kumo's four feet).
+  function cell(n, x0, y0, flip, lean, cam) {
+    if (!cells) return;
+    for (var P = part(n), i = 0, m = cam === undefined ? 0 : shAt(x0 + (flip ? CW - 1 - 28 : 28), cam); i < P.length; i += 3) {
+      var X = x0 + (flip ? CW - 1 - P[i] : P[i]), Y = y0 + P[i + 1];
+      if (lean) X += Math.round(lean * (CH - 1 - P[i + 1]) / CH);
+      if (cam !== undefined) Y += clamp(X >= 0 && X < W ? sh[X] : m, m - 3, m + 3);
+      px(X, Y, lit0 ? inLight(X, Y, P[i + 2] + figQ) : Math.max(0, P[i + 2] + figQ));
+    }
+  }
+  // In and out of the light (InWood.kt): a level up where a shaft's on them, one down where a trunk's shade is, by the row
+  // they walk on, the edge in dots; and never so as to be lost before a trunk no darker than Kumo.
+  var lit0 = false, shy = false, dim = null, sunE = 0;
+  function inLight(X, Y, v) {
+    if (X < 0 || X >= W) return 0; var b = (BAYER[(Y & 3) * 4 + (X & 3)] + 0.5) / 16, s = patches.length ? inBeam(X, Y, sunE) : 0;
+    if (s > b) return Math.max(0, v + 17); if (shy && dim[X] > b) return Math.max(0, v - 17); return Math.max(0, v);
   }
   // trim a heron frame to its drawn rows (the tables carry a big empty canvas)
   var heronTrim = {};
@@ -519,7 +506,7 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   // How far over the foot of the first screen each top stands, for the trees the page opens among (by layer,
   // then by where the tree stands): low on the left, where the first page lies over them, and high on the right.
   var OPEN = [{ 0: 100, 1: 105, 2: 110, 3: 150, 4: 120 }, { 0: 122, 1: 150, 2: 178 }, { 0: 112, 1: 190 }];
-  var crowns = {}, skyRow = new Float32Array(1), ax = new Int16Array(256), ay = new Int16Array(256), at = new Int16Array(256);
+  var crowns = {}, skyRow = null, ax = new Int16Array(256), ay = new Int16Array(256), at = new Int16Array(256);
   function crownOf(li, k, wk, wS) {
     var key = li + ':' + k; if (crowns[key]) return crowns[key];
     var r = rng(k * 7919 + li * 104729 + 17), P = [], c = (wk % 2) / 2, T = { y0: 0, y1: 0, x0: 0, x1: 0 };
@@ -670,11 +657,11 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     T.p = new Int16Array(P); T.n = P.length / 4;
     return (crowns[key] = T);
   }
-  function crown(T, xb, tip, tone) {                          // a made crown, where its tree stands now
+  function crown(T, xb, tip, tones) {                          // a made crown, where its tree stands now
     if (tip + T.y1 < 0 || tip + T.y0 >= H || xb + T.x1 < 0 || xb + T.x0 >= W) return;
     for (var P = T.p, i = 0, n = T.n * 4; i < n; i += 4) {
       var X = xb + P[i], Y = tip + P[i + 1]; if (X < 0 || X >= W || Y < 0 || Y >= H) continue;
-      var v = tone + P[i + 2]; if (P[i + 3]) v += (skyRow[Y] - v) * P[i + 3] / 100;
+      var v = tones[(P[i + 1] & 3) * 4 + (P[i] & 3)] + P[i + 2]; if (P[i + 3]) v += (skyRow[Y] - v) * P[i + 3] / 100;
       buf[Y * W + X] = Math.round(v / 17) * 17;
     }
   }
@@ -723,7 +710,7 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     var r = rng(k * 5471 + li * 9176 + 5), i, y, c;
     function ri(a, b) { return a + Math.floor(r() * (b - a + 1)); }
     B = barks[key] = { id: k * 131 + li };
-    if (li === 0) { B.lost = 30 + 26 * r(); B.sl = r() < 0.5 ? 0.25 : -0.25; return B; }
+    if (li === 0) { B.lost = 14 + 26 * r(); return B; }
     var d = B.d = new Int8Array(wk * HB), s = li === 1 ? wk / 15.5 : Math.min(1.25, wk / 36);
     if (li === 1) {
       var f = strands(wk, HB, r, 4, 8, 16, 20, 70, 3, 9, 6, 2);
@@ -763,13 +750,13 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     return B;
   }
   // A trunk's rows yA..yB, where it stands now: its width by height as before (a column, slowly thinner, then through
-  // its crown), the bark laid across it and the foot spread. li 3 is a near trunk in front of the path: it ends on its
-  // own low swell of ground, and what it covers is marked (mk) so the lantern never lights it.
-  function column(B, li, xc, x0, wk, base, hOld, T, tipH, hF, wS, body, yA, yB, m, cap, mk) {
-    var d = B.d, near = li >= 2, fc = 0, fh = 1;
-    if (li === 3) { fc = x0 + (B.f0 + B.f1) / 2; fh = Math.max(1, (B.f1 - B.f0) / 2); }
-    for (var yy = Math.max(0, yA); yy <= Math.min(H - 1, yB); yy++) {
-      var hh = base - yy, w, row = yy * W, x, v;
+  // its crown), the bark laid across it and the foot spread. [slide]: its foot down on the slope, each column of it where
+  // the ground is there; the trunk itself stays upright. A far one thins out in dots into the white, to nothing at farEnd.
+  var farEnd = 0, shMax = 0;
+  function column(B, li, xc, x0, wk, base, hOld, T, tipH, hF, wS, tones, yA, yB, m, farT, slide) {
+    var d = B.d, near = li >= 2;
+    for (var yy = Math.max(slide ? -shMax : 0, yA), yE = Math.min(slide ? H + 60 : H - 1, yB); yy <= yE; yy++) {
+      var hh = base - yy, w, row = yy * W, x, v, t4 = (-hh & 3) * 4, body = tones[t4];
       if (hh <= 0) w = wk;
       else if (hh <= H) w = Math.max(2, wk * (1 - 0.88 * Math.pow(hh / hOld, 3.2)));   // a column, narrowing only toward the top
       else if (hh < hF) w = wS + (T.wf - wS) * Math.pow((hh - H) / (hF - H), 1.25);               // (on up, slowly thinner)
@@ -777,8 +764,8 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       var a = Math.round(xc - w / 2), b = Math.round(xc + w / 2);
       if (hh > H) b = a + Math.max(1, Math.round(w));                                 // (up there a pixel at a time, one side then the other)
       if (li === 0) {                                                                 // far: flat, and gone into the mist above its foot
-        var lostY = base + 1 - Math.round(B.lost * m), sl = B.sl * Math.min(1, m * 3);
-        for (x = Math.max(0, a); x < Math.min(W, b); x++) if (yy < lostY + Math.round((x - a) * sl)) buf[row + x] = body;
+        var left = (farEnd - yy) / 45 * 16, b4 = (yy & 3) * 4; if (left <= 0) break;
+        for (x = Math.max(0, a); x < Math.min(W, b); x++) if (left >= 16 || BAYER[b4 + ((x - x0) & 3)] + 0.5 < left) { buf[row + x] = tones[t4 + ((x - x0) & 3)]; if (NT) cls[row + x] = 3; }
         continue;
       }
       var a0 = a, b0 = b, l = 0, rr = 0;
@@ -791,30 +778,31 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       var hi = hh < 0 ? 0 : hh % (2 * HB); if (hi >= HB) hi = 2 * HB - 1 - hi; hi *= wk;
       var m1 = B.m1 * m, m2 = B.m2 * m, misty = !near && hh < m1 + 2, c0 = hi - x0, c1 = hi + wk - 1;       // (the bark stays put as the trunk thins: no furrow jogs)
       for (x = Math.max(0, a); x < Math.min(W, b); x++) {
+        var o = row + x; if (!tones.flat) body = tones[t4 + ((x - x0) & 3)];
+        if (slide) { var ys = yy + sh[x]; if (ys < 0 || ys >= H) continue; o = ys * W + x; }
         if (near) {
           if (x < a0) { var i = a0 - x; v = i === l ? -17 : i === l - 1 && l > 2 ? 17 : 0; }   // (the lit side a step paler)
           else if (x >= b0) v = x - b0 + 1 === rr ? -34 : -17;
-          else { v = d[hi + clamp(x - x0, 0, wk - 1)]; if ((x === a0 || x === b0 - 1) && v > -17) v = -17; if (li === 2 && v > 17) v = 17; }   // (behind them, nothing as pale as Kumo)
-          if (li === 3) {
-            var dd = clamp((x - fc) / fh, -1, 1), by = base + Math.round(2 * (1 - dd * dd)) - (x > a0 + 1 && x < b0 - 2 && hash((x - x0) * 31 + B.id) < 0.14 ? 1 : 0);
-            if (yy > by) continue; if (yy === by) v = -34;                          // (the bark going into the duff)
-          } else if (hh === 0) v = -34;
-          v += body;
+          else { v = d[hi + clamp(x - x0, 0, wk - 1)]; if ((x === a0 || x === b0 - 1) && v > -17) v = -17; if (v > 17) v = 17; }   // (behind them, nothing as pale as Kumo)
+          if (hh === 0) v = -34;
+          v += body; if (v < 17) v = 17;
         } else {
           v = x === a ? 17 : x === b - 1 ? -17 : d[clamp(c0 + x, hi, c1)];   // a lit edge toward the light, a shade edge
           if (hh <= 3 && (x < a0 || x >= b0)) v = -17;                              // the root swells' shadow
           v += body;
-          if (misty) { var j = WV[(x - x0 + B.ph) & 63]; if (hh < m2 + j) v = Math.min(cap, v + 34); else if (hh < m1 + j) v = Math.min(cap, v + 17); if (v === 153) v = 170; }   // into the ground mist
+          if (misty) { var cap = Math.max(body, farT[t4 + ((x - x0) & 3)] + 17), j = WV[(x - x0 + B.ph) & 63]; if (hh < m2 + j) v = Math.min(cap, v + 34); else if (hh < m1 + j) v = Math.min(cap, v + 17); if (v === 153) v = 170; }   // into the ground mist
         }
-        buf[row + x] = v; if (mk) fgm[row + x] = mk;
+        buf[o] = v; if (NT) cls[o] = near ? 0 : 6;
       }
     }
   }
-  // A made thing's pixels (x, y, a grey or a step off tone), where it stands now.
-  function dots(P, xb, yb, tone, mk) {
+  // A made thing's pixels (x, y, a grey or a step off tone), where it stands now. [slide]: down on the slope, column by column;
+  // [mat]: only where the wood's own ground is.
+  function dots(P, xb, yb, tone, slide, wood) {              // ([tone]: a gray, or a tile)
     for (var i = 0, n = P.length; i < n; i += 3) {
-      var X = xb + P[i], Y = yb + P[i + 1]; if (X < 0 || X >= W || Y < 0 || Y >= H) continue;
-      buf[Y * W + X] = tone + P[i + 2]; if (mk) fgm[Y * W + X] = mk;
+      var X = xb + P[i]; if (X < 0 || X >= W || (wood && matX[X] !== 0)) continue;
+      var Y = yb + P[i + 1] + (slide ? sh[X] : 0); if (Y < 0 || Y >= H) continue;
+      buf[Y * W + X] = (tone.length ? tone[(P[i + 1] & 3) * 4 + (P[i] & 3)] : tone) + P[i + 2]; if (NT) cls[Y * W + X] = KC;
     }
   }
   // A young conifer of the understory (Forest.understory): a thin stem and tiers of boughs that droop at their tips,
@@ -841,6 +829,173 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     firs[k] = new Int16Array(P); firs[k].tips = tips;
     return firs[k];
   }
+  // The wood in between (DepthMore.kt, MoreArt.kt, PlainWood.kt): the young redwoods and firs, a tall one now and then with its
+  // lowest boughs in the picture, one that leans, a broken snag, a fallen log, ferns at their feet; in groups of none to five,
+  // with real gaps. Two rows of it, one behind the middle trunks and one between them and the near. Each a shape in one flat
+  // tone, a lit edge and a shaded one, made once, as runs (x, row up from its foot, length).
+  var MORE = [{ sp: 0.42, step: 104, z: 0.72, rise: 0.55, s: 31 }, { sp: 0.75, step: 138, z: 1, rise: 0.8, s: 67 }], mores = {}, groups = {};
+  function hi(a, b, c) { return Math.floor(hash(a * 131 + (b || 0) * 7919 + (c || 0) * 1013 + 5) * 1073741824); }
+  function moreOf(kind, z, id) {
+    var key = kind + ':' + z + ':' + id, M = mores[key]; if (M) return M;
+    var q = hi(id, 77), w, h, mid, P, x, y, k;
+    function of(v) { return Math.round(v * z); }
+    function size(W0, H0) { w = Math.round(W0); h = Math.round(H0); mid = w >> 1; P = new Uint8Array(w * h); }
+    function put(x, y) { if (x >= 0 && x < w && y >= 0 && y < h) P[y * w + x] = 1; }
+    function at(lean, y) { var u = (h - y) / h; return mid + 0.25 + lean * u * (0.6 + 0.4 * u); }
+    function stem(y0, thick, thin, lean, flare) {
+      for (var y = y0; y < h; y++) { var t = thick * (1 - thin * (h - y) / Math.max(1, h - y0)), c = at(lean, y), f = Math.max(0, flare - (h - 1 - y) * 0.6); for (var x = Math.round(c - t / 2 - f), e = Math.max(x + 1, Math.round(c + t / 2 + f * 0.8)); x < e; x++) put(x, y); }
+    }
+    function stubs(y0, y1, thick, n, lean) {
+      for (var k = 0; k < n; k++) { var q = hi(id, k, 21), y = y0 + q % Math.max(1, y1 - y0), s = (q >> 9) & 1 ? 1 : -1, c = at(lean, y); for (var i = 0; i < 3 + (q >> 11) % 4; i++) put(Math.round(c + s * (thick / 2 + i - 0.5)), y - Math.floor(i / 3)); }
+    }
+    function bough(x0, y0, side, reach, n) {
+      for (var i = 0; i <= reach; i++) { var u = i / Math.max(1, reach), y = y0 + Math.round(reach * (0.42 * u - 0.10 * u * u * u)), hang = Math.round((1 + reach * 0.17) * Math.sin(Math.PI * Math.min(1, 0.18 + u * 0.8))) + (hi(n, i >> 1, 3) % 3 ? 0 : 1); for (var q = 0; q < Math.max(1, hang); q++) put(x0 + side * i, y + q); }
+    }
+    function crown(low, wide, step, gap) {
+      for (var y = 0; y < 5; y++) put(mid, y);
+      for (var y = 3, n = 0; y < low; ) { var u = y / low, r = wide / 2 * Math.pow(u, 0.8) * (1.04 - 0.22 * Math.max(0, u - 0.75) / 0.25);
+        for (var s = -1; s <= 1; s += 2) { var q = hi(id, n, 5 + s); if (u > 0.2 && q % gap === 0) continue; bough(mid, y + (q >> 4) % 3 - 1, s, Math.max(1, Math.round(r * (0.72 + 0.4 * ((q >> 8) % 100) / 100))), id * 31 + n * 7 + s); }
+        n++; y += step - (u < 0.3 ? 1 : 0) + hi(id, n, 9) % 2; }
+    }
+    if (kind === 'tall') { size(of(40 + q % 14) + 12, of(400 + (q >> 5) % 110)); stem(4, of(8 + q % 5), 0.7, 0, 3); crown(Math.round(h * (0.34 + 0.02 * ((q >> 9) % 8))), w - 12, 8, 4); stubs(Math.round(h * 0.55), h - 26, of(7), 5, 0); }
+    else if (kind === 'spire') { size(of(36 + (q >> 6) % 12) + 10, of(150 + q % 95)); stem(4, Math.max(3, of(5 + q % 2)), 0.7, 0, 2); crown(Math.round(h * (0.52 + 0.015 * ((q >> 9) % 10))), w - 10, 6, 6); stubs(Math.round(h * 0.64), h - 16, of(5), 3, 0); }
+    else if (kind === 'young') { var t = of(38 + q % 66); size(t * (0.46 + 0.008 * ((q >> 6) % 10)) + 8, t); stem(4, Math.max(2, of(3)), 0.15, 0, 1); crown(h - of(5), w - 8, 5, 9); }
+    else if (kind === 'snag') {
+      var ln = (((q >> 14) % 14) + 5) * ((q >> 19) & 1 ? 1 : -1) * z, t = of(9 + q % 5); size(t + 34 + Math.abs(ln) * 2, of(74 + (q >> 5) % 90)); stem(0, t, 0.25, ln, 3);
+      var hs = (q >> 20) & 1, c0 = at(ln, 0); for (x = 0; x < w; x++) { var o = hs ? x - c0 + t / 2 : c0 + t / 2 - x, cut = clamp(Math.floor(Math.max(0, o) * 1.5 + hi(id, x >> 1, 41) % 6), 0, 22); for (y = 0; y < cut; y++) P[y * w + x] = 0; }
+      stubs(26, Math.round(h * 0.75), t * 0.85, 5, ln);
+    } else if (kind === 'lean') {
+      var ln = (26 + (q >> 7) % 26) * z * ((q >> 4) & 1 ? 1 : -1); size(Math.abs(ln) * 2 + 44, of(170 + q % 70)); stem(6, of(7 + q % 3), 0.5, ln, 2); stubs(40, h - 50, of(6), 5, ln);
+      for (k = 0; k < 5; k++) { var p = hi(id, k, 51); y = 8 + k * 11; bough(Math.round(at(ln, y)), y, p & 1 ? 1 : -1, of(8 + p % 9), id + k); }
+    } else if (kind === 'fern') {
+      size(of(22 + q % 16) + 4, of(10 + (q >> 6) % 6) + 3); var n = 6 + (q >> 9) % 3, wd = w - 4, tl = h - 3;
+      for (k = 0; k < n; k++) { var u = k / (n - 1) * 2 - 1, rc = u * wd / 2 * (0.8 + 0.02 * (hi(id, k, 61) % 10)), up = tl * (1 - 0.45 * Math.abs(u)) * (0.8 + 0.025 * (hi(id, k, 62) % 10)), m = 2 * Math.max(2, Math.abs(Math.round(rc)) + 2); for (var j = 0; j <= m; j++) { var tt = j / m, y1 = Math.round(h - 1 - up * Math.sin(Math.PI * Math.min(1, tt * (0.62 + 0.25 * Math.abs(u))))); x = Math.round(mid + rc * tt); put(x, y1); put(x, y1 + 1); } }
+      for (x = 0; x < w; x++) { var dd = Math.abs(x - mid); if (dd > wd * 0.36) continue; for (y = 0; y < h && !P[y * w + x]; y++) {} for (y += 2; y < h - (dd > wd * 0.24 ? 1 : 0); y++) put(x, y); }
+    }
+    var R = [], solid = kind !== 'fern';                      // (a stem's edges: the lit one a level up, the other a level down; leaves flat)
+    for (y = 0; y < h; y++) for (x = 0; x < w; ) {
+      if (!P[y * w + x]) { x++; continue; } var a = x; while (x < w && P[y * w + x]) x++;
+      R.push(a - mid, y - h, x - a, solid && x - a >= 5 && x - a < 17 && y > h * (kind === 'tall' ? 0.42 : kind === 'spire' ? 0.6 : 0) && kind !== 'young' ? 1 : 0);
+    }
+    M = mores[key] = new Int16Array(R); M.r = Math.max(mid, w - mid); return M;
+  }
+  // A log lying along behind the path: its back lit and mossed, dark where it meets the ground, its broken end, a stub or two.
+  function logOf(id) {
+    if (mores['log' + id]) return mores['log' + id];
+    var q = hi(id, 91), ln = 54 + q % 44, th = 9 + (q >> 7) % 4, P = [], x, y, i, RAMP = [34, 17, 17, 0, 0, 0, -17, -17, -17, -34, -34, -51, -51];
+    for (x = 0; x < ln; x++) { var t = Math.round(th - 2.5 * x / ln), up = Math.round(0.6 * wave(x / 9, id)); for (y = 0; y < t; y++) { if (x > ln - 5 && hi(id, y, x) % 3 === 0) continue; var v = RAMP[Math.floor(y * RAMP.length / t)]; if (y > 1 && hi(id, (x + y * 5) >> 3, y) % 5 === 0) v -= 17; P.push(x, -t + y - up, v); } if (wave(x / 6, id + 3) > 0.1) P.push(x, -t - 1 - up, wave(x / 6, id + 3) > 0.45 ? 34 : 17); }
+    for (y = 0; y < th; y++) { var e = Math.round(2.2 * Math.sqrt(Math.max(0, 1 - Math.pow((y - th / 2 + 0.5) / (th / 2), 2)))); for (x = -e; x <= e; x++) P.push(x, -th + y, Math.abs(x) === e || y === 0 || y === th - 1 ? -17 : (Math.abs(x) + Math.abs(y - (th >> 1))) % 3 === 1 ? 34 : 51); }
+    for (i = 0; i < 2; i++) { var sx = 16 + hi(id, i, 13) % (ln - 28); for (y = 0; y < 5; y++) { P.push(sx + (y >> 1), -th - y, 0); if (y < 3) P.push(sx + 1 + (y >> 1), -th - y, -17); } }
+    return (mores['log' + id] = new Int16Array(P));
+  }
+  function groupOf(r, j) {                                    // who stands in the j-th group of row r: [kind, its x along the row, its number]
+    var key = r + ':' + j; if (groups[key]) return groups[key];
+    var G = MORE[r], g = rng(j * 6151 + G.s), n = g(), x = (j + 0.5 * g()) * G.step, O = [], ferns = []; n = n < 0.14 ? 0 : n < 0.22 ? 1 : n < 0.46 ? 2 : n < 0.72 ? 3 : n < 0.9 ? 4 : 5;
+    for (var i = 0; i < n; i++) {
+      var p = g(), kind = r ? (p < 0.27 ? 'tall' : p < 0.45 ? 'spire' : p < 0.75 ? 'young' : p < 0.88 ? 'snag' : 'lean') : p < 0.42 ? 'tall' : p < 0.72 ? 'spire' : p < 0.88 ? 'young' : 'snag';
+      if (O.length && O[O.length - 1][0] === kind && kind !== 'tall') kind = kind === 'young' ? 'tall' : 'young';
+      O.push([kind, Math.round(x), Math.floor(g() * 97)]);
+      if (r && g() < 0.6) ferns.push(['fern', Math.round(x + (g() - 0.5) * 26), Math.floor(g() * 31)]);
+      x += G.z * (9 + 38 * Math.pow(g(), 1.5));
+    }
+    if (r && g() < 0.42) { x = (j + 0.55 + 0.2 * g()) * G.step; ferns.unshift(['log', Math.round(x), Math.floor(g() * 41)]); ferns.push(['fern', Math.round(x - 6), Math.floor(g() * 31)], ['fern', Math.round(x + 60 + 20 * g()), Math.floor(g() * 31)]); }
+    return (groups[key] = O.concat(ferns));
+  }
+  // where one of them is let stand: in the wood, clear of the open places, of the oaks, of the creek, and of the night's camp
+  function moreThere(r, kind, x) {
+    var G = MORE[r], u = (x - W * 0.45) / G.sp / WT, wide = kind === 'log' ? 90 : 20;
+    if (u > 0.9 || hash(x * 3 + r) >= table(TREES, u, 1) + 0.02 || inOpen(x, G.sp, wide)) return false;
+    var cr = (things.creek + 17 - walkerX() - 40) * G.sp + walkerX() + 40; return !(r && x + wide > cr - 44 && x - 24 < cr + 44);
+  }
+  function between(r, cam, tones, lift) {
+    var G = MORE[r], off = cam * G.sp, j0 = Math.floor((off - 260) / G.step), j1 = Math.ceil((off + W + 60) / G.step), up = Math.round(lift * G.rise), base = GROUND + (r ? 2 : -5);
+    for (var j = j0; j <= j1; j++) for (var O = groupOf(r, j), n = 0; n < O.length; n++) {
+      var o = O[n], sx = Math.round(o[1] - off); if (sx < -110 || sx > W + 60 || !moreThere(r, o[0], o[1])) continue;
+      if (o[0] === 'log') { if (GROUND + up < H + 20) dots(logOf(o[2]), sx, base + 1 + up, tones, !lift); continue; }
+      var M = moreOf(o[0], G.z, o[2]), yb = base + up + (lift ? 0 : shAt(sx, cam)); if (yb + M[1] >= H) continue;
+      // The mist they stand in: the ones behind lose their feet in it; the front ones go pale in dots a little over the two of them, so
+      // those are always seen before it, and up out of the fog's reach where that lies, each at a height of its own.
+      var soft = r ? 18 : 16, thin = 0, leaf = o[0] === 'fern' && r;
+      if (r) thin = Math.round(mix(27 + hash(o[2] * 17 + o[1]) * 7, 112 + hash(o[2] * 29 + o[1]) * 26, lift ? 0 : ease(fogOver(sx, cam), 0, 0.8)));
+      for (var i = 0; i < M.length; i += 4) {
+        var Y = yb + M[i + 1]; if (Y < 0) continue; if (Y >= H) break;
+        var a = sx + M[i], e = Math.min(W, a + M[i + 2]), row = Y * W, x = Math.max(0, a), t4 = (M[i + 1] & 3) * 4, left = (yb - Y - thin) / soft * 16;
+        if (left <= 0 && !r) continue;
+        if (NT && r) cls.fill(0, row + x, Math.max(row + x, row + e));
+        if (leaf) { for (; x < e; x++) buf[row + x] = 170; continue; }
+        if (left < 16) { for (; x < e; x++) { var k = t4 + ((x - sx) & 3); if (BAYER[k] + 0.5 < left) buf[row + x] = tones[k]; else if (r) buf[row + x] = PALE; } continue; }
+        if (tones.flat) buf.fill(tones[0], row + x, Math.max(row + x, row + e)); else for (; x < e; x++) buf[row + x] = tones[t4 + ((x - sx) & 3)];
+        if (M[i + 3]) { if (a >= 0 && a < W) { k = tones[t4 + ((a - sx) & 3)]; buf[row + a] = k === 136 && !r ? k : k + 17; } if (e - 1 >= 0 && e === a + M[i + 2]) buf[row + e - 1] = tones[t4 + ((e - 1 - sx) & 3)] - 17; }
+      }
+    }
+  }
+  var PALE = 187;
+
+  // The morning's light: the sun behind them and to the left, so the shafts come down leaning that way through the gaps between
+  // the near trunks and land on the path; dots along their edges, a level up on whatever they cross and two where they come
+  // down. Each stands at its own place in the wood; a few thinner ones farther in come down behind the path.
+  var LEAN = 0.27, beams = [], patches = [], gnatAt = null;
+  var MORN = [[0, 2.2, 0.62, 2], [0.12, 1.9, 0.6, 2], [0.25, 1.4, 0.5, 2], [0.33, 0.9, 0.34, 2], [0.42, 0.4, 0.22, 1.6], [0.5, 0.1, 0.2, 1.4], [0.56, -0.1, 0.2, 1], [0.59, -0.1, 0.2, 0]];   // u; px aside a shadow goes for each row toward us, rows of it to a px of height, how dark
+  function letIn() {                                          // where they are, once the page is laid out
+    beams = []; gnatAt = null; if (campA >= 1e9) return;
+    for (var k = -1, a = -70, best = 1e9; k * 190 < WT * 0.36 + W; k++) {
+      var t = trunkAt(2, k); if (!t) continue; var room = t.x - 8 - a, n = room > 210 ? 2 : 1;
+      if (room > 46) for (var i = 0; i < n; i++) {
+        var q = hash(k * 57 + i * 13 + 3), x = a + room * (i + 0.5 + 0.3 * (hash(k * 91 + i) - 0.5)) / n, u = uAt(x), s = ease(u, -0.06, -0.02) * (1 - ease(u, 0.265, 0.31)); if (s <= 0.02 || (q < 0.12 && n === 1)) continue;
+        var b = { x: x, hw: clamp(room / n * 0.2, 8, 17) * (0.8 + 0.4 * q), s: s, u: u }; beams.push(b);
+        if (Math.abs(u - 0.098) < best) { best = Math.abs(u - 0.098); gnatAt = b; }
+      }
+      a = t.x + t.w + 8 + table(MORN, uAt(t.x), 1) * 13;
+    }
+  }
+  function shaft(xf, hw, s, more, yE, lift) {
+    for (var y = 0; y < Math.min(H, yE); y++) {
+      var c = xf - (yE - y) * LEAN, h = hw * (0.6 + 0.4 * clamp(1 - (yE - y) / 300, 0, 1)), a = c - h, e = c + h; if (e < 0 || a >= W) continue;
+      var am = (1 + (more ? ease(y, yE - 96, yE - 30) : 0)) * s * (y < lift ? clamp(1 - (lift - y) / H * 1.3, 0, 1) : 1); if (am <= 0.03) continue;
+      for (var x = Math.max(0, Math.round(a)), x1 = Math.min(W - 1, Math.round(e)), o = y * W + x, b4 = (y & 3) * 4; x <= x1; x++, o++) {
+        var ed = Math.min(x - a, e - x), m = ed < 3 ? am * (ed + 0.6) / 3.6 : am, f = m | 0; if (m - f > (BAYER[b4 + (x & 3)] + 0.5) / 16) f++;
+        if (f) { var v = buf[o] + 17 * f; buf[o] = v > 255 ? 255 : v; }
+      }
+    }
+  }
+  function inBeam(X, Y, yE) { for (var i = 0; i < patches.length; i++) { var p = patches[i], d = Math.min(X - p[0], p[1] - X) + 0; if (Y < yE) { var s = (yE - Y) * LEAN; d = Math.min(X - p[0] + s, p[1] - s - X); } if (d > 0) return p[2] * Math.min(1, d / 3); } return 0; }
+  // where a shaft lands: a pool of light on the path, longer than it's deep, its rim in dots; and none of it in a trunk's shade
+  function pools(m) {
+    for (var i = 0; i < patches.length; i++) {
+      var p = patches[i], c = (p[0] + p[1]) / 2, R = (p[1] - p[0]) / 2 * 1.25 + 6;
+      for (var d = 1; d < 25; d++) {
+        var z = (d - 12) / 12.5, h = R * Math.sqrt(1 - z * z) + 2.5 * wave(d / 2.3, i + Math.round(p[3])), cx = c + (d - 9) * m * 0.45;
+        for (var x = Math.max(0, Math.round(cx - h)), e = Math.min(W - 1, Math.round(cx + h)); x <= e; x++) { var o = d * W + x; if (shade[o]) continue; var q = Math.min(x - cx + h, cx + h - x), am = 2 * p[2] * Math.min(1, (q + 0.8) / 5), f = am | 0; if (am - f > (BAYER[(d & 3) * 4 + (x & 3)] + 0.5) / 16) f++; strip[o] = Math.min(255, strip[o] + 17 * f); }
+      }
+    }
+  }
+  // The dust in it (Dust.kt): a few single light px before darker bark, in a shaft only; each comes a gray at a time, sinks and
+  // sidles a px with a second and more between, and goes as it came. Most of them where he stands; walking, only before the near
+  // trunks, which go by as fast as the shafts do.
+  var motes = [], dustT = -1, dustQ = 0, dustN = 0;
+  function dust(cam, yE, idle, feet, may) {
+    var tk = Math.floor(now / 125), still = idle > 700, i, m;
+    function bark(x, y, on) { return x > 1 && x < W - 2 && y > 8 && y < yE - 14 && buf[y * W + x] <= (on ? 153 : 187); }
+    function nearOn(x) { for (var i = 0; i < feet.length; i += 7) if (x > feet[i + 1] - feet[i + 3] / 2 + 3 && x < feet[i + 1] + feet[i + 3] / 2 - 3) return true; return false; }
+    function into(x, y) { for (var i = 0; i < patches.length; i++) { var s = (yE - y) * LEAN; if (x + s > patches[i][0] + 2 && x + s < patches[i][1] - 2) return true; } return false; }
+    if (tk !== dustT) {
+      dustT = tk; dustN++;
+      for (i = motes.length - 1; i >= 0; i--) {
+        m = motes[i]; m.age++; if ((!still && !m.near) || !may) m.life = Math.min(m.life, m.age + m.st * 2);
+        var to = Math.min(m.most, 1 + (m.age >> 1), Math.max(0, (m.life - m.age) >> 1)); m.st += to > m.st ? 1 : to < m.st ? -1 : 0;
+        if (m.st <= 0) { motes.splice(i, 1); continue; }
+        if (--m.next <= 0) { var h = hi(m.x, m.age, 3), dn = h % 5 < 3, nx = m.x + (dn ? 0 : m.side), ny = m.y + (dn ? 1 : 0), X = Math.round(nx - cam * m.sp); m.next = 8 + h % 6; if (bark(X, ny, m.near) && into(X, ny)) { m.x = nx; m.y = ny; } }
+      }
+      if (may && dustN - dustQ >= 2 && motes.length < 6 + (W > 260 ? 3 : 0)) for (i = 0; i < 40; i++) {
+        var h = hi(dustN * 41 + i, 7, 11), x = 4 + h % (W - 8), y = Math.round(yE * 0.12) + (h >> 9) % Math.max(1, Math.round(yE * 0.8)), on = nearOn(x);
+        if (!(on || still) || !into(x, y) || !bark(x, y, on) || !bark(x - 2, y, on) || !bark(x + 2, y, on) || !bark(x, y + 6, on)) continue;
+        if (motes.some(function (m) { return Math.abs(m.x - cam * m.sp - x) < 5 && Math.abs(m.y - y) < 14; })) continue;
+        var sp = on ? 1 : 0.6; motes.push({ x: x + cam * sp, y: y, sp: sp, near: on, st: 1, most: on ? 4 + (h >> 20) % 4 : 3 + (h >> 20) % 2, age: 0, life: 30 + (h >> 12) % 30, next: 8, side: (h >> 18) & 1 ? 1 : -1, two: (h >> 22) % 5 === 0 }); dustQ = dustN; break;
+      }
+    }
+    for (i = 0; i < motes.length; i++) { m = motes[i]; x = Math.round(m.x - cam * m.sp); if (x < 0 || x >= W - 1 || m.y >= H || !into(x, m.y) || buf[m.y * W + x] > 204) continue; for (var q = 0; q <= (m.two ? 1 : 0); q++) buf[m.y * W + x + q] = Math.min(255, buf[m.y * W + x + q] + 17 * m.st); }
+  }
+
   // Along the path's back, a stretch FT wide (Forest.floor): the sorrel's pale scalloped rim, a white flower now and
   // then, and the sword ferns behind the path, each a stiff fountain of blades from one pinched crown, bending over
   // more toward the tip, the upright middle ones a level paler, a dead one or two flat at its foot.
@@ -881,13 +1036,13 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   // length, grey, and the row whose speed it goes at): the bands' joins broken by long flat tongues so they read as
   // ground going away; the path's edges wandering; the trodden line down it in runs; litter kicked to its front edge;
   // shed sprays in the duff; cones, a fallen limb, a slab of bark, a mat of sorrel, a mossy stone.
-  var PA0 = 12, FRONT = 17, JOINS = [20, 24, 28], floors = {};
-  function band(d) { return d < 6 ? 187 : d < FRONT ? 204 : d < 20 ? 187 : d < 24 ? 170 : d < 28 ? 153 : 136; }
+  var PA0 = 12, FRONT = 17, JOINS = [20, 24, 28, 38, 52], floors = {};
+  function band(d) { return d < 6 ? 187 : d < FRONT ? 204 : d < 20 ? 187 : d < 24 ? 170 : d < 28 ? 153 : d < 38 ? 136 : d < 52 ? 119 : 102; }
   function floorOf(T) {
     if (floors[T]) return floors[T];
     var r = rng(T * 6361 + 77), P = [], x, i, j, d, b, ln;
     function ri(a, b) { return a + Math.floor(r() * (b - a + 1)); }
-    function run(x, d, n, v, ad) { if (d >= 0 && d < 30) P.push(x, d, n, v, ad === undefined ? d : ad); }
+    function run(x, d, n, v, ad) { if (d >= 0 && d < GD) P.push(x, d, n, v - band(d), ad === undefined ? d : ad); }
     function spray(x, d, s, tone) { var l = Math.round(1 + 1.4 * s + ri(0, 2)); run(r() < 0.5 ? x : x - l + 1, d, l, tone); }
     JOINS.forEach(function (yb) {                               // the tongues at the joins
       for (var x = -ri(0, 8); x < FT; ) { var ln = 6 + ri(0, 11); if (r() < 0.5) run(x, yb - 1, ln, band(yb)); else run(x, yb, ln, band(yb - 1)); x += ln + 8 + ri(0, 11); }
@@ -901,6 +1056,7 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     for (x = -ri(0, 10); x < FT; ) { ln = 8 + ri(0, 15); if (ri(0, 2)) run(x, PA0, ln, 221); x += ln + 4 + ri(0, 13); }   // the trodden line, in runs
     for (x = ri(0, 8); x < FT; x += 12 + ri(0, 9)) { d = FRONT + ri(0, 2); spray(x, d, 1.2, band(d) - 17); }               // litter kicked to the path's front edge
     for (i = 0; i < 5; i++) { d = 19 + Math.floor(11 * Math.pow(r(), 0.75)); spray(ri(0, FT - 1), d, 1 + (d - 13) / 8, r() < 0.2 ? band(d) + 17 : band(d) - 17); }   // shed sprays
+    for (i = 0; i < 7; i++) { d = ri(30, 70); spray(ri(0, FT - 1), d, 3, r() < 0.3 ? band(d) + 17 : band(d) - 17); }
     for (i = ri(0, 1); i < 2; i++) {                            // a mat of sorrel: trefoils held level, each a low mound a level paler than the duff
       var cx = ri(0, FT - 1), cy = ri(20, 27), rx = ri(5, 10), ry = 1.5 + (cy - 13) / 16, n = Math.floor(rx * ry * 0.7) + 3, pts = [];
       for (j = 0; j < n; j++) { var an = r() * 6.283, ds = Math.sqrt(r()); pts.push([cx + Math.round(Math.cos(an) * ds * rx), cy + Math.round(Math.sin(an) * ds * ry)]); }
@@ -947,6 +1103,310 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       }
     }
     return (floors[T] = new Int16Array(P));
+  }
+  // What the ground is made of where: the wood's duff, the open hill's turf, the shore's sand; each in bands, darker toward us.
+  // ([deep]: the bands' tones once the mist is off them.) By the row down from the lip of the path.
+  var matX = null, EDGES = null;
+  var TURF = [12, 13, 12, 11, 10, 9, 8, 8], SAND = [13, 14, 13, 12, 12, 11, 10, 9], DUFF = [11, 12, 11, 10, 9, 8, 7, 6], DEEP = [0, 0, 2, 2.6, 3, 3.4, 3.8, 3.8];
+  function bandAt(d) { return d < 6 ? 0 : d < FRONT ? 1 : d < 20 ? 2 : d < 24 ? 3 : d < 28 ? 4 : d < 38 ? 5 : d < 52 ? 6 : 7; }
+  function rowSpeed(d) { return d < FRONT ? 1 : 1 + 0.5 * Math.min(13, d - FRONT + 1) / 10; }
+  function ground(cam, deep, qo) {
+    var man = walkerX() + 23, b, d, x, i, o;
+    if (!matX || matX.length !== W) matX = new Uint8Array(W);
+    EDGES = [[-1e9, 0], [worldX(AT.meadow[0]), 1], [worldX(AT.meadow[1]), 0], [worldX(AT.sand[0]), 2], [worldX(AT.sand[1]), 0], [1e9, 0]];
+    for (d = 0; d < GD; d++) {
+      b = bandAt(d); var sp = rowSpeed(d), a = 0;
+      for (i = 0; i < 5; i++) {
+        var e = i === 4 ? W : clamp(Math.round(man + (EDGES[i + 1][0] - cam - man) * sp + 7 * wave(d * 0.3, i + 3) + 5 * hash(d * 7 + i) + (d - 14) * 0.8), a, W), m = EDGES[i][1];
+        var v = Math.max(0, 17 * (m === 1 ? TURF[b] - Math.round(deep * (b > 2 ? 1 : 0)) : m === 2 ? SAND[b] : DUFF[b] - Math.round(deep * DEEP[b])) + qo);
+        for (x = a, o = d * W; x < e; x++) strip[o + x] = v;
+        if (d === 8) for (x = a; x < e; x++) matX[x] = m;
+        a = e;
+      }
+    }
+    for (var ft = Math.floor(cam / FT) - 1; ft <= Math.floor((cam * 1.65 + W) / FT); ft++) {   // what lies on the duff
+      var fp = floorOf(ft);
+      for (i = 0; i < fp.length; i += 5) {
+        d = fp[i + 1]; a = ft * FT + fp[i] - Math.floor(cam * rowSpeed(fp[i + 4])); e = Math.min(W, a + fp[i + 2]); v = fp[i + 3];
+        for (x = Math.max(0, a), o = d * W; x < e; x++) if (matX[x] === 0) strip[o + x] = Math.max(17, strip[o + x] + v);
+      }
+    }
+  }
+  function lay(GR) {                                         // the ground's columns, each slid down or up to where the land is
+    for (var x = 0; x < W; x++) for (var y0 = GR + sh[x], y = Math.max(0, y0), d = y - y0, i = y * W + x; y < H && d < GD; y++, d++, i += W) { buf[i] = strip[d * W + x]; if (NT) cls[i] = 0; }
+  }
+
+  // The hills behind, real skylines from the game (RidgeArt: elevation data), each a flat tone going slowly by, its foot gone
+  // in the fog. In the wood they're low, between the trunks; climbing they come up; out on the top there's ridge behind ridge.
+  var LINES = ART.ridges.map(function (s) {
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', o = new Float32Array(s.length / 2);
+    for (var i = 0; i < o.length; i++) o[i] = (A.indexOf(s[i * 2]) * 64 + A.indexOf(s[i * 2 + 1])) / 80;
+    return o;
+  });
+  var FIRS2 = [0, 0, 1, 0, 1, 2, 1, 0, 0, 1, 0], tops = null, feet2 = null;
+  // each: the line, its speed, where it begins, tone in the wood and in the open, its saddle's row over the ground and its foot's, in the wood and in the open, its height, ragged with firs
+  var HILLS = [
+    { l: 0, sp: 0.035, at: 63, tone: [13.4, 13], r: [70, 122], f: [56, 108], sc: [0.8, 1] },
+    { l: 1, sp: 0.07, at: 217, tone: [12, 10.2], r: [48, 92], f: [30, 76], sc: [0.6, 0.95] },
+    { l: 2, sp: 0.13, at: 330, tone: [10.4, 8], r: [24, 50], f: [4, 30], sc: [0.55, 0.9], firs: 1 },
+    { l: 1, sp: 0.30, at: 700, tone: [12, 11], r: [4, 16], f: [-20, -10], sc: [0.3, 0.5] }];
+  var amt = [];                                             // (how much of each is there)
+  function skyline(u, cam, HZ) {
+    var here = ease(u, 0.135, 0.20) * (1 - ease(u, 0.60, 0.70)), op = ease(u, 0.255, 0.36) * (1 - ease(u, 0.545, 0.625)), n = HILLS.length, i, x;
+    amt = []; if (here <= 0.01) return;
+    var vs = clamp(GROUND / 300, 0.62, 1.12);
+    if (!tops || tops.length !== W * n) { tops = new Int16Array(W * n); feet2 = new Float32Array(W * n); }
+    var sink = (1 - here) * 30;
+    for (i = 0; i < n; i++) {
+      var h = HILLS[i], L = LINES[h.l], N = L.length, off = cam * h.sp + h.at, r = mix(h.r[0], h.r[1], op) * vs - sink * (0.4 + i * 0.2), f = mix(h.f[0], h.f[1], op) * vs - sink * (0.4 + i * 0.2), sc = mix(h.sc[0], h.sc[1], op) * vs;
+      amt[i] = i === 3 ? ease(u, 0.27, 0.35) * (1 - ease(u, 0.55, 0.60)) : clamp(here * 1.6 - i * 0.2, 0, 1);
+      for (x = 0; x < W; x++) {
+        var wx = Math.floor(off + x), c = wx % N, t = HZ - r - L[c] * sc;
+        if (h.firs) t -= FIRS2[Math.floor(hash(wx >> 1) * 11)];
+        tops[i * W + x] = Math.max(0, Math.round(t)); feet2[i * W + x] = HZ - f + 4.5 * wave(wx / 47, 7) + 2 * wave(wx / 15, 8);
+      }
+    }
+  }
+  function hills(u, HZ) {
+    var op = ease(u, 0.255, 0.36) * (1 - ease(u, 0.545, 0.625)), n = amt.length, end = Math.min(H - 1, HZ + 34), i, x, y;
+    for (i = 0; i < n; i++) if (amt[i] > 0) {
+      var tone = mix(HILLS[i].tone[0], HILLS[i].tone[1], op), am = amt[i];
+      for (x = 0; x < W; x++) {
+        var to = end; for (var j = i + 1; j < n; j++) if (amt[j] >= 1) to = Math.min(to, tops[j * W + x]);
+        var ft = feet2[i * W + x], o;
+        for (y = tops[i * W + x], o = y * W + x; y <= to; y++, o += W) {
+          var a = (y - ft + 14) / 18, v = a <= 0 ? tone : a >= 1 ? 15 : tone + (15 - tone) * a;
+          if (am < 1) v = mix(buf[o] / 17, v, am);
+          buf[o] = 17 * lev(v, 2.4, x, y);
+        }
+      }
+    }
+  }
+  // Long thin clouds, the game's four (runs of their body and the shade under it), a level or two up from the sky they're on.
+  function clouds(u, cam, HZ, much) {
+    var m = much * (ease(u, 0.27, 0.36) * (1 - ease(u, 0.56, 0.62)) + ease(u, 0.75, 0.81)); if (m <= 0.02) return;
+    ART.clouds.forEach(function (C, i) {
+      var wide = W + 300, x0 = Math.round((([150, 20, 260, 90][i] + i * 40 - cam * 0.03 - now / 9000) % wide + wide) % wide - 190), y0 = Math.round(HZ * [0.10, 0.27, 0.40, 0.19][i]) + 2;
+      for (var k = 0; k < C.length; k += 4) for (var x = Math.max(0, x0 + C[k]), e = Math.min(W, x0 + C[k] + C[k + 2]), y = y0 + C[k + 1]; x < e; x++) {
+        var o = y * W + x, b = buf[o] / 17, v = Math.min(15, C[k + 3] === 2 ? 15 : 14); if (v > b) { buf[o] = 17 * lev(b + (v - b) * m, 1, x, y); if (NT) cls[o] = 2; }
+      }
+    });
+  }
+
+  // The broad old trees where the wood gives out, and the wind-bent ones by the sea: made once, as pixels off their foot (x, y, a level).
+  var trees = {};
+  function foot(P, x, y, half, ink, lit) {                    // a trunk spreading where it goes into the ground, a short root either side
+    [[6, 0], [4, 1], [2, 2], [1, 3], [1, 4], [0, 5]].forEach(function (f, n) { for (var i = -half - f[0] + (n ? 1 : 0); i <= half + f[0] - 1; i++) P.push(x + i, y - 1 - n, i < -half + 1 ? lit : ink); });
+    [[-1, 5], [1, 4]].forEach(function (d) { for (var i = 0; i < d[1]; i++) P.push(x + d[0] * (half + 5 + i), y - 1 + (i >> 1), ink, x + d[0] * (half + 5 + i), y + (i >> 1), i > 2 ? lit : ink); });
+  }
+  function oakOf(k) {
+    if (trees['o' + k]) return trees['o' + k];
+    if (!FOGT) FOGT = fogTex();
+    var r = rng(k * 811 + 5), P = [], x, y, i, B = [];
+    function u(a, b) { return a + (b - a) * r(); }
+    function limb(x0, y0, x1, y1, w0, w1, bow) {
+      var n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5);
+      for (var i = 0; i <= n; i++) { var t = i / n, w = w0 + (w1 - w0) * t, X = x0 + (x1 - x0) * t + bow * Math.sin(Math.PI * t), Y = y0 + (y1 - y0) * t; for (var j = 0; j < w; j++) P.push(Math.round(X - w / 2 + j), Math.round(Y), j < w * 0.35 ? 8 : 6); }
+    }
+    limb(0, 2, 3, -26, 9, 6, -2); foot(P, 0, 3, 5, 5, 6); limb(2, -20, -24, -44, 4, 2, -3); limb(3, -24, 26, -46, 5, 2, 3); limb(3, -24, 4, -52, 4, 2, 1); limb(-10, -34, -38, -42, 2, 1, 0); limb(16, -38, 44, -42, 2, 1, 0);
+    for (i = 0; i < 26; i++) { var a = u(0, 6.28), q = Math.sqrt(r()); B.push([Math.cos(a) * q * 50 + 2, -58 + Math.sin(a) * q * 17 + Math.abs(Math.cos(a) * q) * 9, u(11, 18), u(7, 10)]); }
+    B.sort(function (p, o) { return p[1] - o[1]; });
+    var holes = []; for (i = 0; i < 5; i++) holes.push([u(-40, 42), u(-66, -46), u(1.2, 2.6)]);
+    for (y = -92; y < -30; y++) for (x = -72; x < 74; x++) {
+      var v = -1, rag = 1.3 * (FOGT[((y * 5 + 900) & 127) * 256 + ((x * 9 + 900) & 255)] - 0.5) + 0.3 * (hash(x * 57 + y * 131) - 0.5);
+      for (i = 0; i < B.length; i++) { var b = B[i], dx = (x - b[0]) / b[2], dy = (y - b[1]) / b[3], q2 = dx * dx + dy * dy + rag; if (q2 < 1) v = dy + 0.35 * dx < -0.45 ? 10 : dy > 0.35 ? 6 : 8; }
+      for (i = 0; i < holes.length; i++) if (Math.hypot(x - holes[i][0], (y - holes[i][1]) * 1.5) < holes[i][2]) v = -1;
+      if (v >= 0) P.push(x, y, v);
+    }
+    return (trees['o' + k] = new Int16Array(P));
+  }
+  function pineOf(k) {
+    if (trees['p' + k]) return trees['p' + k];
+    var r = rng(k * 577 + 21), P = [], pads = [], i, x, y, tall = k ? 112 : 128, out = k ? 34 : 46;
+    function at(t) { return [out * Math.pow(t, 1.9) - 5 * Math.sin(t * 3.14), -tall * t]; }
+    for (i = 0; i <= tall * 2; i++) { var t = i / tall / 2, p = at(t), w = 8 - 5.5 * t + 4 * Math.exp(-t * 26); for (var j = 0; j < w; j++) P.push(Math.round(p[0] - w / 2 + j), Math.round(p[1]) + 2, j < w * 0.3 ? 4 : 2); }
+    [[0.62, -1, 17, 4], [0.70, 1, 22, 4], [0.80, -1, 25, 5], [0.88, 1, 34, 6], [0.97, 0, 38, 7], [1.06, 0, 24, 5]].forEach(function (q) {
+      var p = at(Math.min(1, q[0])), cx = p[0] + q[1] * (q[2] * 0.8) + 6, cy = -tall * q[0]; pads.push([cx, cy, q[2] + r() * 5, q[3]]);
+      if (q[1]) for (var i = 0; i <= 50; i++) P.push(Math.round(p[0] + (cx - p[0]) * i / 50), Math.round(p[1] + 5 * (1 - i / 50)), 2, Math.round(p[0] + (cx - p[0]) * i / 50), Math.round(p[1] + 5 * (1 - i / 50)) + 1, 2);
+    });
+    pads.forEach(function (b, n) {
+      for (y = -b[3] - 2; y <= b[3] + 4; y++) for (x = -b[2] - 4; x <= b[2] + 4; x++) {
+        var X = Math.round(b[0] + x), e = Math.abs(x / b[2]), top = -b[3] * Math.sqrt(Math.max(0, 1 - e * e)) + 1.2 * wave(X / 4, n + 3), bot = b[3] * 0.55 * (1 - e * e) + 2.2 * wave(X / 3.1, n + 40);
+        if (e < 1 && y >= top && y <= bot) P.push(X, Math.round(b[1] + y), y < top + 1.5 ? 4 : 2);
+      }
+    });
+    foot(P, 0, 3, 7, 2, 4);
+    for (i = -11; i <= 10; i++) if (hash(i * 7 + k * 91) < 0.62) P.push(i, 3 + (hash(i * 3 + k) < 0.4 ? 1 : 0), 14);   // a little sand heaped on it
+    return (trees['p' + k] = new Int16Array(P));
+  }
+  function stand(P, x0, y0, from) {                          // one of them where it stands (its rows from [from] down)
+    for (var i = 0; i < P.length; i += 3) { if (from !== undefined && P[i + 1] < from) continue; var X = x0 + P[i], Y = y0 + P[i + 1]; if (X >= 0 && X < W && Y >= 0 && Y < H) { buf[Y * W + X] = 17 * P[i + 2]; if (NT) cls[Y * W + X] = 0; } }
+  }
+
+  // The tall grass (TallGrass.kt, its strokes): tufts and stalks in seed, painted once each in five leans, laid down row by
+  // row, two rows behind them, one over their legs, the rest nearer us. It parts where they go and closes after, and the wind
+  // goes over it.
+  var LEANS = [-1.5, -1.0, -0.62, 0.05, 0.75], strokes = {}, GROWS = [ // foot's row, size, spacing, seed, how many in seed
+    [3, 0.86, 7, 11, 0.12], [9, 1.0, 8, 23, 0.16], [21, 1.1, 8, 37, 0.2], [31, 1.35, 10, 51, 0.3], [44, 1.75, 13, 67, 0.34], [60, 2.0, 15, 83, 0.2]];
+  var GTONE = [[11, 13, 14, 11, 9, 7], [9, 11, 13, 9, 7, 5], [8, 9, 12, 7, 4, 3], [6, 7, 10, 5, 3, 2], [4, 5, 8, 3, 2, 1], [3, 4, 6, 3, 2, 1]];   // (base, body, tip, dark stroke, stalk, head)
+  function stroke(kind, row, z, v, l) {
+    var key = kind + row * 2 + z * 40 + v * 200 + l * 4000, got = strokes[key]; if (got) return got;
+    var g = GROWS[row], sc = g[1] * [0.5, 0.78, 1][z], seed = g[3] + v * 71, lean = LEANS[l], M = {}, i, j, x, y;
+    function rnd(a, b) { return hash(seed * 91 + a * 1301 + (b || 0) * 37); }
+    function put(x, y, k) { x = Math.round(x); y = Math.round(y); if (y >= 0) M[(x + 100) * 200 + y] = k; }
+    function blade(x, len, le, wd, k, tip, s) {
+      var cur = (0.35 + 0.9 * rnd(s, 7)) * (le >= 0 ? 1 : -1) * (0.35 + Math.min(1, Math.abs(le))), up = 1 / Math.sqrt(1 + le * le * 0.75), n = Math.max(3, Math.floor(len * 1.4) + 1), droop = (0.10 + 0.22 * rnd(s, 8)) * Math.min(1, Math.abs(le) + 0.35);
+      for (var i = 0; i <= n; i++) { var t = i / n, w = wd * (1 - t) + 0.6; for (var j = 0; j < Math.max(1, Math.floor(w + 0.5)); j++) put(x + le * len * 0.62 * t + cur * len * 0.34 * t * t + j - (w - 1) / 2, len * up * (t - droop * t * t * t), t > 0.66 ? tip : k); }
+    }
+    if (kind === 0) {
+      var h = 16 * sc, m = (5 + Math.floor(rnd(1) * 4)) * 2, half = 4.6 * sc;
+      for (j = 0; j < m; j++) { var q = (j + 0.5) / m * 2 - 1; blade(q * half, h * (0.62 + 0.30 * rnd(j, 2)) * (1 - 0.42 * q * q), lean + q * 0.34 + (rnd(j, 3) - 0.5) * 0.3, 1.6 * sc, 1, 1, j * 17); }
+      for (y = 0; y < Math.floor(h * 0.42); y++) for (x = -Math.floor(half); x <= half; x++) put(x + lean * y * 0.4, y, v % 3 === 0 && y < h * 0.34 * rnd(x >> 1, 4) ? 0 : 1);
+      for (j = 0; j < 2 + Math.floor(rnd(5) * 2.4); j++) { q = rnd(j, 6) * 2 - 1; blade(q * half * 0.8, h * (0.95 + 0.42 * rnd(j, 7)), lean + q * 0.45, 1.2 * sc, 2, 2, j * 29 + 3); }
+      for (j = 0; j < 1 + v % 2; j++) { q = rnd(j, 9) * 1.6 - 0.8; blade(q * half, h * (0.6 + 0.25 * rnd(j, 10)), lean + q * 0.3 - 0.12, 0.9 * sc, 3, 3, j * 37 + 5); }
+    } else {
+      var kd = v % 5, L = sc * (20 + 7 * rnd(1)) * (kd === 3 ? 0.72 : 1), a = lean * (0.62 + 0.3 * rnd(2)), up2 = 1 / Math.sqrt(1 + a * a * 0.8), n2 = Math.max(4, Math.floor(L * 1.5)), s = a <= 0 ? -1 : 1, X = 0, Y = 0, t, hh;
+      for (i = 0; i <= n2; i++) { t = i / n2; X = a * L * 0.6 * t + s * (0.03 + 0.11 * Math.abs(a)) * L * t * t; Y = L * up2 * (t - 0.06 * t * t * t * Math.min(1, Math.abs(a) + 0.2)); put(X, Y, 4); if (sc >= 1.4) put(X + 1, Y, 4); }
+      if (kd < 3) { var c = Math.floor((6 + kd) * sc); for (i = 0; i < c; i++) { t = i / c; var hx = X + s * (1.2 * t + 2.6 * t * t) * sc * (1 + 0.3 * kd), hy = Y + (6.4 * t - (2.2 + kd) * t * t) * sc, z2 = rnd(i, 3), w2 = (1 - 0.6 * t) * sc; if (i % 2 === 0 || t > 0.7) put(hx, hy, 5); if (z2 < 0.6) put(hx + (0.9 + 1.5 * z2) * w2, hy - (0.4 + z2) * w2, 5); if (z2 > 0.42) put(hx - (0.7 + 1.6 * (1 - z2)) * w2, hy - (0.3 + 1.2 * (1 - z2)) * w2, 5); } }
+      else if (kd === 3) for (i = 0; i < 6 * sc; i++) { t = i / 6 / sc; hh = (1.2 + 1.3 * Math.sin(Math.PI * Math.min(1, t * 1.1))) * sc * 0.8; for (j = 0; j < Math.max(1, Math.floor(hh + 0.5)); j++) put(X + s * t * 1.6 * sc + j - hh / 2, Y + t * 6 * sc - 1, 5); }
+      else for (i = 0; i < 8 * sc; i++) { put(X + a * i * 0.4, Y + i - 2, 5); if (i % 3 < 2) put(X + 1 + a * i * 0.4, Y + i - 2, 5); }
+    }
+    var P = []; for (var k in M) P.push(Math.floor(k / 200) - 100, -(k % 200), M[k]);
+    return (strokes[key] = new Int16Array(P));
+  }
+  function grass(row, cam, GR, there, gust, qo) {
+    var g = GROWS[row], sp = rowSpeed(g[0]), off = cam * sp, step = g[2], T = GTONE[row], man = walkerX() + 23, back = dir > 0 ? -1 : 1;
+    for (var k = Math.floor((off - 40) / step); k <= Math.ceil((off + W + 40) / step); k++) {
+      var x = Math.round(k * step + hash(k * 17 + g[3]) * step * 0.8 - off), wx = man + (x - man) / sp + cam, u = uAt(wx);
+      var y = there(u); if (y <= 0.02) continue;
+      var n = ease(0.62 * wave(wx / 118, g[3]) + 0.38 * wave(wx / 41, g[3] + 1), -0.55, 0.05); if (row >= 4) n = n * 0.7 + 0.2;   // (tall stands and low places)
+      var high = n * y, l = 2, dx = x - man, w = gust(x);
+      if (w > 0.85) l = 0; else if (w > 0.45) l = 1;
+      if (row === 1 || row === 2) {                           // their way through it: pushed over ahead, laid behind, up again after
+        if (dx > -46 && dx < 18) { l = dx > 6 ? 4 : row === 1 ? 1 : 0; high *= row === 1 ? 0.5 : 0.62; }
+        else if (dx * back > 0 && Math.abs(dx) < 110) { var q = 1 - (Math.abs(dx) - 18) / 92; if (q > hash(k * 5 + 1)) { l = q > 0.6 ? 0 : 1; high *= 1 - 0.5 * q; } }
+      }
+      if (high < 0.12) { if (hash(k * 29 + 3) < 0.55 || y < 0.3) continue; high = 0.13; }
+      var z = high > 0.72 ? 2 : high > 0.38 ? 1 : 0, foot = GR + g[0] + Math.round(3 * hash(k * 43 + 9)) + shAt(x, cam), v = Math.floor(hash(k * 61 + 7) * 6), i, P, X, Y;
+      for (P = stroke(0, row, z, v, l), i = 0; i < P.length; i += 3) { X = x + P[i]; Y = foot + P[i + 1]; if (X >= 0 && X < W && Y >= 0 && Y < H) { buf[Y * W + X] = 17 * T[P[i + 2]] + qo; if (FG) fgm[Y * W + X] = 1; } }
+      if (high > 0.3 && hash(k * 83 + 11) < g[4]) for (P = stroke(1, row, z || 1, v, l), i = 0; i < P.length; i += 3) { X = x + 2 + P[i]; Y = foot + P[i + 1]; if (X >= 0 && X < W && Y >= 0 && Y < H) { buf[Y * W + X] = 17 * T[P[i + 2]] + qo; if (FG) fgm[Y * W + X] = 1; } }
+    }
+  }
+
+  // The evening's sun, low ahead of them: a disc in flat rings of light (as the game has it), going down into the sea.
+  function seaLine(HZ) { return HZ - Math.round(48 * clamp(GROUND / 260, 0.8, 1.15)); }
+  function sunAt(u, HZ) { return { x: Math.round(W * 0.64), y: Math.round(seaLine(HZ) - 40 + 84 * clamp((u - 0.76) / 0.17, 0, 1)), a: ease(u, 0.585, 0.70) * (1 - ease(u, 0.90, 0.95)) }; }
+  function sunlight(s) {
+    if (s.a <= 0.02) return;
+    var R = [[88, 1], [60, 1], [36, 4]];                      // (the disc and its rings come up together, out of the fog)
+    for (var i = 0; i < 3; i++) for (var r = R[i][0], y = Math.max(0, s.y - r); y <= Math.min(H - 1, s.y + r); y++) {
+      var h = Math.sqrt(r * r - (y - s.y) * (y - s.y));
+      for (var x = Math.max(0, Math.round(s.x - h)), e = Math.min(W - 1, Math.round(s.x + h)), o = y * W + x; x <= e; x++, o++) { buf[o] = 17 * lev(Math.min(i < 2 ? Math.max(14, buf[o] / 17) : 15, buf[o] / 17 + R[i][1] * s.a), 1.6, x, y); if (NT) cls[o] = 0; }
+    }
+  }
+  // The sea: the water in flat bands from the dark line of it out there, the sun's way across it, swells coming in and breaking
+  // into lace, the last of each running up the sand and back; a headland, two rocks.
+  function sea(u, cam, HZ, s) {
+    var a = ease(u, 0.735, 0.79) * (1 - ease(u, 0.925, 0.965)); if (a <= 0.01) return;
+    var yh = seaLine(HZ), ys = HZ - 9, T = now / 1000, x, y, o, i, v;
+    function put(x, y, l) { if (x >= 0 && x < W && y > yh && y < H) { var o = y * W + x; buf[o] = 17 * lev(mix(buf[o] / 17, l, a), 1.6, x, y); } }
+    var N = LINES[2].length, reach = worldX(0.80) + W * 0.5;   // the headland, dark with trees, running out into it
+    for (x = 0; x < W; x++) {
+      var wx = x + cam * 0.16 + 500, far = ease((W * 0.42 - x) + (worldX(0.84) - cam) * 0.16 - W * 0.05, 0, 90);
+      if (far > 0.02) { var t = Math.round(yh + 3 - far * (10 + LINES[2][Math.floor(wx) % N] * 0.42) - FIRS2[Math.floor(hash(Math.floor(wx) >> 1) * 11)]); for (y = Math.max(0, t); y <= yh + 2; y++) { o = y * W + x; buf[o] = 17 * lev(mix(buf[o] / 17, y > yh + 1 ? 14 : 7, a), 1.6, x, y); if (NT) cls[o] = 0; } }
+    }
+    for (y = yh + 1; y < Math.min(H, HZ + 8); y++) {
+      var p = (y - yh) / (ys - yh);
+      for (x = 0, o = y * W; x < W; x++, o++) {
+        if (NT) cls[o] = 0;
+        if (y <= yh + 2 && buf[o] < 17 * 8.5 && x < W * 0.6) continue;
+        var pw = p + 0.05 * wave((x + cam * 0.2) / 37, y >> 2);
+        v = pw < 0.16 ? 7 : pw < 0.4 ? 8 : pw < 0.72 ? 9 : 10;
+        buf[o] = 17 * (a >= 1 ? v : lev(mix(buf[o] / 17, v, a), 1.6, x, y));
+      }
+    }
+    for (i = 0; i < 9; i++) {                                // long flat strokes of shade and shine lying on it
+      y = yh + 3 + Math.floor(hash(i * 7 + 2) * (ys - yh - 8)); var len = 10 + hash(i * 11) * 26, sx = ((hash(i * 5 + 3) * (W + 80) - cam * (0.1 + 0.3 * (y - yh) / (ys - yh)) - 2 * T) % (W + 80) + W + 80) % (W + 80) - 40;
+      for (x = 0; x < len; x++) put(Math.round(sx + x), y, i % 3 ? 11 : 7);
+    }
+    if (s.a > 0.05) for (y = yh + 1; y < ys; y++) {          // the sun's way
+      var g = Math.floor(T * 1.6), n = 1 + (y - yh > 14 ? 1 : 0); if (hash(y * 31 + 7) < 0.3) continue;
+      for (i = 0; i < n; i++) { var h = hash(y * 131 + g * 17 + i * 53), l = 2 + Math.floor(hash(y * 7 + g + i) * 4), c = s.x + Math.round((h - 0.5) * (8 + (y - yh) * 0.9)); for (x = 0; x < l; x++) put(c + x, y, 15); }
+    }
+    var rk = [[worldX(0.835), 0.22, 15, 11, 7], [worldX(0.915), 0.34, 26, 17, 15]];   // two rocks, the water white about them
+    rk.forEach(function (r, k) {
+      var cx = Math.round(W * 0.8 + (r[0] - cam - W * 0.5) * r[1]), by = yh + r[4]; if (cx < -30 || cx > W + 30) return;
+      for (var x = -r[2]; x <= r[2]; x++) {
+        var e = Math.abs(x) / r[2], t = Math.round(r[3] * Math.pow(1 - Math.pow(e, 1.7), 0.8) + 1.5 * wave((x + 50) / 3.5, k + 9)); for (var j = 0; j <= t; j++) { var X = cx + x, Y = by - j; if (X >= 0 && X < W && Y >= 0) { buf[Y * W + X] = 17 * lev(mix(buf[Y * W + X] / 17, j >= t - 1 && x < r[2] * 0.4 ? 6 : x > r[2] * 0.25 ? 3 : 4, a), 1.6, X, Y); if (NT) cls[Y * W + X] = 0; } }
+        if (wave(x / 4 + T * 0.4, k + 20) > -0.3) put(cx + x, by + 1, 15);
+      }
+    });
+    for (i = 0; i < 4; i++) {                                // the swells
+      var q = (T / 15 + i / 4) % 1, yw = yh + 9 + (ys - yh - 9) * Math.pow(q, 1.35), id = Math.floor(T / 15 + i / 4) * 4 + i;
+      for (x = 0; x < W; x++) {
+        var w = wave((x + cam * 0.4) / 33, id + 60), y1 = Math.round(yw + 1.6 * w), br = wave((x + cam * 0.4) / 17 + id * 3.7, 61) + q * 2.4 - 1.1;
+        if (br < 0) { if (br > -0.5) put(x, y1, 7); continue; }
+        put(x, y1 - 1, 7); put(x, y1, 15); if (q > 0.45 && br > 0.4) put(x, y1 + 1, 14); if (q > 0.72 && br > 0.7) { put(x, y1 + 1, 15); put(x, y1 + 2, 13); }
+      }
+    }
+    var run = 3.4 * Math.sin(T * 0.55), wet = ys + 5;         // the last of it on the sand, and the wet it leaves
+    for (x = 0; x < W; x++) {
+      var e2 = ys + run + 2.2 * wave((x + cam * 0.7) / 29, 71) + wave((x + cam * 0.7) / 9, 72);
+      for (y = ys - 4; y < Math.min(H, HZ + 8); y++) put(x, y, y < e2 - 1 ? 12 : y < e2 + 0.5 ? 15 : y < wet + 2 * wave((x + cam * 0.7) / 40, 73) ? 11 : 13);
+    }
+  }
+
+  // The bank of fog that comes past (FogFront.kt): white behind them first, then in front, up to the brim of his hat.
+  var FOGT = null;
+  function fogTex() {                                         // billows, 256 x 128, meeting themselves at the edges
+    var o = new Float32Array(256 * 128);
+    [[64, 32, 0.5], [32, 16, 0.3], [16, 8, 0.2]].forEach(function (g, n) {
+      for (var y = 0; y < 128; y++) for (var x = 0; x < 256; x++) {
+        var gx = x / g[0], gy = y / g[1], ix = Math.floor(gx), iy = Math.floor(gy), fx = gx - ix, fy = gy - iy, wx = 256 / g[0], wy = 128 / g[1]; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        var K2 = function (a, b) { return hash((a % wx) * 71 + (b % wy) * 1877 + n * 9311); };
+        o[y * 256 + x] += g[2] * mix(mix(K2(ix, iy), K2(ix + 1, iy), fx), mix(K2(ix, iy + 1), K2(ix + 1, iy + 1), fx), fy);
+      }
+    });
+    return o;
+  }
+  function fogOver(x, cam) {                                 // how much of the fog there is at column x, 0 .. 1
+    var c = Math.round(worldX(AT.fog) - 8 - cam), mid = walkerX() + 8; return clamp(1 - (Math.abs(x - mid - (c - mid) * 1.35) - 58 - W * 0.09) / 95, 0, 1);
+  }
+  function fogAt(cam, inFront, brim) {
+    var c = Math.round(worldX(AT.fog) - 8 - cam), mid = walkerX() + 8, x0 = mid + (c - mid) * 1.35, core = 58 + W * 0.09, soft = 95;   // (its middle, a little nearer than the path)
+    if (x0 - core - soft > W || x0 + core + soft < 0) return;
+    if (!FOGT) FOGT = fogTex();
+    var dr = Math.floor(now / 260), ox = Math.floor(cam * 1.35);
+    for (var x = 0; x < W; x++) {
+      var d = Math.abs(x - x0), e = 1 - (d - core) / soft; if (e <= 0) continue; if (e > 1) e = 1;
+      // (in front, it's low from the two of them to where its middle is: there it stands to the brim, and the hat and the ears are out
+      // of it; away from there it goes up, and thins out slowly and unevenly, so it never cuts a trunk across)
+      var by = Math.abs(x - mid + 2), out = Math.max(Math.min(mid - 2, x0) - x, x - Math.max(mid - 2, x0), 0), near = 1 - ease(out, 34, 120), far = ease(by, 34, 96), g = Math.max(0, GROUND + sh[x]);
+      var wx = x + ox + dr * 0.5, wv = 5 * wave(wx / 21, 77), top = inFront ? mix(g - 78, brim, near) + mix(Math.max(0, wv) * 0.3, 15 * wave(wx / 34, 78) + 8 * wave(wx / 11, 79) - 6, far) : g - 118;
+      for (var y = Math.max(0, Math.round(top) - 28), o = y * W + x; y < H; y++, o += W) {
+        var n = FOGT[((y * 2 + 7) & 127) * 256 + ((x + ox + dr) & 255)], b = FOGT[((y * 3 + 40) & 127) * 256 + ((x + ox - dr) & 255)];
+        var t = inFront ? (y - top - mix(3, 34, far) * (n - 0.5)) / mix(5, 42, far) : (y - top - 60 * (n - 0.45)) / 44;
+        if (t <= 0) continue; if (t > 1) t = 1;
+        var k = e * 1.5 - 0.5 + (n - 0.5) * 1.6 * (1 - e * e) + 0.0; k = clamp(k * t, 0, inFront ? 1 : 0.82); if (k <= 0) continue;
+        var goal = 255 - 20 * ease(b, 0.56, 0.68);
+        buf[o] = 17 * lev(mix(buf[o], goal, k) / 17, 1.3, x, y); if (inFront && k > 0.6) fgm[o] = 1;
+      }
+    }
+  }
+
+  // The fern Kumo knows about: standing on the path's near edge over three chanterelles; [open], brushed aside.
+  var hideF = {};
+  function hideFern(open) {
+    if (hideF[open]) return hideF[open];
+    var r = rng(4711), P = [], n = 8;
+    for (var i = 0; i < n; i++) {
+      var ang = -1.15 + 2.3 * (i + 0.5) / n + (r() - 0.5) * 0.1 + (open ? 0.75 : 0), ln = 11.5 + 2.5 * r() - Math.abs(ang), bend = (0.8 + 0.8 * Math.abs(ang)) * (ang >= 0 ? 1 : -1), x = open ? 5 : 1, y = 0;
+      for (var j = 0; j < ln * 2; j++) {
+        var t = j / ln / 2, th = ang + bend * Math.pow(t, 2.1); x += Math.sin(th) * 0.5; y -= Math.cos(th) * 0.5;
+        P.push(Math.round(x), Math.round(y), 85); if (t > 0.2 && t < 0.85) P.push(Math.round(x), Math.round(y) - 1, 119);
+      }
+    }
+    return (hideF[open] = P);
   }
 
   // ---- The wood's sound, the game's own (Sound.kt and its files): off until asked for, nothing fetched till then.
@@ -1041,11 +1501,92 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   }
 
   // ---- The small life along the way, from the game's own tables.
-  function g17(v) { return Math.round(v / 17) * 17; }
   var FLAP = [['X...X', '.XXX.'], ['XXXXX'], ['.XXX.', 'X...X'], ['XXXXX']], FLAPFAR = [['X.X', '.X.'], ['XXX'], ['.X.', 'X.X'], ['XXX']];   // Birds.kt: flap, flap, glide
   var HERMIT = { sit: ['..hh.', '.bbhk', '.bsS.', 'bbss.', 't.l..'], tip: ['.....', '.bhh.', '.bsSk', 'bbss.', 't.l..'], sing: ['...hk', '..bh.', '.bsS.', 'bbss.', 't.l..'],
     tone: { h: 85, k: 51, b: 85, s: 204, S: 153, t: 102, l: 68 } };
   var DIPPER = { sit: ['...kk.', '..kkkb', 'kkkkk.', '.kkk..', '..l...'], dip: ['...kk.', 'k.kkkb', 'kkkkk.', '.kkk..'], stone: ['.ssss..', 'sddddd.'], tone: { k: 64, b: 40, l: 120, s: 132, d: 108 } };
+  // What flies about them, few, each once along the way: the game's own cells (NearAir.kt, InTheAir.kt, World.kt). # black, o white, b a bee's pale band;
+  // x black on what's light and white on what's dark, w a clear wing, gray or white the same way.
+  var TIGER = [['.###....###.', '#oo##..##oo#', '#o#o#..#o#o#', '.#o#o##o#o#.', '..#oo##oo#..', '...#o##o#...', '...#o##o#...', '...##..##...', '..#......#..'], ['.#....#.', '##....##', '#o#..#o#', '#oo##oo#', '.#o##o#.', '.#o##o#.', '.##..##.', '.#....#.'],
+    ['...##.', '..#oo#', '.#o#o#', '.#o#o#', '.#oo#.', '.#oo#.', '.###..', '.#....'], ['...####...', '.##oooo##.', '#oo#oo#oo#', '#o#.##.#o#', '##......##', '#........#']], TBEAT = [], TUP = [];   // open, half, up, down
+  [[1, 2, 0, 3], [1, 2, 0, 3], [1, 2, 0, 3], [0, 0, 0, 0, 0, 0, 0], [1, 2, 0, 3], [1, 2, 0, 3], [0, 0, 0, 0, 0, 0, 0, 0, 0]].forEach(function (b) { b.forEach(function (w) { TBEAT.push(w); }); });
+  (function () { var y = 0, sum = 0, T = [-2.6, 1.2, 2, -1.6]; TBEAT.forEach(function (w, i) { y += T[w] * 0.8 + (w === 0 && TBEAT[i - 1] === 0 ? -0.9 : 0); TUP.push(y); }); TBEAT.forEach(function (w, i) { TUP[i] -= y * (i + 1) / TBEAT.length; sum += TUP[i]; }); for (var i = 0; i < TUP.length; i++) TUP[i] -= sum / TUP.length; })();   // (thrown up at each downstroke, sinking on the glide; and round again)
+  var DARNER = [['.....ww...ww.', '......ww.ww..', '.......www...', 'xxxxxxxxxxxxx', '........xxx.x', '......ww.ww..', '.....ww...ww.'], ['......w...w..', '......ww.ww..', '.......www...', 'xxxxxxxxxxxxx', '........xxx.x', '.......w.w...', '......ww.ww..']];
+  var BEE = [['..ww..', '.##b#.', '###b##', '###b##', '.##b#.'], ['..www.', '.##b#.', '###b##', '###b##', '.##b#.'], ['...ww.', '.##bww', '###b##', '###b##', '.##b#.']];
+  var FEW = [['a.a', '.a.'], ['aaa'], ['.a.', 'a.a'], ['a']], TRILLIUM = { r: ['w...w', '.www.', 'wwyww', '.www.', '..g..', '..g..'], t: { w: 244, y: 200, g: 102 } };
+  var AIR = { tiger: 0.142, flock: 0.226, bee: 0.318 }, flock = { t0: -1, cam: 0, dir: 1 }, dart = { lit: -1 }, bee = { t0: 0 }, blooms = [];
+  function creature(P, x, y, flip, light) {
+    var T = { '#': 17, o: 255, b: 204, x: light ? 255 : 17, w: light ? 255 : 102 };
+    x = Math.round(x) - (P[0].length >> 1); y = Math.round(y) - (P.length >> 1);
+    for (var j = 0; j < P.length; j++) for (var i = 0; i < P[j].length; i++) { var v = T[P[j][flip ? P[j].length - 1 - i : i]]; if (v !== undefined) px(x + i, y + j, v); }
+  }
+  // the swallowtail, over the path between us and them: past as they walk, its wavering its own; stood still, it stays about
+  function tiger(cam, GR) {
+    var q = (cam - AIR.tiger * WT) * 1.3, x = W + 18 - q; if (q < 0 || x < -18) return;
+    var T = now / 1000, k = Math.floor(now / 110) % TBEAT.length, in0 = ease(Math.min(x + 18, W + 18 - x), 0, 46);
+    x += in0 * (13 * Math.sin(T * 0.83) + 7 * Math.sin(T * 1.91 + 1)); var y = GR - 33 + 7 * Math.sin(T * 0.61 + 2) * in0 + 4 * Math.sin(T * 1.37) + TUP[k] - 16 * Math.sin(Math.PI * clamp((x + 18) / (W + 36), 0, 1));
+    creature(TIGER[TBEAT[k]], x, y + shAt(clamp(Math.round(x), 0, W - 1), cam), false);
+  }
+  // the dragonfly at the creek: hung over the water, wings whirring, then all at once somewhere else
+  function darner(cx, GR) {
+    var SL = 1900, n = Math.floor(now / SL), t = (now - n * SL) / 260;
+    function spot(n) { return [cx + 17 + (hash(n * 31 + 5) - 0.5) * 92, GR + (hash(n * 17 + 2) < 0.6 ? 4 + 10 * hash(n * 7) : -52 + 12 * hash(n * 7))]; }
+    var a = spot(n - 1), b = spot(n), s = 1 - Math.pow(1 - clamp(t, 0, 1), 2), x = mix(a[0], b[0], s), y = mix(a[1], b[1], s) + (t > 1 ? 1.2 * Math.sin(now / 400) : 0); if (x < -10 || x > W + 10) return;
+    var sum = 0, of = 0; for (var i = -6; i <= 6; i += 2) for (var j = -3; j <= 3; j += 3) { var X = Math.round(x) + i, Y = Math.round(y) + j; if (X >= 0 && X < W && Y >= 0 && Y < H) { sum += buf[Y * W + X]; of++; } }
+    if (of) dart.lit = sum < of * (dart.lit < 0 ? 128 : dart.lit ? 140 : 114) ? 1 : 0;
+    creature(DARNER[Math.floor(now / 60) & 1], x, y, b[0] < a[0], dart.lit === 1);
+  }
+  // trilliums by the path where the wood gives out, and a bumblebee going from one to the next, a moment on each: always the ones
+  // ahead of him, never over the two of them; the last one passed, it's off
+  function flowers(cam, GR) {
+    for (var i = 0, B = [], n = -1, clear = walkerX() + (dir < 0 ? 104 : 44); i < blooms.length; i++) { var b = blooms[i], x = Math.round(b.x - Math.floor(cam * b.f)), p = [x + 2, GR + b.d - 6 + shAt(x + 2, cam)]; if (x > clear) B.push(p); if (bee.to === i) n = B[B.length - 1] === p ? B.length - 1 : -1; if (x > -8 && x < W + 2) rows(TRILLIUM.r, TRILLIUM.t, x, GR + b.d + shAt(x + 2, cam), false, figQ); }
+    var N = B.length, first = blooms.length - N, t = now - bee.t0, away = [W + 60 + cam, GR - 24];
+    if (N && B[0][0] > W + 40) { bee.to = undefined; return; }
+    if (bee.to === undefined || (bee.to >= 0 ? n < 0 || t > 3100 : N)) {   // (on to the next)
+      if (bee.to === undefined) bee.x = away[0], bee.y = away[1];
+      bee.fx = bee.x; bee.fy = bee.y; bee.to = N ? first + (n < 0 ? Math.min(1, N - 1) : N < 2 ? n : (n + 1 + Math.floor(hash(Math.floor(now)) * (N - 1))) % N) : -1; bee.t0 = now; t = 0; n = N ? bee.to - first : -1;
+    }
+    var c = n < 0 ? away : [B[n][0] + cam, B[n][1]], s = ease(t, 0, 1150), off = Math.sin(Math.PI * s), hop = Math.abs(bee.fx - c[0]) > 4, right = c[0] > bee.fx;
+    bee.x = mix(bee.fx, c[0], s); bee.y = mix(bee.fy, c[1], s);
+    if (t < 1500 && hop) creature(BEE[Math.floor(now / 60) & 1], Math.max(clear - 2, bee.x - cam + off * 3 * Math.sin(now / 130)), bee.y - 5 - 11 * off + 1.6 * Math.sin(now / 170), right);
+    else if (n >= 0) creature(BEE[2], c[0] - cam, c[1] - 2 + (Math.floor(t / 420) % 3 === 1 ? 1 : 0), right);
+  }
+  // the gnats, dancing in the foot of a shaft (InTheAir.kt): just over his head as he goes by; each sinks slowly and is up again
+  function gnats(cam, yE) {
+    var gx = gnatAt.x - cam - 4, him = walkerX() + 24; if (gx < -20 || gx > W + 20) return;
+    for (var i = 0; i < 11; i++) {
+      var v = 0.0011 * (0.5 + 0.6 * hash(i * 7 + 1)), f = (now * v + hash(i * 3)) % 1, y = Math.round(yE - 37 - 15 * (f < 0.75 ? 1 - f / 0.75 : (f - 0.75) / 0.25) + 3 * Math.sin(i * 2.1)), x = gx + 6 * Math.sin(now * 0.0009 * (1 + 0.5 * hash(i)) + i * 1.9) + 1.6 * Math.sin(now * 0.004 + i * 2.7), d = x - him;
+      if (y > yE - 40 && Math.abs(d) < 6) x = him + (d < 0 ? -6 : 6);
+      x = Math.round(x); if (x < 0 || x >= W || y < 0) continue; px(x, y, buf[y * W + x] < 128 ? 255 : 51);
+    }
+  }
+  // a band of small birds through the crowns (its flight: a few beats, wings shut, a dip): off as they come by, gone over by itself
+  function band(cam, tone) {
+    var at = AIR.flock * WT, d = cam - at; if (d < -90 && (flock.t0 < 0 || (now - flock.t0) / 125 * 2.7 > W + 90)) flock.t0 = -1;
+    if (flock.t0 === -1 && d >= 0) { flock.t0 = d < 40 && lastMove > now - 1500 ? now : -2; flock.cam = cam; }
+    if (flock.t0 < 0) return;
+    var n = (now - flock.t0) / 125, i; if (n * 2.7 > W + 90) return;
+    for (i = 0; i < 5; i++) {
+      var k = Math.floor(n + i * 5) % 14, x = -8 - i * 13 - 7 * hash(i * 9) + n * 2.7 - (cam - flock.cam) * 0.4, y = GROUND * 0.24 + 26 * (hash(i * 5 + 2) - 0.5) - n * 0.06 + 3.2 * Math.sin((n + i * 5) / 14 * 6.283), P = FEW[k < 8 ? (k >> 1) % 4 === 3 ? 1 : k >> 1 : 3];
+      rows(P, { a: tone }, x, Math.round(y) + P.length - 1, false);
+    }
+  }
+  // the creek's surface: what stands behind it, upside down and in ragged pieces, a level or two down; and glints that swell and go
+  function shine(cx, d, a, b, GR) {
+    var T = now / 1000, o = d * W, yr = Math.max(0, GR - 3 - d * 5), sway = 3 * wave((d >> 1) * 0.9 + T * 0.6, 91);
+    for (var x = Math.max(0, Math.round(a)), e = Math.min(W - 1, Math.round(b)); x <= e; x++) {
+      var X = clamp(Math.round(cx + 17 + (x - cx - 17) * 0.72 + sway), 0, W - 1), r = buf[yr * W + X];
+      strip[o + x] += r < 100 ? -34 : r <= 176 ? -17 : r >= 250 ? 17 : 0;
+    }
+  }
+  function glints(cx, sunX) {
+    for (var i = 0; i < 10; i++) {
+      var T = now / 1700 + hash(i * 13) * 9, n = Math.floor(T), l = Math.round(4.4 * Math.sin(Math.PI * (T - n))), d = 3 + Math.floor(hash(n * 7 + i * 31) * 25), lo = cx - d * 0.9 + 5, wd = 24 + d * 1.5, sx = lo + hash(n * 11 + i * 17) * wd;
+      if (i < 5 && sunX > lo && sunX < lo + wd) sx = clamp(sunX + (sx - lo - wd / 2) * 0.35, lo, lo + wd);
+      sx = Math.round(sx - l / 2); for (var x = 0; x < l; x++) if (sx + x >= 0 && sx + x < W) strip[d * W + sx + x] = 255;
+    }
+  }
+
   // Mushrooms.kt's kinds, and the bigger pictures for those down on the floor toward us
   var KINDS = {
     chanterelle: { r: ['...CC', 'CCCcC', '.rur.', '..rr.', '..r..'], t: { C: 238, c: 221, r: 204, u: 187 } },
@@ -1070,48 +1611,73 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     }
     if (e < 0.9) { up(-1); up(r[0].length); }
   }
-  // Where they come up: a few along the walk, in the duff before the path (each sliding at its row's speed), growing
-  // as it comes in from the right, up by the time they reach it; scrolled back, down again. None where its row
-  // would meet the creek on screen, nor in the picture at the night's camp.
+  // Where they come up: a few along the walk in the wood's duff before the path (each sliding at its row's speed), growing
+  // as it comes in from the right, up by the time they reach it; scrolled back, down again.
   var shrooms = [];
   function plant() {
     shrooms = [];
-    var end = walked(campA) / S * K, n = clamp(Math.round(end / 170), 3, 7), KN = ['chanterelle', 'bolete', 'fly_agaric', 'chanterelle', 'chanterelle', 'bolete', 'fly_agaric'];   // (the brown boletes on the paler ground by the path)
-    if (campA >= 1e9) return;
-    for (var i = 0; i < n; i++) {
-      var d = [22, 19, 25, 26, 24, 19, 21][i], f = 1 + 0.5 * (d - FRONT + 1) / 10;
-      var x = walkerX() + 78 + hash(i * 29 + 3) * 20 + (i + 0.35 + 0.3 * hash(i * 17 + 5)) * end / n * f;
-      if (things.creek !== undefined) { var meet = things.creek + 17 - (x - things.creek - 17) / (f - 1); if (meet > -70 && meet < W + 70) continue; }
-      if (x - end * f > -12 && x - end * f < W + 12) continue;
-      shrooms.push({ x: x, d: d, f: f, k: KN[i], big: d >= 24 });
-    }
+    [[0.085, 22, 'chanterelle'], [0.175, 19, 'bolete'], [0.222, 25, 'fly_agaric'], [0.29, 24, 'chanterelle'], [0.585, 21, 'bolete'], [0.648, 26, 'fly_agaric'], [0.732, 24, 'chanterelle']].forEach(function (m) {
+      var f = rowSpeed(m[1]); shrooms.push({ x: m[0] * WT * f + walkerX() + 62, d: m[1], f: f, k: m[2], big: m[1] >= 24 });
+    });
+    blooms = [[0, 20], [17, 19], [29, 22], [52, 19], [63, 21], [84, 20]].map(function (b) { var f = rowSpeed(b[1]); return { x: (AIR.bee * WT + b[0]) * f + walkerX() + 60, d: b[1], f: f }; });
   }
   // The hermit thrush (Birds.kt): down onto the tip of a young conifer's bough, a few songs with quiet between, its
   // head tipped at them once; off when they come near, or by itself after a while. It flies in front of the pages,
   // as the heron does; sat, it's among the understory, and a near trunk or a page may pass in front of it.
   var FIRS = 110, bird = { st: 0, t0: 0, k: 0, i: 0, ax: 0, x: 0, y: 0, sung: 0, done: false, y0: 1e9, y1: 1e9 };
-  function nearTrunk(x, cam) {   // a near trunk standing across x (as the layers place them)
-    for (var k = Math.floor((cam + x - 130) / 190); k <= Math.ceil((cam + x + 20) / 190); k++) {
-      var x0 = Math.round(k * 190 + hash(k * 7 + 2026) * 114 - cam), wk = Math.round(50 * (0.6 + hash(k * 13 + 2) * 0.8));
-      if (things.creek !== undefined && x0 + wk > things.creek - cam - 18 && x0 < things.creek - cam + 52) continue;   // (the one left out at the creek)
-      if (x > x0 - 10 && x < x0 + wk + 10) return true;
+  function nearTrunk(x, cam) {   // a near trunk standing across x
+    for (var k = Math.floor((cam + x - 130) / 190); k <= Math.ceil((cam + x + 20) / 190); k++) { var t = trunkAt(2, k); if (t && cam + x > t.x - 10 && cam + x < t.x + t.w + 10) return true; }
+    return false;
+  }
+  // The trunks, each at its own place along its layer (li: far, middle, near), there or not for good. A far one goes by so slowly
+  // that it would still be standing over the hills, or the sea: it comes and goes behind a nearer trunk that passes across it.
+  var LAYERS = [[0.25, 64, 16, 0.66], [0.55, 104, 30, 0.48], [1.0, 190, 50, 0.0]], farSpans = {};
+  function trunkAt(li, k) {
+    var Lr = LAYERS[li], x = k * Lr[1] + hash(k * 7 + li * 1013) * Lr[1] * 0.6, w = Math.round(Lr[2] * (0.6 + hash(k * 13 + li) * 0.8)), T = { x: x, w: w };
+    if (li === 1 && inOpen(x, Lr[0], w)) return null;
+    if (li === 2) {
+      var u = (x + w / 2 - walkerX() - 30) / WT, c = WT + walkerX();
+      if (hash(k * 97 + 62) >= table(TREES, u, 1)) return null;
+      if (x + w > things.creek - 18 && x < things.creek + 52) return null;      // (none standing at the creek's head)
+      if (x + w > things.find - 34 && x < things.find + 30) return null;        // (nor over the fern)
+      if (x + w > c - 44 && x < c + 78) return null;                            // (nor where the camp will be)
+      if (AT.oaks.some(function (o) { return Math.abs(u - o) * WT < 70; })) return null;
     }
+    return T;
+  }
+  function farThere(k, cam) {
+    var A = farSpans[k];
+    if (!A) {
+      var f = trunkAt(0, k), C = [], li, n; A = farSpans[k] = [];
+      for (li = 1; li < 3; li++) for (var sp = LAYERS[li][0], st = LAYERS[li][1], n = -3; n <= (WT * sp + W) / st + 2; n++) {
+        var t = trunkAt(li, n); if (!t || t.w * 0.88 < f.w + 4) continue;
+        var c = (t.x + t.w / 2 - f.x - f.w / 2) / (sp - 0.25), at = f.x + f.w / 2 - c * 0.25; if (at > -4 && at < W + 4) C.push(c);
+      }
+      WOODS.forEach(function (w) {
+        var a = w[0] * WT, b = w[1] * WT, from = (f.x - W) / 0.25, to = (f.x + f.w) / 0.25;
+        if (from < a) from = a < 0 ? -1e9 : Math.min.apply(null, C.filter(function (c) { return c >= a; }).concat(1e9));
+        if (to > b) to = Math.max.apply(null, C.filter(function (c) { return c <= b; }).concat(-1e9));
+        if (from < to) A.push(from, to);
+      });
+    }
+    for (var i = 0; i < A.length; i += 2) if (cam >= A[i] && cam <= A[i + 1]) return true;
     return false;
   }
   // Its bough, found when the page is laid out: the first tip along the walk ahead of them, clear of the big trunks
   // and of the pages, for a fair stretch of walking (the scroll from y0 to y1).
   function roost() {
-    var T = bird, man = walkerX() + 23, R = [], end = Math.min(walked(campA) / S * K * 0.6, 1500), best = 1e9, need = 30, pg = document.querySelectorAll('section.page'), k, i, j;
+    var T = bird, man = walkerX() + 23, R = [], end = Math.min(WT * 0.24, 1500), best = 1e9, need = 30, pg = document.querySelectorAll('section.page'), k, i, j;
     T.y0 = T.y1 = 1e9; if (campA >= 1e9) return;
     for (i = 1; i < pg.length; i++) { var q = pg[i].getBoundingClientRect(); R.push(q.left, q.right, q.top + scrollY, q.bottom + scrollY); }
-    function run(c0, c) { if (c0 >= 0 && c - c0 >= need && c0 < best) { best = c0; T.k = k; T.i = i; T.y0 = lookB + c0 * S / K; T.y1 = lookB + (c - 10) * S / K; } }
+    function run(c0, c) { if (c0 >= 0 && c - c0 >= need && c0 < best) { best = c0; T.k = k; T.i = i; T.y0 = scrollAt(c0); T.y1 = scrollAt(c - 10); } }
     for (; need >= 15 && best === 1e9; need -= 15) for (k = 0; k * FIRS < end * 0.75 + W; k++) {
       if (hash(k * 71 + 9) >= 0.72) continue;
       var tips = firOf(k).tips, wx = k * FIRS + hash(k * 43 + 2) * FIRS;
       for (i = 0; i < tips.length; i += 2) {
+        var clad = grown0(wx + tips[i], -2 - tips[i + 1]);
         for (var c0 = -1, c = 6; c < Math.min(end, best + 40); c += 3) {
-          var x = Math.round(wx - c * 0.75) + tips[i], ok = x >= man + 50 && x <= W * 0.9 && !nearTrunk(x, c);
-          var X = x * S, Y = innerHeight - (H - GROUND - 2 - tips[i + 1]) * S + lookB + c * S / K;   // (where that is on the page)
+          var x = Math.round(wx - c * 0.75) + tips[i], ok = x >= man + 50 && x <= W * 0.9 && !nearTrunk(x, c) && !clad;
+          var X = x * S, Y = innerHeight - (H - GROUND - 2 - tips[i + 1]) * S + scrollAt(c);   // (where that is on the page)
           for (j = 0; ok && j < R.length; j += 4) ok = !(X + 10 * S > R[j] && X - 10 * S < R[j + 1] && Y + 6 * S > R[j + 2] && Y - 12 * S < R[j + 3]);
           if (ok && c0 < 0) c0 = c; else if (!ok) { run(c0, c); c0 = -1; }
         }
@@ -1119,6 +1685,11 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       }
     }
   }
+  function grown0(x, up) {                                    // one of the young wood standing over a place in its own row, so many px up
+    for (var j = Math.floor((x - 260) / MORE[1].step); j <= Math.ceil((x + 60) / MORE[1].step); j++) for (var O = groupOf(1, j), n = 0; n < O.length; n++) { if (O[n][0] === 'log' || !moreThere(1, O[n][0], O[n][1])) continue; var M = moreOf(O[n][0], 1, O[n][2]); if (-M[1] + 4 > up - 8 && Math.abs(O[n][1] - x) < (up > 30 ? M.r : 8)) return true; }
+    return false;
+  }
+  function scrollAt(c) { var y = walkA + c / RATE; return y > findA ? y + findB - findA : y; }   // (the scroll they've walked c px at)
   function thrushSit(y, cam, uoff, ub, quiet) {
     var T = bird, man = walkerX() + 23;
     if (y < T.y0 - 300 || y > T.y1 + 1500) T.done = false;  // (well away again: another day's bird)
@@ -1128,7 +1699,7 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       T.st = 1; T.t0 = now; T.ax = W + 6;
     }
     var tp = firOf(T.k).tips, n = Math.floor((now - T.t0) / 125);   // (the game's frames, eight a second)
-    var bx0 = Math.round(T.k * FIRS + hash(T.k * 43 + 2) * FIRS - uoff) + tp[T.i], by0 = ub + tp[T.i + 1] - 1;   // its feet's row, on the bough
+    var bx0 = Math.round(T.k * FIRS + hash(T.k * 43 + 2) * FIRS - uoff) + tp[T.i], by0 = ub + shAt(bx0, cam) + tp[T.i + 1] - 1;   // its feet's row, on the bough
     if (T.st < 3 && (bx0 < -6 || bx0 > W + 6)) { T.st = 0; T.done = true; return; }   // (the page jumped: it isn't carried along)
     if (T.st === 1) {   // coming down: a fifth of the way that's left, each frame
       var e = Math.pow(0.8, n); T.x = bx0 + (T.ax - bx0) * e; T.y = by0 - 2 - 60 * e;
@@ -1146,7 +1717,7 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   function thrushFly(mist) {   // on the wing, coming or going
     if (bird.st !== 1 && bird.st !== 3) return;
     var s = FLAP[Math.floor((now - bird.t0) / 250) % 4];
-    rows(s, { X: g17(84 + 148 * mist * 0.25) }, Math.round(bird.x) - 2, Math.round(bird.y) + s.length - 1, false);
+    rows(s, { X: q17(84 + 148 * mist * 0.25) }, Math.round(bird.x) - 2, Math.round(bird.y) + s.length - 1, false);
   }
   // Now and then a bird goes through the wood (Birds.kt's fly-bys): flap, flap, glide; a near one dark before the
   // understory, a far one small and pale behind the middle trees. By the clock, by day, down on the path.
@@ -1154,48 +1725,73 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     var slot = Math.floor(now / 26000); if (hash(slot * 91 + 7) > 0.55 || (hash(slot * 13 + 1) < 0.34) !== nearOne) return;
     var n = Math.floor((now - slot * 26000) / 125), go = n * (nearOne ? 4.5 : 2.5), x = Math.round(hash(slot * 5 + 2) < 0.5 ? -6 + go : W + 6 - go);
     if (x < -8 || x > W + 8) return;
-    var s = (nearOne ? FLAP : FLAPFAR)[(n >> 1) % 4], v = nearOne ? g17(84 + 148 * mist * 0.25) : Math.min(g17(176 + 56 * mist * 0.8), g17(sky) - 34);
+    var s = (nearOne ? FLAP : FLAPFAR)[(n >> 1) % 4], v = nearOne ? q17(84 + 148 * mist * 0.25) : Math.min(q17(176 + 56 * mist * 0.8), q17(sky) - 34);
     rows(s, { X: v }, x, Math.round(GROUND * (0.2 + 0.48 * hash(slot * 3 + 9))) + Math.trunc(Math.sin(n * 0.4) * 1.2) + s.length - 1, false);
   }
-  var nd = { s: -1, b: 0, x: 0 }, dip = { flew: -1, x: 0 };
+  var nd = { s: -1, b: 0, x: 0 }, dip = { flew: -1, x: 0 }, seaNear = 0;
 
   function draw() {
-    if (!buf) return;
-    var y = scrollY, atTop = y < firstEnd;
-    var t = clamp(y / Math.max(1, campA + innerHeight * 0.3), 0, 1), d = day(t), hr = t;   // (hr for the sound: t is used again below)
-    var cam = walked(y) / S * K;                            // the wood's x at the left edge
+    if (!buf || !land) return;
+    var y = scrollY, atTop = y < firstEnd, x, yy, i, k;
+    var cam = walkedNow = walked(y), u = clamp(cam / WT, 0, 1);         // the wood's x at the left edge; how far along they are
     var lp = lookB > lookA ? clamp((y - lookA) / (lookB - lookA), 0, 1) : 0;
     var LMAX = H * 3.2, up = 1 - lp * lp * (3 - 2 * lp);          // from the crowns down the trunks to the path
-    var lift = Math.round(LMAX * up);
+    var lift = lift0 = Math.round(LMAX * up); landed = ease(lp, 0.1, 0.65);
     var cp = campB > campA ? clamp((y - campA) / (campB - campA), 0, 1) : 0, camping = y > campA;
-    var L = d.light, sky = mix(L, 232, d.mist * 0.6);
-    // the sky: the mist paler the higher you look, and up in the crowns the light comes down through it in shafts
-    // and low over the ground it lies thickest, a pale band the far trunks are lost in
-    if (skyRow.length !== H) skyRow = new Float32Array(H);
-    var hz = GROUND - 1 + Math.round(lift * RISE[0]), mistK = clamp(d.mist / 0.3, 0, 1);
-    for (var yy = 0; yy < H; yy++) {
-      var high = clamp((lift - yy) / LMAX, 0, 1);
-      var v = mix(lift > 0 ? mix(sky, L, yy / H) : sky, 238, Math.min(1, high * 1.6)), beam = 7 * Math.min(1, high * 4), row = yy * W;
-      if (yy <= hz && yy > hz - 70) v = mix(v, 238, d.mist * 0.9 * (1 - (hz - yy) / 70));
-      if (high <= 0) v = Math.round(v / 17) * 17;                  // (down on the path the air is flat grey, as the game's is: the depth is in the layers)
-      skyRow[yy] = v;
-      if (beam <= 0) { for (var x = 0; x < W; x++) buf[row + x] = v; continue; }
-      for (var x = 0; x < W; x++) {
-        var sx = (x + (lift - yy) * 0.22 + 2000) % 250;         // three shafts and then again, leaning a little
-        buf[row + x] = (sx < 24 || (sx >= 92 && sx < 124) || (sx >= 176 && sx < 192)) ? v + beam : v;
-      }
+    var stage = y > findA && y < findB ? (y - findA) / (findB - findA) : -1;   // (Kumo's find, as far as the page has come)
+    // (left still in the middle of it, the scene plays on by itself to its end, and then they rest there like anywhere; the scroll
+    // takes it up from where it's got to, and back up, it's undone)
+    if (doneY !== null && y < doneY - 2) { doneY = null; if (stage >= 0) played = 1; }
+    if (doneY !== null) stage = -1;
+    else if (stage < 0) played = -1;
+    else {
+      var ft0 = 1 / (F.find.length * 125), dt = Math.min(200, now - playT);
+      if (now - lastMove > 1800) played = Math.min(1, Math.max(played, stage) + dt * ft0);
+      else if (stage > played) played = stage;
+      else if (dir < 0) played = Math.max(stage, played - dt * ft0 * 5);
+      if (played >= 1) { doneY = y; stage = -1; }
     }
+    playT = now;
+    var L = table(DAY, u, 1), mist = table(DAY, u, 2), deep = table(DAY, u, 3), dark = table(DAY, u, 4);
+    var sky = mix(L, 232, mist * 0.6), hr = u, lost = ease(u, 0, 0.09);
+    // the land about them: how far each column's ground is from flat
+    var ci = clamp(Math.round(cam) + HM, 0, land.length - W - 1); viewH = (sums[ci + W] - sums[ci]) / W; raise = Math.round(13 * ease(u, 0.15, 0.22) * (1 - ease(u, 0.58, 0.64)));
+    shMax = 0; for (x = 0; x < W; x++) { sh[x] = Math.round(viewH - land[ci + x]) - raise; if (sh[x] > shMax) shMax = sh[x]; }
+
+    // the sky: the mist paler the higher you look, and up in the crowns the light comes down through it in shafts; down on the
+    // path, flat greys, palest low down
+    var hz = GROUND - 1 + Math.round(lift * RISE[0]), mistK = clamp(mist / 0.3, 0, 1), HZ = GROUND + lift - raise, sT = table(DAY, u, 5), sB = table(DAY, u, 6);
+    var land0 = ease(lift, 0, H), kS = mix(2.2, 1, ease(lift, 0, H * 0.6));      // (both gone by the time the view lands: no change of tone as it does)
+    NT = dark > 0.005; if (NT) cls.fill(1);
+    for (yy = 0; yy < H; yy++) {
+      var high = clamp((lift - yy) / LMAX, 0, 1), v = mix(mix(sky, L, yy / H * land0), 238, Math.min(1, high * 1.6)), beam = 7 * Math.min(1, high * 4), row = yy * W;
+      if (yy <= hz && yy > hz - 70) v = mix(v, 238, mist * 0.9 * (1 - (hz - yy) / 70));
+      if (high > 0) {
+        skyRow[yy] = v; skyLev[yy] = v / 17;
+        for (x = 0; x < W; x++) { var sx = (x + (lift - yy) * 0.22 + 2000) % 250; buf[row + x] = (sx < 24 || (sx >= 92 && sx < 124) || (sx >= 176 && sx < 192)) ? v + beam : v; if (kS > 1) buf[row + x] = 17 * lev(buf[row + x] / 17, kS, x, yy); }   // three shafts and then again, leaning a little
+        continue;
+      }
+      var over = (HZ - yy) / HZ, l = mix(v / 17, mix(sB, sT, ease(over, 0.26, 0.66)), lost);
+      skyLev[yy] = l; skyRow[yy] = 17 * Math.round(l);
+      for (var s0 = 17 * lev(l, kS, 0, yy), s1 = 17 * lev(l, kS, 1, yy), s2 = 17 * lev(l, kS, 2, yy), s3 = 17 * lev(l, kS, 3, yy), o = row, oE = row + W; o < oE; ) { buf[o++] = s0; if (o < oE) buf[o++] = s1; if (o < oE) buf[o++] = s2; if (o < oE) buf[o++] = s3; }
+    }
+    var sun = sunAt(u, HZ);
+    if (lift === 0) { clouds(u, cam, HZ, 1); sunlight(sun); }
+
     // three layers of trunks, the far ones paler (the mist between), each sliding at its own speed both ways; each
     // layer's tone one of the sixteen greys, as the game's are, its bark and edges a step either side
-    var q17 = function (v) { return Math.round(v / 17) * 17; };
     var qo = Math.round((Math.min(L, 206) - 206) / 17) * 17; figQ = Math.max(qo, -51);                 // the game's daylight greys, taken down with the light
-    var farB = 0, midB = 0, feet = [];
-    [[0.25, 64, 16, 0.66], [0.55, 104, 30, 0.48], [1.0, 190, 50, 0.0]].forEach(function (Lr, li) {
+    ground(cam, deep, qo);
+    var wxs0 = walkerX(), tones, farT, feet = [], shadows = [], stood = [];
+    if (lift === 0) skyline(u, cam, HZ); else amt = [];
+    LAYERS.forEach(function (Lr, li) {
       var sp = Lr[0], step = Lr[1], wid = Lr[2], fade = Lr[3];
-      var tone = mix(L - 95, sky, clamp(fade + d.mist * (0.9 - li * 0.3), 0, 0.95)), body = q17(tone);
-      if (li === 0) farB = body = Math.min(body, q17(sky) - 17);          // (far: one level off the air)
-      if (li === 1) { body = Math.min(body, farB - 17); if (body === 153) body = farB >= 187 ? 170 : 136; midB = body; }   // (middle: never Kumo's own grey)
-      if (li === 1 && lift === 0 && !camping && d.dark < 0.3 && !bird.st) flyby(false, d.mist, sky);
+      var tone = mix(L - 95, sky, clamp(fade + mist * (0.9 - li * 0.3), 0, 0.95)) - (li === 2 ? 56 * deep : li === 1 ? 22 * deep : 0), body = toneAt(li, u), was = tones;
+      tones = tile(u, li === 1 ? 300 : 200, function (v) { return toneAt(li, v); }); if (li === 0) farT = tones;
+      if (li === 1 && lift === 0) { hills(u, HZ); sea(u, cam, HZ, sun); }   // (the far trunks are lost in the air behind them)
+      if (li === 1) between(0, cam, tile(u, 300, function (v) { return Math.max(toneAt(0, v) - 17, toneAt(1, v)); }), lift);
+      if (li === 1 && lift === 0 && !camping && dark < 0.1) band(cam, Math.min(body - 51, 119));
+      if (li === 1 && lift === 0 && !camping && dark < 0.1 && !bird.st) flyby(false, mist, sky);
       if (li === 1 && lp > 0.12 && lp < 0.9) {
         // the geese going over (Birds.drawFar: a leader and two lines trailing back, each a body and a wing beating),
         // deep in the wood behind the middle trees, crossing as the view comes down from the crowns
@@ -1209,23 +1805,24 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       }
       var base = GROUND - 1 + li * 2 + Math.round(lift * RISE[li]);     // the layer's floor, on screen
       var tall = H * (2.6 * sp + 0.6 - li * 0.05);                     // (sets the trunks' taper as the path sees them)
+      var off = cam * sp, k0 = Math.floor((off - 60) / step), k1 = Math.ceil((off + W + 60) / step), made = [];
       if (li === 2) {                                                  // between the middle trunks and the near: the understory
         var uoff = cam * 0.75, ub = GROUND + 2 + Math.round(lift * 0.8), UST = 110;   // young conifers, sliding at their own speed
-        for (var uk = Math.floor((uoff - 40) / UST); uk <= Math.ceil((uoff + W + 40) / UST); uk++)
-          if (hash(uk * 71 + 9) < 0.72) dots(firOf(uk), Math.round(uk * UST + hash(uk * 43 + 2) * UST - uoff), ub, midB);
+        for (var uk = Math.floor((uoff - 40) / UST); uk <= Math.ceil((uoff + W + 40) / UST); uk++) {
+          var ux = Math.round(uk * UST + hash(uk * 43 + 2) * UST - uoff), uu = (uk * UST + hash(uk * 43 + 2) * UST - W * 0.45) / 0.75 / WT;
+          if (hash(uk * 71 + 9) < 0.72 * table(TREES, uu, 1) && !inOpen(ux + uoff, 0.75, 14)) dots(firOf(uk), ux, ub + (lift ? 0 : shAt(ux, cam)), was);
+        }
+        shy = body <= 102; between(1, cam, tile(u, 260, youngAt), lift);
         var rb = GROUND - 1 + lift;                                       // the sorrel's rim and the sword ferns behind the path
-        for (var rk = Math.floor((cam - 20) / FT); rk <= Math.floor((cam + W + 20) / FT); rk++) dots(rimOf(rk), Math.round(rk * FT - cam), rb, qo);
-        thrushSit(y, cam, uoff, ub, lift > 0 || camping || d.dark > 0.3);
-        if (lift === 0 && !camping && d.dark < 0.3 && !bird.st) flyby(true, d.mist, sky);
+        for (var rk = Math.floor((cam - 20) / FT); rk <= Math.floor((cam + W + 20) / FT); rk++) { KC = 4; dots(rimOf(rk), Math.round(rk * FT - cam), rb, qo, true, true); KC = 0; }
+        thrushSit(y, cam, uoff, ub, lift > 0 || camping || u > 0.3);
+        if (lift === 0 && !camping && dark < 0.1 && !bird.st) flyby(true, mist, sky);
       }
-      for (var yy = Math.max(0, base); yy < H; yy++) for (var x = 0; x < W; x++) buf[yy * W + x] = mix(tone, L - 40, 0.5);   // its floor
-      var off = cam * sp, k0 = Math.floor((off - 60) / step), k1 = Math.ceil((off + W + 60) / step), made = [];
-      if (lift > 0) { k0--; k1++; }                                        // (a tree off the edge whose boughs reach in)
+      if (lift > 0) { for (yy = Math.max(0, base); yy < H; yy++) for (x = 0; x < W; x++) buf[yy * W + x] = mix(tone, L - 40, 0.5); k0--; k1++; }   // its floor (and a tree off the edge whose boughs reach in)
       for (var k = k0; k <= k1; k++) {
-        var h = hash(k * 7 + li * 1013), wk = Math.round(wid * (0.6 + hash(k * 13 + li) * 0.8));
-        var x0 = Math.round(k * step + h * step * 0.6 - off), xc = x0 + wk / 2;
-        if (li === 2 && things.creek !== undefined && x0 + wk > things.creek - cam - 18 && x0 < things.creek - cam + 52) continue;   // (no near trunk standing at the creek's head)
-        var hOld = -Math.round(-tall * (0.94 + hash(k * 29 + li) * 0.12)), T = null, tip = -1e6, tipH = 0, hF = 0, wS = 0;
+        var tk = trunkAt(li, k); if (!tk || (li === 0 && !farThere(k, cam))) continue;
+        var wk = tk.w, x0 = Math.round(tk.x - off), xc = x0 + wk / 2;
+        var hOld = -Math.round(-tall * (0.94 + hash(k * 29 + li) * 0.12)), T = null, tip = -1e6, tipH = 0, hF = 0, wS = 0, down = lift || !li ? 0 : shAt(xc, cam);
         if (lift > 0) {                                                    // up the trunk: how high it goes, and its crown
           wS = Math.max(2, wk * (1 - 0.88 * Math.pow(H / hOld, 3.2)));
           T = crownOf(li, k, wk, wS);
@@ -1234,20 +1831,36 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
           tip = base - tipH; hF = tipH - T.dF;
         }
         var B = barkOf(li, k, wk);
-        column(B, li, xc, x0, wk, base, hOld, T, tipH, hF, wS, body, tip, base, mistK, Math.max(body, farB + 17), 0);
+        if (li === 0) {                                                    // (gone well above the farthest ridge, where there are hills)
+          farEnd = base + 1 - Math.round(B.lost * mistK);
+          if (amt[0] > 0) { var rt = 1e9; for (i = Math.max(0, x0 - 4); i < Math.min(W, x0 + wk + 4); i++) rt = Math.min(rt, tops[i]); if (rt < 1e9) farEnd = Math.round(mix(farEnd, Math.min(farEnd, rt - 10), ease(amt[0], 0, 0.5))); }
+        }
+        if (li === 2) column(B, li, xc, x0, wk, base, hOld, T, tipH, hF, wS, tones, tip, base, mistK, null, true);
+        else column(B, li, xc, x0, wk, base + down, hOld, T, tipH, hF, wS, tones, tip, base + down + (lift ? 0 : 12), mistK, farT, false);
         if (li === 1) for (var si = 0; si < B.st.length; si += 3) {         // broken stubs, the tip pale
-          var sh = B.st[si], sd = B.st[si + 1], sw = Math.max(2, wk * (1 - 0.88 * Math.pow(sh / hOld, 3.2)));
-          for (var i = 0; i < B.st[si + 2]; i++) {
-            var sx = sd < 0 ? Math.round(xc - sw / 2) - 1 - i : Math.round(xc + sw / 2) + i, sy = base - sh + (i >= 3 ? 1 : 0);
+          var sth = B.st[si], sd = B.st[si + 1], sw = Math.max(2, wk * (1 - 0.88 * Math.pow(sth / hOld, 3.2)));
+          for (i = 0; i < B.st[si + 2]; i++) {
+            var sx = sd < 0 ? Math.round(xc - sw / 2) - 1 - i : Math.round(xc + sw / 2) + i, sy = base + down - sth + (i >= 3 ? 1 : 0);
             px(sx, sy, i < B.st[si + 2] - 1 ? body - 17 : body + 17);
             if (i < B.st[si + 2] - 2) px(sx, sy + 1, body - 34);
           }
         }
-        if (li === 2) feet.push(B, xc, x0, wk, base, hOld, body);           // (its foot stands on the ground: drawn again once that's down)
+        if (li === 2) { feet.push(B, xc, x0, wk, base, hOld, tones); shadows.push([xc, wk * 1.02]); }           // (its foot stands on the ground: drawn again once that's down)
         if (T) made.push(T, x0 + (wk >> 1), tip);
       }
-      for (var i = 0; i < made.length; i += 3) crown(made[i], made[i + 1], made[i + 2], body);   // (after the trunks: a bough across another lies over it)
+      for (i = 0; i < made.length; i += 3) crown(made[i], made[i + 1], made[i + 2], tones);   // (after the trunks: a bough across another lies over it)
     });
+    // the shafts, over the trunks and all behind them; and what drifts in them
+    var GR = GROUND + lift, yE = GR; patches = [];
+    if (u < 0.36 && lift < H * 1.8) for (i = 0; i < beams.length; i++) {
+      var bm = beams[i], bxs = Math.round(bm.x - cam); if (bxs < -30 || bxs > W + 20 + yE * LEAN) continue;
+      shaft(bxs, bm.hw, bm.s, true, yE + (lift ? 0 : shAt(bxs, cam)), lift); if (bxs < W + 40) patches.push([bxs - bm.hw, bxs + bm.hw, bm.s, bm.x]);
+    }
+    sunE = yE + (lift ? 0 : shAt(wxs0 + 14, cam)); if (lift === 0 && (motes.length || patches.length)) dust(cam, yE, now - lastMove, feet, patches.length > 0 && !camping);
+    if (lift === 0) {                                         // the broad trees where the wood ends and begins, the bent ones by the sea
+      AT.oaks.forEach(function (o, n) { var ox = Math.round(worldX(o) - cam); if (ox > -90 && ox < W + 90) { stand(oakOf(n), ox, GROUND + 1 + shAt(ox, cam)); stood.push(oakOf(n), ox, GROUND + 1 + shAt(ox, cam)); } });
+      AT.pines.forEach(function (o, n) { var ox = Math.round(worldX(o) - cam); if (ox > -110 && ox < W + 60) { stand(pineOf(n), ox, GROUND + 3 + shAt(ox, cam)); stood.push(pineOf(n), ox, GROUND + 3 + shAt(ox, cam)); shadows.push([ox, 11, 5]); } });
+    }
     // up in the crowns a needle comes down, turning (View.kt's drawCrownLife), one every fifteen seconds; left
     // behind with the boughs as the view goes down
     if (lift > H * 0.3) {
@@ -1256,134 +1869,142 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
       var ny = nn * 2 - 8 - (nd.b - lift), nx = nd.x + Math.round(3 * Math.sin(nn * 0.2));
       px(nx, ny, 119); if (nn % 4 < 2) px(nx + 1, ny, 136);
     }
-    // the ground (the game's floor): the lip behind the path, the path, the duff in bands darker toward us, and what
-    // lies on it; in front of the path each row slides a little faster than the last, up to the near trunks' speed
-    var GR = GROUND + lift, PA = PATH + lift;
-    for (var yy = Math.max(0, GR); yy < H; yy++) { var v = Math.max(0, band(yy - GR) + qo); for (var x = 0; x < W; x++) buf[yy * W + x] = v; }
-    for (var ft = Math.floor(cam / FT) - 1; ft <= Math.floor((cam * 1.65 + W) / FT); ft++) {
-      var fp = floorOf(ft);
-      for (var i = 0; i < fp.length; i += 5) {
-        var yy = GR + fp[i + 1]; if (yy < 0 || yy >= H) continue;
-        var ad = fp[i + 4], a = ft * FT + fp[i] - Math.floor(cam * (ad < FRONT ? 1 : 1 + 0.5 * (ad - FRONT + 1) / 10)), b = Math.min(W, a + fp[i + 2]), v = Math.max(0, fp[i + 3] + qo);
-        for (var x = Math.max(0, a); x < b; x++) buf[yy * W + x] = v;
+
+    // the grass that's farther than the path, over the ridges' foot
+    var PA = PATH + lift, wxs = walkerX(), gu2 = now / 1000;
+    var tallAt = function (q) { return ease(q, 0.375, 0.415) * (1 - ease(q, 0.505, 0.545)); }, meadow = lift === 0 && u > 0.24 && u < 0.66;
+    var gust = function (x) { return 0.55 * wave((x + cam) / 70 + gu2 * 0.75, 5) + 0.5 * wave((x + cam) / 23 + gu2 * 1.1, 6) + 0.45 * wave(gu2 / 5, 8); };
+    if (meadow) grass(0, cam, GR, function (q) { return Math.max(tallAt(q), 0.35 * ease(q, 0.345, 0.375) * (1 - ease(q, 0.54, 0.562))); }, gust, qo);
+
+    // the ground, laid out flat and then slid, column by column, to where the land is: the lip behind the path, the path,
+    // what's toward us in bands; the near trunks' feet on it, and their roots
+    var cx = Math.round(things.creek - cam); if (cx <= -200 || cx >= W + 200 || lift > 0) cx = -999;
+    if (cx > -999) for (yy = 1; yy < GD; yy++) {              // the creek where it crosses: wider toward us, its banks wandering
+      var wob = Math.round(Math.sin((yy + GROUND + things.creek) * 0.45) * 1.5), a = cx - yy * 0.9 + wob, b = cx + 34 + yy * 0.6 - wob, water = mix(L - 26, 236, 0.22);
+      for (x = Math.max(0, Math.round(a) - 1); x <= Math.min(W - 1, Math.round(b) + 1); x++) {
+        if (x < a || x > b) { strip[yy * W + x] = L - 104; continue; }            // the wet bank
+        var ripple = ((Math.floor(x + cam) + Math.floor(now / 500) * 2 + (yy % 3) * 5) % 13 < 3 && yy % 2 === 0) ? 22 : 0;   // dashes going downstream
+        strip[yy * W + x] = 17 * Math.round((water - yy * 0.7) / 17) + (ripple ? 17 : 0);   // (flat, a level at a time)
       }
+      shine(cx, yy, a, b, GR);
     }
-    for (var i = 0; i < feet.length; i += 7) {                // the near trunks' feet on it, and their roots
-      column(feet[i], 2, feet[i + 1], feet[i + 2], feet[i + 3], feet[i + 4], feet[i + 5], null, 0, 0, 0, feet[i + 6], GR - 12, feet[i + 4], 0, 0, 0);
-      dots(feet[i].rt, feet[i + 2], feet[i + 4], feet[i + 6]);
+    if (cx > -999) glints(cx, sun.a > 0.3 ? sun.x : -1);
+    var A = F.wander, B = F.kumo, flip = dir < 0 && !camping && stage < 0, ox = wxs - 30, dyM = lift ? 0 : shAt(wxs + 23, cam), dyK = lift ? 0 : shAt(wxs - 2, cam), oy = PA + 2 - CH;
+    var idle = now - lastMove, pose = poses(u, cam, idle, y < walkA, camping, stage, dark > 0.3, cx);
+    dim.fill(0); lit0 = false; var ma = table(MORN, u, 3) * (1 - clamp(dark * 4, 0, 1));
+    if (ma > 0.05 && lift < H) { shadeDown(sun, shadows, pose, stage >= 0 ? null : ox, flip, ma, [table(MORN, u, 1), table(MORN, u, 2)]); pools(table(MORN, u, 1)); }
+    var cast = ma > 0.05 ? 0 : sun.a * (1 - clamp(dark * 4, 0, 1)) * (1 - clamp(mist * 3, 0, 1)); if (cast > 0.05) shadeDown(sun, shadows, pose, ox, flip, cast);   // (no shade in the fog)
+    lay(GR);
+    for (i = 0; i < stood.length; i += 3) stand(stood[i], stood[i + 1], stood[i + 2], -9);   // (their feet, on the ground)
+    for (i = 0; i < feet.length; i += 7) {
+      column(feet[i], 2, feet[i + 1], feet[i + 2], feet[i + 3], feet[i + 4], feet[i + 5], null, 0, 0, 0, feet[i + 6], GR - 12, feet[i + 4], 0, null, true);
+      dots(feet[i].rt, feet[i + 2], feet[i + 4], feet[i + 6], true);
     }
-    // the creek where it crosses, and the stepping stones over it
-    var cx = things.creek !== undefined ? Math.round(things.creek - cam) : -999;
-    if (cx > -200 && cx < W + 200) for (var yy = Math.max(0, GR + 1); yy < H; yy++) {   // across the path, wider toward us, its banks wandering
-      var dz = yy - GR, wob = Math.round(Math.sin((yy + things.creek) * 0.45) * 1.5);
-      var a = cx - dz * 0.9 + wob, b = cx + 34 + dz * 0.6 - wob, water = mix(L - 26, 236, 0.22);
-      for (var x = Math.max(0, Math.round(a) - 1); x <= Math.min(W - 1, Math.round(b) + 1); x++) {
-        if (x < a || x > b) { buf[yy * W + x] = L - 70; continue; }            // the wet bank
-        var wx = Math.floor(x + cam), run = Math.floor(now / 500);
-        var ripple = ((wx + run * 2 + (yy % 3) * 5) % 13 < 3 && yy % 2 === 0) ? 22 : 0;   // dashes going downstream
-        buf[yy * W + x] = water + ripple - dz * 0.7;
-      }
-    }
-    // (the game's: farther apart than a stride, so he skips across; each wet, just out of the water, a sheen on its
-    // back, its reflection under it, a pillow of water upstream and a tail down)
+    // (the stepping stones, the game's: farther apart than a stride, so he skips across; each wet, just out of the water, a sheen
+    // on its back, its reflection under it, a pillow of water upstream and a tail down)
     var st0 = 0, stN = 0, crA = 0, crB = -1;
-    if (cx > -200 && cx < W + 200 && lift === 0) {
+    if (cx > -999) {
       var wob = Math.round(Math.sin((PA + 3 + things.creek) * 0.45) * 1.5);
       crA = Math.round(cx - (PA + 3 - GR) * 0.9 + wob); crB = Math.round(cx + 34 + (PA + 3 - GR) * 0.6 - wob);
       st0 = crA + 3 + ((crB - crA - 6) % STONE >> 1);
       for (var sx = st0; sx < crB - 3; sx += STONE, stN++) {
-        for (var i = 1; i <= 3; i++) px(sx + i, PA + 2, 153 + qo);
+        for (i = 1; i <= 3; i++) px(sx + i, PA + 2, 153 + qo);
         px(sx + 1, PA + 2, 170 + qo);
-        for (var i = 0; i < 5; i++) { px(sx + i, PA + 3, 102 + qo); px(sx + i, PA + 4, (i >= 1 && i <= 3 ? 119 : 153) + qo); }
+        for (i = 0; i < 5; i++) { px(sx + i, PA + 3, 102 + qo); px(sx + i, PA + 4, (i >= 1 && i <= 3 ? 119 : 153) + qo); }
         px(sx - 1, PA + 3, 238); px(sx + 5, PA + 4, 238); px(sx + 6, PA + 5, 238);
       }
     }
+    if (u > 0.76 && u < 0.97) tracks(cam, PA, ox, camping);
+    if (meadow) grass(1, cam, GR, tallAt, gust, qo);
+    if (lift === 0) fogAt(cam, false, 0);
 
-    var wxs = walkerX(), here = cam + wxs + 60;           // the walkers' x in the wood
-    if (!fgm || fgm.length !== W * H) fgm = new Uint8Array(W * H); else fgm.fill(0);
-    FG = true;
-    var idle = now - lastMove;
-    if (things.deer !== undefined) {                        // the deer listens; as they come near it steps away
-      var dx = things.deer + deer.off - cam, near = things.deer + deer.off - here;
-      if (near < 50 && near > -30) deer.off += 0.5;
-      if (near > 160) deer.off = Math.max(0, deer.off - 2);
-      var dr = (near < 50 && near > -30) ? (Math.floor(now / 260) % 2 ? ART.deer.step : ART.deer.stand) : (Math.floor(now / 3000) % 3 === 2 ? ART.deer.browse : ART.deer.stand);
-      rows(dr, ART.deer.tone, dx, GR + 2, false);
-    }
-    if (things.slug !== undefined) {                        // the slug: out only while you wait
-      if (idle > 2000 && !still) slug.off -= 0.04;
-      var sr = Math.floor(now / 600) % 2 ? ART.slug.a : ART.slug.b;
-      if (idle > 1500 || slug.off < 0) rows(sr, ART.slug.tone, things.slug + slug.off - cam - 40, PA + 3, false);
-    }
+    var here = cam + wxs + 60;                                // the walkers' x in the wood
+    fgm.fill(0); FG = true;
+    // the deer listens; as they come near it goes on ahead of them, quicker than they do, and out of the picture (and back up, it's undone)
+    var wary = Math.min(40, (W - wxs - 60) * 0.3), ahead = Math.max(0, here + wary - things.deer), dx = Math.round(things.deer + ahead * 1.5 - cam);
+    if (lift === 0 && dx > -60 && dx < W + 10) rows(ahead > 0 ? idle < 450 && Math.floor(ahead * 1.5 / 5) % 2 ? ART.deer.step : ART.deer.stand : Math.floor(now / 3000) % 3 === 2 ? ART.deer.browse : ART.deer.stand, ART.deer.tone, dx, GR + 3 + shAt(dx + 14, cam), ahead > 0 && flip);
+    if (lift === 0 && !camping) things.slugs.forEach(function (s) {   // the slug: out only while you wait
+      var qx = s.x + s.off - cam; if (qx < -30 || qx > W + 10) return;
+      if (idle > 2000 && s.off > -60) s.off -= 0.04;
+      if (idle > 1500 || s.off < 0) rows(Math.floor(now / 600) % 2 ? ART.slug.a : ART.slug.b, ART.slug.tone, qx, PA + 4 + shAt(qx, cam), false);
+    });
     // wander and Kumo
-    var A = F.wander, B = F.kumo, flip = dir < 0 && !camping, ox = wxs - 30, oy = PA + 2 - CH, glass = null, tentAt = null;
-    var dusk = d.dark > 0.3;
+    var glass = null, tentAt = null, dusk = dark > 0.3;
     if (camping) {                                          // the night's camp, as far as the page has come: back up, and it's undone
       var IN = CF.inside, DK = CF.dark, LAST = F.camp.length - 1;
-      var n = cp < 0.6 ? Math.round(cp / 0.6 * IN) : cp < 0.9 ? Math.round(IN + (cp - 0.6) / 0.3 * (DK - 1 - IN)) : Math.round(DK + (cp - 0.9) / 0.1 * (LAST - DK));
+      var out = clamp((y - footY + 150) / 140, 0, 1), n = cp < 0.76 ? Math.round(cp / 0.76 * IN) : Math.round(IN + (cp - 0.76) / 0.24 * (DK - 1 - IN));
+      if (out > 0) n = Math.round(DK + out * (LAST - DK));     // (the tent's lit while there's anything left to read; the light goes out at the very foot)
       var cf = F.camp[n];
       var G = oy + CH - 2;
+      KC = 5;
       if (cells) {                                          // (no tent or light without the figures to go with them)
         drawTent(n, ox + CI.canvas_x0, G);
+        if (n >= CF.unroll0) F.laid.forEach(function (r, j) { for (var c = 0; c < r.length; c++) if (r[c] !== '.') px(ox - 13 + c, G + 1 - F.laid.length + j, 17 * (r.charCodeAt(c) - 97)); });   // (the bags, by Kumo)
         cell(cf.n, ox, oy, false);
         if (cf.glass) glass = [ox + cf.glass[0], oy + cf.glass[1]];
         else if (n >= CF.setdown2 && n < CF.pickL2) glass = [ox + CI.lantern_ground[0] + 1, oy + CI.lantern_ground[1] + 2];
         if (n >= CF.putin2 && n < CF.dark) tentAt = [ox + CI.canvas_x0 + CI.tent_w / 2, G - 8];
         if (n >= CF.dark) glass = null;            // the light out
       }
+      KC = 0;
+    } else if (stage >= 0) {                                // Kumo has stopped and tugs at the lead: he turns, comes back, and there they are
+      if (cells) find(played, ox, oy + dyM, cam, PA);
     } else if (dusk) {                                      // the lantern lit, swinging from his hand
-      var fr = idle < 450 ? ((Math.floor(cam / 2.2) % 8) + 8) % 8 : 0, lf = F.lanternwalk[fr];
+      var lf = F.lanternwalk[idle < 450 ? ((Math.floor(cam / 2.2) % 8) + 8) % 8 : 0];
       if (idle < 450) footfall(cam, true);
-      cell(lf.n, ox, oy, flip);
+      KC = 5; cell(lf.n, ox, oy, flip); KC = 0;
       if (cells) glass = [ox + (flip ? CW - 1 - lf.glass[0] : lf.glass[0]), oy + lf.glass[1]];
     } else {
-      var wf, kf, looking = lp < 0.98, hop = 0, hx0 = 0;
+      var wf = pose.wf, kf = pose.kf, hop = 0, hx0 = 0, looking = y < walkA;
+      if (y >= walkA) find(cam > AT.find * WT || doneY !== null ? 2 : -1, ox, oy, cam, PA);   // (the fern stands there before, and after)
       // over the creek he goes stone to stone (Kumo just wades through, splashing): where his foot is between two
       // stones says where in the skip he is, landing, a beat on the one foot, gathered, off, in the air; stopped, he's
       // stood on the nearest stone, or the bank
-      var foot = ox + (flip ? CW - 1 - 53 : 53), over = stN > 0 && A.skip && foot >= crA - 2 && foot <= Math.max(crB + 2, st0 + (stN - 1) * STONE + 13);
+      var foot = ox + (flip ? CW - 1 - 53 : 53), over = stN > 0 && foot >= crA - 2 && foot <= crB + 2;
       if (idle < 450 && !looking) {
-        var fr = ((Math.floor(cam / 2.2) % 8) + 8) % 8;
-        wf = A.walk[fr]; kf = B.walk[fr];
         if (!over) footfall(cam, false);   // (over the creek: his boot on the stones, below)
         var ha = Math.max(crA, ox + (flip ? CW - 45 : 12)), hb = Math.min(crB, ox + (flip ? CW - 13 : 44));   // water thrown up round Kumo's hooves
-        if (ha <= hb) for (var i = 0; i < 9; i++) px((ha + hb >> 1) - 8 + Math.floor(hash(Math.floor(now / 120) * 19 + i) * 17), PA + 1 - Math.floor(hash(Math.floor(now / 120) * 23 + i + 40) * 6), 246);
-      } else {
-        wf = !looking && idle > 9000 && idle % 9000 < 1800 ? A.lookup[0] : A.stand[0];
-        if (idle < 2500 && !looking) kf = B.stand[0];
-        else { var g = Math.floor(Math.max(0, idle - 2500) / 800) % 6; kf = g < 3 ? B.graze[0] : g === 3 ? B.graze_up[0] : B.chew[g % 2]; }
-        if (idle % 5200 < 600 && kf === B.stand[0]) kf = B.tail[Math.floor(idle / 200) % 3];
+        if (ha <= hb) for (i = 0; i < 9; i++) px((ha + hb >> 1) - 8 + Math.floor(hash(Math.floor(now / 120) * 19 + i) * 17), PA + 1 - Math.floor(hash(Math.floor(now / 120) * 23 + i + 40) * 6), 246);
       }
       // (the skip itself goes in its own time, as it does in the game at his walking pace: the scroll says which stone
       // he's making for, and he springs to it, gathered, off, in the air, down; however slowly the page is turned)
-      if (over && still) { var hk = (((foot - st0 + 1) % STONE) + STONE) % STONE >> 1; if (idle < 450 && !looking) { wf = A.skip[hk]; hop = HOP[hk]; } }   // (stillness asked for: the scroll takes him through the skip)
-      else if (over && foot >= crA - 2 && foot <= crB + 2) {
+      if (over) {
         var best = foot < (crA + crB) / 2 ? crA - 3 : crB + 3, wxm = Math.round(cam);
-        for (var i = 0; i < stN; i++) if (Math.abs(st0 + i * STONE + 2 - foot) < Math.abs(best - foot)) best = st0 + i * STONE + 2;
+        for (i = 0; i < stN; i++) if (Math.abs(st0 + i * STONE + 2 - foot) < Math.abs(best - foot)) best = st0 + i * STONE + 2;
         best += wxm;                                                        // (kept in the wood's own x, so the scroll doesn't drag him)
         if (skipS.to === null) { skipS.from = skipS.to = foot + wxm; skipS.t0 = -1e9; }
         if (best !== skipS.to) { var u0 = clamp((now - skipS.t0) / 460, 0, 1); skipS.from = Math.round(skipS.from + (skipS.to - skipS.from) * u0); skipS.to = best; skipS.t0 = now;
           if (now - hopAt > 300 && Math.abs(best - skipS.from) > 5) { hopAt = now; one('hop-' + (Math.random() * 3 | 0), 0.316, 0.316, 0.94 + Math.random() * 0.12, 0.34); } }   // (his boot landing on the stone)
-        var su = still ? 1 : clamp((now - skipS.t0) / 460, 0, 1);
-        hx0 = Math.round(skipS.from + (skipS.to - skipS.from) * su) - wxm - foot;
-        if (su < 1) { var sk = su < 0.2 ? 3 : su < 0.45 ? 4 : su < 0.75 ? 5 : 0; wf = A.skip[sk]; hop = -Math.round(4 * Math.sin(Math.PI * clamp((su - 0.15) / 0.7, 0, 1))); }
+        var su = clamp((now - skipS.t0) / 460, 0, 1);
+        hx0 = Math.round(skipS.from + (skipS.to - skipS.from) * su) - wxm - foot; if (Math.abs(hx0) > 8) { hx0 = clamp(hx0, -8, 8); skipS.from = foot + wxm + hx0; }   // (never left behind, however fast the page goes)
+        if (su < 1) { wf = A.skip[su < 0.2 ? 3 : su < 0.45 ? 4 : su < 0.75 ? 5 : 0]; hop = -Math.round(4 * Math.sin(Math.PI * clamp((su - 0.15) / 0.7, 0, 1))); }
         else if (idle < 450 && !looking) wf = A.skip[1];
       } else skipS.to = null;
-      cell(kf.n, ox, oy, flip); cell(wf.n, ox + hx0, oy + hop, flip);
+      var lean = looking || pose.down ? 0 : clamp(slopeAt(wxs + 23, cam) * (flip ? 1 : 1) * 13, -2, 2.4);   // into the hill
+      KC = 5; cell(kf.n, ox, oy, flip, 0, lift ? undefined : cam); cell(wf.n, ox + hx0, oy + hop + dyM, flip, lean);
       var hl = kf.halter || B.stand[0].halter, hd = wf.hand;   // the lead, halter to hand, sagging between
-      if (cells && hl && hd) for (var i = 0; i <= 60; i++) {
-        var u = i / 60, lx = hl[0] + (hd[0] - hl[0]) * u, ly = hl[1] + (hd[1] - hl[1]) * u + 3 * 4 * u * (1 - u);
-        px(ox + Math.round((flip ? CW - 1 - lx : lx) + hx0 * u), oy + Math.round(ly + hop * u), 44);
+      if (cells && hl && hd) for (i = 0; i <= 60; i++) {
+        var w = i / 60, lx = hl[0] + (hd[0] - hl[0]) * w, ly = Math.min(CH - 2, hl[1] + (hd[1] - hl[1]) * w + 3 * 4 * w * (1 - w)) + dyK + (dyM - dyK) * w;
+        px(ox + Math.round((flip ? CW - 1 - lx : lx) + hx0 * w), oy + Math.round(ly + hop * w), 44);
       }
+      KC = 0;
     }
 
-    // the mushrooms coming up in the duff, nearer us than the path
-    for (var mi = 0; mi < shrooms.length; mi++) {
-      var mu = shrooms[mi], mx = Math.round(mu.x - Math.floor(cam * mu.f)); if (mx < -8 || mx > W) continue;
+    // the mushrooms coming up in the duff, nearer us than the path; and the one that comes up while they stand
+    for (i = 0; i < shrooms.length; i++) {
+      var mu = shrooms[i], mx = Math.round(mu.x - Math.floor(cam * mu.f)); if (mx < -8 || mx > W || lift > 0) continue;
       if (cx > -999 && mx + 8 > cx - mu.d * 0.9 - 3 && mx < cx + 37 + mu.d * 0.6) continue;   // (never standing in the creek)
-      shroom(mu, mx, GR + mu.d, clamp((W * 0.96 - mx) / (W * 0.42), 0, 1), figQ);
+      shroom(mu, mx, GR + mu.d + shAt(mx + 3, cam), clamp((W * 0.96 - mx) / (W * 0.42), 0, 1), figQ);
     }
-    thrushFly(d.mist);
+    if (grown && lift === 0) {
+      mx = Math.round(grown.x - cam); if (mx < -40 || mx > W + 40) grown = null;
+      else shroom(grown, mx, GR + 23 + shAt(mx + 3, cam), clamp((now - grown.t0) / 4200, 0, 1), figQ);
+    }
+    if (lift === 0 && u > 0.2 && u < 0.5) flowers(cam, GR);
+    if (meadow) { grass(2, cam, GR, tallAt, gust, qo); grass(3, cam, GR, tallAt, gust, qo); grass(4, cam, GR, tallAt, gust, qo); grass(5, cam, GR, tallAt, gust, qo); }
+    if (lift === 0 && gnatAt && u < 0.3) gnats(cam, GR);
+    if (lift === 0 && u < 0.4) tiger(cam, GR);
+    FG = false; thrushFly(mist); FG = true;                    // (behind the pages, never across the words)
     if (cx > -999) {   // the dipper (Game.dipper): bobbing on a stone above the crossing; off low down the water as they reach the bank
       var dpx = cx + 15, dpy = GR + 4;
       if (dpx > W + 4) dip.flew = -1;   // (back before the creek: on its stone again)
@@ -1397,47 +2018,50 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
         var dn = (now - dip.flew) / 125, dsh = FLAP[Math.floor(dn / 2) % 4];
         rows(dsh, { X: 68 }, Math.round(dip.x - cam + dn * 1.5), Math.round(dpy - 3 + dn * 2.2) + dsh.length - 1, false);
       }
-    }
-    if (cx > -999) {                                        // the heron, in the shallows nearer us than the path (in front of them); lifts off as they come up
+      // the heron, in the shallows nearer us than the path (in front of them); lifts off as they come up
       var hx = things.creek + 30, gap = hx - here;
       var gone = hx - cam < -60;                            // (the creek well off the left edge)
       var thr = Math.min(70, Math.max(24, W - wxs - 110));
-      if (gap > (still ? thr : 160)) heron.flew = -1;                       // (back before the creek: it's fishing again)
+      if (gap > 160) heron.flew = -1;                       // (back before the creek: it's fishing again)
       if (heron.flew < 0 && gap < thr && !gone) { heron.flew = now; heron.x = hx; heron.y = H - 4; heron.cam = cam; one('heron', 0.51, 0.33); }   // (its call as it lifts)
       if (heron.flew < 0) { if (!gone)
         rows(trimmed(['stand', 'stand', 'look', 'stand', 'preen', 'stand'][Math.floor(now / 1500) % 6]), ART.heron.tone, hx - cam, H - 4 + lift, false);
-      } else if ((still ? (thr - gap) * 45 : now - heron.flew) < 9000 && cam - heron.cam < 260) {   // (nor carried off down the page by a jump)   // (once flown, it's flown)
-        // (asked for stillness, nothing moves by itself: the scroll carries the flight, forward and back)
-        var e = still ? (thr - gap) * 45 : now - heron.flew, pose = e < 300 ? 'liftdown' : e < 600 ? 'liftup' : ['flyup', 'flymid', 'flydown', 'flymid'][Math.floor(e / 180) % 4];
+      } else if (now - heron.flew < 9000 && cam - heron.cam < 260) {   // (once flown, it's flown; nor carried off down the page by a jump)
+        var e = now - heron.flew, hp = e < 300 ? 'liftdown' : e < 600 ? 'liftup' : ['flyup', 'flymid', 'flydown', 'flymid'][Math.floor(e / 180) % 4];
         var fl = Math.max(0, e - 300);                         // (carried on with the view, so a fast scroll never runs it down)
         // up and back over their heads, across the whole picture and in front of the pages: seen however narrow the window
-        rows(trimmed(pose), ART.heron.tone, heron.x - fl * 0.045 + Math.max(0, cam - heron.cam) - cam, heron.y - fl * 0.042 + lift, e >= 300);
+        rows(trimmed(hp), ART.heron.tone, heron.x - fl * 0.045 + Math.max(0, cam - heron.cam) - cam, heron.y - fl * 0.042 + lift, e >= 300);
       }
     }
+    if (cx > -999) darner(cx, GR);
+    if (lift === 0) fogAt(cam, true, oy + dyM + 11);
 
     // the near sword ferns, the game's (Forest.swordNear): rooted under the picture's foot, a few fronds from one crown,
     // stiff and bending over toward the tip, pinnae in pairs. Nearer than the path, so they pass quicker than it does.
-    var foff = cam * 1.8, FST = 230;
+    var foff = cam * 1.8, FST = 230; ferny = [];
     for (var fk = Math.floor((foff - 60) / FST); fk <= Math.ceil((foff + W + 60) / FST); fk++) {
       if (hash(fk * 53 + 7) < 0.4) continue;
       var fq = 0, frn = function () { return hash(fk * 811 + (fq++) * 131 + 3); };
-      var fcx = Math.round(fk * FST + frn() * FST * 0.7 - foff), qb = H + 8 + Math.floor(frn() * 3) + lift, qn = 4 + Math.floor(frn() * 2);
+      var fwx = fk * FST + frn() * FST * 0.7, fcx = Math.round(fwx - foff), fu = (fwx - W * 0.4) / 1.8 / WT, qb = H + 8 + Math.floor(frn() * 3) + lift, qn = 4 + Math.floor(frn() * 2);
+      if (table(TREES, fu, 1) < 0.6 || Math.abs(fu - AT.fog) < 0.045) continue;     // (only in the wood)
       var lmin = 30 + Math.floor(frn() * 7), lmax = 42 + Math.floor(frn() * 9);
       if (cx > -999 && fcx > cx - 50 && fcx < cx + 90) continue;                 // (none standing in the creek)
-      var atCamp = fcx + foff - walked(campA) / S * K * 1.8;                      // (nor where the camp will be: where it stands that night)
-      if (campA < 1e9 && atCamp > wxs - 110 && atCamp < wxs + 130) continue;
+      var atCamp = fwx - WT * 1.8, atFind = fwx - AT.find * WT * 1.8;             // (nor where the camp will be, or the fern Kumo knows)
+      if ((atCamp > wxs - 110 && atCamp < wxs + 130) || (atFind > wxs - 60 && atFind < wxs + 70)) continue;
+      if (fwx > 0.05 * WT * 1.8 + wxs - 60 && fwx < 0.115 * WT * 1.8 + wxs + 90) continue;   // (nor over them where the page asks to stop)
+      ferny.push(fcx);
       for (var fi = 0; fi < qn; fi++) {
         var ang = -0.7 + 1.4 * (fi + 0.2 + frn() * 0.6) / qn, ql = lmin + Math.floor(frn() * (lmax - lmin + 1));
-        var bend = (0.9 + 0.6 * Math.abs(ang)) * (ang >= 0 ? 1 : -1), qx = fcx, qy = qb;
-        for (var k = 0; k <= ql; k++) {
+        var bend = (0.9 + 0.6 * Math.abs(ang)) * (ang >= 0 ? 1 : -1), qx = fcx, qy = qb, ft1 = deep > 0.5 ? 51 : 85;
+        for (k = 0; k <= ql; k++) {
           var t = k / ql, th = ang + bend * Math.pow(t, 2.2), tx = Math.sin(th), ty = -Math.cos(th);
-          px(Math.round(qx), Math.round(qy), 85);
+          px(Math.round(qx), Math.round(qy), ft1);
           if (k % 2 === 0 && t >= 0.22) {
             var pp = Math.round(3.4 * Math.min(1, (t - 0.16) * 4) * Math.min(1, (1.02 - t) * 2.6));
             for (var sd = -1; sd <= 1; sd += 2) {
-              var nx = -ty * sd, ny = tx * sd, dx = nx + 0.5 * tx, dy = ny + 0.5 * ty, mm = Math.hypot(dx, dy); dx /= mm; dy /= mm;
-              for (var j = 1; j <= pp; j++) px(Math.round(qx + dx * j), Math.round(qy + dy * j), 102);
-              if (pp >= 3 && ny < -0.3) px(Math.round(qx + nx * 1.4 + tx * 1.4), Math.round(qy + ny * 1.4 + ty * 1.4), 102);
+              var nx = -ty * sd, ny = tx * sd, ddx = nx + 0.5 * tx, ddy = ny + 0.5 * ty, mm = Math.hypot(ddx, ddy); ddx /= mm; ddy /= mm;
+              for (var j = 1; j <= pp; j++) px(Math.round(qx + ddx * j), Math.round(qy + ddy * j), ft1 + 17);
+              if (pp >= 3 && ny < -0.3) px(Math.round(qx + nx * 1.4 + tx * 1.4), Math.round(qy + ny * 1.4 + ty * 1.4), ft1 + 17);
             }
           }
           qx += tx; qy += ty;
@@ -1446,50 +2070,136 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
     }
 
     FG = false;
-    // dusk: the dark comes down; the lantern's light falls round it in flat steps. In for the night, the
-    // lantern's in the tent and the tent is the light.
-    if (d.dark > 0) {
-      var src = tentAt || glass, lightOn = !!src && dusk, keep = 1 - d.dark, s0 = src ? src[0] : 0, s1 = src ? src[1] : 0, rk = tentAt ? 1.4 : 1;
-      for (var yy = 0; yy < H; yy++) {
-        var ddy = yy - s1, inRows = lightOn && ddy > -44 && ddy < 44;       // (the light reaches no further than this)
-        for (var x = 0; x < W; x++) {
-          var i = yy * W + x, v = buf[i], lit = 0, ddx = x - s0;
-          if (inRows && ddx > -66 && ddx < 66 && fgm[i] !== 2) {       // (never on a near trunk: it stands in front of the light)
-            var r = Math.hypot(ddx * 0.8, ddy * 1.2) * rk;
-            lit = r < 16 ? 1 : r < 26 ? 0.8 : r < 38 ? 0.6 : r < 52 ? 0.42 : 0;
+    // dusk: the dark comes down in whole greys, the far trunks and the clouds always a step off the sky. The lantern's light is a pool
+    // on the ground, ragged at its near edge, ending at the path's back; above that only the two of them are lit by it, and what
+    // stands at the path, a little. In for the night, the lantern's in the tent and the tent is the light.
+    if (NT) {
+      var src = tentAt || glass, lightOn = !!src && dusk, keep = 1 - dark, sx0 = src ? src[0] : 0, sy0 = src ? src[1] : 0, asleep = camping && !src, cam0 = Math.round(cam), cam1 = Math.round(cam * LAYERS[1][0]);
+      for (yy = 0; yy < H; yy++) {
+        var Sl = skyLev[yy] * keep, S4 = [0, 1, 2, 3].map(function (q) { return Math.max(1, lev(Sl, 3, q, yy)); });   // (a few dots as it turns from one grey to the next)
+        for (x = 0, i = yy * W; x < W; x++, i++) {
+          var c = cls[i], v = buf[i], lit = 0, Sk = S4[x & 3];
+          if (c > 0 && c < 4) { buf[i] = 17 * (c === 1 ? Sk : c === 2 ? Sk + 1 : Math.max(1, Sk - 1)); continue; }
+          if (c === 5) {
+            if (asleep) { buf[i] = yy > 0 && cls[i - W] !== 5 ? 102 : 17; continue; }   // (the light out: dark shapes, a pale edge along their tops)
+            if (tentAt && v >= 205 && v <= 237) continue;       // the tent's own glow
+            if (glass && x >= sx0 - 1 && x <= sx0 && yy >= sy0 - 1 && yy <= sy0 + 1) { buf[i] = 255; continue; }   // the flame
           }
-          if (tentAt && v >= 205 && v <= 237 && Math.abs(x - tentAt[0]) < 24 && Math.abs(yy - tentAt[1]) < 20) continue;   // the tent's own glow
-          buf[i] = Math.round(v * (keep + d.dark * lit) / 17) * 17;      // (the dark in whole greys, flat, as the game's)
+          if (lightOn) {
+            var ddx = x - sx0, gd = yy - GR - sh[x], r2;
+            if (gd >= 0) {
+              gd = Math.max(0, gd - 7 + 2.4 * wave(x / 2.3, 31) + 1.6 * wave(x / 8, 32)); r2 = ddx * ddx / 2900 + gd * gd / 520;
+              lit = r2 < 0.12 ? 0.95 : r2 < 0.34 ? 0.75 : r2 < 0.64 ? 0.55 : r2 < 1 ? 0.36 : 0; if (tentAt) lit *= 0.8;
+            } else if (c === 4) { r2 = ddx * ddx + (yy - sy0) * (yy - sy0) * 0.6; lit = r2 < 900 ? 0.4 : r2 < 2300 ? 0.22 : 0; }
+            if (c === 5) { r2 = ddx * ddx * (tentAt ? 0.4 : 1) + (yy - sy0) * (yy - sy0) * 0.6; lit = r2 < 700 ? 0.85 : r2 < 2600 ? 0.62 : 0.45; if (camping && !(yy && cls[i - W] === 5)) v += 34; }   // (lit along the top)
+          }
+          v = v * (keep + dark * lit) / 17; buf[i] = 17 * Math.max(1, c === 5 ? Math.round(v) : lev(v, 4, x + (c === 6 ? cam1 : cam0), yy));   // (in dots as it turns, and they go by with the trunk they're on)
         }
       }
     }
 
-    // into the panel's 16 greys, ordered-dithered; the strip at the foot goes on the front canvas
-    var data = img.data, fd = fimg.data;
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var v = clamp(buf[y * W + x], 0, 255) / 17, lo = Math.floor(v);
-      var q = (v - lo) * 16 > BAYER[(y & 3) * 4 + (x & 3)] + 0.5 ? lo + 1 : lo;
-      var g = Math.min(255, q * 17), i = (y * W + x) * 4;
-      data[i] = data[i + 1] = data[i + 2] = g; data[i + 3] = 255;
-      fd[i] = fd[i + 1] = fd[i + 2] = g; fd[i + 3] = (y >= GR || fgm[y * W + x]) ? 255 : 0;   // (the front: the ground and whatever stands or flies before the pages)
+    // into the panel's 16 greys, ordered-dithered; what stands before the pages goes on the front canvas: the ground, and them.
+    // On a narrow window the pages would pass behind the two of them, so there they come up out of the mist over his hat instead.
+    var rowV = veiled && !atTop ? (camping ? oy - 2 : oy + Math.min(dyM, dyK) + 1) : 1e9;
+    for (yy = 0, i = 0; yy < H; yy++) {
+      var hid = yy >= rowV ? 16 : yy > rowV - 16 ? 16 - (rowV - yy) : 0, b4 = (yy & 3) * 4;
+      for (x = 0; x < W; x++, i++) {
+        var v = buf[i] / 17, lo = v | 0, q = v - lo === 0 ? lo : (v - lo) * 16 > BAYER[b4 + (x & 3)] + 0.5 ? lo + 1 : lo;
+        var g = (q < 0 ? 0 : q > 15 ? 15 : q) * 17, c = -16777216 | g << 16 | g << 8 | g;
+        out32[i] = c; fout32[i] = yy >= GR + sh[x] || fgm[i] || BAYER[b4 + (x & 3)] < hid ? c : 0;
+      }
     }
     bx.putImageData(img, 0, 0);
     fx.putImageData(fimg, 0, 0);
     front.style.visibility = atTop ? 'hidden' : 'visible';
-    var bg = Math.min(255, Math.round(sky / 17) * 17);
-    document.documentElement.style.setProperty('--day', 'rgb(' + bg + ',' + bg + ',' + bg + ')');
+    var bg = Math.min(255, Math.round(skyRow[0] / 17) * 17);
+    if (bg !== lastBg) { lastBg = bg; document.documentElement.style.setProperty('--day', 'rgb(' + bg + ',' + bg + ',' + bg + ')'); }
     if (sOn) {
       // the beds at the game's levels (Sound.levels): the day's going with the light, nearer up in the crowns; the
       // night's coming; the creek by how near; pulled back inside the lantern's light
-      var dk = clamp(d.dark / 0.85, 0, 1), far = things.creek !== undefined ? Math.abs(things.creek + 17 - here) : 1e9, pool = dusk && !camping ? 1 : 0;
+      var dk = clamp(dark / 0.68, 0, 1), far = Math.abs(things.creek + 17 - here), pool = dusk && !camping ? 1 : 0;
       level((1 - dk) * 0.8 * (1 + 0.4 * lift / LMAX), dk * (1 - 0.35 * pool), clamp(1 - far / 220, 0, 1) * 0.8 * (1 - 0.5 * pool), hr, dk, hr > 0.45, far < 500);
       var over2 = lp > 0.12 && lp < 0.9;   // the geese honking as they go over
       if (over2 && !geese) geese = one('geese', 0.7, 0.7); else if (!over2 && geese) { hush(geese); geese = null; }
     }
   }
+  var lastBg = -1;
+  // Would it be in the picture, a thing [x] along its own layer that goes by at [sp], while they're out in the open?
+  function inOpen(x, sp, wide) { return OPENS.some(function (o) { return (x + wide) / sp > o[0] * WT && (x - W) / sp < o[1] * WT; }); }
+
+  // What the two of them are at. Walking, while the page moves. Stood still: Kumo grazes; a mushroom comes up by the path; he sits
+  // down, then lies back with his hat over his eyes, and Kumo lies down by him. The page moves, and he's up and on.
+  function poses(u, cam, idle, looking, camping, stage, dusk, cx) {
+    var A = F.wander, B = F.kumo, wf = A.stand[0], kf = B.stand[0], creek = cx > -999 && cx > walkerX() - 70 && cx < walkerX() + 60;
+    var may = !looking && !camping && stage < 0 && !dusk && !creek && Math.abs(u - AT.fog) > 0.03, SIT = 14000, LIE = 27000, was = rest.at;
+    rest.at = may && idle > LIE ? 2 : may && idle > SIT ? 1 : 0;
+    if (was && !rest.at) { rest.up = now; rest.from = was; rest.kfrom = rest.kd; }
+    rest.kd = rest.at && idle > 20000 ? clamp(Math.floor((idle - 20000) / 200), 0, 7) : -1;   // (how far down Kumo is)
+    if (may && idle > 6500 && idle < 60000 && !grown && u < 0.76) {
+      var gx = walkerX() + 46 + Math.floor(hash(Math.round(cam)) * 10); while (gx < W - 40 && ferny.some(function (f) { return Math.abs(f - gx) < 42; })) gx += 6;   // (not behind a fern)
+      grown = { x: Math.round(cam) + (gx < W - 40 ? gx : walkerX() - 44), t0: now, k: hash(Math.round(cam) + 5) < 0.4 ? 'chanterelle' : 'fly_agaric', big: true };
+    }
+    if (idle < 450 && !looking) {
+      var fr = ((Math.floor(cam / 2.2) % 8) + 8) % 8, r = now - rest.up; wf = A.walk[fr]; kf = B.walk[fr];
+      if (r < 420) wf = rest.from === 2 && r < 110 ? A.lieback[0] : A.sitdown[clamp(2 - Math.floor((r - 110) / 110), 0, 2)];
+      if (rest.kfrom >= 0 && r < 480) kf = B.kdown[clamp(Math.floor(rest.kfrom * (1 - r / 480)), 0, 7)];   // (Kumo gets up as it lay down)
+      return { wf: wf, kf: kf, down: false };
+    }
+    if (rest.at === 0) {
+      if (!looking && idle > 9000 && idle % 9000 < 1800) wf = A.lookup[0];
+    } else if (rest.at === 1) wf = idle < SIT + 750 ? A.sitdown[Math.floor((idle - SIT) / 250)] : A.sit[0];
+    else wf = idle < LIE + 700 ? A.lieback[0] : A.nap[Math.floor(idle / 1700) % 2];
+    if (rest.at && idle > 20000) kf = idle < 21600 ? B.kdown[clamp(Math.floor((idle - 20000) / 200), 0, 7)] : B.kush[Math.floor(idle / 900) % 5 < 3 ? 1 : 2];
+    else if (idle < 2500 && !looking) { if (idle % 5200 < 600) kf = B.tail[Math.floor(idle / 200) % 3]; }
+    else { var g = Math.floor(Math.max(0, idle - 2500) / 800) % 9; kf = g < 5 ? B.graze[0] : g === 5 ? B.graze_up[0] : g === 8 ? B.ear[0] : B.chew[g % 2]; }
+    return { wf: wf, kf: kf, down: rest.at > 0 };
+  }
+
+  // Kumo's find: the scroll plays it through. [p]: how far (0 .. 1), before it (-1) or after (2).
+  function find(p, ox, oy, cam, PA) {
+    var fx0 = things.find - cam, n = p < 0 ? -1 : p > 1 ? 1e3 : Math.min(F.find.length - 1, Math.floor(p * F.find.length)), at = p >= 0 && p <= 1; if (fx0 < -40 || fx0 > W + 30) return;
+    var st = n < 0 ? 'walk' : n > 900 ? 'walk' : F.find[n][1], y = PA + 3 + shAt(Math.round(fx0), cam), first = 0, open = at && n >= 37 && n < 74 ? 1 : 0;
+    var left = n < 46 ? 3 : n < 55 ? 2 : n < 64 ? 1 : 0;
+    x0 = Math.round(fx0);
+    if (at) cell(F.find[n][0], ox, oy, false);
+    [[-5, 0], [6, 1], [0, 1]].slice(0, left).forEach(function (c) { shroom({ k: 'chanterelle', big: true }, x0 + c[0] - 2, y + c[1], 1, figQ); });
+    var P = hideFern(open); for (var i = 0; i < P.length; i += 3) px(x0 + P[i], y + 2 + P[i + 1], Math.max(17, P[i + 2] + figQ));
+  }
+  var x0 = 0, ferny = [], played = -1, playT = 0, doneY = null;      // (doneY: where the page was when the find had played itself out)
+
+  // The two of them's prints in the sand, behind them.
+  function tracks(cam, PA, ox, camping) {
+    var a = worldX(AT.sand[0]) + 14, b = Math.min(worldX(AT.sand[1]) - 10, cam + ox + 52), qo = Math.round((Math.min(200, 206) - 206) / 17) * 17;
+    for (var k = Math.ceil(Math.max(a, cam - 4) / 9); k * 9 < b; k++) {
+      var x = Math.round(k * 9 - cam); px(x, PA + 1 + (k & 1), 170); px(x + 1, PA + 1 + (k & 1), 187);
+      if (k * 9 < cam + ox + 14) { px(x + 4, PA - 1 + (k & 1) * 2, 187); px(x + 6, PA - 1 + (k & 1) * 2, 187); }
+    }
+  }
+
+  // The sun's shade along the ground, toward us and away from it. In the evening it's low ahead, and every trunk and the two of them
+  // throw theirs fanned out from it; in the morning ([way]: so many px aside a row, so many rows to a px of height) it's behind
+  // them, and the trunks' lie long across the path, all one way, drawing in toward noon till there's only a little under each.
+  function shadeDown(sun, trunks, pose, ox, flip, a, way) {
+    shade.fill(0); var K3 = 0.0068, i, d, x;
+    function line(xf, w, d0, d1) {
+      for (var d = d0; d < d1 && d < GD; d++) {
+        var c = way ? xf + way[0] * (d - d0) : xf + (xf - sun.x) * K3 * (d - d0), ww = w * (1 + d * 0.006), l = c - ww / 2, r = c + ww / 2;
+        for (var x = Math.max(0, Math.round(l)), e = Math.min(W, Math.round(r)); x < e; x++) shade[d * W + x] = 1;
+      }
+    }
+    trunks.forEach(function (t) { if (t[0] > -160 && t[0] < W + 160) line(t[0], t[1], t[2] || 2, GD); });
+    if (way) AT.oaks.forEach(function (o) { var c = worldX(o) - Math.round(walkedNow) + 6 + way[0] * 8; if (c > -90 && c < W + 90) for (d = 1; d < 18; d++) { var z = (d - 8.5) / 9, h = 50 * Math.sqrt(1 - z * z) + 5 * wave(d / 1.7, 17); for (x = Math.max(0, Math.round(c - h)); x < Math.min(W, c + h); x++) if (hash((x + Math.round(walkedNow) >> 2) * 7 + (d >> 1) * 131) > 0.1) shade[d * W + x] = 1; } });   // (an oak's: a pool of it under the crown, light let through)
+    if (lift0 === 0) for (x = 0; x < W; x++) { for (var n = 0, k = -2; k <= 2; k++) if (x + k >= 0 && x + k < W) n += shade[14 * W + x + k]; dim[x] = n / 5; }   // (what of it lies where they walk: it comes over them too)
+    lit0 = lift0 === 0;
+    if (cells && ox !== null) [[pose.kf, 0], [pose.wf, 1]].forEach(function (f) {
+      for (var P = part(f[0].n), i = 0, tall = way ? way[1] : 0.62; i < P.length; i += 3) { var up = CH - 1 - P[i + 1], d = 14 + Math.round(up * tall), X = ox + (flip ? CW - 1 - P[i] : P[i]); X = Math.round(way ? X + way[0] * (d - 14) : X + (X - sun.x) * K3 * (d - 14) * 1.2); if (d < GD && X >= 0 && X < W) { shade[d * W + X] = 1; if (up * tall % 1 > 0.3 && d + 1 < GD) shade[d * W + W + X] = 1; } }
+    });
+    for (i = 0; i < shade.length; i++) if (shade[i]) { var v = strip[i]; strip[i] = Math.max(17, 17 * lev(v / 17 - (way ? v < 128 ? 0.6 : 1 : 3) * a, 2, i % W, i / W | 0)); }
+  }
+  var lift0 = 0, walkedNow = 0;
 
   var ticking = false;
-  function frame(ts) { ticking = false; now = ts || performance.now(); draw(); if (!still && !document.hidden && now - wake < 60000) schedule(); }
+  function frame(ts) { ticking = false; now = ts || performance.now(); draw(); if (!document.hidden && now - wake < 60000) schedule(); }
   var timer = 0;
   function schedule() {                                     // about 8 frames a second, as slow as the game
     if (ticking) return; ticking = true;
@@ -1498,13 +2208,27 @@ figs.forEach(function (i) { i.dataset.altEn = i.alt; });
   var cue = document.querySelector('.cue');
   addEventListener('scroll', function () {
     var y = scrollY; if (cue && y > innerHeight * 0.3) { cue.classList.add('gone'); } if (y !== lastY) { dir = y > lastY ? 1 : -1; lastY = y; lastMove = wake = performance.now(); }
-    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    clearTimeout(timer); if (!asked) { asked = ticking = true; requestAnimationFrame(function (t) { asked = false; frame(t); }); }   // (at once, whatever the slow clock is at)
   }, { passive: true });
+  var asked = false;
   addEventListener('resize', function () { size(); draw(); });
-  // the pages changing height (the other language, a font, a late picture) moves everything measured from them
+  // the pages changing height (a font, a late picture) moves everything measured from them
   if (window.ResizeObserver) new ResizeObserver(function () { place(); draw(); }).observe(document.querySelector('main'));
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake = performance.now(); schedule(); } });
-  size(); lastMove = -1e9; now = performance.now(); draw(); if (!still) schedule();
+  // what's drawn once and kept (the grass's strokes, the bark, the trees, the fog's billows), made ahead a little at a time
+  // while the page is being read, so nothing has to be made in the middle of a step
+  var todo = [function () { FOGT = FOGT || fogTex(); }, function () { oakOf(0); }, function () { oakOf(1); }, function () { pineOf(0); }, function () { pineOf(1); }];
+  function ahead(li, sp, step, wid) { for (var k = -1; k <= (WT * sp + W) / step + 1; k++) (function (k) { todo.push(function () { barkOf(li, k, Math.round(wid * (0.6 + hash(k * 13 + li) * 0.8))); }); })(k); }
+  function make() {
+    var t0 = performance.now(); while (todo.length && performance.now() - t0 < 4) todo.shift()();
+    if (todo.length) setTimeout(make, 40);
+  }
+  size(); now = performance.now(); lastMove = now - 3000; draw(); schedule();
+  ahead(1, 0.55, 104, 30); ahead(2, 1, 190, 50);
+  for (var q = 0; q < 1000; q++) (function (q) { var row = q % 6, l = (q / 6 | 0) % 5, v = (q / 30 | 0) % 6, z = q / 180 | 0; if (q < 540) todo.push(function () { stroke(0, row, z, v, l); if (z) stroke(1, row, z, v, l); }); })(q);
+  for (q = 0; q <= (WT * 1.65 + W) / FT + 1; q++) (function (q) { todo.push(function () { floorOf(q); rimOf(q); firOf(q); }); })(q);
+  MORE.forEach(function (G, r) { for (var j = -2; j <= (WT * 0.8 * G.sp + W) / G.step; j++) (function (j) { todo.push(function () { groupOf(r, j).forEach(function (o) { if (o[0] === 'log') logOf(o[2]); else moreOf(o[0], G.z, o[2]); }); }); })(j); });
+  setTimeout(make, 600);
 })();
 </script>
 </body>
