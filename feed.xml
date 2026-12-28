@@ -4,8 +4,26 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-28T11:29:31Z</updated>
+  <updated>2026-12-28T19:37:40Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Pictures 0.8.37</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.37"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.37</id>
+    <updated>2026-12-28T19:37:40Z</updated>
+    <content type="text"># Pictures 0.8.37
+
+- A folder whose pictures only just fit the page (six, two across) kept showing and hiding its scrollbar without stopping. They now fill the page and stay still</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.83</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.83"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.83</id>
+    <updated>2026-12-28T15:46:41Z</updated>
+    <content type="text"># Messaging 1.35.83
+
+- When you pick a group for a new message, its people are now listed in order of their first names</content>
+  </entry>
   <entry>
     <title>Audio Reader 1.3.86</title>
     <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.86"/>
@@ -334,15 +352,6 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - In the day view, a place name too long for its line now ends in &quot;…&quot;, so you can tell there is more of it.</content>
   </entry>
   <entry>
-    <title>Messaging 1.35.77</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.77"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.77</id>
-    <updated>2026-12-23T22:10:56Z</updated>
-    <content type="text"># Messaging 1.35.77
-
-- On MuditaOS, the settings for buttons on a notification are left out: its panel never shows those buttons. On other systems they are where they were.</content>
-  </entry>
-  <entry>
     <title>Music Box 2.18.63</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.63"/>
     <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.63</id>
@@ -621,20 +630,6 @@ Atlas 0.1.30: nothing is cut off when the phone&#x27;s text is large.
 - The Outbox no longer says Not sent about a mail the server may already have
 - Folder settings say when push is waiting for the alarms permission, and open the page that allows it
 - Text follows the phone&#x27;s own font
-- A button label too long for one line now takes a second line instead of being cut
-- The menu over selected text shows every action, also when they do not fit in one row</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.38</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.38"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.38</id>
-    <updated>2026-12-22T21:47:51Z</updated>
-    <content type="text"># Feeds 0.6.38
-
-- A web link in a story opens inside Feeds, and a footnote moves to its place in the story
-- On a phone with a browser, a story has an Open in browser button at its foot
-- Code and the current transcript line stay readable in the dark theme
-- Chapter times past an hour stay whole in a wide phone font
 - A button label too long for one line now takes a second line instead of being cut
 - The menu over selected text shows every action, also when they do not fit in one row</content>
   </entry>
