@@ -4,8 +4,23 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-30T22:48:00Z</updated>
+  <updated>2026-12-30T23:20:31Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.85</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.85"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.85</id>
+    <updated>2026-12-30T23:20:31Z</updated>
+    <content type="text"># Messaging 1.35.85
+
+- Desktop Sync: start a group from the computer, on Signal or as a text, and for a Signal group see who is in it, rename it, add people or leave
+- Desktop Sync: save a new number, or a contact card somebody sent, to the phone&#x27;s contacts
+- Desktop Sync: edit a Signal message you sent, start a Signal poll, vote in one and end your own
+- Desktop Sync: record a voice message with the computer&#x27;s microphone, and let the computer notify you of new messages. Browsers allow both only with Settings, Desktop Sync, Use HTTPS switched on
+- Desktop Sync: every photo and file of a chat in one panel, a line for each day, three text sizes, and the unread count in the tab
+- Desktop Sync: emoji show in Safari
+- Signal: a computer that was unlinked no longer counts as another device</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.66</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.66"/>
@@ -847,20 +862,6 @@
     <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.48</id>
     <updated>2026-12-30T01:19:26Z</updated>
     <content type="text"># Level 0.1.48
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Go 1.2.34</title>
-    <link href="https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.34"/>
-    <id>https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.34</id>
-    <updated>2026-12-30T01:17:54Z</updated>
-    <content type="text"># Go 1.2.34
 
 - The line under the title is as thick as in Mudita&#x27;s own apps
 - On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
