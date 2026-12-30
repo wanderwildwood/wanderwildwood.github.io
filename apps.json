@@ -19,13 +19,13 @@
    "name": "Messaging",
    "summary": "SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer so you can text from a keyboard.",
    "core": true,
-   "versionName": "1.35.83",
-   "versionCode": 10350083,
-   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.83/kotozute.apk",
-   "sha256": "8d4c1f3adddacbc2b25d223da9c80ae87bc4ccf9454d0eae342c2a4454fdfada",
+   "versionName": "1.35.84",
+   "versionCode": 10350084,
+   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.84/kotozute.apk",
+   "sha256": "ed749172a5e26ccc3c935ab8a3a582aa14197b8cc2d71f1db40118940cd40354",
    "certSha256": "f4adf9a4ba3644c7ee15e0fb3619bd9c6f25073acd36d69d3bad9cd7f1a2fbcf",
    "minSdk": 26,
-   "size": 60184697
+   "size": 60793617
   },
   {
    "package": "com.wanderwildwood.enishi",
@@ -175,26 +175,26 @@
    "name": "Music Box",
    "summary": "A music player for a folder of your own music, a music server you run, internet radio and YouTube Music.",
    "core": true,
-   "versionName": "2.18.64",
-   "versionCode": 138,
-   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.64/jimeikin.apk",
-   "sha256": "d44a8b41e42aaec9d42e419489e85e7abcfddc970d1778a38762b739a86e5225",
+   "versionName": "2.18.65",
+   "versionCode": 139,
+   "apk": "https://github.com/wanderwildwood/jimeikin/releases/download/v2.18.65/jimeikin.apk",
+   "sha256": "ded37be846e87660b0bc0d54a28fbcc61450cd6617a8fea9d43cfe2135e58093",
    "certSha256": "1c65d9181220aa301ee081d172afad194763712ae9e0da634f6596ae1e20764f",
    "minSdk": 28,
-   "size": 10399489
+   "size": 10442225
   },
   {
    "package": "com.wanderwildwood.kirinuki",
    "name": "Feeds",
    "summary": "Feeds and podcasts in one.",
    "core": true,
-   "versionName": "0.6.38",
-   "versionCode": 91,
-   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.38/kirinuki.apk",
-   "sha256": "023d80f9f1f60c8f7d569aabb44f2f627656d68a8c63030f28d0531fd1e38efa",
+   "versionName": "0.6.39",
+   "versionCode": 92,
+   "apk": "https://github.com/wanderwildwood/kirinuki/releases/download/v0.6.39/kirinuki.apk",
+   "sha256": "99141d0802fcb70a2fbc832638c48b1f36f782cf367ad68c6721eaa01fe02dac",
    "certSha256": "bbbc92440c2333077deca468c24b98cec426626be04f49daef1a4f284fd464af",
    "minSdk": 29,
-   "size": 33051847
+   "size": 33102327
   },
   {
    "package": "com.wanderwildwood.jibiki",
