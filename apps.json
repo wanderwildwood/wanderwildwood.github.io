@@ -19,13 +19,13 @@
    "name": "Messaging",
    "summary": "SMS, MMS and Signal in one inbox, and a page your phone serves to your own computer so you can text from a keyboard.",
    "core": true,
-   "versionName": "1.35.80",
-   "versionCode": 10350080,
-   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.80/kotozute.apk",
-   "sha256": "e45d386b14acc9eac26a4592fb9d19de5567b18dd41df3a3a8bfe22aaec0ad1f",
+   "versionName": "1.35.83",
+   "versionCode": 10350083,
+   "apk": "https://github.com/wanderwildwood/kotozute/releases/download/v1.35.83/kotozute.apk",
+   "sha256": "8d4c1f3adddacbc2b25d223da9c80ae87bc4ccf9454d0eae342c2a4454fdfada",
    "certSha256": "f4adf9a4ba3644c7ee15e0fb3619bd9c6f25073acd36d69d3bad9cd7f1a2fbcf",
    "minSdk": 26,
-   "size": 60135361
+   "size": 60184697
   },
   {
    "package": "com.wanderwildwood.enishi",
@@ -84,10 +84,10 @@
    "name": "Pictures",
    "summary": "The pictures on the phone, by folder, a page at a time.",
    "core": true,
-   "versionName": "0.8.36",
-   "versionCode": 61,
-   "apk": "https://github.com/wanderwildwood/garo/releases/download/v0.8.36/garo.apk",
-   "sha256": "695f1ff71f2fae24ca94676be992d0cd601060d870100d3efbee5f9168bdf396",
+   "versionName": "0.8.37",
+   "versionCode": 62,
+   "apk": "https://github.com/wanderwildwood/garo/releases/download/v0.8.37/garo.apk",
+   "sha256": "01bf78dc23c05c358798d43d38c9c20a1084fb011ae0243d7530bd24a4c76dd6",
    "certSha256": "fb01c054c1e349eb5df5937c7e6c4968824dd719ada7566342dfcb1a562d96c5",
    "minSdk": 31,
    "size": 3785788
@@ -253,13 +253,13 @@
    "name": "Audio Reader",
    "summary": "An audiobook player.",
    "core": false,
-   "versionName": "1.3.84",
-   "versionCode": 214,
-   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.84/mimidoku.apk",
-   "sha256": "1081078b1184a30f501416a9f5607c494cd0d775b10f5cd94125e8044a83d28d",
+   "versionName": "1.3.86",
+   "versionCode": 216,
+   "apk": "https://github.com/wanderwildwood/mimidoku/releases/download/v1.3.86/mimidoku.apk",
+   "sha256": "5fcc9f273e56aea05767d242dda90467f66e0a2c4ab0128751cf3f98803bbf98",
    "certSha256": "dd932da2650dfc58b52ac6897648eb2a2e9ee8ae67d750c3869ddd3ca0d83f0e",
    "minSdk": 28,
-   "size": 6079068
+   "size": 6099540
   },
   {
    "package": "com.wanderwildwood.yumecho",
@@ -344,13 +344,13 @@
    "name": "Atlas",
    "summary": "A map of the world for E Ink, built from CoMaps.",
    "core": false,
-   "versionName": "0.1.34",
-   "versionCode": 26122522,
-   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.34/chizu.apk",
-   "sha256": "77cc34fd96980c6982a1c1a52d119a9400ca0f58ec2b03ec4285550eb4da7c51",
+   "versionName": "0.1.35",
+   "versionCode": 26122902,
+   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.35/chizu.apk",
+   "sha256": "d67ee66391d78f280670172a7d9fa7d4c5abde854887f475f3c07e06ff9cfed5",
    "certSha256": "5a70b5e59d7948322897a032382b85d36556f3fe1ace7ad894e788c35265d2b2",
    "minSdk": 30,
-   "size": 108526928
+   "size": 108527088
   },
   {
    "package": "com.wanderwildwood.yorimichi",
@@ -565,13 +565,13 @@
    "name": "Chess+",
    "summary": "The phone's own chess app, with a second player added: two people on one board, passing the phone back and forth between moves.",
    "core": false,
-   "versionName": "1.3.34",
-   "versionCode": 39,
-   "apk": "https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/download/v1.3.34-chessplus/chessplus-1.3.34.apk",
-   "sha256": "985cadfcf2a8aa76d432396abf37c7bec38c2d14abd282d13ac6c8b323ebfdb0",
+   "versionName": "1.3.35",
+   "versionCode": 40,
+   "apk": "https://github.com/wanderwildwood/MuditaOS-K-Chess-opensource/releases/download/v1.3.35-chessplus/chessplus-1.3.35.apk",
+   "sha256": "db850b99f0668459cf2ca4d8c1480315c2c81968640fac0d684faeed95566e94",
    "certSha256": "30ead42dd3c02414067c31a0693e803a0a5cb18bbdd951a6bcd525d9fa9b8f3b",
    "minSdk": 30,
-   "size": 32092683
+   "size": 32124795
   },
   {
    "package": "com.wanderwildwood.solitaire",
