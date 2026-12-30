@@ -4,8 +4,63 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-30T02:03:01Z</updated>
+  <updated>2026-12-30T14:32:28Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Atlas 0.1.36</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.36"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.36</id>
+    <updated>2026-12-30T14:32:28Z</updated>
+    <content type="text"># Atlas 0.1.36
+
+- **Google Maps links:** A link pressed in another app can open in Atlas, once you allow it in Settings, Navigation, Open Google Maps links.</content>
+  </entry>
+  <entry>
+    <title>Sky 0.13.26</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.26"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.26</id>
+    <updated>2026-12-30T14:25:59Z</updated>
+    <content type="text"># Sky 0.13.26
+
+- When your own weather station stops sending, Sky shows the forecast&#x27;s estimate instead of old or missing readings, and says why</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.25</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.25"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.25</id>
+    <updated>2026-12-30T13:36:10Z</updated>
+    <content type="text">The New song form no longer cuts off its last line on phones set to large text. Each page of the form now ends on a whole line.</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.49</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.49"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.49</id>
+    <updated>2026-12-30T13:02:24Z</updated>
+    <content type="text"># Shelf 0.1.49
+
+- A soft note when a book is scanned: one for a new book, two for one already here, a low one for a barcode that isn&#x27;t a book&#x27;s. They play at the media volume, so they are heard with the ringer off, and the volume keys set how loud they are</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.24</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.24"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.24</id>
+    <updated>2026-12-30T13:02:16Z</updated>
+    <content type="text"># Songbook 0.1.24
+
+- Give it the address of a page with chords or tablature and it finds the song there, on far more pages than before
+- Print a song, or save it as a PDF, from the song&#x27;s menu
+- A chord book: the new Chords tab shows twenty kinds of chord on every note, with other ways to play each
+- Banjo (five strings, open G) beside guitar, ukulele and mandolin, in the chord book and when you press a chord in a song</content>
+  </entry>
+  <entry>
+    <title>Engraver 0.0.24</title>
+    <link href="https://github.com/wanderwildwood/josho/releases/tag/v0.0.24"/>
+    <id>https://github.com/wanderwildwood/josho/releases/tag/v0.0.24</id>
+    <updated>2026-12-30T12:25:45Z</updated>
+    <content type="text"># Engraver 0.0.24
+
+- Scores can be engraved again. Version 0.0.23 was published without LilyPond in it, so nothing could be compiled; if you have that one, please update. Your files are as you left them</content>
+  </entry>
   <entry>
     <title>Cycle 0.3.23</title>
     <link href="https://github.com/wanderwildwood/cycle/releases/tag/v0.3.23"/>
@@ -838,71 +893,5 @@
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
 - The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Atlas 0.1.35</title>
-    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.35"/>
-    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.35</id>
-    <updated>2026-12-30T01:07:36Z</updated>
-    <content type="text"># Atlas 0.1.35
-
-- **A stronger line under the title:** It is now as thick as in Mudita&#x27;s own apps.
-- **Dark setting on KompaktOS:** Atlas follows the phone&#x27;s own dark setting there, instead of showing a switch for it.
-- **No blank space at the end of a list:** The last page is filled.</content>
-  </entry>
-  <entry>
-    <title>Pictures 0.8.37</title>
-    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.37"/>
-    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.37</id>
-    <updated>2026-12-28T19:37:40Z</updated>
-    <content type="text"># Pictures 0.8.37
-
-- A folder whose pictures only just fit the page (six, two across) kept showing and hiding its scrollbar without stopping. They now fill the page and stay still</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.83</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.83"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.83</id>
-    <updated>2026-12-28T15:46:41Z</updated>
-    <content type="text"># Messaging 1.35.83
-
-- When you pick a group for a new message, its people are now listed in order of their first names</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.86</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.86"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.86</id>
-    <updated>2026-12-28T11:29:31Z</updated>
-    <content type="text"># Audio Reader 1.3.86
-
-- The Privacy text in About, and the privacy page, now say what LibriVox does when it is turned on: what you type in Search goes to librivox.org, and its books come from the Internet Archive
-- The privacy page also describes the notes file you can save</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.85</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.85"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.85</id>
-    <updated>2026-12-28T03:52:05Z</updated>
-    <content type="text"># Audio Reader 1.3.85
-
-- While a book plays, More &gt; Note at this place pauses it, marks where you are and opens a box to write in, or to speak into with a keyboard that has a microphone
-- A book&#x27;s bookmarks page has Save notes as Markdown: one file with your marks and notes by chapter and time, for Obsidian or any other notes app
-- Notes are kept in the Save places and bookmarks file too</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.82</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.82"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.82</id>
-    <updated>2026-12-27T22:35:23Z</updated>
-    <content type="text"># Messaging 1.35.82
-
-- Hold a message in a Signal group and choose Reply privately to answer that person alone. A private reply shows who said it, in which group, and what they said. Tap it to open the group at that message
-- An admin can end a Signal group from its Details. When ending a group or removing somebody, you can also delete its messages from their phones, if their Signal can do that
-- When somebody else ends a group, or removes you and deletes its messages, Messaging does the same here and says who did it
-- Very large pictures are shown scaled down, and one too large to open says so. Saving still keeps the full picture
-- Tapping a full-screen picture hides its bar, and a second tap brings it back
-- A view-once photo you send to a group from your phone shows as your view-once message instead of &quot;Updated the group.&quot;
-- When somebody new writes in a group you have open, their name shows right away instead of &quot;Unknown.&quot;
-- The people in a group&#x27;s Details are listed by first name. The Details of a message show names with the numbers, in the same order</content>
   </entry>
 </feed>

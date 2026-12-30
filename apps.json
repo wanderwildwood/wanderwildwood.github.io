@@ -162,13 +162,13 @@
    "name": "Sky",
    "summary": "The days ahead, the rain radar, the moon and the sun's hours, and your own weather station if you have one.",
    "core": true,
-   "versionName": "0.13.25",
-   "versionCode": 87,
-   "apk": "https://github.com/wanderwildwood/soramoyo/releases/download/v0.13.25/soramoyo.apk",
-   "sha256": "17fe6bcf723dd7dc2fe10fdc53cbf1504f30377c0df54f54338eb584d0e2ce02",
+   "versionName": "0.13.26",
+   "versionCode": 88,
+   "apk": "https://github.com/wanderwildwood/soramoyo/releases/download/v0.13.26/soramoyo.apk",
+   "sha256": "60a828bf10be2e4d1b9a39c1b0d35431bfaba3179b4676b32998b33deb0bbcff",
    "certSha256": "64478d370bbe9fc6effa240fcdc04b5f3976d4c80c94d18c80f9059b3b7c29dc",
    "minSdk": 30,
-   "size": 5132666
+   "size": 5133318
   },
   {
    "package": "com.wanderwildwood.jimeikin",
@@ -240,13 +240,13 @@
    "name": "Shelf",
    "summary": "Scan a book's barcode and Shelf finds its Dewey number and its place on your shelves, by number or in broad sections with Fiction first.",
    "core": false,
-   "versionName": "0.1.48",
-   "versionCode": 49,
-   "apk": "https://github.com/wanderwildwood/shoka/releases/download/v0.1.48/shoka.apk",
-   "sha256": "116ffe9284a5aa7234b9a09c8e3e9c230a8516ee754dcecc0ab727dde83f6a68",
+   "versionName": "0.1.49",
+   "versionCode": 50,
+   "apk": "https://github.com/wanderwildwood/shoka/releases/download/v0.1.49/shoka.apk",
+   "sha256": "e6c4632bbc41bc68ea034b551689a483752bb46d72cbdb4feddfa3a36973f0f4",
    "certSha256": "7479c85dab42dd4e97629ccff0b7eb62e1f09722b9da86ab781737286a5c6342",
    "minSdk": 30,
-   "size": 13802964
+   "size": 13819348
   },
   {
    "package": "com.wanderwildwood.mimidoku",
@@ -344,13 +344,13 @@
    "name": "Atlas",
    "summary": "A map of the world for E Ink, built from CoMaps.",
    "core": false,
-   "versionName": "0.1.35",
-   "versionCode": 26122902,
-   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.35/chizu.apk",
-   "sha256": "d67ee66391d78f280670172a7d9fa7d4c5abde854887f475f3c07e06ff9cfed5",
+   "versionName": "0.1.36",
+   "versionCode": 26123002,
+   "apk": "https://github.com/wanderwildwood/chizu/releases/download/v0.1.36/chizu.apk",
+   "sha256": "0778bf7880944365b71c27e2b8fc16451c2e0587f757d03d010b5c50e6041433",
    "certSha256": "5a70b5e59d7948322897a032382b85d36556f3fe1ace7ad894e788c35265d2b2",
    "minSdk": 30,
-   "size": 108527088
+   "size": 108528704
   },
   {
    "package": "com.wanderwildwood.yorimichi",
@@ -448,13 +448,13 @@
    "name": "Engraver",
    "summary": "Type LilyPond and get an engraved score: LilyPond itself runs on the phone, offline, in well under a second once warm.",
    "core": false,
-   "versionName": "0.0.23",
-   "versionCode": 23,
-   "apk": "https://github.com/wanderwildwood/josho/releases/download/v0.0.23/josho.apk",
-   "sha256": "8fe886883399265b1c1a8d6c6840dafbb7214c24a317e19eb6235b67ea226add",
+   "versionName": "0.0.24",
+   "versionCode": 24,
+   "apk": "https://github.com/wanderwildwood/josho/releases/download/v0.0.24/josho.apk",
+   "sha256": "3a3b8a8c8312ca9135ff0417ee71067abdcd244fbc60ea51d80ca1734e4fc3b6",
    "certSha256": "c2df56acc6ee8bfae8972397de81653de1800357324cb7c891bf934f90ee949c",
    "minSdk": 30,
-   "size": 2942268
+   "size": 23620017
   },
   {
    "package": "com.wanderwildwood.dajiki",
@@ -682,13 +682,13 @@
    "name": "Songbook",
    "summary": "Chords, words and tab saved from the page they were found on or typed in, to play from offline.",
    "core": false,
-   "versionName": "0.1.23",
-   "versionCode": 23,
-   "apk": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.23/utahon.apk",
-   "sha256": "4fb38111582dad59e48b66b4ab2b88f7b7898a72757f54333908a39e690f00be",
+   "versionName": "0.1.25",
+   "versionCode": 25,
+   "apk": "https://github.com/wanderwildwood/utahon/releases/download/v0.1.25/utahon.apk",
+   "sha256": "c2e6c8a80a74543a9a423dfe2ec9cf2acfa5540b099f53fd000ea4c68cf2a56f",
    "certSha256": "b6f04691f0e4a0b75bad3ec496a8503661fc96c830082e7861495c1499dd3ae8",
    "minSdk": 30,
-   "size": 3268618
+   "size": 3303086
   }
  ]
 }
