@@ -4,8 +4,48 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-30T14:32:28Z</updated>
+  <updated>2026-12-30T16:53:47Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Memo 0.3.48</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.48"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.48</id>
+    <updated>2026-12-30T16:53:47Z</updated>
+    <content type="text"># Memo 0.3.48
+
+- On KompaktOS, with Glance as the sleep screen, pinned notes show as many of their open items as there is room for</content>
+  </entry>
+  <entry>
+    <title>Glance 0.1.70</title>
+    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.70"/>
+    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.70</id>
+    <updated>2026-12-30T16:53:34Z</updated>
+    <content type="text"># Glance 0.1.70
+
+- On the sleep screen, the date is as large as the time, on one line with it
+- Pinned notes on the sleep screen show more of their open items when there is room (with Memo 0.3.48 or later)</content>
+  </entry>
+  <entry>
+    <title>Sky 0.13.27</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.27"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.27</id>
+    <updated>2026-12-30T15:41:13Z</updated>
+    <content type="text"># Sky 0.13.27
+
+- On KompaktOS, Glance&#x27;s sleep screen can show the same drawing of the sky as Sky does</content>
+  </entry>
+  <entry>
+    <title>Glance 0.1.69</title>
+    <link href="https://github.com/wanderwildwood/hitome/releases/tag/v0.1.69"/>
+    <id>https://github.com/wanderwildwood/hitome/releases/tag/v0.1.69</id>
+    <updated>2026-12-30T15:30:18Z</updated>
+    <content type="text"># Glance 0.1.69
+
+- On KompaktOS 1.4 or later, Glance can be the sleep screen: the date, the time and the same lines as on the lock screen, kept on the screen while the phone sleeps. The time is redrawn each minute
+- To choose it, press Sleep screen in Glance&#x27;s settings, turn on Dynamic, and pick Glance as the Screen
+- Anyone near the phone can read what is on it, today&#x27;s events included. Each app&#x27;s switch in Glance decides what is shown
+- Nothing changes on MuditaOS</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.36</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.36"/>
@@ -833,63 +873,6 @@
 - The line under the title is as thick as in Mudita&#x27;s own apps
 - On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
 - A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Typewriter 0.1.56</title>
-    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.56"/>
-    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.56</id>
-    <updated>2026-12-30T01:17:00Z</updated>
-    <content type="text"># Typewriter 0.1.56
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>komadori 0.34.5</title>
-    <link href="https://github.com/wanderwildwood/komadori/releases/tag/v0.34.5"/>
-    <id>https://github.com/wanderwildwood/komadori/releases/tag/v0.34.5</id>
-    <updated>2026-12-30T01:15:43Z</updated>
-    <content type="text"># Stop Motion 0.34.5
-
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot</content>
-  </entry>
-  <entry>
-    <title>Mudita Kompakt 0.1.8</title>
-    <link href="https://github.com/wanderwildwood/nagi/releases/tag/v0.1.8"/>
-    <id>https://github.com/wanderwildwood/nagi/releases/tag/v0.1.8</id>
-    <updated>2026-12-30T01:15:24Z</updated>
-    <content type="text"># Settle 0.1.8
-
-- On KompaktOS the app follows the phone&#x27;s own dark setting
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Dictionary 0.1.37</title>
-    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.37"/>
-    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.37</id>
-    <updated>2026-12-30T01:14:21Z</updated>
-    <content type="text"># Dictionary 0.1.37
-
-- Other languages: German, French, Spanish and Polish each come as a file from the Dictionary page on GitHub, opened in Settings
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- Pronunciations from Wiktionary no longer stand between double slashes
-- The start screen says how Define works, and has About beside Settings
-- Settings says what Word of the day does; Translate is a button under a word that was not found
-- About and Privacy name Wiktionary, Home&#x27;s dark mode and Translate
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
 - The last page of a list is filled, instead of ending in blank space</content>
