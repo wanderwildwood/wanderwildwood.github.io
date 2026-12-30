@@ -4,8 +4,20 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-30T18:12:55Z</updated>
+  <updated>2026-12-30T22:48:00Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.66</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.66"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.66</id>
+    <updated>2026-12-30T22:48:00Z</updated>
+    <content type="text"># Music Box 2.18.66
+
+- Folders as playlists: a switch in Settings lists each folder with songs in it under Playlists. It is off to begin with
+- The year of an album or a song can be edited in Edit details
+- The year in newer MP3 tags is read, so those albums show it too
+- The first scan after this update reads your music again, to fill in those years</content>
+  </entry>
   <entry>
     <title>Mailbox 0.1.78</title>
     <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.78"/>
@@ -853,21 +865,6 @@
 - The line under the title is as thick as in Mudita&#x27;s own apps
 - On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
 - A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Hum 0.1.34</title>
-    <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.34"/>
-    <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.34</id>
-    <updated>2026-12-30T01:17:36Z</updated>
-    <content type="text"># Hum 0.1.34
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
 - The last page of a list is filled, instead of ending in blank space</content>
