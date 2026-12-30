@@ -292,13 +292,13 @@
    "name": "Cycle",
    "summary": "A cycle tracker with no permissions at all.",
    "core": false,
-   "versionName": "0.3.22",
-   "versionCode": 46,
-   "apk": "https://github.com/wanderwildwood/cycle/releases/download/v0.3.22/cycle.apk",
-   "sha256": "9658e27cdc2cc10f55b15d5ab83155f2ad28b446ac6803c7c223bf813f83d731",
+   "versionName": "0.3.23",
+   "versionCode": 47,
+   "apk": "https://github.com/wanderwildwood/cycle/releases/download/v0.3.23/cycle.apk",
+   "sha256": "61406dd09d12ffdca82096309f815b7cb313af7592f501b0ff5d918c3c2f54c7",
    "certSha256": "2143d98d30f5554134830165237b053c61460f27d1620e96950065e2fd15257c",
    "minSdk": 28,
-   "size": 2728660
+   "size": 2747632
   },
   {
    "package": "com.wanderwildwood.nikka",
