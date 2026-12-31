@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="play/icon-180.png">
 <meta name="theme-color" content="#1c1613">
 <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Every picture on this page is the game itself: twelve short walks and an evening, recorded cell by cell, pages from hikes that were really played, and the game’s own sounds (make/). Scrolling walks it. -->
+<!-- Every picture on this page is the game itself: films and screens of it being played, twelve short walks and an evening, recorded cell by cell, pages from hikes that were really played, and the game’s own sounds (make/). Scrolling walks it. -->
 <style>
   @font-face { font-family: "Departure Mono"; src: url(fonts/DepartureMono-Regular.woff2) format("woff2"); font-display: swap; }
   :root { --soil: #1c1613; --bark: #3f2f28; --edge: #57443a; --paper: #f6eddb; --line: #d9cbb0; --ink: #33261f; --soft: #6d5c4e; --gold: #e3c063; --green: #2f5133; --strip: 84px;
@@ -59,6 +59,21 @@
   .end > div { pointer-events: auto; max-width: 36rem; margin: 0 auto; padding: 22px 24px 12px; background: var(--paper); border: 2px solid var(--line); box-shadow: 4px 4px 0 rgba(20, 12, 8, .28); }
   .end ul { margin: 0 0 16px; padding: 0; list-style: none; } .end li { padding: 7px 0; border-top: 1px solid var(--line); } .end li:last-child { border-bottom: 1px solid var(--line); }
   .play { display: inline-block; padding: 10px 16px; background: #2f5133; color: var(--paper); font: 14px/1.5 var(--pixel); text-decoration: none; border-bottom: 2px solid #1c1613; pointer-events: auto; } .play:focus-visible { outline: 2px solid #e3c063; outline-offset: 2px; } .start p.now { background: none; padding: 0; margin-top: 12px; }
+  .start p.now + p.now { margin-top: 10px; } .start p.now a:not(.play) { display: inline-block; padding: 8px 12px; background: var(--soil); color: var(--paper); pointer-events: auto; }
+
+  /* how it plays: the real screens */
+  #game { position: relative; z-index: 1; padding: 72px 20px 88px; background: var(--soil); color: var(--paper); pointer-events: auto; border-top: 4px solid #000; border-bottom: 4px solid #000; }
+  #game > * { max-width: 66rem; margin-left: auto; margin-right: auto; } #game h2 { font-size: 24px; margin-bottom: 12px; color: var(--gold); text-wrap: balance; } #game h3 { margin: 16px 0 6px; font: 400 16px/1.4 var(--pixel); } #game p { margin-top: 0; margin-bottom: 12px; max-width: 38rem; text-wrap: pretty; } #game > p { max-width: 66rem; padding-right: max(0px, calc(min(100%, 66rem) - 38rem)); }
+  #game h2:not(:first-child) { margin-top: 80px; } #game img, #game video { display: block; width: 100%; height: auto; background: #2a1f1a; }
+  .films { display: grid; gap: 48px 40px; margin-top: 32px; } .film { position: relative; max-width: 340px; border: 2px solid var(--edge); }
+  .film button { position: absolute; right: 8px; top: 8px; min-width: 72px; height: 44px; padding: 0 12px; font: 13px/1 var(--pixel); color: var(--paper); background: rgba(28, 22, 19, .86); border: 2px solid var(--edge); cursor: pointer; }
+  .pages { display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 280px); gap: 20px; margin-top: 28px; padding-bottom: 14px; overflow-x: auto; scroll-snap-type: x proximity; } .pages figure { scroll-snap-align: start; }
+  figure { margin: 0; } #game figure img { border: 2px solid var(--edge); } figcaption { padding-top: 10px; font-size: 16px; line-height: 1.5; color: #dccfb8; }
+  .wide { display: grid; gap: 36px 32px; margin-top: 28px; }
+  .know { margin-top: 24px; margin-bottom: 36px; } .know div { padding: 16px 0; border-top: 1px solid var(--edge); } .know dt { font: 400 14px/1.6 var(--pixel); color: var(--gold); } .know dd { margin: 4px 0 0; max-width: 40rem; }
+  @media (min-width: 44rem) { .wide { grid-template-columns: 1fr 1fr; } .know div { display: grid; grid-template-columns: 13rem 1fr; gap: 24px; } .know dd { margin: 0; } }
+  @media (min-width: 60rem) { .films { grid-template-columns: repeat(3, 1fr); } .pages { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; } }
+  body.read .btns, body.info footer { visibility: hidden; }
   .end h3 { margin: 26px 0 8px; font: 400 15px/1.5 var(--pixel); }
   .end .small { font-size: 14px; color: var(--soft); }
 </style>
@@ -66,8 +81,55 @@
 <body>
 <canvas id="view" aria-hidden="true"></canvas>
 <main>
-  <section class="place start" data-art="01-springer" data-n="48" data-m="0.1" data-date="March 30" data-at="Springer Mountain" data-s="day">
-    <div class="words"><h1 style="margin:0;font-size:0"><img src="art/sign.png" alt="Appalachian Trail GA→ME"></h1><p>Scroll to walk.</p><p class="now"><a class="play" href="play/">Play the first thirty miles, free</a></p></div>
+  <section class="place start" style="--long: 200vh" data-art="01-springer" data-n="48" data-m="0.1" data-date="March 30" data-at="Springer Mountain" data-s="day">
+    <div class="words"><h1 style="margin:0;font-size:0"><img src="art/sign.png" alt="Appalachian Trail GA→ME"></h1><p>Scroll to walk.</p><p class="now"><a class="play" href="play/">Play the first thirty miles, free</a></p><p class="now"><a href="#game">See how it plays</a></p></div>
+  </section>
+  <section id="game">
+    <h2>You press Walk, and the mountains go by.</h2>
+    <p>Appalachian Trail GA→ME is a pixel-art game about a thru-hike. You start on Springer Mountain, Georgia, in the spring with a pack that’s probably too heavy. If all goes well, you’re on top of Katahdin, Maine, in the fall.</p>
+    <p>Here it is being played. A ring shows where the finger goes.</p>
+    <div class="films">
+      <div><div class="film"><video data-film width="720" height="1440" muted loop playsinline preload="none" poster="shots/walk.webp" src="shots/walk.mp4" aria-label="Imani walks up the grass of Max Patch at sunset, past other hikers and a kid flying a kite"></video></div>
+        <h3>Walk</h3><p>One button walks and stops. The strip under the picture is the real climb ahead, with the next water, shelter and town marked on it. Pick your pace, eat, or stop and look closer at something.</p></div>
+      <div><div class="film"><video data-film width="720" height="1440" muted loop playsinline preload="none" poster="shots/look.webp" src="shots/look.mp4" aria-label="Wren walks out to the edge of McAfee Knob at dusk, sits down, and turns to see more of the mountains, each with its name"></video></div>
+        <h3>Look</h3><p>There are more than 130 big views on the way. Turn all the way round in the best of them. The mountains are where they really are, and they have their names on.</p></div>
+      <div><div class="film"><video data-film width="720" height="1440" muted loop playsinline preload="none" poster="shots/talk.webp" src="shots/talk.mp4" aria-label="At Roaring Fork Shelter in the evening, Marjorie sits down to talk with a hiker called Second Wind and picks what to say"></video></div>
+        <h3>Stop for the night</h3><p>Make supper, read the shelter register, shut the bear can. Talk with whoever’s there, and choose what you say. When you go to sleep, the day is done, and that’s a good place to put the game down.</p></div>
+    </div>
+
+    <h2>Before you go</h2>
+    <p>You choose who’s walking, how much of the trail, what day in March or April, and every single thing in the pack.</p>
+    <div class="pages">
+      <figure><img src="shots/who.webp" width="720" height="1440" loading="lazy" alt="The page where you pick a hiker: Imani, 26, a night-shift nurse from Atlanta, with what she’s good at and what’s hard for her"><figcaption>Everybody has something they’re good at, something that’s hard, and only so much money.</figcaption></figure>
+      <figure><img src="shots/far.webp" width="720" height="1440" loading="lazy" alt="Two choices: a thru-hike from Springer Mountain, or a section hike"><figcaption>Do it all in one go, or one section at a time, in any order.</figcaption></figure>
+      <figure><img src="shots/gear.webp" width="720" height="1440" loading="lazy" alt="A gear list with weights: frameless pack, trekking pole tent, down quilt, cat-can stove"><figcaption>Go ultralight, or big-box store, or whatever was in the garage. You’ll carry it all.</figcaption></figure>
+      <figure><img src="shots/guide.webp" width="720" height="1440" loading="lazy" alt="The trail guide, listing the shelters, gaps, views and miles from Sawtooth Ridge past McAfee Knob to the Great Valley beside the shape of the climb"><figcaption>The guidebook lists what’s ahead, mile by mile. If you brought it.</figcaption></figure>
+    </div>
+
+    <h2>On the way north</h2>
+    <p>The woods go by the calendar. You may start in snow, and there’ll be red leaves by the time you see Katahdin. Places are drawn to look like themselves.</p>
+    <div class="wide">
+      <figure><img src="shots/snow.webp" width="1440" height="900" loading="lazy" alt="Snow falling in the spruce woods of the Smokies, with a deer up the hill"><figcaption>April in the Smokies. The deer isn’t bothered.</figcaption></figure>
+      <figure><img src="shots/charlies.webp" width="1440" height="900" loading="lazy" alt="Sitting on the rocks at Charlies Bunion, with the mountains named"><figcaption>Boots over the edge at Charlies Bunion.</figcaption></figure>
+      <figure><img src="shots/camp.webp" width="1440" height="900" loading="lazy" alt="Four hikers in a log shelter at night, with a fire and the evening’s choices"><figcaption>Roaring Fork Shelter, a little before nine. That’s hiker midnight.</figcaption></figure>
+      <figure><img src="shots/harpers.webp" width="1440" height="900" loading="lazy" alt="The brick and white houses of Harpers Ferry"><figcaption>Harpers Ferry on the first of August. Sort of halfway.</figcaption></figure>
+      <figure><img src="shots/nose.webp" width="1440" height="900" loading="lazy" alt="Looking over the Hudson from Anthony’s Nose"><figcaption>Over the Hudson, on Anthony’s Nose.</figcaption></figure>
+      <figure><img src="shots/washington.webp" width="1440" height="900" loading="lazy" alt="A line of visitors waiting for a photo at the Mount Washington summit sign"><figcaption>Mount Washington. They drove up. There’s a line for the sign.</figcaption></figure>
+      <figure><img src="shots/kennebec.webp" width="1440" height="900" loading="lazy" alt="A red canoe crossing the Kennebec River among fall trees"><figcaption>You don’t ford the Kennebec. You wave, and somebody comes with a canoe.</figcaption></figure>
+      <figure><img src="shots/abol.webp" width="1440" height="900" loading="lazy" alt="Katahdin seen from Abol Bridge"><figcaption>Abol Bridge, and there it is.</figcaption></figure>
+    </div>
+
+    <h2>Good to know</h2>
+    <dl class="know">
+      <div><dt>What’s free now</dt><dd>The first thirty miles, Springer Mountain to Neel Gap, in your browser. It’s about half an hour if you keep moving, and longer if you stop and talk to people. You should.</dd></div>
+      <div><dt>What’s coming</dt><dd>The whole trail, 2,197.9 miles of it, in early February 2027. You’ll pay for it once. A hike you start now can carry on from Neel Gap.</dd></div>
+      <div><dt>How long it is</dt><dd>Springer to Katahdin takes somewhere around 12 to 20 hours, at a guess. It’s made for a few minutes at a time, a trail day or two before bed.</dd></div>
+      <div><dt>How hard it is</dt><dd>You pick. On the gentle trail things go wrong and slow you down, and nothing can end your hike. On the hard trail, eat and drink, or it can.</dd></div>
+      <div><dt>What’s true</dt><dd>The miles, the climbs and the skylines come from real map and elevation data, and more than 250 real shelters are in it. The hikers you walk as are made up.</dd></div>
+      <div><dt>What it runs on</dt><dd>A phone or a computer with a current browser. Once it has opened, it works with no signal. There are no ads and no account to make. Bigger text and a gray screen are in Settings.</dd></div>
+    </dl>
+    <p><a class="play" href="play/">Play the first thirty miles, free</a></p>
+    <p>Or keep scrolling, and walk the short version of the whole trail.</p>
   </section>
   <section class="place who" data-art="02-maxpatch" data-n="48" data-m="248.6" data-date="May 1" data-at="Max Patch" data-s="wind" style="--long: 380vh">
     <div class="words"><div class="panel"><h2>Who’s walking?</h2><div class="who" id="who"></div><p id="about" aria-live="polite"></p></div></div>
@@ -110,15 +172,7 @@
   <h2>The first thirty miles are free.</h2>
   <p>Springer Mountain to Neel Gap, in your browser, on a phone or a computer. There’s nothing to install or sign up for. The whole trail comes out in early February 2027, and a hike you start now can carry on then, in the same browser. Some browsers, iPhones’ especially, clear things away after a week or so without a visit. To be safe, pack your hike up in the game’s Settings and keep the file.</p>
   <p><a class="play" href="play/">Start at Springer Mountain</a></p>
-  <h3>The whole game</h3>
-  <p>Appalachian Trail GA→ME is a gentle walking game. Things go wrong and slow you down. You can always get there if you keep walking.</p>
-  <ul>
-    <li>The whole trail, from Springer Mountain to Katahdin</li>
-    <li>Real distances and climbs, and skylines worked out from real elevation data</li>
-    <li>Birds and flowers that belong to the place and the week</li>
-    <li>Three hikes going at once, if you like</li>
-    <li>No ads, no account, and it works with no signal</li>
-  </ul>
+  <p><a href="#game">How it plays, with pictures</a></p>
   <p class="small">It’s a game and not a guidebook. Please don’t find your way with it. Not connected to or endorsed by the Appalachian Trail Conservancy or the National Park Service.</p>
   <p class="small">Trail line, distances, roads and names: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License. Heights, streams and place names: US Geological Survey.</p>
   <p class="small"><a href="https://wanderthe.dev/">wanderthe.dev</a></p>
@@ -165,7 +219,8 @@
   // the miles as the game counts them, one for each place, in order
   const SIGN = [0.1, 255.1, 257.1, 384.4, 421.4, 714.2, 714.7, 1026.9, 1158.3, 1647.6, 1831.0, 2045.6, 2197.8];
   let due = 0; const again = () => { if (!due) due = requestAnimationFrame(show); }, TURN = 70;
-  function show() { due = 0; const y = scrollY, lens = P.map(p => p.e.offsetHeight); let i = 0, top = 0; while (i < P.length - 1 && y >= top + lens[i]) top += lens[i++]; const p = P[i], turn = innerHeight * TURN / 100, end = i === P.length - 1, run = lens[i] - (end ? innerHeight * 2 : turn), t = Math.max(0, (y - top) / run), nx = P[i + 1];
+  function show() { due = 0; const y = scrollY, lens = P.map(p => p.e.offsetHeight); const G = $('game').offsetHeight; let i = 0, top = 0; while (i < P.length - 1 && y >= top + lens[i]) { top += lens[i++]; if (i === 1) top += G; }
+    document.body.classList.toggle('info', !going && y > lens[0] - innerHeight * .4 && y < lens[0] + G - innerHeight * .5); document.body.classList.toggle('read', !going && y > document.documentElement.scrollHeight - innerHeight * 1.5); const p = P[i], turn = innerHeight * TURN / 100, end = i === P.length - 1, run = lens[i] - (end ? innerHeight * 2 : turn), t = Math.max(0, (y - top) / run), nx = P[i + 1];
     P.forEach((q, j) => want(q, Math.abs(j - i) < 2)); let f = Math.min(p.n - 1, Math.floor(t * p.n)); const u = !end && t > 1 ? Math.min(1, (y - top - run) / turn) : 0, mix = Math.min(16, Math.round(u * 17)); at = i; if (p.who && !picked) meet(Math.max(0, Math.min(4, Math.floor((t - .05) / .9 * 5)))); if (p.card) leaf(p, t); if (nx && nx.card) leaf(nx, 0);
     if (p.eve || nx && nx.eve) { if (!talk && !askT) { askT = 1; get('art/talk.webp').then(i => { talk = i; again(); }, () => { askT = 0; }); } } if (p.eve) { say = t < .1 || t > .97 ? -1 : t < .3 ? 0 : t < .52 ? 1 : t < .72 ? 2 : 3; const n = performance.now(); if (n - fireAt > 110) { fireAt = n; fire++; } f = fire % p.n; if (!still.matches) setTimeout(again, 110); }
     const snd = u > .5 ? nx.s : p.s; if (on && snd !== here) listen(snd, nx && nx.s); $('at').textContent = u > .5 ? nx.at : p.at; paint(p, f, nx, mix);
@@ -174,10 +229,13 @@
   addEventListener('scroll', again, { passive: true }); addEventListener('resize', fit);
   // ---- Walk: the page walks by itself, at a walking pace, until you stop it or take over
   const b = $('walk'); let going = 0, was = 0, pos = 0; const stop = () => { if (!going) return; cancelAnimationFrame(going); going = 0; b.textContent = 'Walk'; b.setAttribute('aria-pressed', 'false'); };
-  const step = t => { const d = Math.min(60, t - was); was = t; const most = document.documentElement.scrollHeight - innerHeight; pos = Math.min(most, pos + d * innerHeight * .00024); scrollTo(0, pos); if (pos >= most) return stop(); going = requestAnimationFrame(step); };
+  const step = t => { const d = Math.min(60, t - was); was = t; const most = document.documentElement.scrollHeight - innerHeight; pos = Math.min(most, pos + d * innerHeight * .00024); { const g = $('game'), a = g.offsetTop, z = a + g.offsetHeight; if (pos > a - innerHeight && pos < z) pos = z; } scrollTo(0, pos); if (pos >= most) return stop(); going = requestAnimationFrame(step); };
   b.onclick = () => { if (going) return stop(); pos = scrollY; if (pos >= document.documentElement.scrollHeight - innerHeight - 2) pos = 0; b.textContent = 'Stop'; b.setAttribute('aria-pressed', 'true'); going = requestAnimationFrame(t => { was = t; step(t); }); };
   for (const e of ['wheel', 'touchmove']) addEventListener(e, stop, { passive: true }); addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End)/.test(e.key)) stop(); });
-  fit();
+  // ---- the films: only while they're in sight, and never by themselves for people who asked for less motion
+  const films = [...document.querySelectorAll('[data-film]')].map(v => { const b = document.createElement('button'); b.type = 'button'; const f = { v, off: still.matches || !!(navigator.connection && navigator.connection.saveData) }, name = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.textContent + ' the film'); }; b.onclick = () => { f.off = !v.paused; f.off ? v.pause() : v.play().catch(() => {}); }; v.onplay = v.onpause = name; v.after(b); name(); return f; });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(L => L.forEach(e => { const f = films.find(f => f.v === e.target); if (!e.isIntersecting) f.v.pause(); else if (!f.off) f.v.play().catch(() => {}); }), { threshold: .35 }); films.forEach(f => io.observe(f.v)); }
+  addEventListener('load', fit); fit();
 })();
 </script>
 </body>
