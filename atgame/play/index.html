@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appalachian Trail GA→ME</title>
+<meta name="description" content="Walk the first thirty miles of the Appalachian Trail, free, in your browser.">
+<meta name="theme-color" content="#1c1613">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GA→ME"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  @font-face { font-family: "Departure Mono"; src: url(../fonts/DepartureMono-Regular.woff2) format("woff2"); font-display: swap; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; background: #1c1613; } body { display: grid; place-items: center; font: 14px/1.6 "Departure Mono", ui-monospace, Menlo, Consolas, monospace; color: #33261f; }
+  main { width: min(24rem, calc(100vw - 32px)); } #wait { color: #f6eddb; text-align: center; } #wait p { margin: 0 0 12px; }
+  #bar { height: 6px; background: #3f2f28; } #bar i { display: block; height: 100%; width: 0; background: #f6eddb; }
+  #say { padding: 16px 18px; background: #f6eddb; border: 2px solid #d9cbb0; } h1 { margin: 0 0 8px; font: inherit; color: #6d5c4e; border-bottom: 1px solid #d9cbb0; padding-bottom: 6px; } #say p { margin: 0 0 14px; text-wrap: pretty; }
+  button { display: block; width: 100%; margin: 8px 0 0; padding: 12px; font: inherit; color: #f6eddb; background: #57443a; border: 0; border-bottom: 2px solid #1c1613; cursor: pointer; } button.go { background: #2f5133; } button:focus-visible { outline: 2px solid #e3c063; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="wait" role="status"><p id="what">Lacing up</p><div id="bar"><i></i></div></div>
+  <div id="say" role="alert" hidden><h1></h1><p></p><div id="opts"></div></div>
+</main>
+<noscript><p style="color:#f6eddb">The game needs JavaScript.</p></noscript>
+<script>
+// iPhones before iOS 16.4 can't unpack a file by themselves, so they're given a plain unpacker that answers to the same name (RFC 1951 and 1952)
+if (!('DecompressionStream' in window) && 'TransformStream' in window) window.DecompressionStream = function () {
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DX = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13], OR = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  // a table for whole codes: looked up by the next `top` bits, it gives length and symbol in one number
+  const table = lens => { let top = 1; for (const l of lens) if (l > top) top = l; const T = new Int32Array(1 << top).fill(-1); let code = 0; for (let l = 1; l <= top; l++) { for (let s = 0; s < lens.length; s++) if (lens[s] === l) { let r = 0; for (let i = 0; i < l; i++) r |= (code >> i & 1) << (l - 1 - i); for (let i = r; i < T.length; i += 1 << l) T[i] = s << 4 | l; code++; } code <<= 1; } return { T, top }; };
+  const gunzip = b => {
+    const bad = () => { throw new TypeError('not a whole gzip file'); }; if (b.length < 18 || b[0] !== 31 || b[1] !== 139 || b[2] !== 8) bad();
+    let p = 10; const f = b[3]; if (f & 4) p += 2 + b[p] + b[p + 1] * 256; if (f & 8) while (b[p++]); if (f & 16) while (b[p++]); if (f & 2) p += 2;
+    const e = b.length, size = (b[e - 4] | b[e - 3] << 8 | b[e - 2] << 16 | b[e - 1] << 24) >>> 0, crc = (b[e - 8] | b[e - 7] << 8 | b[e - 6] << 16 | b[e - 5] << 24) >>> 0; if (size > 2e8) bad(); const o = new Uint8Array(size); let n = 0, hold = 0, have = 0;
+    const bits = k => { while (have < k) { if (p >= e) bad(); hold |= b[p++] << have; have += 8; } const v = hold & (1 << k) - 1; hold >>>= k; have -= k; return v; };
+    const sym = t => { while (have < t.top && p < e) { hold |= b[p++] << have; have += 8; } const v = t.T[hold & (1 << t.top) - 1], l = v & 15; if (v < 0 || l > have) bad(); hold >>>= l; have -= l; return v >> 4; };
+    for (let last = 0; !last;) { last = bits(1); const kind = bits(2);
+      if (kind === 0) { p -= have >> 3; hold = have = 0; const l = b[p] | b[p + 1] << 8; p += 4; if (n + l > size || p + l > e) bad(); o.set(b.subarray(p, p + l), n); n += l; p += l; continue; } if (kind === 3) bad();
+      let L, D; if (kind === 1) { const l = new Uint8Array(288).fill(8); l.fill(9, 144, 256); l.fill(7, 256, 280); L = table(l); D = table(new Uint8Array(30).fill(5)); }
+      else { const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, c = new Uint8Array(19); for (let i = 0; i < nc; i++) c[OR[i]] = bits(3); const C = table(c), l = new Uint8Array(nl + nd); for (let i = 0; i < nl + nd;) { const s = sym(C); if (s < 16) { l[i++] = s; continue; } const v = s === 16 ? l[i - 1] : 0; let k = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (k--) l[i++] = v; } L = table(l.subarray(0, nl)); D = table(l.subarray(nl)); }
+      for (;;) { const s = sym(L); if (s < 256) { if (n >= size) bad(); o[n++] = s; continue; } if (s === 256) break; let l = LB[s - 257] + bits(LX[s - 257]); const q = sym(D), d = DB[q] + bits(DX[q]); if (!(d <= n) || n + l > size) bad(); while (l--) { o[n] = o[n - d]; n++; } } }
+    if (n !== size) bad(); const T = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? c >>> 1 ^ 0xedb88320 : c >>> 1; T[i] = c; } let c = ~0; for (let i = 0; i < n; i++) c = T[(c ^ o[i]) & 255] ^ c >>> 8; if (~c >>> 0 !== crc) bad(); return o; };
+  const got = []; return new TransformStream({ transform(q) { got.push(q instanceof Uint8Array ? q.slice() : new Uint8Array(q.slice ? q.slice(0) : q)); }, async flush(k) { k.enqueue(gunzip(new Uint8Array(await new Blob(got).arrayBuffer()))); } }); };
+</script>
+<script>
+(() => {
+  const C = {"soon":1,"free":"free-9a1631d3ae.gz","freeSize":2628020}, $ = q => document.querySelector(q), here = location.origin + location.pathname;
+  const box = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return box.get(k) === v; } catch (e) { return false; } } };
+  const b64 = u => btoa(String.fromCharCode(...u)), url64 = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const some = n => url64(crypto.getRandomValues(new Uint8Array(n)));
+  function wait(s) { $('#say').hidden = true; $('#wait').hidden = false; $('#what').textContent = s; $('#bar i').style.width = 0; }
+  function say(title, body, opts) { $('#wait').hidden = true; $('#say').hidden = false; $('#say h1').textContent = title; $('#say p').textContent = body; const o = $('#opts'); o.textContent = ''; opts.forEach(([t, f], i) => { const b = document.createElement('button'); b.textContent = t; if (!i) b.className = 'go'; b.onclick = f; o.append(b); }); o.firstChild.focus(); }
+
+  // The page and the file it needs are kept together, so once it has opened it opens with no signal
+  const shelf = () => 'caches' in window ? caches.open('trail-play').catch(() => null) : null;
+  // -> [what came, its name]. If the newest won't come through (weak signal, or a sign-in page answering in its place) and an earlier one is kept here, that one opens, and the newest is tried again next time
+  async function bring(name, size) { const c = await shelf(), kept = c && await c.match(name); if (kept) return [await kept.arrayBuffer(), name];
+    const end = name.slice(name.lastIndexOf('.')), had = c && (await c.keys()).find(q => q.url.endsWith(end)), stop = new AbortController(); let quiet; const whole = had && setTimeout(() => stop.abort(), 25000), beat = () => { clearTimeout(quiet); quiet = setTimeout(() => stop.abort(), had ? 8000 : 40000); };
+    try { beat(); const r = await fetch(name, { signal: stop.signal }); if (!r.ok) throw Error('fetch ' + r.status); const out = []; let n = 0;
+      if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; beat(); out.push(value); n += value.length; $('#bar i').style.width = Math.min(100, n / size * 100) + '%'; } } else { const b = new Uint8Array(await r.arrayBuffer()); out.push(b); n = b.length; }
+      if (n !== size) throw Error('not the whole of it'); return [await new Blob(out).arrayBuffer(), name]; }
+    catch (e) { const old = had && await c.match(had); if (!old) throw e; return [await old.arrayBuffer(), null]; } finally { clearTimeout(quiet); clearTimeout(whole); } }
+  async function keep(name, buf) { const c = await shelf(); if (!c) return; try { await c.put(name, new Response(buf)); const me = await fetch(here); if (me.ok) await c.put(here, me); await c.add('../fonts/DepartureMono-Regular.woff2'); for (const q of await c.keys()) { const u = q.url.split('/').pop(); if (/\.(bin|gz)$/.test(u) && u !== name) await c.delete(q); } } catch (e) {} }
+  async function unzip(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+
+  // the game takes the whole window from here on
+  const HEAD = [...document.querySelectorAll('link[rel=manifest],link[rel=apple-touch-icon],meta[name^=apple]')].map(q => q.outerHTML).join('');      // so the game itself can be put on the home screen
+  function open_(html) { document.open(); document.write(html.replace('</head>', () => HEAD + '</head>')); document.close(); }
+  async function free() { wait('Lacing up'); const [buf, name] = await bring(C.free, C.freeSize); const html = await unzip(buf); if (name) keep(name, buf); window.SIGNS11 = sign; window.BUYS11 = buy; if (C.soon) window.SOONS11 = 1; open_(html); }
+  async function whole(key) { wait('Lacing up'); const [buf, name] = await bring(C.full, C.fullSize); let plain;
+    try { const k = await crypto.subtle.importKey('raw', un64(key), 'AES-GCM', false, ['decrypt']); plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, k, buf.slice(12)); } catch (e) { box.set('trail.key', null); return askAgain(); }
+    const html = await unzip(plain); if (name) keep(name, buf); open_(html); }
+
+  // itch asks who you are and tells the unlock service one thing: whether this account has the game
+  function buy() { window.open(C.shop, '_blank', 'noopener'); }
+  async function sign() { const v = some(48), st = some(16), ch = url64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))); if (!box.set('trail.door', JSON.stringify({ v, st, at: Date.now() }))) return noRoom();
+    location.href = C.itch + '?' + new URLSearchParams({ client_id: C.client, scope: 'game:view:ownership', redirect_uri: here, response_type: 'code', code_challenge: ch, code_challenge_method: 'S256', state: st }); }
+  const back = ['Back to the first thirty miles', () => start()];
+  const noRoom = () => say('This browser forgets', 'It isn\u2019t letting the page keep anything, so it couldn\u2019t remember that you have the game. A private window does that. Try an ordinary one.', [back]);
+  const askAgain = () => say('Sign in once more', 'The game has been updated and this browser needs to check again. Your hikes are where you left them.', [['Sign in with itch', sign], back]);
+  const notYours = () => say('Not on this account', 'itch says this account doesn\u2019t have the game yet. If you bought it with another one, sign in to itch with that one first. If you bought it without an account, open the link in the email itch sent you while you\u2019re signed in, and it joins this one.', [['Get the whole trail', buy], ['Try again', sign], back]);
+  const noLuck = () => say('No answer', 'The page couldn\u2019t reach the place that checks. Nothing\u2019s lost. Try again in a minute.', [['Try again', sign], back]);
+  async function returned(q) { let d = null; try { d = JSON.parse(box.get('trail.door')); } catch (e) {} box.set('trail.door', null); history.replaceState(null, '', here);
+    if (q.get('error')) return start(); if (!d || d.st !== q.get('state') || !q.get('code')) return noLuck(); wait('Checking with itch');
+    let r, a; try { r = await fetch(C.unlock, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: q.get('code'), verifier: d.v, redirect: here }) }); a = await r.json(); } catch (e) { return noLuck(); }
+    if (a.owns === false) return notYours(); if (!a.key) return noLuck(); if (!box.set('trail.key', a.key)) return noRoom(); return start(); }
+
+  // a hike that has walked past Neel Gap belongs to the whole game
+  const far = () => ['trail.v1', 'trail.file1', 'trail.file2', 'trail.file3'].some(k => { try { const s = JSON.parse(box.get(k)).S; return !s.done && (s.dir < 0 || s.m > -202.2 || !!(s.lh && s.lh.sec)); } catch (e) { return false; } });
+  async function start() { if (C.soon) { try { await free(); } catch (e) { say('No signal', 'The game didn\u2019t come through. Once it has opened here it will open without a signal.', [['Try again', start]]); } return; }
+    const key = box.get('trail.key'); try { if (key) await whole(key); else if (far()) say('Further up the trail', 'There\u2019s a hike here that has walked past where the free part ends. Sign in and it goes on from there.', [['Sign in with itch', sign], ['Get the whole trail', buy]]); else await free(); }
+    catch (e) { say('No signal', 'The game didn\u2019t come through. Once it has opened here it will open without a signal.', [['Try again', start]]); } }
+  if (!('DecompressionStream' in window) || !window.crypto || !crypto.subtle) return say('An older browser', 'This one can\u2019t open the game. A newer one will.' + (C.soon ? '' : ' So will the game from itch.'), C.soon ? [['Try anyway', () => start()]] : [['The game on itch', buy]]);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const q = new URLSearchParams(location.search); q.has('state') || q.has('code') || q.has('error') ? returned(q) : start();
+})();
+</script>
+</body>
+</html>
