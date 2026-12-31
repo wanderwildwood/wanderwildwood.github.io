@@ -4,8 +4,20 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-31T16:06:56Z</updated>
+  <updated>2026-12-31T18:06:08Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Music Box 2.18.69</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.69"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.69</id>
+    <updated>2026-12-31T18:06:08Z</updated>
+    <content type="text"># Music Box 2.18.69
+
+- While a station plays, the song it names is shown under its name.
+- A station that does not answer says so, with Try again.
+- The list of stations shows each one&#x27;s sound quality.
+- A station whose stream closes is asked again by itself.</content>
+  </entry>
   <entry>
     <title>Feeds 0.6.40</title>
     <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.40"/>
@@ -780,21 +792,6 @@
 - A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Datebook 0.1.90</title>
-    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.90"/>
-    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.90</id>
-    <updated>2026-12-30T01:26:07Z</updated>
-    <content type="text"># Datebook 0.1.90
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
 - Switches and tick boxes tell a screen reader what they are and whether they are on
 - The last page of a list is filled, instead of ending in blank space</content>
   </entry>
