@@ -4,8 +4,44 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-30T23:20:31Z</updated>
+  <updated>2026-12-31T03:41:04Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Tuner 0.1.64</title>
+    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.64"/>
+    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.64</id>
+    <updated>2026-12-31T03:41:04Z</updated>
+    <content type="text"># Tuner 0.1.64
+
+- A quieter tuner page: the instrument is the title, and the note, the words and the line have room around them.
+- The strings are circles in a row, with a check under each one that is in tune. Tap a string to tune only that one, hold it to hear it.
+- The pitch, the temperament and sharps or flats have moved to Settings. The page mentions the pitch only when it is not A4 = 440 Hz.
+- New: a soft chime when a string is in tune. It is off until you switch it on in Settings.
+- Fixed: on a fresh start the tuner could say A4 was in tune before it had heard anything.
+- Fixed: the note&#x27;s name on the graph went black on black once the note had died away.
+- Fixed: a string held on one instrument is let go when you open another.</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.67</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.67"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.67</id>
+    <updated>2026-12-31T02:19:32Z</updated>
+    <content type="text"># Music Box 2.18.67
+
+- The repeat button has a fourth step: stop after this song. Playback stops at the end of the song that is playing.
+- It stays that way until you press the button again.</content>
+  </entry>
+  <entry>
+    <title>Dictionary 0.1.38</title>
+    <link href="https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.38"/>
+    <id>https://github.com/wanderwildwood/jibiki/releases/tag/v0.1.38</id>
+    <updated>2026-12-31T01:57:57Z</updated>
+    <content type="text"># Dictionary 0.1.38
+
+- Japanese is a language file you can add. Look a word up in kanji or kana, and it shows how the word is read, with the meanings in English
+- Italian, Dutch and Swedish are there too. Those three also work with 0.1.37
+- Get the files from the [language page](https://github.com/wanderwildwood/jibiki/releases/tag/languages) and open them in Settings</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.85</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.85"/>
@@ -824,48 +860,6 @@
 
 - The line under the title is as thick as in Mudita&#x27;s own apps
 - On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Lens 0.1.55</title>
-    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.55"/>
-    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.55</id>
-    <updated>2026-12-30T01:20:03Z</updated>
-    <content type="text"># Lens 0.1.55
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Star Chart 0.5.29</title>
-    <link href="https://github.com/wanderwildwood/seizu/releases/tag/v0.5.29"/>
-    <id>https://github.com/wanderwildwood/seizu/releases/tag/v0.5.29</id>
-    <updated>2026-12-30T01:19:42Z</updated>
-    <content type="text"># Star Chart 0.5.29
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Level 0.1.48</title>
-    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.48"/>
-    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.48</id>
-    <updated>2026-12-30T01:19:26Z</updated>
-    <content type="text"># Level 0.1.48
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
 - The last page of a list is filled, instead of ending in blank space</content>
