@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>/* color or gray, before anything is drawn; the same choice the other pages keep */ try { if (localStorage.getItem('ww-display') === 'eink') document.documentElement.setAttribute('data-tone', 'gray'); } catch (e) {} document.documentElement.className = 'live';</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settle</title>
+<meta name="description" content="Waves on a shore to breathe with. Breathe in as the sea washes up the sand, out as it draws back. For the Mudita Kompakt and any phone with Android 11 or later.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wanderthe.dev/settle/">
+<meta property="og:title" content="Settle">
+<meta property="og:description" content="Waves on a shore to breathe with. Breathe in as the sea washes up the sand, out as it draws back. For the Mudita Kompakt and any phone with Android 11 or later.">
+<meta property="og:image" content="https://wanderthe.dev/shots/og/settle.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wanderthe.dev/settle/">
+<meta name="theme-color" content="#849c9e">
+<link rel="icon" type="image/png" href="icon.png">
+<!-- The shore is the app's own drawing, one breath of it: a hundred pictures, ten to a row, painted by the app's
+     code at the size of a screen. The shell was drawn for this page. -->
+<style>
+  :root { --paper: #f6eddb; --edge: #c7b9ab; --ink: #3a2c27; --soft: #665d55; --sand: #c5b6a8;
+    --serif: C059, "Century Schoolbook", "New Century Schoolbook", "Century Schoolbook L", "TeX Gyre Schola", Georgia, serif;
+    --pixel: "Departure Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
+  :root[data-tone="gray"] { --paper: #eeeeee; --edge: #b4b4b4; --ink: #3c3c3c; --soft: #5e5e5e; --sand: #bbbbbb; }
+  @font-face { font-family: "Departure Mono"; src: url(../fonts/DepartureMono-Regular.woff2) format("woff2"); font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--sand); }
+  body { color: var(--ink); font: 15.5px/1.5 var(--serif); -webkit-text-size-adjust: 100%; overflow: hidden; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-style: dotted; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #shore { position: fixed; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  .corner-seal { position: fixed; z-index: 2; left: 14px; top: 14px; line-height: 0; padding: 4px; background: var(--paper); border: 2px solid var(--edge); }
+  .corner-seal span { display: block; width: 30px; height: 48px; background: var(--ink);
+    -webkit-mask: url(../shots/settle/settle-seal-mask.png) 0 0 / 100% 100%; mask: url(../shots/settle/settle-seal-mask.png) 0 0 / 100% 100%; }
+  #display { position: fixed; z-index: 2; right: 14px; top: 14px; font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--edge); padding: 8px 10px; cursor: pointer; }
+  .corner-seal:hover { border-color: var(--ink); }
+  #display:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* the card, a slip of the notebook's paper lying on the sand */
+  .card { position: fixed; z-index: 3; right: max(6vw, 24px); bottom: max(8vh, 24px); width: 23rem; max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    padding: 1.15rem 1.3rem 1.1rem; background: var(--paper); border: 2px solid var(--edge); }
+  .card[hidden] { display: none; }
+  .card h1 { margin: 0 0 0.35rem; font: italic 400 31px/1.05 var(--serif); letter-spacing: -0.01em; }
+  .card h1 span { font-style: normal; font-size: 15px; color: var(--soft); margin-left: 0.5rem; vertical-align: 0.4em; }
+  .card p { margin: 0 0 0.6rem; text-wrap: pretty; }
+  .card .sub { font-style: italic; color: var(--soft); }
+  .card .links { margin: 0.85rem 0 0; padding-right: 60px; min-height: 46px; }
+  .card .dl { display: inline-block; font: italic 18px/1 var(--serif); padding: 0.5rem 0.85rem; border: 2px solid var(--ink); text-decoration: none; margin-right: 0.6rem; }
+  .card .dl:hover { background: var(--ink); color: var(--paper); }
+  .card small { display: block; margin-top: 0.7rem; padding-right: 60px; font-size: 13px; line-height: 1.4; color: var(--soft); }
+
+  /* the shell: small in the card's corner; pressed, the card is gone and it is on the beach */
+  #shell { position: fixed; z-index: 4; padding: 0; border: 0; background: url(shell.png) 0 0 no-repeat; cursor: pointer;
+    image-rendering: pixelated; image-rendering: crisp-edges; -webkit-tap-highlight-color: transparent; }
+  :root[data-tone="gray"] #shell { filter: grayscale(1); }
+  html:not(.live) :is(#shell, #display, #shore) { display: none; }
+  @media (max-width: 40rem) { .card { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: auto; left: 16px; padding: 1rem 1.05rem 0.95rem; font-size: 15px; }
+    .card h1 { font-size: 27px; } .corner-seal { left: 8px; top: 8px; padding: 3px; } #display { right: 8px; top: 8px; } }
+  @media (max-height: 30rem) { .card { bottom: 16px; width: 31rem; padding-right: 76px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); } .card .links, .card small { padding-right: 0; } #display { right: auto; left: 64px; } }   /* a phone on its side: the shell has its own margin, nothing reads under it */
+</style>
+</head>
+<body>
+<canvas id="shore" role="img" aria-label="A shore seen from above: the sea runs up over the sand for four seconds, covers it, and draws back off it for six."></canvas>
+<a class="corner-seal" href="https://wanderthe.dev/" aria-label="wanderthe.dev" title="wanderthe.dev"><span></span></a>
+<button type="button" id="display">Gray</button>
+<main class="card" id="card">
+  <h1>Settle<span lang="ja">凪 nagi</span></h1>
+  <p class="sub">Waves on a shore to breathe with.</p>
+  <p>Breathe in as the sea washes up the sand, out as it draws back: four seconds in, six out, six breaths a minute.</p>
+  <p>With your eyes closed, one buzz means in and two mean out. The volume keys set the sound of the water.</p>
+  <p>The sea keeps the real tide of one beach, at Crescent City, California. Now and then there are footprints.</p>
+  <p class="links"><a class="dl" href="https://github.com/wanderwildwood/nagi/releases/latest/download/nagi.apk">Download</a> <a href="https://wanderwildwood.itch.io/settle">itch.io</a></p>
+  <small>For the Mudita Kompakt and any phone with Android 11 or later. No account, no internet, nothing collected.</small>
+</main>
+<button type="button" id="shell" aria-controls="card" aria-expanded="true" aria-label="Put the card away" title="Put the card away"></button>
+<script src="shore.js"></script>
+</body>
+</html>

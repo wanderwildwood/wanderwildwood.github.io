@@ -1,0 +1,18 @@
+/* Color and gray for an app's own page (2027-01-01), as on the home page. A page opens in color; the second button in
+   the corner turns all of it gray, as the phone shows it, and back (theme.js, data-tone="gray"). The page's own papers
+   and inks are the gray page; here are the colors: warm paper by day, redwood bark by night, moss for what can be
+   pressed. Loaded after the page's own style. Text on --paper and --raise is WCAG AA or better in both. */
+:root { --moss: var(--ink); }
+:root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --hard: rgba(66, 47, 41, .24); --moss: #37562f;
+  --peek: url(/shots/wander-peek-color.png); --peek-feather: url(/shots/wander-peek-feather-color.png); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
+}
+:root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
+
+button.theme.tone { top: calc(3.75rem + env(safe-area-inset-top, 0px)); }
+:root:not([data-tone="gray"]) h1 .jp { color: var(--moss); }
+:root:not([data-tone="gray"]) a.btn:not(.plain) { color: var(--moss); border-color: var(--moss); }
+:root:not([data-tone="gray"]) a.btn:not(.plain):hover { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+/* gray: every picture too */
+:root[data-tone="gray"] main :is(img, canvas, video, .pic, .frame) { filter: grayscale(1); }

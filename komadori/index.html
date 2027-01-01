@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className = 'js'; try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<script>document.documentElement.className = 'js'; try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); if (localStorage.getItem('ww-display') === 'eink') document.documentElement.setAttribute('data-tone', 'gray'); } catch (e) {}</script>
 <link rel="stylesheet" href="../app-page.css">
 <style>
   /* komadori's page, laid out like a good pamphlet for other animators: a cover, then one idea to a spread,
@@ -191,11 +191,14 @@
   main { max-width: 62rem; }
   @media (min-width: calc(992px + 8rem)) {
     button.theme { top: 6rem; right: calc((100vw - 992px) * 7 / 16 - 2.6875rem); }
+    :root button.theme.tone { top: 8.85rem; }
   }
 </style>
+<link rel="stylesheet" href="../color.css">
 </head>
 <body>
 <button type="button" class="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+<button type="button" class="theme tone" aria-pressed="false" aria-label="Grayscale" title="Grayscale"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3C8.6 7.2 6 10.6 6 14a6 6 0 0 0 12 0c0-3.4-2.6-6.8-6-11Z"/><path class="half" fill="currentColor" d="M12 3v17a6 6 0 0 0 6-6c0-3.4-2.6-6.8-6-11Z"/></svg></button>
 <main>
 
 <p class="back"><a href="../" aria-label="Back to wander">&larr; wander</a></p>
@@ -505,7 +508,7 @@ the focus handling from <a href="https://opencamera.org.uk/">Open Camera</a>.</p
 })();
 </script>
 <script src="set.js"></script>
-<script src="../theme.js"></script>
+<script src="../theme.js?2"></script>
 <script src="../app-page.js"></script>
 <script src="../scrollbar.js"></script>
 </body>
