@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-display-first="color">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -846,11 +846,13 @@ addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 120
  *   document.addEventListener('palettechange', function (e) { e.detail.mode;  // 'eink' | 'color'  });
  *   DisplayToggle.ready();          // show the switch and announce the stored mode once
  *   DisplayToggle.mode();           // 'eink' | 'color'
- * The choice is kept under one key for both pages: localStorage "ww-display". The default is e-ink.
+ * The choice is kept under one key for both pages: localStorage "ww-display". The default is e-ink,
+ * or color where the page says <html data-display-first="color">.
  */
 (function () {
   var KEY = 'ww-display';
-  function read() { try { return localStorage.getItem(KEY) === 'color' ? 'color' : 'eink'; } catch (e) { return 'eink'; } }
+  var FIRST = document.documentElement.getAttribute('data-display-first') === 'color' ? 'color' : 'eink';
+  function read() { try { var m = localStorage.getItem(KEY); return m === 'color' || m === 'eink' ? m : FIRST; } catch (e) { return FIRST; } }
   function write(m) { try { localStorage.setItem(KEY, m); } catch (e) {} }
   var mode = read();
   function announce() {
