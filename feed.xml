@@ -4,8 +4,32 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2027-01-01T01:47:08Z</updated>
+  <updated>2027-01-01T16:33:40Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Memo 0.3.50</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.50"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.50</id>
+    <updated>2027-01-01T16:33:40Z</updated>
+    <content type="text"># Memo 0.3.50
+
+- Hold an item in a list to delete it. Undo waits under the list.
+- The same hold lets you change an item&#x27;s words, move it up or down, move it to Tasks or set a reminder.
+- Hold a task to move it to today, tomorrow or another day, or to delete it.
+- Under Today, &quot;Coming up&quot; opens to what is due after today, grouped by day.
+- An item&#x27;s reminder now sits under its words, so long items stay readable in large text.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.90</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.90"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.90</id>
+    <updated>2027-01-01T13:32:18Z</updated>
+    <content type="text"># Messaging 1.35.90
+
+- Sharing a picture, a file or words from another app can now go to a Signal person or group, not only by SMS. Nothing is sent until you press Send
+- Back from the contact list closes it, instead of going round between it and your conversations
+- Send waits until a picture you attached has loaded, so the words no longer leave without it</content>
+  </entry>
   <entry>
     <title>Messaging 1.35.89</title>
     <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.89"/>
@@ -457,21 +481,6 @@
 - Get the files from the [language page](https://github.com/wanderwildwood/jibiki/releases/tag/languages) and open them in Settings</content>
   </entry>
   <entry>
-    <title>Messaging 1.35.85</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.85"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.85</id>
-    <updated>2026-12-30T23:20:31Z</updated>
-    <content type="text"># Messaging 1.35.85
-
-- Desktop Sync: start a group from the computer, on Signal or as a text, and for a Signal group see who is in it, rename it, add people or leave
-- Desktop Sync: save a new number, or a contact card somebody sent, to the phone&#x27;s contacts
-- Desktop Sync: edit a Signal message you sent, start a Signal poll, vote in one and end your own
-- Desktop Sync: record a voice message with the computer&#x27;s microphone, and let the computer notify you of new messages. Browsers allow both only with Settings, Desktop Sync, Use HTTPS switched on
-- Desktop Sync: every photo and file of a chat in one panel, a line for each day, three text sizes, and the unread count in the tab
-- Desktop Sync: emoji show in Safari
-- Signal: a computer that was unlinked no longer counts as another device</content>
-  </entry>
-  <entry>
     <title>Music Box 2.18.66</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.66"/>
     <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.66</id>
@@ -662,29 +671,6 @@
 - Clear all asks once more, and squares are named for a screen reader
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Audio Reader 1.3.87</title>
-    <link href="https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.87"/>
-    <id>https://github.com/wanderwildwood/mimidoku/releases/tag/v1.3.87</id>
-    <updated>2026-12-30T01:34:07Z</updated>
-    <content type="text"># Audio Reader 1.3.87
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The mini player shows the time left when a finished book is played again
-- Back from the server form opened from the empty library returns to the library, and Recent shows at once
-- LibriVox downloads say about how big they are and show a percentage; a downloaded book can be removed
-- Settings, the empty library and Privacy say what LibriVox, Nextcloud and Shelf do
-- A new bookmark says just now, and minutes left are rounded to the nearest
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- An error message stays until it is dismissed, also when the screen is rebuilt
-- When a server has trouble, the message says so in plain words
 - The last page of a list is filled, instead of ending in blank space</content>
   </entry>
 </feed>
