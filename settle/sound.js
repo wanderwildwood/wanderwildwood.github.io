@@ -1,20 +1,21 @@
 /* The sound of the water, made here as the app makes it (its WaveSound.kt) and nothing recorded: noise through a low
    filter whose corner moves, rising and brightening for the four seconds in, falling and dulling for the six out, and
-   the fizz of foam on the sand over that. Off until asked for. It keeps time with the picture: settleClock is the
+   the fizz of foam on the sand over that. Here it swells and falls closer to the water's edge than in the app, where
+   the eyes may be closed. Off until asked for. It keeps time with the picture: settleClock is the
    moment the shore's first breath began. */
 (function () {
   var AC = window.AudioContext || window.webkitAudioContext, btn = document.getElementById('sound');
   if (!AC || !btn) return;
   var RATE = 22050, IN = 4, OUT = 6, TAIL = 0.3, CREST = 0.20, FIZZ = 0.016, WAVES = 3, KEY = 'settle-sound';
-  var ctx = null, out = null, buf = null, src = null, want = false;
+  var ctx = null, out = null, buf = null, src = null, want = false, began = 0;
 
   function raw(n, tail, rising) {
     var o = new Float32Array(n + tail), a1 = 0, a2 = 0, wob = Math.random() * 2 * Math.PI, attack = RATE * 0.15;
     for (var i = 0; i < o.length; i++) {
-      var t = Math.min(1, i / n), corner = rising ? 250 + 2250 * t * t : 350 + 2150 * Math.exp(-2.4 * t);
+      var t = Math.min(1, i / n), corner = rising ? 250 + 2250 * Math.pow(t, 1.2) : 350 + 2150 * Math.exp(-1.6 * t);
       var k = 1 - Math.exp(-2 * Math.PI * corner / RATE), white = Math.random() * 2 - 1;
       a1 += k * (white - a1); a2 += k * (a1 - a2);
-      var env = rising ? 0.05 + 0.95 * Math.pow(t, 1.8) : Math.exp(-2.6 * t) * Math.pow(1 - t, 0.6);
+      var env = rising ? 0.02 + 0.98 * Math.pow(t, 0.8) : Math.exp(-0.9 * t) * Math.pow(1 - t, 1.1);
       env *= 1 + 0.10 * Math.sin(2 * Math.PI * 0.7 * i / RATE + wob);
       if (!rising && i < attack) env *= i / attack;
       if (i >= n) env *= 1 - (i - n) / tail;
@@ -46,12 +47,21 @@
     btn.title = s; btn.setAttribute('aria-label', s); btn.setAttribute('aria-pressed', want ? 'true' : 'false');
   }
   function hush() { if (src) { try { src.stop(); } catch (e) {} src = null; } }
+  function lag() { return ctx.outputLatency || ctx.baseLatency || 0; }      // how long the speakers take
+  function due() { return (performance.now() - window.settleClock) / 1000 + lag(); }
+  function keep() {        // out of step (the computer slept, other speakers): begin again in step
+    if (!src || !ctx || ctx.state !== 'running') return;
+    var off = Math.abs(due() - (ctx.currentTime - began)) % 10;
+    if (Math.min(off, 10 - off) > 0.15) play();
+  }
+  setInterval(keep, 4000);
   function play() {        // from where the picture's breath is now
     if (!want || document.hidden || !ctx || ctx.state !== 'running') return;
     hush(); if (!buf) buf = render();
     src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(out);
     out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(0, ctx.currentTime); out.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 0.6);
-    src.start(ctx.currentTime, ((performance.now() - window.settleClock) / 1000) % buf.duration);
+    var at = due(); began = ctx.currentTime - at;
+    src.start(0, at % buf.duration);
   }
   function start() {
     if (!ctx) { ctx = new AC(); out = ctx.createGain(); out.connect(ctx.destination); }
