@@ -4,8 +4,206 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2026-12-31T18:06:08Z</updated>
+  <updated>2027-01-01T01:47:08Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.89</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.89"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.89</id>
+    <updated>2027-01-01T01:47:08Z</updated>
+    <content type="text"># Messaging 1.35.89
+
+- Settings, Sending, Reply while moving: answers people in your contacts for you while you are driving or riding. It is off until you switch it on
+- Texts and Signal each have their own switch, and you can write the reply yourself
+- The message stays unread and you are notified as usual. The answer is marked &quot;Sent by itself&quot;
+- It needs your location, and asks for it only when you switch this on. Your speed is worked out on the phone, and your location is not saved or sent</content>
+  </entry>
+  <entry>
+    <title>Atlas 0.1.37</title>
+    <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.37"/>
+    <id>https://github.com/wanderwildwood/chizu/releases/tag/v0.1.37</id>
+    <updated>2027-01-01T00:52:10Z</updated>
+    <content type="text"># Atlas 0.1.37
+
+- **Bus and train:** When the timetable service has no connections for the coming days, the list now says which day the first one is on. Before, it only showed the times, which looked like a wrong date.</content>
+  </entry>
+  <entry>
+    <title>Time 0.2.39</title>
+    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.39"/>
+    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.39</id>
+    <updated>2027-01-01T00:04:56Z</updated>
+    <content type="text"># Time 0.2.39
+
+- The Noise page shows what will play in large type, with the sounds and the lengths one tap each.
+- How the noise plays is on its own page.
+- Notes in Settings are shorter.</content>
+  </entry>
+  <entry>
+    <title>Messaging 1.35.88</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.88"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.88</id>
+    <updated>2027-01-01T00:03:37Z</updated>
+    <content type="text"># Messaging 1.35.88
+
+- Desktop Sync&#x27;s settings: the address to open on the computer is on the page itself, in large type.
+- What HTTPS does and costs is said when you turn it on, not all the time.
+- Fewer words on the rest of the page.</content>
+  </entry>
+  <entry>
+    <title>Typewriter 0.1.58</title>
+    <link href="https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.58"/>
+    <id>https://github.com/wanderwildwood/dajiki/releases/tag/v0.1.58</id>
+    <updated>2027-01-01T00:03:19Z</updated>
+    <content type="text"># Typewriter 0.1.58
+
+- Settings are shorter, with pages for the diary and its lock, and for writing.
+- Each row says what it is set to now.</content>
+  </entry>
+  <entry>
+    <title>Music Box 2.18.70</title>
+    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.70"/>
+    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.70</id>
+    <updated>2027-01-01T00:02:35Z</updated>
+    <content type="text"># Music Box 2.18.70
+
+- Settings are shorter, with pages for folders, playback and backup.
+- In the lists, the order and Shuffle all are written as words.</content>
+  </entry>
+  <entry>
+    <title>Songbook 0.1.27</title>
+    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.27"/>
+    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.27</id>
+    <updated>2027-01-01T00:01:48Z</updated>
+    <content type="text"># Songbook 0.1.27
+
+- Writing a song leaves more room for the song itself.
+- Capo, tuning, length and source are on their own page, one tap away.</content>
+  </entry>
+  <entry>
+    <title>Mushroom Journal 0.3.52</title>
+    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.52"/>
+    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.52</id>
+    <updated>2027-01-01T00:01:01Z</updated>
+    <content type="text"># Mushroom Journal 0.3.52
+
+- One find is easier to read, with its date and place at the top.
+- Age, condition and size are one row, on their own page.</content>
+  </entry>
+  <entry>
+    <title>Medicine 0.1.48</title>
+    <link href="https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.48"/>
+    <id>https://github.com/wanderwildwood/fukuyaku/releases/tag/v0.1.48</id>
+    <updated>2027-01-01T00:00:13Z</updated>
+    <content type="text"># Medicine 0.1.48
+
+- Adding a medicine is simpler: its name, how much, and when.
+- Set times, Hours apart and As needed are one tap, and so is each time of day.
+- Days and what is left are rows below.
+- Settings are shorter.</content>
+  </entry>
+  <entry>
+    <title>Shelf 0.1.51</title>
+    <link href="https://github.com/wanderwildwood/shoka/releases/tag/v0.1.51"/>
+    <id>https://github.com/wanderwildwood/shoka/releases/tag/v0.1.51</id>
+    <updated>2026-12-31T23:59:21Z</updated>
+    <content type="text"># Shelf 0.1.51
+
+- Each book has its own page: title, author, year, and its shelf number in large type.
+- Edit is at the top of that page.</content>
+  </entry>
+  <entry>
+    <title>Feeds 0.6.41</title>
+    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.41"/>
+    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.41</id>
+    <updated>2026-12-31T23:58:21Z</updated>
+    <content type="text"># Feeds 0.6.41
+
+- An article has more room for its text, and what you can do with it is in one menu.
+- Settings are sorted into short pages: Reading, Fetching, Podcasts and Feeds.</content>
+  </entry>
+  <entry>
+    <title>I Ching 0.1.18</title>
+    <link href="https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.18"/>
+    <id>https://github.com/wanderwildwood/ekikyo/releases/tag/v0.1.18</id>
+    <updated>2026-12-31T23:57:24Z</updated>
+    <content type="text"># I Ching 0.1.18
+
+- Settings fit on one page, in fewer words.
+- Export and restore are together under Journal.</content>
+  </entry>
+  <entry>
+    <title>Level 0.1.49</title>
+    <link href="https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.49"/>
+    <id>https://github.com/wanderwildwood/mizumori/releases/tag/v0.1.49</id>
+    <updated>2026-12-31T23:56:44Z</updated>
+    <content type="text"># Level 0.1.49
+
+- Settings fit on one page, in fewer words, with switches for what is on or off.
+- Calibration has its own page.</content>
+  </entry>
+  <entry>
+    <title>Lens 0.1.56</title>
+    <link href="https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.56"/>
+    <id>https://github.com/wanderwildwood/shashinki/releases/tag/v0.1.56</id>
+    <updated>2026-12-31T23:56:00Z</updated>
+    <content type="text"># Lens 0.1.56
+
+- Settings are sorted into four short pages: Photos, Video, Shutter and viewfinder, Saving and gallery.
+- Each row says what it is set to now.</content>
+  </entry>
+  <entry>
+    <title>Memo 0.3.49</title>
+    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.49"/>
+    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.49</id>
+    <updated>2026-12-31T23:55:03Z</updated>
+    <content type="text"># Memo 0.3.49
+
+- The first page asks one question, where notes should be kept, with three plain choices.
+- What each choice means is on its own page.
+- The storage settings are simpler.</content>
+  </entry>
+  <entry>
+    <title>Wallet 0.1.38</title>
+    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.38"/>
+    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.38</id>
+    <updated>2026-12-31T23:54:45Z</updated>
+    <content type="text"># Wallet 0.1.38
+
+- Editing a card fits on one page.
+- Dates, groups and the note are on their own page, one tap away.</content>
+  </entry>
+  <entry>
+    <title>Datebook 0.1.91</title>
+    <link href="https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.91"/>
+    <id>https://github.com/wanderwildwood/koyomi/releases/tag/v0.1.91</id>
+    <updated>2026-12-31T23:53:59Z</updated>
+    <content type="text"># Datebook 0.1.91
+
+- Repeats: the rule is written out in large words, such as &quot;Every week on Tuesday and Thursday&quot;.
+- Never, Day, Week, Month and Year are one tap, and so are the days of the week.
+- How often and when it ends are rows that open a short list.</content>
+  </entry>
+  <entry>
+    <title>Go 1.2.35</title>
+    <link href="https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.35"/>
+    <id>https://github.com/wanderwildwood/kuroban/releases/tag/v1.2.35</id>
+    <updated>2026-12-31T23:53:06Z</updated>
+    <content type="text"># Go 1.2.35
+
+- The new game page fits on one screen: opponent, difficulty, your stones and handicap, each one tap.
+- A small line says who starts, and with how many stones.</content>
+  </entry>
+  <entry>
+    <title>Pictures 0.8.39</title>
+    <link href="https://github.com/wanderwildwood/garo/releases/tag/v0.8.39"/>
+    <id>https://github.com/wanderwildwood/garo/releases/tag/v0.8.39</id>
+    <updated>2026-12-31T23:52:13Z</updated>
+    <content type="text"># Pictures 0.8.39
+
+- Fixed: at normal text size, Settings could not be turned to its last page, so &quot;Servers and backup&quot; could not be reached.
+- The Nextcloud page is simpler: address, login name, app password, Connect.
+- Testing the connection and signing in with the browser are under &quot;Help and other ways to connect&quot;.</content>
+  </entry>
   <entry>
     <title>Music Box 2.18.69</title>
     <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.69"/>
@@ -403,35 +601,6 @@
 - The last page of a list is filled, instead of ending in blank space</content>
   </entry>
   <entry>
-    <title>Music Box 2.18.65</title>
-    <link href="https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.65"/>
-    <id>https://github.com/wanderwildwood/jimeikin/releases/tag/v2.18.65</id>
-    <updated>2026-12-30T01:42:22Z</updated>
-    <content type="text"># Music Box 2.18.65
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- When YouTube gives a song an address that does not play, Music Box fetches another
-- An album from YouTube shows all its songs, looked up in MusicBrainz. The ones that cannot be played are in gray
-- When YouTube holds songs back for a while, Music Box says so
-- Emptying the search field clears the results, and On phone only searches the library
-- Save and Connect stay in reach above the keyboard
-- A file that only has a music name, with no sound in it, is not listed as a song
-- The player shows the format and bitrate of what is playing, for songs, files and radio stations
-- A live station shows no playlist, shuffle or repeat button, and a music server&#x27;s error is said in plain words
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- Search says nothing was found only once you have searched, not while you type
-- The bottom bar steps aside while the keyboard is open, so a new station&#x27;s button is in reach
-- The last page of a list is filled, instead of ending in blank space
-- Searching stays quick while you type, also in a large library
-- With thanks to Manuel Kuklinski (baud-9600) for the quicker search</content>
-  </entry>
-  <entry>
     <title>Feeds 0.6.39</title>
     <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.39"/>
     <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.39</id>
@@ -455,21 +624,6 @@
 - Feeds that notify also do so after a sync you started yourself
 - Scrolling while a sync brings in articles no longer repeats or skips one
 - With thanks to Chandler Anderson (zenibako), whose version of Feeds these come from</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.84</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.84"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.84</id>
-    <updated>2026-12-30T01:41:27Z</updated>
-    <content type="text"># Messaging 1.35.84
-
-- Settings, Notifications: &quot;Only notify for chats I choose&quot; keeps every chat quiet, new ones too, until you unmute it. Signal calls still ring
-- Signal voice messages play at 0.5, 1, 1.5 or 2 times the speed
-- In a Signal call the screen goes dark while the phone is held to the ear
-- Recording a sound in a chat: the button shows stop from the start, so the first tap keeps the recording
-- Linked devices: clearer buttons, and a device used today says so
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- Signal&#x27;s own library is the newest, 0.110.0, with a newer calling library</content>
   </entry>
   <entry>
     <title>Recipes 0.2.37</title>
@@ -531,268 +685,6 @@
 - Only Glance can read what the app shows on the lock screen
 - An error message stays until it is dismissed, also when the screen is rebuilt
 - When a server has trouble, the message says so in plain words
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Mailbox 0.1.77</title>
-    <link href="https://github.com/wanderwildwood/tayori/releases/tag/v0.1.77"/>
-    <id>https://github.com/wanderwildwood/tayori/releases/tag/v0.1.77</id>
-    <updated>2026-12-30T01:33:34Z</updated>
-    <content type="text"># Mailbox 0.1.77
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- From Thunderbird: a very long link no longer closes the app when it is held, and an account name cannot be left empty
-- From Thunderbird: keys wait until the message has loaded, and star, read, move and copy do nothing where the account cannot do them
-- From Thunderbird: the split view and the open folder stay after a draft or a change of how the list looks, and deleting a file never deletes a folder
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Bitcoin 0.1.23</title>
-    <link href="https://github.com/wanderwildwood/zeni/releases/tag/v0.1.23"/>
-    <id>https://github.com/wanderwildwood/zeni/releases/tag/v0.1.23</id>
-    <updated>2026-12-30T01:32:57Z</updated>
-    <content type="text"># Bitcoin 0.1.23
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- Licenses lists Roboto Mono, the font of addresses and keys
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Field Kit 0.1.38</title>
-    <link href="https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.38"/>
-    <id>https://github.com/wanderwildwood/zatsuno/releases/tag/v0.1.38</id>
-    <updated>2026-12-30T01:32:18Z</updated>
-    <content type="text"># Field Kit 0.1.38
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Dream Log 0.1.47</title>
-    <link href="https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.47"/>
-    <id>https://github.com/wanderwildwood/yumecho/releases/tag/v0.1.47</id>
-    <updated>2026-12-30T01:31:53Z</updated>
-    <content type="text"># Dream Log 0.1.47
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Detour 0.1.36</title>
-    <link href="https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.36"/>
-    <id>https://github.com/wanderwildwood/yorimichi/releases/tag/v0.1.36</id>
-    <updated>2026-12-30T01:31:21Z</updated>
-    <content type="text"># Detour 0.1.36
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Herbal 0.1.7</title>
-    <link href="https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.7"/>
-    <id>https://github.com/wanderwildwood/yakuso/releases/tag/v0.1.7</id>
-    <updated>2026-12-30T01:31:06Z</updated>
-    <content type="text"># Herbal 0.1.7
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Songbook 0.1.23</title>
-    <link href="https://github.com/wanderwildwood/utahon/releases/tag/v0.1.23"/>
-    <id>https://github.com/wanderwildwood/utahon/releases/tag/v0.1.23</id>
-    <updated>2026-12-30T01:30:53Z</updated>
-    <content type="text"># Songbook 0.1.23
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Translate 0.9.34</title>
-    <link href="https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.34"/>
-    <id>https://github.com/wanderwildwood/tsuyaku/releases/tag/v0.9.34</id>
-    <updated>2026-12-30T01:30:34Z</updated>
-    <content type="text"># Translate 0.9.34
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Time 0.2.37</title>
-    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.37"/>
-    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.37</id>
-    <updated>2026-12-30T01:30:19Z</updated>
-    <content type="text"># Time 0.2.37
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Birding 1.7.53</title>
-    <link href="https://github.com/wanderwildwood/tancho/releases/tag/v1.7.53"/>
-    <id>https://github.com/wanderwildwood/tancho/releases/tag/v1.7.53</id>
-    <updated>2026-12-30T01:30:01Z</updated>
-    <content type="text"># Birding 1.7.53
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Cabinet 0.9.35</title>
-    <link href="https://github.com/wanderwildwood/tana/releases/tag/v0.9.35"/>
-    <id>https://github.com/wanderwildwood/tana/releases/tag/v0.9.35</id>
-    <updated>2026-12-30T01:28:46Z</updated>
-    <content type="text"># Cabinet 0.9.35
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Sky 0.13.25</title>
-    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.25"/>
-    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.25</id>
-    <updated>2026-12-30T01:28:23Z</updated>
-    <content type="text"># Sky 0.13.25
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Wallet 0.1.37</title>
-    <link href="https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.37"/>
-    <id>https://github.com/wanderwildwood/satsuire/releases/tag/v0.1.37</id>
-    <updated>2026-12-30T01:27:56Z</updated>
-    <content type="text"># Wallet 0.1.37
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Tuner 0.1.63</title>
-    <link href="https://github.com/wanderwildwood/onsa/releases/tag/v0.1.63"/>
-    <id>https://github.com/wanderwildwood/onsa/releases/tag/v0.1.63</id>
-    <updated>2026-12-30T01:27:42Z</updated>
-    <content type="text"># Tuner 0.1.63
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Parked 0.2.25</title>
-    <link href="https://github.com/wanderwildwood/okiba/releases/tag/v0.2.25"/>
-    <id>https://github.com/wanderwildwood/okiba/releases/tag/v0.2.25</id>
-    <updated>2026-12-30T01:27:22Z</updated>
-    <content type="text"># Parked 0.2.25
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Memo 0.3.47</title>
-    <link href="https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.47"/>
-    <id>https://github.com/wanderwildwood/oboegaki/releases/tag/v0.3.47</id>
-    <updated>2026-12-30T01:26:59Z</updated>
-    <content type="text"># Memo 0.3.47
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Only Glance can read what the app shows on the lock screen
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Practice 0.2.22</title>
-    <link href="https://github.com/wanderwildwood/nikka/releases/tag/v0.2.22"/>
-    <id>https://github.com/wanderwildwood/nikka/releases/tag/v0.2.22</id>
-    <updated>2026-12-30T01:26:26Z</updated>
-    <content type="text"># Practice 0.2.22
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
 - The last page of a list is filled, instead of ending in blank space</content>
   </entry>
 </feed>
