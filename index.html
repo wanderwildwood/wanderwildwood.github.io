@@ -21,6 +21,24 @@
 <link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/atom+xml" title="wander: releases" href="feed.xml">
 <script>try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); if (localStorage.getItem('ww-display') === 'eink') document.documentElement.setAttribute('data-tone', 'gray'); } catch (e) {}</script>
+<script>
+/* Each picture gets its day or night, color or gray file as it arrives, before it is drawn (theme.js, at the foot of the page, comes too late for that). */
+(function () {
+  var r = document.documentElement, t = r.getAttribute('data-theme'), gray = r.getAttribute('data-tone') === 'gray';
+  var dark = t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  function one(e) {
+    var at = e.tagName === 'SOURCE' ? 'srcset' : 'src';
+    if (t && e.hasAttribute('data-dark-source')) e.media = dark ? 'all' : 'not all';
+    if (gray && e.hasAttribute('data-gray') && !e.hasAttribute('data-color')) { e.setAttribute('data-color', e.getAttribute(at)); e.setAttribute(at, e.getAttribute('data-gray')); }
+    if (dark && e.hasAttribute('data-dark') && !e.hasAttribute('data-light')) { e.setAttribute('data-light', e.getAttribute('src')); e.setAttribute('src', e.getAttribute('data-dark')); }
+  }
+  if (!window.MutationObserver) return;
+  var sel = '[data-gray], [data-dark], [data-dark-source]';
+  var watch = new MutationObserver(function (all) { all.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches(sel)) one(n); n.querySelectorAll(sel).forEach(one); }); }); });
+  watch.observe(r, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', function () { watch.disconnect(); });
+})();
+</script>
 <style>
   /* Day and night as a pair: day is a calm, unbleached paper (not white), night the same paper
      with the lamp out. Text on --paper and --raise is WCAG AA or better in both: ink 11:1 and up,
@@ -448,10 +466,8 @@
 <main>
 
 <div class="intro">
-  <img class="portrait" src="wander.png" width="246" height="246" data-light="wander.png" data-dark="wander-dark.png"
-       alt="A small drawn figure in a pointed hat and round glasses, with a seal reading wander"
-       data-light-alt="A small drawn figure in a pointed hat and round glasses, with a seal reading wander"
-       data-dark-alt="The same small drawn figure in a pointed hat, now in dark round sunglasses, with a seal reading wander">
+  <img class="portrait" src="wander.png" width="246" height="246"
+       alt="A small drawn figure in a pointed hat and round glasses, with a seal reading wander">
   <div class="intro-body">
   <div class="intro-text">
     <h1>wander the dev <span class="jp">彷徨う</span></h1>
@@ -471,7 +487,6 @@
   <a class="shotlink" href="wanderthegame/"><picture><source srcset="shots/sanpo-color.gif" data-gray="shots/sanpo.gif" media="(prefers-color-scheme: dark)" data-dark-source><img class="shot" src="shots/sanpo-day-color.gif" data-gray="shots/sanpo-day.gif" width="960" height="480" loading="eager"
        alt="By day at a ring of stones, wander lights a fire, Kumo the llama lying by: the kettle on, a cup of tea, then the pipe. Opens the game's own page."
        data-dark-alt="Supper by the fire at nightfall, the dark wood all round: wander with the pan on, a cup of tea, the pipe, Kumo the llama lying by. Opens the game's own page."></picture></a>
-  <script>if (document.documentElement.getAttribute('data-tone') === 'gray') document.querySelectorAll('#sanpo [data-gray]').forEach(function (e) { e.setAttribute(e.srcset && e.tagName === 'SOURCE' ? 'srcset' : 'src', e.getAttribute('data-gray')); });</script>
   <a class="seal" href="wanderthegame/" title="Wander" aria-label="Wander, the game's page"></a>
   </div>
   <div class="descrow">
