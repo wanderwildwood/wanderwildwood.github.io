@@ -47,7 +47,7 @@ if (!('DecompressionStream' in window) && 'TransformStream' in window) window.De
 </script>
 <script>
 (() => {
-  const C = {"soon":1,"free":"free-59812d83d6.gz","freeSize":3046863}, $ = q => document.querySelector(q), here = location.origin + location.pathname;
+  const C = {"soon":1,"count":"https://tally.email-d81.workers.dev/","free":"free-520da50acf.gz","freeSize":3047038}, $ = q => document.querySelector(q), here = location.origin + location.pathname;
   const box = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return box.get(k) === v; } catch (e) { return false; } } };
   const b64 = u => btoa(String.fromCharCode(...u)), url64 = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const some = n => url64(crypto.getRandomValues(new Uint8Array(n)));
@@ -66,10 +66,13 @@ if (!('DecompressionStream' in window) && 'TransformStream' in window) window.De
   async function keep(name, buf) { const c = await shelf(); if (!c) return; try { await c.put(name, new Response(buf)); const me = await fetch(here); if (me.ok) await c.put(here, me); await c.add('../fonts/DepartureMono-Regular.woff2'); for (const q of await c.keys()) { const u = q.url.split('/').pop(); if (/\.(bin|gz)$/.test(u) && u !== name) await c.delete(q); } } catch (e) {} }
   async function unzip(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
 
+  // one more for the day's total, and nothing about who: sent on the real address only, never waited for, and no matter if it's lost
+  const tally = k => { try { if (C.count && location.origin === 'https://wanderthe.dev') fetch(C.count, { method: 'POST', body: k, keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (e) {} };
+
   // the game takes the whole window from here on
   const HEAD = [...document.querySelectorAll('link[rel=manifest],link[rel=apple-touch-icon],meta[name^=apple]')].map(q => q.outerHTML).join('');      // so the game itself can be put on the home screen
   function open_(html) { document.open(); document.write(html.replace('</head>', () => HEAD + '</head>')); document.close(); }
-  async function free() { wait('Lacing up'); const [buf, name] = await bring(C.free, C.freeSize); const html = await unzip(buf); if (name) keep(name, buf); window.SIGNS11 = sign; window.BUYS11 = buy; if (C.soon) window.SOONS11 = 1; open_(html); }
+  async function free() { wait('Lacing up'); const [buf, name] = await bring(C.free, C.freeSize); const html = await unzip(buf); if (name) keep(name, buf); window.SIGNS11 = sign; window.BUYS11 = buy; window.TALLYS11 = tally; if (C.soon) window.SOONS11 = 1; open_(html); tally('open'); }
   async function whole(key) { wait('Lacing up'); const [buf, name] = await bring(C.full, C.fullSize); let plain;
     try { const k = await crypto.subtle.importKey('raw', un64(key), 'AES-GCM', false, ['decrypt']); plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, k, buf.slice(12)); } catch (e) { box.set('trail.key', null); return askAgain(); }
     const html = await unzip(plain); if (name) keep(name, buf); open_(html); }
