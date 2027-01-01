@@ -413,20 +413,22 @@
   #komadori { grid-column: 1 / -1; background: var(--raise); border: 1px solid var(--rule); border-radius: 8px;
     box-shadow: 6px 6px 0 var(--hard); padding: 1.4rem 1.5rem 1.5rem; }
   @media (max-width: 40rem) { #komadori { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }   /* as the cards above it */
-  #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
+  #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 2.2rem; align-items: center; }
+  #komadori .lymirow > h4, #komadori .lymirow > .links { grid-column: 1 / -1; }   /* the name above, the buttons below, the picture and the words level between them */
   #komadori .lymishot img { width: 100%; height: auto; max-width: none; display: block; }
-  #komadori h4 { margin: 0 0 .6rem; font-size: 1.35rem; } #komadori h4 .sub { color: var(--quiet); font-size: .9em; }
+  #komadori h4 { margin: 0; font-size: 1.35rem; } #komadori h4 .sub { color: var(--quiet); font-size: .9em; }
   /* the app's own icon, the robin, in its round launcher shape, to the left of the name; on a narrow card the Japanese name goes under the name as one, beside the icon */
   #komadori h4 { position: relative; min-height: 36px; padding-left: 46px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .55em; }
   #komadori h4 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; }
   #komadori p { max-width: none; }
-  #komadori .links.go { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: 1.2rem 0 0; }
+  #komadori .links.go { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: .2rem 0 0; }
   #komadori .links.go .gobtn { margin: 0; }
   #komadori .lymitext > p:last-child { margin-bottom: 0; }
   #komadori .cast { display: flex; justify-content: center; align-items: flex-end; gap: 1.5rem; margin: 1.2rem -1.5rem 0;
     padding: .6rem 1rem 0; background: linear-gradient(to bottom, transparent 70%, var(--floor) 70%); }
   #komadori .cast img { height: 110px; width: auto; display: block; }
-  @media (max-width: 48rem) { #komadori .lymirow { grid-template-columns: 1fr; } #komadori .cast { gap: .4rem; } #komadori .cast img { height: 64px; } }
+  @media (max-width: 62rem) { #komadori .lymirow { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 48rem) { #komadori .cast { gap: .4rem; } #komadori .cast img { height: 64px; } }
   /* a little of Wander's wood, not much (his picks 11-26): a creature on two section rules */
   h2.perch { position: relative; }
   h2.perch .sit { position: absolute; right: 6%; bottom: -3px; image-rendering: pixelated; }
@@ -749,20 +751,20 @@
 
 <div class="app full lymicard" id="komadori">
   <div class="lymirow">
+  <h4><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
   <a class="lymishot" href="komadori/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
        alt="komadori's capture screen over a film of a felted figure on a cutting mat, shot one frame at a time: the figure leans in toward the lens and settles into a crouch, at each press the round shutter darkens for a moment and the frame count at the right climbs by one, from 1 to 44, the last frame showing faintly over each new one."></a>
   <div class="lymitext">
-  <h4><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
   <p class="en">Frame-by-frame capture for stop motion. On a phone with several rear lenses it looks for
   every one the phone will let it open, even those Android leaves off its list.</p>
   <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
   Onion skin shows the last frame faintly over the next; drawn guides mark where things were; an interval
   timer shoots on its own; and any lens that offers RAW can save it.</p>
+  </div>
   <p class="links go"><a class="gobtn" href="komadori/"><span class="en">How komadori works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
     <a href="https://github.com/wanderwildwood/komadori">Source</a>
     <a href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a>
     <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
-  </div>
   </div>
 </div>
 
