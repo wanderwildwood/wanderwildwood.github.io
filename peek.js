@@ -24,7 +24,7 @@
     a.setAttribute('aria-hidden', 'true');
     a.tabIndex = -1;
     a.style.cssText = 'position:absolute;display:block;width:' + W * S + 'px;height:' + H * S + 'px;' +
-      'background:url(' + base + (feather ? 'shots/wander-peek-feather.png' : 'shots/wander-peek.png') + ') 0 0/' + W * S * N + 'px ' + H * S + 'px no-repeat;' +
+      'background:var(' + (feather ? '--peek-feather' : '--peek') + ',url(' + base + (feather ? 'shots/wander-peek-feather.png' : 'shots/wander-peek.png') + ')) 0 0/' + W * S * N + 'px ' + H * S + 'px no-repeat;' +
       'image-rendering:pixelated;cursor:pointer;z-index:0;visibility:hidden;';
     return a;
   }

@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/atom+xml" title="wander: releases" href="feed.xml">
-<script>try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<script>try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); if (localStorage.getItem('ww-display') === 'eink') document.documentElement.setAttribute('data-tone', 'gray'); } catch (e) {}</script>
 <style>
   /* Day and night as a pair: day is a calm, unbleached paper (not white), night the same paper
      with the lamp out. Text on --paper and --raise is WCAG AA or better in both: ink 11:1 and up,
@@ -45,6 +45,15 @@
     :root:not([data-theme="light"]) { --ink: #dddcd7; --quiet: #a4a39d; --rule: #3d3d3a; --paper: #222221; --raise: #2a2a28; --line: #76756f; --edge: #4a4a46; --lift: 0 1px 1px rgba(0, 0, 0, .4), 0 10px 22px -14px rgba(0, 0, 0, .9); --hard: rgba(0, 0, 0, .5); --floor: #3a3a3a; color-scheme: dark; }
   }
   :root[data-theme="dark"] { --ink: #dddcd7; --quiet: #a4a39d; --rule: #3d3d3a; --paper: #222221; --raise: #2a2a28; --line: #76756f; --edge: #4a4a46; --lift: 0 1px 1px rgba(0, 0, 0, .4), 0 10px 22px -14px rgba(0, 0, 0, .9); --hard: rgba(0, 0, 0, .5); --floor: #3a3a3a; color-scheme: dark; }
+  /* In color (2027-01-01), unless the second button in the corner has been pressed (data-tone="gray", theme.js): the papers
+     and inks above are the gray page. Warm paper by day, redwood bark by night, moss for what can be pressed, the seals in
+     their vermilion, all from the palette the games share. Text on --paper and --raise is WCAG AA or better in both. */
+  :root { --seal: var(--ink); --heart: currentColor; --moss: var(--ink); --fire: var(--ink); }
+  :root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --edge: #bdae91; --hard: rgba(66, 47, 41, .24); --floor: #7a6058; --seal: #b0301f; --heart: #b0301f; --moss: #37562f; --fire: #8a4a12; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; }
+  }
+  :root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -177,7 +186,7 @@
   .feedlink:hover { background: var(--paper); text-decoration: none; }
   .feedlink:active { transform: translate(3px, 3px); box-shadow: none; }
   .feedlink .llama { width: 3.825rem; height: 3.825rem; flex: none; }
-  .feedlink .heart { width: 3.825rem; height: 3.825rem; flex: none; fill: currentColor; }   /* GitHub's own heart (Octicons, MIT) in the llama's box, so the two buttons are the same size */
+  .feedlink .heart { width: 3.825rem; height: 3.825rem; flex: none; color: var(--heart); fill: currentColor; }   /* GitHub's own heart (Octicons, MIT) in the llama's box, so the two buttons are the same size */
   /* The drawing beside the name and what this is; on a phone, above it. */
   .intro {
     display: flex; flex-wrap: wrap; align-items: flex-start;
@@ -235,7 +244,7 @@
   /* the game's WANDER seal stamped on the picture's bottom left corner, in the page's ink (light at night,
      on the night picture) */
   #sanpo .shotwrap { position: relative; }
-  #sanpo .seal { position: absolute; left: 1.1rem; bottom: 1.6rem; width: 2.8125rem; height: 4.5rem; background: var(--ink); opacity: 0.85;   /* 30 x 48 cells, 1.5 px each (one px each on phones) */
+  #sanpo .seal { position: absolute; left: 1.1rem; bottom: 1.6rem; width: 2.8125rem; height: 4.5rem; background: var(--seal); opacity: 0.85;   /* 30 x 48 cells, 1.5 px each (one px each on phones) */
     -webkit-mask: url(seal-pixel.png) center / contain no-repeat; mask: url(seal-pixel.png) center / contain no-repeat; }
   #sanpo .seal:hover { opacity: 1; }
   @media (max-width: 36rem) { #sanpo .seal { left: 0.6rem; bottom: 0.8rem; width: 1.875rem; height: 3rem; } }
@@ -257,7 +266,7 @@
     font-size: 0.95rem; line-height: 1.55; }
   #sanpo .peeknote[hidden] { display: none; }
   .peekmark { position: absolute; z-index: 1; display: block; left: 1.2rem; top: -45px; width: 42px; height: 45px;   /* 3 to a pixel, as on the cards; only the part above the card's edge, so he can be pressed */
-    background: url(shots/wander-peek.png) -42px 0 / 588px 111px no-repeat; image-rendering: pixelated; }
+    background: var(--peek) -42px 0 / 588px 111px no-repeat; image-rendering: pixelated; }
   .app.wide p { max-width: 34rem; }
   @media (max-width: 36rem) { .app.wide { grid-column: auto; } .app.wide .shot { max-width: none; } }
 
@@ -403,10 +412,38 @@
   h2.perch { position: relative; }
   h2.perch .sit { position: absolute; right: 6%; bottom: -3px; image-rendering: pixelated; }
   #komadori .shot { filter: none; }   /* an inline mark stays with its word and the comma after it */
+
+  /* ===== Color and gray (2027-01-01). The page opens in color; the button under the light and dark one turns all of it
+     gray, as the phone shows it, and back. A picture with two versions names its gray one in data-gray (theme.js). The apps'
+     own screenshots are gray in both, since that is what the phone shows. */
+  :root { --peek: url(shots/wander-peek-color.png); --peek-feather: url(shots/wander-peek-feather-color.png); }   /* the wanderer looking out over the cards (peek.js takes these where a page names them) */
+  :root[data-tone="gray"] { --peek: url(shots/wander-peek.png); --peek-feather: url(shots/wander-peek-feather.png); }
+  button.tone { top: calc(3.75rem + env(safe-area-inset-top, 0px)); }
+  @media (min-width: calc(1120px + 8rem)) { button.tone { top: 8.85rem; } }
+  :root:not([data-tone="gray"]) .gobtn { border-color: var(--moss); color: var(--moss); }
+  :root:not([data-tone="gray"]) .gobtn:hover { background: var(--moss); color: var(--paper); }
+  :root:not([data-tone="gray"]) .feedlink .llama { color: var(--fire); }
+  :root:not([data-tone="gray"]) .feedlink:hover .llama, :root:not([data-tone="gray"]) .feedlink:hover .heart { color: inherit; }
+  :root:not([data-tone="gray"]) h1 .jp { color: var(--moss); }
+  :root:not([data-tone="gray"]) #sanpo .shot { filter: none; }
+  :root:not([data-tone="gray"]) .kbox img:not(.x), :root:not([data-tone="gray"]) .kbox img.wren { filter: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tone="gray"]):not([data-theme="light"]) .kbox img.wren { filter: brightness(1.35) saturate(.8); }
+    :root:not([data-tone="gray"]):not([data-theme="light"]) .portrait { filter: none; }
+    :root:not([data-tone="gray"]):not([data-theme="light"]) #kuchiki .logimg > *, :root:not([data-tone="gray"]):not([data-theme="light"]) #nagi canvas { filter: brightness(.86); }
+  }
+  :root[data-theme="dark"]:not([data-tone="gray"]) .kbox img.wren { filter: brightness(1.35) saturate(.8); }
+  :root[data-theme="dark"]:not([data-tone="gray"]) .portrait { filter: none; }
+  :root[data-theme="dark"]:not([data-tone="gray"]) #kuchiki .logimg > *, :root[data-theme="dark"]:not([data-tone="gray"]) #nagi canvas { filter: brightness(.86); }
+  :root[data-tone="gray"] .portrait, :root[data-tone="gray"] #komadori .shot, :root[data-tone="gray"] .appicon, :root[data-tone="gray"] .kmark, :root[data-tone="gray"] .tablet { filter: grayscale(1); }
+  :root[data-tone="gray"] { --eink: grayscale(1) contrast(0.88) brightness(0.96); }
+  @media (prefers-color-scheme: dark) { :root[data-tone="gray"]:not([data-theme="light"]) { --eink: grayscale(1) contrast(0.82); } }
+  :root[data-tone="gray"][data-theme="dark"] { --eink: grayscale(1) contrast(0.82); }
 </style>
 </head>
 <body>
 <button type="button" class="theme" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+<button type="button" class="theme tone" aria-pressed="false" aria-label="Grayscale" title="Grayscale"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3C8.6 7.2 6 10.6 6 14a6 6 0 0 0 12 0c0-3.4-2.6-6.8-6-11Z"/><path class="half" fill="currentColor" d="M12 3v17a6 6 0 0 0 6-6c0-3.4-2.6-6.8-6-11Z"/></svg></button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="llama" viewBox="0 0 96 96"><path fill="currentColor" d="M67.86,20.15L67.86,35.75L35.93,35.75L4.0,35.75L4.0,43.92L4.0,52.08L8.08,52.08L12.17,52.08L12.17,60.25L12.17,68.42L16.25,68.42L20.34,68.42L20.34,79.93L20.34,91.44L24.42,91.44L28.51,91.44L28.51,76.22L28.51,61.0L32.22,61.0L35.93,61.0L35.93,64.71L35.93,68.42L40.02,68.42L44.1,68.42L44.1,72.14L44.1,75.85L51.9,75.85L59.7,75.85L59.7,83.65L59.7,91.44L63.78,91.44L67.86,91.44L67.86,79.93L67.86,68.5L72.17,68.27L76.41,68.05L76.48,66.94L76.55,65.82L76.63,63.0L76.78,60.25L80.49,60.25L84.2,60.25L84.2,40.65L84.2,20.97L88.14,20.75L92.0,20.52L92.0,16.44L92.0,12.35L84.05,12.13L76.03,11.91L76.03,8.27L76.03,4.56L71.95,4.56L67.86,4.56L67.86,20.15Z"/></symbol><symbol id="hut" viewBox="18 21.5 45 37.5"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M20.69,44.88C24.81,39.50 30.44,31.69 36.44,25.38C38.25,24.00 42.00,23.88 43.94,25.12C50.12,31.38 55.75,39.19 60.31,44.38M24.44,44.75C34.81,44.12 46.06,44.19 56.81,44.62M28.31,44.88C28.12,48.56 28.19,52.31 28.50,56.00M52.81,44.75C53.06,48.56 52.94,52.31 52.62,56.12M37.06,56.00C36.88,53.56 36.94,51.38 37.25,49.25C39.50,49.00 42.00,49.00 44.19,49.31C44.44,51.50 44.38,53.75 44.12,56.00M22.69,56.50C34.19,55.88 47.31,56.00 58.81,56.62"/></symbol><symbol id="nc" viewBox="3 7 250 114"><path fill="currentColor" d="m128 7c-25.871 0-47.817 17.485-54.713 41.209-5.9795-12.461-18.642-21.209-33.287-21.209-20.304 0-37 16.696-37 37s16.696 37 37 37c14.645 0 27.308-8.7481 33.287-21.209 6.8957 23.724 28.842 41.209 54.713 41.209s47.817-17.485 54.713-41.209c5.9795 12.461 18.642 21.209 33.287 21.209 20.304 0 37-16.696 37-37s-16.696-37-37-37c-14.645 0-27.308 8.7481-33.287 21.209-6.8957-23.724-28.842-41.209-54.713-41.209zm0 22c19.46 0 35 15.54 35 35s-15.54 35-35 35-35-15.54-35-35 15.54-35 35-35zm-88 20c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15zm176 0c8.4146 0 15 6.5854 15 15s-6.5854 15-15 15-15-6.5854-15-15 6.5854-15 15-15z"/></symbol><symbol id="sn" viewBox="0 0 13 15"><path fill="currentColor" shape-rendering="crispEdges" d="M1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM0,1h1v1h-1zM10,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM2,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM2,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM2,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM0,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM0,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM10,12h1v1h-1zM0,13h1v1h-1zM10,13h1v1h-1zM1,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1z"/></symbol></svg>
 <main>
 
@@ -431,9 +468,10 @@
 <div class="apps" id="wander">
 <div class="app full" id="sanpo">
   <div class="shotwrap">
-  <a class="shotlink" href="wanderthegame/"><picture><source srcset="shots/sanpo.gif" media="(prefers-color-scheme: dark)" data-dark-source><img class="shot" src="shots/sanpo-day.gif" width="960" height="480" loading="eager"
+  <a class="shotlink" href="wanderthegame/"><picture><source srcset="shots/sanpo-color.gif" data-gray="shots/sanpo.gif" media="(prefers-color-scheme: dark)" data-dark-source><img class="shot" src="shots/sanpo-day-color.gif" data-gray="shots/sanpo-day.gif" width="960" height="480" loading="eager"
        alt="By day at a ring of stones, wander lights a fire, Kumo the llama lying by: the kettle on, a cup of tea, then the pipe. Opens the game's own page."
        data-dark-alt="Supper by the fire at nightfall, the dark wood all round: wander with the pan on, a cup of tea, the pipe, Kumo the llama lying by. Opens the game's own page."></picture></a>
+  <script>if (document.documentElement.getAttribute('data-tone') === 'gray') document.querySelectorAll('#sanpo [data-gray]').forEach(function (e) { e.setAttribute(e.srcset && e.tagName === 'SOURCE' ? 'srcset' : 'src', e.getAttribute('data-gray')); });</script>
   <a class="seal" href="wanderthegame/" title="Wander" aria-label="Wander, the game's page"></a>
   </div>
   <div class="descrow">
@@ -447,7 +485,7 @@
   <div class="side">
   <p class="en peeknote"><a class="peekmark" href="wanderthegame/" title="Wander" aria-label="Wander, the game's page"></a>Where Wander peeks out over an app further down this page, that app and the game are
   connected: the game takes something of it into the wood.</p>
-  <img class="spacer" src="shots/wood-log.png" width="216" height="45" alt="">
+  <img class="spacer" src="shots/wood-log-color.png" data-gray="shots/wood-log.png" width="216" height="45" alt="">
   </div>
   </div>
   <p class="links go foot"><span class="under-desc"><a class="gobtn" href="wanderthegame/"><span class="en">Walk through the game's page</span></a></span><span class="under-side"><a class="gobtn" href="wanderthegame/#soon"><svg class="mail" viewBox="0 0 13 10" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM0,1h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM3,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM4,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM6,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1z"/></svg><span class="en">Tell me when it's out</span></a></span></p>
@@ -466,6 +504,9 @@
   #gamecard .trailcap a { color: var(--ink); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gamecard .trailimg img { filter: brightness(.8); } }
   :root[data-theme="dark"] #gamecard .trailimg img { filter: brightness(.8); }
+  :root[data-tone="gray"] #gamecard .trailimg img { filter: grayscale(1); }
+  @media (prefers-color-scheme: dark) { :root[data-tone="gray"]:not([data-theme="light"]) #gamecard .trailimg img { filter: grayscale(1) brightness(.8); } }
+  :root[data-tone="gray"][data-theme="dark"] #gamecard .trailimg img { filter: grayscale(1) brightness(.8); }
 </style>
 <div class="apps" id="atgame">
 <div class="app full trailcard" id="gamecard">
@@ -487,7 +528,7 @@
   #kuchiki .logimg { display: block; width: 100%; max-width: 1060px; margin: 0 auto; }
   #kuchiki .logimg canvas, #kuchiki .logimg img { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
   #kuchiki [hidden] { display: none !important; }
-  #kuchiki .seal { position: static; flex: 0 0 auto; width: 1.875rem; height: 3rem; background: var(--ink); opacity: 0.85;
+  #kuchiki .seal { position: static; flex: 0 0 auto; width: 1.875rem; height: 3rem; background: var(--seal); opacity: 0.85;
     -webkit-mask: url(shots/log/log-seal-mask.png) center / contain no-repeat; mask: url(shots/log/log-seal-mask.png) center / contain no-repeat; }
   #kuchiki .seal:hover { opacity: 1; }
   #kuchiki .capline { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0.9rem auto 0; }   /* the seal beside the words */
@@ -500,7 +541,7 @@
 <div class="apps" id="log">
 <div class="app full logcard" id="kuchiki">
   <div class="shotwrap logwrap">
-  <a class="logimg" href="log/" aria-label="Log, the game's page"><canvas id="logcv" width="739" height="150" hidden></canvas><img id="logstill" src="shots/log/log-day250.png?2" width="739" height="150"
+  <a class="logimg" href="log/" aria-label="Log, the game's page"><canvas id="logcv" width="739" height="150" hidden></canvas><img id="logstill" src="shots/log/log-day250-color.png" data-gray="shots/log/log-day250.png?2" width="739" height="150"
      alt="A fallen coast redwood on its two hundred and fiftieth day: soft, sunken wood, moss and young sprouts on its back, fungi on its flank, the root plate slumping at its end. Opens the game's page."></a>
   </div>
   <div class="capline">
@@ -523,8 +564,12 @@
   if (calm.matches) return;                                              // the still, as it is
   var ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   fetch('shots/log/log-loops.json').then(function (r) { return r.json(); }).then(function (m) {
-    var base = new Image(); base.src = 'shots/log/log-day250.png?2';
-    var loops = m.loops.map(function (l, i) { var im = new Image(); im.src = l.file; l.im = im;
+    // each picture in color and in gray; the one drawn follows the button (loaded when first asked for)
+    function isGray() { return document.documentElement.getAttribute('data-tone') === 'gray'; }
+    function pair(src, color) { var im = new Image(), own = { gray: src, color: color || src.replace('shots/log/', 'shots/log/color/') };
+      im.tone = function () { var want = own[isGray() ? 'gray' : 'color']; if (im.getAttribute('src') !== want) im.src = want; }; pairs.push(im); im.tone(); return im; }
+    var pairs = [], base = pair('shots/log/log-day250.png?2', 'shots/log/log-day250-color.png');
+    var loops = m.loops.map(function (l, i) { l.im = pair(l.file);
       l.cycle = l.ms.reduce(function (a, b) { return a + b; }, 0);
       l.at = (i * 4919) % l.cycle;                                       // each its own clock: their turns fall apart
       return l; });
@@ -586,7 +631,7 @@
       });
       ctx.restore();
     }
-    var slugIm = new Image(); slugIm.src = 'shots/log/beings_l_slug.png';
+    var slugIm = pair('shots/log/beings_l_slug.png');
     function slug(t) {
       if (!slugIm.complete || !body) return;
       var span = m.w - 260, x = 60 + Math.round((t / 260) % span), f = Math.floor(t / 350) % 8;
@@ -602,7 +647,7 @@
       shapes[ph].forEach(function (p) { ctx.fillRect(x + p[0], y + p[1], 1, 1); });
     }
     // mushrooms coming up through the moss, opening, then going back down, each on its own slow clock, at the game's places
-    (m.shrooms || []).forEach(function (sh, i) { sh.im = new Image(); sh.im.src = sh.file; sh.phase = i * 3700; });
+    (m.shrooms || []).forEach(function (sh, i) { sh.im = pair(sh.file); sh.phase = i * 3700; });
     function shrooms(t) {
       (m.shrooms || []).forEach(function (sh) {
         if (!sh.im.complete) return;
@@ -613,7 +658,7 @@
       });
     }
     // bugs walking the log: the yellow-spotted millipede along its flank, and small dark beetles that stop and go
-    var mil = m.bugs && m.bugs.millipede; if (mil) { mil.im = new Image(); mil.im.src = mil.file; }
+    var mil = m.bugs && m.bugs.millipede; if (mil) { mil.im = pair(mil.file); }
     function beetle(t, B, x0, run, y, back) {               // 3 x 2 px dark, legs flicking, walking in spurts
       var k = (t % B) / B, go = Math.floor(t / 1100) % 3 !== 2, bx = back ? x0 + run - Math.round(k * run) : x0 + Math.round(k * run);
       ctx.fillStyle = '#2b2520'; ctx.fillRect(bx, y, 3, 2); ctx.fillStyle = '#3a322b';
@@ -631,6 +676,7 @@
     }
     function wake() { if (raf || timer || !running()) return; step(); }
     function sleep() { cancelAnimationFrame(raf); clearTimeout(timer); raf = timer = 0; }
+    document.addEventListener('ww-tone', function () { pairs.forEach(function (im) { im.tone(); }); last = {}; });
     base.onload = function () { loaded = true; cv.hidden = false; still.hidden = true; wake(); };
     new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; visible ? wake() : sleep(); }); }).observe(cv.parentNode);
     document.addEventListener('visibilitychange', function () { document.hidden ? sleep() : wake(); });
@@ -652,7 +698,7 @@
   #nagi .tidewrap { position: relative; padding: 1.4rem 0 0.4rem; }
   #nagi a.tideimg { display: block; width: 100%; max-width: 1060px; margin: 0 auto; }
   #nagi canvas { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
-  #nagi .seal { position: static; flex: 0 0 auto; width: 1.875rem; height: 3rem; background: var(--ink); opacity: 0.85;
+  #nagi .seal { position: static; flex: 0 0 auto; width: 1.875rem; height: 3rem; background: var(--seal); opacity: 0.85;
     -webkit-mask: url(shots/settle/settle-seal-mask.png) center / contain no-repeat; mask: url(shots/settle/settle-seal-mask.png) center / contain no-repeat; }
   #nagi .seal:hover { opacity: 1; }
   #nagi .capline { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0.9rem auto 0; }
@@ -672,13 +718,13 @@
   </div>
 </div>
 </div>
-<script src="shots/settle/tide.js?3"></script>
-<script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames.png?2');</script>
+<script src="shots/settle/tide.js?4"></script>
+<script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames-color.png', 'shots/settle/tide-frames.png?2');</script>
 
 
 <section class="shelf" id="apps">
 <div class="shelfcard">
-<h2 class="perch"><span class="t">Apps for E&nbsp;Ink devices</span> <span class="jp">/ 電子ペーパー</span><img class="sit" src="shots/wood-slug.png" width="33" height="12" alt=""></h2>
+<h2 class="perch"><span class="t">Apps for E&nbsp;Ink devices</span> <span class="jp">/ 電子ペーパー</span><img class="sit" src="shots/wood-slug-color.png" data-gray="shots/wood-slug.png" width="33" height="12" alt=""></h2>
 <div class="shelfrow">
 
 <div class="devcard">
@@ -692,9 +738,9 @@
   <div class="devfig">
     <div class="kbox" aria-hidden="true">
       <span class="kmark"></span>
-      <img class="wren" src="shots/wander-wren.png" width="25" height="20" alt="">
-      <img src="shots/wood-tuft.png" width="42" height="30" alt="" style="left: -28px">
-      <img class="front" src="shots/wood-slug.png" width="66" height="24" alt="" style="right: -14px">
+      <img class="wren" src="shots/wander-wren-color.png" data-gray="shots/wander-wren.png" width="25" height="20" alt="">
+      <img src="shots/wood-tuft-color.png" data-gray="shots/wood-tuft.png" width="42" height="30" alt="" style="left: -28px">
+      <img class="front" src="shots/wood-slug-color.png" data-gray="shots/wood-slug.png" width="66" height="24" alt="" style="right: -14px">
     </div>
   </div>
   <div class="devtext">
@@ -711,8 +757,8 @@
   <div class="devfig">
     <div class="kbox" aria-hidden="true">
       <span class="tablet"></span>
-      <img src="shots/wood-agaric.png" width="42" height="48" alt="" style="left: -22px">
-      <img src="shots/wood-bolete.png" width="30" height="24" alt="" style="left: 12px">
+      <img src="shots/wood-agaric-color.png" data-gray="shots/wood-agaric.png" width="42" height="48" alt="" style="left: -22px">
+      <img src="shots/wood-bolete-color.png" data-gray="shots/wood-bolete.png" width="30" height="24" alt="" style="left: 12px">
     </div>
   </div>
   <div class="devtext">
@@ -1728,13 +1774,13 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
 </div>
 
 </main>
-<footer class="kumo"><a href="wanderthegame/"><picture><source srcset="kumo-dark.gif" media="(prefers-color-scheme: dark)" data-dark-source><img src="kumo.gif" width="172" height="140" alt="Kumo the llama grazing. Opens the page of Wander, the game." loading="lazy"></picture><img class="shroom" src="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 0.7rem"><img class="shroom" src="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 2.2rem"><img class="shroom" src="shots/wood-tuft.png" width="21" height="15" alt="" style="right: 2rem"><img class="shroom" src="shots/wood-chanterelle.png" width="18" height="18" alt="" style="right: 0.6rem"></a><p class="copy">© 2026 wander wildwood</p></footer>
+<footer class="kumo"><a href="wanderthegame/"><picture><source srcset="kumo-dark-color.gif" data-gray="kumo-dark.gif" media="(prefers-color-scheme: dark)" data-dark-source><img src="kumo-color.gif" data-gray="kumo.gif" width="172" height="140" alt="Kumo the llama grazing. Opens the page of Wander, the game." loading="lazy"></picture><img class="shroom" src="shots/wood-agaric-color.png" data-gray="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 0.7rem"><img class="shroom" src="shots/wood-bolete-color.png" data-gray="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 2.2rem"><img class="shroom" src="shots/wood-tuft-color.png" data-gray="shots/wood-tuft.png" width="21" height="15" alt="" style="right: 2rem"><img class="shroom" src="shots/wood-chanterelle-color.png" data-gray="shots/wood-chanterelle.png" width="18" height="18" alt="" style="right: 0.6rem"></a><p class="copy">© 2026 wander wildwood</p></footer>
 <script>
 if (/Android/.test(navigator.userAgent)) {
   document.querySelectorAll('a.obtainium').forEach(function (a) { a.hidden = false; });
 }
 </script>
-<script src="theme.js"></script>
+<script src="theme.js?2"></script>
 <script>
 // The categories row as tabs: the one whose apps are on the screen is filled in, as the apps' own
 // selected tab is; pressing one fills it at once.
@@ -1770,7 +1816,7 @@ if (/Android/.test(navigator.userAgent)) {
   pick();
 })();
 </script>
-<script src="peek.js?v=10" data-mode="rise" data-cards="hitome,kinokocho,yakuso,soramoyo,tancho,seizu" data-feather="tancho"></script>
+<script src="peek.js?v=11" data-mode="rise" data-cards="hitome,kinokocho,yakuso,soramoyo,tancho,seizu" data-feather="tancho"></script>
 <script src="scrollbar.js"></script>
 </body>
 </html>
