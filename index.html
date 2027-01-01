@@ -455,6 +455,28 @@
 </div>
 </div>
 
+<!-- Appalachian Trail GA→ME: a card like Log's, its picture (McAfee Knob) and name go to its page, atgame/ -->
+<style>
+  #gamecard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
+    padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center; }
+  @media (max-width: 40rem) { #gamecard { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
+  #gamecard .trailimg { display: block; width: 100%; max-width: 1020px; margin: 0.4rem auto 0; }
+  #gamecard .trailimg img { width: 100%; height: auto; max-width: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #gamecard .trailcap { margin: 0.9rem auto 0; max-width: 38rem; text-align: center; color: var(--quiet); font-size: 0.95rem; line-height: 1.5; }
+  #gamecard .trailcap a { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gamecard .trailimg img { filter: brightness(.8); } }
+  :root[data-theme="dark"] #gamecard .trailimg img { filter: brightness(.8); }
+</style>
+<div class="apps" id="atgame">
+<div class="app full trailcard" id="gamecard">
+  <a class="trailimg" href="atgame/" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame.png" width="340" height="130" loading="lazy"
+     alt="Pixel art: hikers on the ledge of McAfee Knob at dusk, one more coming up the trail below, blue ridges behind"></a>
+  <p class="trailcap"><i><a href="atgame/">Appalachian Trail GA→ME</a></i> &mdash; a game about a thru-hike, from Springer Mountain to Katahdin.
+  The first thirty miles are free, in your browser, on a phone or a computer. The whole trail comes out in early February 2027.
+  <a href="atgame/">The game's page</a>, or <a href="atgame/play/">start walking</a>.</p>
+</div>
+</div>
+
 <!-- Log, the game: a card between Wander and the apps (his pick 11-26). The picture, the seal and the name go to its page, log/. -->
 <style>
   /* Log's card: the raised ground of Wander's card, the log centered on it, the short caption under it */
