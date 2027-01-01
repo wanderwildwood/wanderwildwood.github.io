@@ -49,11 +49,11 @@
      and inks above are the gray page. Warm paper by day, redwood bark by night, moss for what can be pressed, the seals in
      their vermilion, all from the palette the games share. Text on --paper and --raise is WCAG AA or better in both. */
   :root { --seal: var(--ink); --heart: currentColor; --moss: var(--ink); --fire: var(--ink); }
-  :root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --edge: #bdae91; --hard: rgba(66, 47, 41, .24); --floor: #7a6058; --seal: #b0301f; --heart: #b0301f; --moss: #37562f; --fire: #8a4a12; }
+  :root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --edge: #bdae91; --hard: rgba(66, 47, 41, .24); --floor: #7a6058; --seal: #b0301f; --heart: #b0301f; --moss: #37562f; --fire: #8a4a12; --llama: #55301a; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; }
+    :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
   }
-  :root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; }
+  :root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -422,7 +422,7 @@
   @media (min-width: calc(1120px + 8rem)) { button.tone { top: 8.85rem; } }
   :root:not([data-tone="gray"]) .gobtn { border-color: var(--moss); color: var(--moss); }
   :root:not([data-tone="gray"]) .gobtn:hover { background: var(--moss); color: var(--paper); }
-  :root:not([data-tone="gray"]) .feedlink .llama { color: var(--fire); }
+  :root:not([data-tone="gray"]) .feedlink .llama { color: var(--llama); }
   :root:not([data-tone="gray"]) .feedlink:hover .llama, :root:not([data-tone="gray"]) .feedlink:hover .heart { color: inherit; }
   :root:not([data-tone="gray"]) h1 .jp { color: var(--moss); }
   :root:not([data-tone="gray"]) #sanpo .shot { filter: none; }
