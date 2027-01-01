@@ -36,8 +36,19 @@
   .corner-seal { position: fixed; z-index: 2; left: 14px; top: 14px; line-height: 0; padding: 4px; background: var(--paper); border: 2px solid var(--edge); }
   .corner-seal span { display: block; width: 30px; height: 48px; background: var(--ink);
     -webkit-mask: url(../shots/settle/settle-seal-mask.png) 0 0 / 100% 100%; mask: url(../shots/settle/settle-seal-mask.png) 0 0 / 100% 100%; }
-  #display { position: fixed; z-index: 2; right: 14px; top: 14px; font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
+  .corner { position: fixed; z-index: 2; right: 14px; top: 14px; display: flex; align-items: stretch; gap: 8px; }
+  #display { font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
     background: var(--paper); border: 2px solid var(--edge); padding: 8px 10px; cursor: pointer; }
+  #sound { position: relative; width: 40px; padding: 0; cursor: pointer; color: var(--soft); background: var(--paper); border: 2px solid var(--edge); }   /* a speaker: crossed out, or a wave off it */
+  #sound[hidden] { display: none; }
+  #sound::before { content: ""; position: absolute; left: 7px; top: calc(50% - 7px); width: 12px; height: 14px; background: currentColor;
+    clip-path: polygon(0 29%, 34% 29%, 100% 0, 100% 100%, 34% 71%, 0 71%); }
+  #sound::after { content: ""; position: absolute; left: 22px; top: calc(50% - 4px); width: 8px; height: 8px;
+    background: linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%); }
+  #sound[aria-pressed="true"] { color: var(--ink); }
+  #sound[aria-pressed="true"]::after { left: 16px; top: calc(50% - 8px); width: 12px; height: 16px; background: none;
+    border: 2px solid transparent; border-right-color: currentColor; border-radius: 50%; }
+  #sound:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .corner-seal:hover { border-color: var(--ink); }
   #display:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
@@ -59,16 +70,16 @@
   #shell { position: fixed; z-index: 4; padding: 0; border: 0; background: url(shell.png) 0 0 no-repeat; cursor: pointer;
     image-rendering: pixelated; image-rendering: crisp-edges; -webkit-tap-highlight-color: transparent; }
   :root[data-tone="gray"] #shell { filter: grayscale(1); }
-  html:not(.live) :is(#shell, #display, #shore) { display: none; }
+  html:not(.live) :is(#shell, .corner, #shore) { display: none; }
   @media (max-width: 40rem) { .card { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: auto; left: 16px; padding: 1rem 1.05rem 0.95rem; font-size: 15px; }
-    .card h1 { font-size: 27px; } .corner-seal { left: 8px; top: 8px; padding: 3px; } #display { right: 8px; top: 8px; } }
-  @media (max-height: 30rem) { .card { bottom: 16px; width: 31rem; padding-right: 76px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); } .card .links, .card small { padding-right: 0; } #display { right: auto; left: 64px; } }   /* a phone on its side: the shell has its own margin, nothing reads under it */
+    .card h1 { font-size: 27px; } .corner-seal { left: 8px; top: 8px; padding: 3px; } .corner { right: 8px; top: 8px; } }
+  @media (max-height: 30rem) { .card { bottom: 16px; width: 31rem; padding-right: 76px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); } .card .links, .card small { padding-right: 0; } .corner { right: auto; left: 64px; } }   /* a phone on its side: the shell has its own margin, nothing reads under it */
 </style>
 </head>
 <body>
 <canvas id="shore" role="img" aria-label="A shore seen from above: the sea runs up over the sand for four seconds, covers it, and draws back off it for six."></canvas>
 <a class="corner-seal" href="https://wanderthe.dev/" aria-label="wanderthe.dev" title="wanderthe.dev"><span></span></a>
-<button type="button" id="display">Gray</button>
+<div class="corner"><button type="button" id="sound" aria-pressed="false" hidden></button><button type="button" id="display">Gray</button></div>
 <main class="card" id="card">
   <h1>Settle<span lang="ja">凪 nagi</span></h1>
   <p class="sub">Waves on a shore to breathe with.</p>
@@ -81,5 +92,6 @@
 </main>
 <button type="button" id="shell" aria-controls="card" aria-expanded="true" aria-label="Put the card away" title="Put the card away"></button>
 <script src="shore.js"></script>
+<script src="sound.js"></script>
 </body>
 </html>

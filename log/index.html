@@ -57,10 +57,21 @@
     background: var(--paper); border: 2px solid var(--edge); }
   .corner-seal img { width: 30px; height: 48px; image-rendering: pixelated; }   /* the seal's 30 x 48 grid, one px each, on phones too (whole pixels) */
   .corner-seal:hover { border-color: var(--ink); }
-  #display { position: fixed; z-index: 4; right: 14px; top: 14px; font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
+  .corner { position: fixed; z-index: 4; right: 14px; top: 14px; display: flex; align-items: stretch; gap: 8px; }
+  #display { font: 11px/1 var(--pixel); letter-spacing: .06em; color: var(--ink);
     background: var(--paper); border: 2px solid var(--edge); padding: 6px 8px; cursor: pointer; }
+  #sound { position: relative; width: 40px; padding: 0; cursor: pointer; color: var(--soft); background: var(--paper); border: 2px solid var(--edge); }   /* a speaker: crossed out, or a wave off it */
+  #sound[hidden] { display: none; }
+  #sound::before { content: ""; position: absolute; left: 7px; top: calc(50% - 7px); width: 12px; height: 14px; background: currentColor;
+    clip-path: polygon(0 29%, 34% 29%, 100% 0, 100% 100%, 34% 71%, 0 71%); }
+  #sound::after { content: ""; position: absolute; left: 22px; top: calc(50% - 4px); width: 8px; height: 8px;
+    background: linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%); }
+  #sound[aria-pressed="true"] { color: var(--ink); }
+  #sound[aria-pressed="true"]::after { left: 16px; top: calc(50% - 8px); width: 12px; height: 16px; background: none;
+    border: 2px solid transparent; border-right-color: currentColor; border-radius: 50%; }
+  #sound:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   #display:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  @media (max-width: 40rem) { .corner-seal { left: 8px; top: 8px; padding: 3px; } #display { right: 8px; top: 8px; } }
+  @media (max-width: 40rem) { .corner-seal { left: 8px; top: 8px; padding: 3px; } .corner { right: 8px; top: 8px; } }
 
   /* ---- the ruler: the year as a hairline at the right edge, quiet, the classes ticked, a small mark for today ---- */
   .ruler { position: fixed; z-index: 3; right: 10px; top: 24vh; bottom: 24vh; width: 20px; pointer-events: none; }
@@ -130,7 +141,7 @@
 <p class="when-label" id="when" aria-live="polite"></p>
 <div class="cue" id="cue" aria-hidden="true"></div>
 <a class="corner-seal" href="https://wanderthe.dev/" aria-label="wanderthe.dev" title="wanderthe.dev"><img src="seal.png" width="30" height="48" alt=""></a>
-<button type="button" id="display" aria-pressed="false" hidden>Color</button>
+<div class="corner"><button type="button" id="sound" aria-pressed="false" hidden></button><button type="button" id="display" aria-pressed="false" hidden>Color</button></div>
 <div class="ruler" id="ruler" aria-hidden="true"><b id="mark"></b></div>
 <div class="slip" id="slip"></div>
 <div class="lead" id="lead"></div>
@@ -603,6 +614,7 @@ function startFall() {
   const t0 = performance.now();
   const next = () => {                                      // every frame, in order, each held for its own time
     window.fallLog.push([fall.i, Math.round(performance.now() - t0)]); dirty = true; draw();
+    if (window.logSound) logSound.fall(fall.i);
     if (fall.i >= P.fall.frames.length - 1) { setTimeout(() => { fall.done = true; dirty = true; onScroll(); }, 0); return; }
     setTimeout(() => { fall.i++; next(); }, FALL_MS[fall.i]);
   };
@@ -893,5 +905,6 @@ document.addEventListener("palettechange", e => {
   lastSig = ""; dirty = true;
 });
 </script>
+<script src="sound.js"></script>
 </body>
 </html>

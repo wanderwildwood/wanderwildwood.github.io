@@ -24,6 +24,7 @@
     want = s; s.src = name + (gray() ? '' : '-color') + '.webp';
   }
   var want;
+  window.settleClock = t0;      // (the sound keeps time with the picture by it)
 
   function lay() {
     var d = window.devicePixelRatio || 1, vw = innerWidth, vh = innerHeight, was = set;
