@@ -409,9 +409,10 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --eink: contrast(0.82); } }   /* at night the dark shots' black lifted to the screen's charcoal */
   :root[data-theme="dark"] { --eink: contrast(0.82); }
   .shot { filter: var(--eink); }
-  /* komadori, alone in "Other things", one card the width of the page as Home's is: the capture screen beside the words */
+  /* komadori, under Settle, one card the width of the page as Home's is: the capture screen beside the words */
   #komadori { grid-column: 1 / -1; background: var(--raise); border: 1px solid var(--rule); border-radius: 8px;
     box-shadow: 6px 6px 0 var(--hard); padding: 1.4rem 1.5rem 1.5rem; }
+  @media (max-width: 40rem) { #komadori { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }   /* as the cards above it */
   #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }
   #komadori .lymishot img { width: 100%; height: auto; max-width: none; display: block; }
   #komadori h4 { margin: 0 0 .6rem; font-size: 1.35rem; } #komadori h4 .sub { color: var(--quiet); font-size: .9em; }
@@ -742,6 +743,31 @@
 </div>
 <script src="shots/settle/tide.js?4"></script>
 <script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames-color.png', 'shots/settle/tide-frames.png?2');</script>
+
+<!-- komadori: under Settle's card, above the shelf of apps -->
+<div class="apps">
+
+<div class="app full lymicard" id="komadori">
+  <div class="lymirow">
+  <a class="lymishot" href="komadori/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
+       alt="komadori's capture screen over a film of a felted figure on a cutting mat, shot one frame at a time: the figure leans in toward the lens and settles into a crouch, at each press the round shutter darkens for a moment and the frame count at the right climbs by one, from 1 to 44, the last frame showing faintly over each new one."></a>
+  <div class="lymitext">
+  <h4><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
+  <p class="en">Frame-by-frame capture for stop motion. On a phone with several rear lenses it looks for
+  every one the phone will let it open, even those Android leaves off its list.</p>
+  <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
+  Onion skin shows the last frame faintly over the next; drawn guides mark where things were; an interval
+  timer shoots on its own; and any lens that offers RAW can save it.</p>
+  <p class="links go"><a class="gobtn" href="komadori/"><span class="en">How komadori works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
+    <a href="https://github.com/wanderwildwood/komadori">Source</a>
+    <a href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a>
+    <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
+  </div>
+  </div>
+</div>
+
+
+</div>
 
 
 <section class="shelf" id="apps">
@@ -1746,7 +1772,7 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   if (location.hash) go(location.hash.slice(1), false);
   // once the reader reaches the bottom of the page, or goes back up past the shelf's heading, the open category drawer
   // closes, so the categories are all folded when they come back (the shelf itself stays open); the page is held still while it folds (his ask 11-26)
-  var busy = false;                                  // (this script runs before komadori's card is on the page)
+  var busy = false;                                  // (this script runs before the footer is on the page)
   addEventListener('scroll', function () {
     if (busy) return;
     // a drawer just opened: the one above folding can drop the page to its bottom, which must not fold the new one
@@ -1756,7 +1782,7 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
       busy = false;
       var open = document.querySelectorAll('details.drawer[open]'); if (!open.length) return;
       // at the very bottom of the page, or back up past the shelf's own heading: fold, holding that landmark still
-      var head = document.querySelector('#apps > .shelfcard'), past = document.getElementById('komadori'), mark = null;
+      var head = document.querySelector('#apps > .shelfcard'), past = document.querySelector('footer.kumo'), mark = null;
       var end = document.documentElement.scrollHeight - (scrollY + innerHeight) < 120;   // at the bottom of the page
       if (end && past) mark = past;
       else if (head && head.getBoundingClientRect().top > innerHeight) mark = head;        // back up past the shelf's heading (it's below the screen)
@@ -1768,32 +1794,6 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   }, { passive: true });
 })();
 </script>
-
-
-
-<div class="apps">
-
-<div class="app full lymicard" id="komadori">
-  <div class="lymirow">
-  <a class="lymishot" href="komadori/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
-       alt="komadori's capture screen over a film of a felted figure on a cutting mat, shot one frame at a time: the figure leans in toward the lens and settles into a crouch, at each press the round shutter darkens for a moment and the frame count at the right climbs by one, from 1 to 44, the last frame showing faintly over each new one."></a>
-  <div class="lymitext">
-  <h4><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
-  <p class="en">Frame-by-frame capture for stop motion. On a phone with several rear lenses it looks for
-  every one the phone will let it open, even those Android leaves off its list.</p>
-  <p class="en">The exposure, focus and white balance lock for the whole film, so frames shot days apart still match.
-  Onion skin shows the last frame faintly over the next; drawn guides mark where things were; an interval
-  timer shoots on its own; and any lens that offers RAW can save it.</p>
-  <p class="links go"><a class="gobtn" href="komadori/"><span class="en">How komadori works</span></a><a class="gobtn" href="https://github.com/wanderwildwood/komadori/releases/latest/download/komadori.apk"><span class="en">Download</span></a>
-    <a href="https://github.com/wanderwildwood/komadori">Source</a>
-    <a href="https://github.com/wanderwildwood/komadori/releases/latest">Release notes</a>
-    <a class="obtainium" href="obtainium://add/https://github.com/wanderwildwood/komadori" hidden>Obtainium</a></p>
-  </div>
-  </div>
-</div>
-
-
-</div>
 
 </main>
 <footer class="kumo"><a href="wanderthegame/"><picture><source srcset="kumo-dark-color.gif" data-gray="kumo-dark.gif" media="(prefers-color-scheme: dark)" data-dark-source><img src="kumo-color.gif" data-gray="kumo.gif" width="172" height="140" alt="Kumo the llama grazing. Opens the page of Wander, the game." loading="lazy"></picture><img class="shroom" src="shots/wood-agaric-color.png" data-gray="shots/wood-agaric.png" width="21" height="24" alt="" style="left: 0.7rem"><img class="shroom" src="shots/wood-bolete-color.png" data-gray="shots/wood-bolete.png" width="15" height="12" alt="" style="left: 2.2rem"><img class="shroom" src="shots/wood-tuft-color.png" data-gray="shots/wood-tuft.png" width="21" height="15" alt="" style="right: 2rem"><img class="shroom" src="shots/wood-chanterelle-color.png" data-gray="shots/wood-chanterelle.png" width="18" height="18" alt="" style="right: 0.6rem"></a><p class="copy">© 2026 wander wildwood</p></footer>
