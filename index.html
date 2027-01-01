@@ -484,6 +484,19 @@
   </div>
 </div>
 
+<!-- Wander, Log and Settle: one large card holding the three, as they are one world (1 Jan 2027) -->
+<style>
+  .world { background: color-mix(in srgb, var(--paper) 93%, var(--ink)); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 6px 6px 0 var(--hard);
+    padding: 1.3rem 1.6rem 1.9rem 1.3rem; margin: 1.2rem 0 2rem; }
+  .world .apps { margin-top: 0; margin-bottom: 0; }
+  .world > .apps + .apps, .world > script + .apps, .world > style + .apps { margin-top: 1.5rem; }
+  @media (max-width: 40rem) { .world { padding: 0.45rem 0.7rem 0.9rem 0.45rem; margin-left: -0.6rem; margin-right: -0.6rem; }
+    .world .apps { grid-template-columns: minmax(0, 1fr); }
+    .world #sanpo, .world #kuchiki, .world #nagi { margin-left: 0; margin-right: 0; padding-left: 0.7rem; padding-right: 0.7rem; }
+    .world .gobtn { padding-left: 0.5rem; padding-right: 0.5rem; } }
+  @media (max-width: 23rem) { .world .gobtn { white-space: normal; } }
+</style>
+<section class="world" aria-label="Wander, and two places from its world">
 <div class="apps" id="wander">
 <div class="app full" id="sanpo">
   <div class="shotwrap">
@@ -508,38 +521,6 @@
   </div>
   <p class="links go foot"><span class="under-desc"><a class="gobtn" href="wanderthegame/"><span class="en">Walk through the game's page</span></a></span><span class="under-side"><a class="gobtn" href="wanderthegame/#soon"><svg class="mail" viewBox="0 0 13 10" aria-hidden="true"><path fill="currentColor" shape-rendering="crispEdges" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM11,0h1v1h-1zM12,0h1v1h-1zM0,1h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM3,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM0,4h1v1h-1zM4,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM0,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM0,6h1v1h-1zM6,6h1v1h-1zM12,6h1v1h-1zM0,7h1v1h-1zM12,7h1v1h-1zM0,8h1v1h-1zM12,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1z"/></svg><span class="en">Tell me when it's out</span></a></span></p>
 
-</div>
-</div>
-
-<!-- Appalachian Trail GA→ME: a card like Log's, its picture (McAfee Knob) and name go to its page, atgame/ -->
-<style>
-  #gamecard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
-    padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center; }
-  @media (max-width: 40rem) { #gamecard { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
-  #gamecard .trailimg { display: block; width: 100%; max-width: 1020px; margin: 0.4rem auto 0; }
-  #gamecard .trailimg img { width: 100%; height: auto; max-width: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-  #gamecard .capline { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0.9rem auto 0; }   /* the game's icon beside the words, as tall as Log's seal */
-  #gamecard .blaze { flex: 0 0 auto; display: block; width: 3rem; height: 3rem; opacity: .9; }
-  #gamecard .blaze:hover { opacity: 1; }
-  #gamecard .blaze img { display: block; width: 100%; height: 100%; border-radius: 4px; image-rendering: pixelated; image-rendering: crisp-edges; }
-  #gamecard .trailcap { margin: 0; max-width: 38rem; text-align: center; color: var(--quiet); font-size: 0.95rem; line-height: 1.5; }
-  #gamecard .trailcap a { color: var(--ink); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gamecard :is(.trailimg, .blaze) img { filter: brightness(.8); } }
-  :root[data-theme="dark"] #gamecard :is(.trailimg, .blaze) img { filter: brightness(.8); }
-  :root[data-tone="gray"] #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1); }
-  @media (prefers-color-scheme: dark) { :root[data-tone="gray"]:not([data-theme="light"]) #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1) brightness(.8); } }
-  :root[data-tone="gray"][data-theme="dark"] #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1) brightness(.8); }
-</style>
-<div class="apps" id="atgame">
-<div class="app full trailcard" id="gamecard">
-  <a class="trailimg" href="atgame/" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame.png" width="340" height="130" loading="lazy"
-     alt="Pixel art: hikers on the ledge of McAfee Knob at dusk, one more coming up the trail below, blue ridges behind"></a>
-  <div class="capline">
-  <a class="blaze" href="atgame/" title="Appalachian Trail GA→ME" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame-icon.png" width="48" height="48" alt="" loading="lazy"></a>
-  <p class="trailcap"><i><a href="atgame/">Appalachian Trail GA→ME</a></i> &mdash; a game about a thru-hike, from Springer Mountain to Katahdin.
-  The first thirty miles are free, in your browser, on a phone or a computer. The whole trail comes out in early February 2027.
-  <a href="atgame/">The game's page</a>, or <a href="atgame/play/">start walking</a>.</p>
-  </div>
 </div>
 </div>
 
@@ -711,7 +692,7 @@
 })();
 </script>
 
-<!-- Settle: a card under Log's. The seal and the name are the download; there is no page of its own yet. -->
+<!-- Settle: a card under Log's. The picture, the seal and the name go to its page, settle/. -->
 <style>
   /* Settle's card: Log's raised ground, the shore breathing on it (four seconds in, six out), the short caption under it */
   #nagi { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
@@ -742,11 +723,44 @@
   the sand, out as it draws back. <a href="https://github.com/wanderwildwood/nagi/releases/latest/download/nagi.apk">Download</a>, or find it <a href="https://wanderwildwood.itch.io/settle">on itch.io</a>.</p>
   </div>
 </div>
+</section>
 </div>
 <script src="shots/settle/tide.js?4"></script>
 <script>settleTide(document.getElementById('tidecv'), 'shots/settle/tide-frames-color.png', 'shots/settle/tide-frames.png?2');</script>
 
-<!-- komadori: under Settle's card, above the shelf of apps -->
+<!-- Appalachian Trail GA→ME: a card like Log's, its picture (McAfee Knob) and name go to its page, atgame/ -->
+<style>
+  #gamecard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
+    padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center; }
+  @media (max-width: 40rem) { #gamecard { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
+  #gamecard .trailimg { display: block; width: 100%; max-width: 1020px; margin: 0.4rem auto 0; }
+  #gamecard .trailimg img { width: 100%; height: auto; max-width: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #gamecard .capline { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0.9rem auto 0; }   /* the game's icon beside the words, as tall as Log's seal */
+  #gamecard .blaze { flex: 0 0 auto; display: block; width: 3rem; height: 3rem; opacity: .9; }
+  #gamecard .blaze:hover { opacity: 1; }
+  #gamecard .blaze img { display: block; width: 100%; height: 100%; border-radius: 4px; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #gamecard .trailcap { margin: 0; max-width: 38rem; text-align: center; color: var(--quiet); font-size: 0.95rem; line-height: 1.5; }
+  #gamecard .trailcap a { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #gamecard :is(.trailimg, .blaze) img { filter: brightness(.8); } }
+  :root[data-theme="dark"] #gamecard :is(.trailimg, .blaze) img { filter: brightness(.8); }
+  :root[data-tone="gray"] #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1); }
+  @media (prefers-color-scheme: dark) { :root[data-tone="gray"]:not([data-theme="light"]) #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1) brightness(.8); } }
+  :root[data-tone="gray"][data-theme="dark"] #gamecard :is(.trailimg, .blaze) img { filter: grayscale(1) brightness(.8); }
+</style>
+<div class="apps" id="atgame">
+<div class="app full trailcard" id="gamecard">
+  <a class="trailimg" href="atgame/" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame.png" width="340" height="130" loading="lazy"
+     alt="Pixel art: hikers on the ledge of McAfee Knob at dusk, one more coming up the trail below, blue ridges behind"></a>
+  <div class="capline">
+  <a class="blaze" href="atgame/" title="Appalachian Trail GA→ME" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame-icon.png" width="48" height="48" alt="" loading="lazy"></a>
+  <p class="trailcap"><i><a href="atgame/">Appalachian Trail GA→ME</a></i> &mdash; a game about a thru-hike, from Springer Mountain to Katahdin.
+  The first thirty miles are free, in your browser, on a phone or a computer. The whole trail comes out in early February 2027.
+  <a href="atgame/">The game's page</a>, or <a href="atgame/play/">start walking</a>.</p>
+  </div>
+</div>
+</div>
+
+<!-- komadori: under the trail game's card, above the shelf of apps -->
 <div class="apps">
 
 <div class="app full lymicard" id="komadori">
