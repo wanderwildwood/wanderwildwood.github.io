@@ -15,6 +15,24 @@
 <link rel="preload" href="../fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = 'js'; try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<script>
+/* Each picture gets its day or night, color or gray file as it arrives, before it is drawn (theme.js, at the foot of the page, comes too late for that). */
+(function () {
+  var r = document.documentElement, t = r.getAttribute('data-theme'), gray = r.getAttribute('data-tone') === 'gray';
+  var dark = t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  function one(e) {
+    var at = e.tagName === 'SOURCE' ? 'srcset' : 'src';
+    if (t && e.hasAttribute('data-dark-source')) e.media = dark ? 'all' : 'not all';
+    if (gray && e.hasAttribute('data-gray') && !e.hasAttribute('data-color')) { e.setAttribute('data-color', e.getAttribute(at)); e.setAttribute(at, e.getAttribute('data-gray')); }
+    if (dark && e.hasAttribute('data-dark') && !e.hasAttribute('data-light')) { e.setAttribute('data-light', e.getAttribute('src')); e.setAttribute('src', e.getAttribute('data-dark')); }
+  }
+  if (!window.MutationObserver) return;
+  var sel = '[data-gray], [data-dark], [data-dark-source]';
+  var watch = new MutationObserver(function (all) { all.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches(sel)) one(n); n.querySelectorAll(sel).forEach(one); }); }); });
+  watch.observe(r, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', function () { watch.disconnect(); });
+})();
+</script>
 <style>
   /* The same paper as the home page: day an E Ink grey, night a charcoal, as the Kompakt's screen is.
      Text is WCAG AA or better on both. */
