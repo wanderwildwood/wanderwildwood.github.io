@@ -1028,7 +1028,7 @@
 
 <div class="app" id="soroban">
   <img class="shot" src="shots/soroban.png" data-dark="shots/dark/soroban.png" width="400" height="627" loading="lazy"
-       alt="Abacus&#x27;s Calculate page: a bracketed sum, (48.50−12.75)÷2 = 17.875, with (1,250+375)×1.08 = 1,755 above it in the history">
+       alt="Abacus&#x27;s Calculate page: a bracketed sum, (38.5+16.25)÷3 = 18.25, also shown as 18 1/4, over the keys">
   <h4>Abacus <span class="jp">/ 算盤 soroban</span></h4>
   <p class="en">Sums with brackets and the scientific functions a page away, a graph of up to three
   curves, and a programmer's calculator in four bases. Converts 24 kinds of unit, currency included,
@@ -1765,7 +1765,7 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
   d.querySelector('summary').addEventListener('click', function () { window.drawerOpenedAt = Date.now(); });
   d.addEventListener('toggle', function () {
     if (!d.open) return;
-    window.drawerOpenedAt = Date.now();   // the page jumps while the one above folds: the bottom-fold below waits it out
+    window.drawerOpenedAt = Date.now();   // the page jumps while the one above folds: the fold below waits it out
     var closed = false;
     document.querySelectorAll('details.drawer[open]').forEach(function (o) { if (o !== d) { o.open = false; closed = true; } });
     // the one above closing would throw the reader down the page: keep them at the top of the drawer they opened
@@ -1786,23 +1786,20 @@ document.querySelectorAll('details.drawer').forEach(function (d) {     // one dr
     if (el && (el.tagName === 'DETAILS' || el.closest('details'))) { e.preventDefault(); go(id, true); }
   });
   if (location.hash) go(location.hash.slice(1), false);
-  // once the reader reaches the bottom of the page, or goes back up past the shelf's heading, the open category drawer
-  // closes, so the categories are all folded when they come back (the shelf itself stays open); the page is held still while it folds (his ask 11-26)
+  // once the reader goes back up past the shelf's heading, the open category drawer closes (never at the bottom of the
+  // page: the drawers sit near it now, and the last app was folded away while being read, his word 1 Jan), so the categories are all folded when they come back (the shelf itself stays open); the page is held still while it folds (his ask 11-26)
   var busy = false;                                  // (this script runs before the footer is on the page)
   addEventListener('scroll', function () {
     if (busy) return;
-    // a drawer just opened: the one above folding can drop the page to its bottom, which must not fold the new one
+    // a drawer just opened: the one above folding moves the page, which must not fold the new one
     if (Date.now() - (window.drawerOpenedAt || 0) < 800) return;
     busy = true;
     requestAnimationFrame(function () {
       busy = false;
       var open = document.querySelectorAll('details.drawer[open]'); if (!open.length) return;
-      // at the very bottom of the page, or back up past the shelf's own heading: fold, holding that landmark still
-      var head = document.querySelector('#apps > .shelfcard'), past = document.querySelector('footer.kumo'), mark = null;
-      var end = document.documentElement.scrollHeight - (scrollY + innerHeight) < 120;   // at the bottom of the page
-      if (end && past) mark = past;
-      else if (head && head.getBoundingClientRect().top > innerHeight) mark = head;        // back up past the shelf's heading (it's below the screen)
-      if (!mark) return;
+      // back up past the shelf's own heading (it's below the screen): fold, holding the heading still
+      var mark = document.querySelector('#apps > .shelfcard');
+      if (!mark || mark.getBoundingClientRect().top <= innerHeight) return;
       var before = mark.getBoundingClientRect().top;
       open.forEach(function (d) { d.open = false; });
       window.scrollBy(0, mark.getBoundingClientRect().top - before);
