@@ -488,13 +488,16 @@
 
 <!-- Wander, Log and Settle: one large card holding the three, as they are one world (1 Jan 2027) -->
 <style>
-  .world { background: color-mix(in srgb, var(--paper) 93%, var(--ink)); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 6px 6px 0 var(--hard);
-    padding: 1.3rem 1.6rem 1.9rem 1.3rem; margin: 1.2rem 0 2rem; }
+  /* one card, one frame: the three lie flat on it with a thin line between them, and Wander's picture has no frame of its own */
+  .world { background: var(--raise); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 6px 6px 0 var(--hard);
+    padding: 1.5rem 1.6rem 1.9rem; margin: 1.2rem 0 2rem; }
   .world .apps { margin-top: 0; margin-bottom: 0; }
-  .world > .apps + .apps, .world > script + .apps, .world > style + .apps { margin-top: 1.5rem; }
-  @media (max-width: 40rem) { .world { padding: 0.45rem 0.7rem 0.9rem 0.45rem; margin-left: -0.6rem; margin-right: -0.6rem; }
+  .world > .apps + .apps, .world > script + .apps, .world > style + .apps { margin-top: 2rem; }
+  .world #sanpo, .world #kuchiki, .world #nagi { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-left: 0; margin-right: 0; }
+  .world #kuchiki, .world #nagi { border-top: 2px solid var(--rule); padding-top: 1.2rem; }
+  .world #sanpo .shot { border: 0; border-radius: 0; box-shadow: none; }
+  @media (max-width: 40rem) { .world { padding: 0.9rem 0.8rem 1.3rem; margin-left: -0.6rem; margin-right: -0.6rem; }
     .world .apps { grid-template-columns: minmax(0, 1fr); }
-    .world #sanpo, .world #kuchiki, .world #nagi { margin-left: 0; margin-right: 0; padding-left: 0.7rem; padding-right: 0.7rem; }
     .world .gobtn { padding-left: 0.5rem; padding-right: 0.5rem; } }
   @media (max-width: 23rem) { .world .gobtn { white-space: normal; } }
 </style>
