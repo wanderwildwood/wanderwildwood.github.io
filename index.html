@@ -64,14 +64,14 @@
   }
   :root[data-theme="dark"] { --ink: #dddcd7; --quiet: #a4a39d; --rule: #3d3d3a; --paper: #222221; --raise: #2a2a28; --line: #76756f; --edge: #4a4a46; --lift: 0 1px 1px rgba(0, 0, 0, .4), 0 10px 22px -14px rgba(0, 0, 0, .9); --hard: rgba(0, 0, 0, .5); --floor: #3a3a3a; color-scheme: dark; }
   /* In color (2027-01-01), unless the second button in the corner has been pressed (data-tone="gray", theme.js): the papers
-     and inks above are the gray page. Warm paper by day, redwood bark by night, moss for what can be pressed, the seals in
+     and inks above are the gray page. Warm paper by day, dark oak by night, moss for what can be pressed, the seals in
      their vermilion, all from the palette the games share. Text on --paper and --raise is WCAG AA or better in both. */
   :root { --seal: var(--ink); --heart: currentColor; --moss: var(--ink); --fire: var(--ink); }
   :root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --edge: #bdae91; --hard: rgba(66, 47, 41, .24); --floor: #7a6058; --seal: #b0301f; --heart: #b0301f; --moss: #37562f; --fire: #8a4a12; --llama: #55301a; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
+    :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #443b2b; --paper: #1e1a13; --raise: #282319; --line: #857860; --edge: #544a37; --hard: rgba(0, 0, 0, .5); --floor: #443b2c; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
   }
-  :root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --edge: #5a483c; --hard: rgba(0, 0, 0, .5); --floor: #4a382f; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
+  :root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #443b2b; --paper: #1e1a13; --raise: #282319; --line: #857860; --edge: #544a37; --hard: rgba(0, 0, 0, .5); --floor: #443b2c; --seal: #d8604a; --heart: #d8604a; --moss: #a3bd84; --fire: #e0a457; --llama: #9c6a43; }
   * { box-sizing: border-box; }
   body {
     margin: 0;

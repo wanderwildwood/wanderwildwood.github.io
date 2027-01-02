@@ -6,9 +6,9 @@
 :root:not([data-tone="gray"]) { --ink: #2b241d; --quiet: #5d5140; --rule: #cdbfa5; --paper: #e5dbc6; --raise: #eee6d5; --line: #8f7c5c; --hard: rgba(66, 47, 41, .24); --moss: #37562f;
   --peek: url(/shots/wander-peek-color.png); --peek-feather: url(/shots/wander-peek-feather-color.png); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
+  :root:not([data-tone="gray"]):not([data-theme="light"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #443b2b; --paper: #1e1a13; --raise: #282319; --line: #857860; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
 }
-:root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #4a3a30; --paper: #211815; --raise: #2c211c; --line: #8a7760; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
+:root[data-theme="dark"]:not([data-tone="gray"]) { --ink: #e9dfcd; --quiet: #b3a58e; --rule: #443b2b; --paper: #1e1a13; --raise: #282319; --line: #857860; --hard: rgba(0, 0, 0, .5); --moss: #a3bd84; }
 
 button.theme.tone { top: calc(3.75rem + env(safe-area-inset-top, 0px)); }
 :root:not([data-tone="gray"]) h1 .jp { color: var(--moss); }
