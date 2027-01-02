@@ -4,8 +4,36 @@
   <link href="https://wanderthe.dev/"/>
   <link rel="self" href="https://wanderthe.dev/feed.xml"/>
   <id>https://wanderthe.dev/feed.xml</id>
-  <updated>2027-01-01T17:43:52Z</updated>
+  <updated>2027-01-02T15:17:06Z</updated>
   <author><name>wander wildwood</name></author>
+  <entry>
+    <title>Messaging 1.35.91</title>
+    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.91"/>
+    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.91</id>
+    <updated>2027-01-02T15:17:06Z</updated>
+    <content type="text"># Messaging 1.35.91
+
+- Pressing Back while you record a voice message in a text conversation now lets go of the microphone, so other apps can use it. The unsent recording is deleted</content>
+  </entry>
+  <entry>
+    <title>Time 0.2.40</title>
+    <link href="https://github.com/wanderwildwood/tokei/releases/tag/v0.2.40"/>
+    <id>https://github.com/wanderwildwood/tokei/releases/tag/v0.2.40</id>
+    <updated>2027-01-02T14:59:44Z</updated>
+    <content type="text"># Time 0.2.40
+
+- The night clock turns to whichever side the phone stands on, so the cable can come out either way. It remembers the side for the next night.
+- How it tells which side is up on the Kompakt comes from [CompactClock](https://github.com/dvdaltizer/compactclock-for-kompakt).</content>
+  </entry>
+  <entry>
+    <title>Sky 0.13.28</title>
+    <link href="https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.28"/>
+    <id>https://github.com/wanderwildwood/soramoyo/releases/tag/v0.13.28</id>
+    <updated>2027-01-02T12:53:16Z</updated>
+    <content type="text"># Sky 0.13.28
+
+- Today now shows the UV index right now from the forecast, beside the air quality, when you have no weather station</content>
+  </entry>
   <entry>
     <title>Atlas 0.1.38</title>
     <link href="https://github.com/wanderwildwood/chizu/releases/tag/v0.1.38"/>
@@ -389,18 +417,6 @@
 - Hold a station to put it in a folder or remove it.</content>
   </entry>
   <entry>
-    <title>Mushroom Journal 0.3.51</title>
-    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.51"/>
-    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.51</id>
-    <updated>2026-12-31T15:51:01Z</updated>
-    <content type="text"># Mushroom Journal 0.3.51
-
-- The first page shows your finds and nothing else.
-- Backup and About are under the i.
-- Delete is at the foot of a find, so it is not beside the list.
-- The line at the top says how many kinds are about this month. Tap it to read them.</content>
-  </entry>
-  <entry>
     <title>Hum 0.1.35</title>
     <link href="https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.35"/>
     <id>https://github.com/wanderwildwood/hanauta/releases/tag/v0.1.35</id>
@@ -411,6 +427,18 @@
 - The chosen note is named in words, such as &quot;G4, half a beat&quot;.
 - The key and speed are one quiet line.
 - Arrows for the next bars appear only when there are more bars.</content>
+  </entry>
+  <entry>
+    <title>Mushroom Journal 0.3.51</title>
+    <link href="https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.51"/>
+    <id>https://github.com/wanderwildwood/kinokocho/releases/tag/v0.3.51</id>
+    <updated>2026-12-31T15:51:01Z</updated>
+    <content type="text"># Mushroom Journal 0.3.51
+
+- The first page shows your finds and nothing else.
+- Backup and About are under the i.
+- Delete is at the foot of a find, so it is not beside the list.
+- The line at the top says how many kinds are about this month. Tap it to read them.</content>
   </entry>
   <entry>
     <title>Time 0.2.38</title>
@@ -443,18 +471,6 @@
 
 - Settings, Wave for the next step: in cook mode, pass a hand over the top of the phone to go to the next step. It is off until you turn it on
 - The sensor this uses is read only while cook mode is open, and nothing it says is kept or sent</content>
-  </entry>
-  <entry>
-    <title>Messaging 1.35.86</title>
-    <link href="https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.86"/>
-    <id>https://github.com/wanderwildwood/kotozute/releases/tag/v1.35.86</id>
-    <updated>2026-12-31T11:11:42Z</updated>
-    <content type="text"># Messaging 1.35.86
-
-- Signal: photos go out at the right size. A Kompakt photo was sent at 816 x 612 before; it is sent at 1600 x 1200 now, and the right way up
-- Signal: Settings, Sending, Photo quality over Signal has a High setting that sends a Kompakt photo at its full size
-- Pictures in a chat have a rounded line around them, like the text messages
-- Settings, Display, Hide the tabs: one list with everything in it, instead of All, Groups and Unknown</content>
   </entry>
   <entry>
     <title>Tuner 0.1.64</title>
@@ -619,51 +635,6 @@
 - A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
 - The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
 - The pages of About fill the screen to the foot
-- The last page of a list is filled, instead of ending in blank space</content>
-  </entry>
-  <entry>
-    <title>Feeds 0.6.39</title>
-    <link href="https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.39"/>
-    <id>https://github.com/wanderwildwood/kirinuki/releases/tag/v0.6.39</id>
-    <updated>2026-12-30T01:42:03Z</updated>
-    <content type="text"># Feeds 0.6.39
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- The volume buttons change the media volume, also while nothing is playing
-- A podcast that is in the list twice, at its old and its new address, is no longer listed as not fetched
-- The app no longer asks for storage permissions it did not use
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
-- When a server has trouble, the message says so in plain words
-- The last page of a list is filled, instead of ending in blank space
-- A long story shows under its text how far you are, such as 3 of 12
-- An article dated by day alone is shown on that day, not the day before, and never with a time it did not give
-- A sync that is only allowed on wifi no longer goes on over mobile data after one you started yourself
-- Feeds that notify also do so after a sync you started yourself
-- Scrolling while a sync brings in articles no longer repeats or skips one
-- With thanks to Chandler Anderson (zenibako), whose version of Feeds these come from</content>
-  </entry>
-  <entry>
-    <title>Recipes 0.2.37</title>
-    <link href="https://github.com/wanderwildwood/kondate/releases/tag/v0.2.37"/>
-    <id>https://github.com/wanderwildwood/kondate/releases/tag/v0.2.37</id>
-    <updated>2026-12-30T01:34:39Z</updated>
-    <content type="text"># Recipes 0.2.37
-
-- The line under the title is as thick as in Mudita&#x27;s own apps
-- On KompaktOS the app follows the phone&#x27;s own dark setting instead of showing a switch for it
-- A long word on a button is written smaller instead of breaking, and long About texts turn by whole lines
-- Scaled amounts are rounded to what a cook can measure
-- The timer button says the timer was sent to Clock, and saving a file says it was saved
-- An imported page brings labels from its category and cuisine only, not every keyword
-- Parts such as &quot;For the sauce&quot; are kept when recipe text is pasted, and Total time is added
-- The list starts at the top after a search, and Nextcloud messages stand under the buttons
-- The privacy policy and terms say when they were last changed, on what legal basis the app keeps data, and for how long
-- The pages of About fill the screen to the foot
-- Switches and tick boxes tell a screen reader what they are and whether they are on
 - The last page of a list is filled, instead of ending in blank space</content>
   </entry>
 </feed>
