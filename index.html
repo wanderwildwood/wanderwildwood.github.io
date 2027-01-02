@@ -114,6 +114,9 @@
   .shelf { margin: 2.2rem 0 2.6rem; scroll-margin-top: 1rem; }
   .shelfcard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
     padding: 1.3rem 1.5rem 1.5rem; margin: 0 0 1.6rem; }
+  .cardhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .7rem; margin: 0 0 1.1rem; text-align: left; }   /* the same heading at the top left of the cards above the shelf */
+  .cardhead a { text-decoration: none; } .cardhead a:hover { text-decoration: underline; text-decoration-style: dotted; }
+  .cardhead .appicon { width: 30px; height: 30px; border-radius: 50%; display: inline-block; vertical-align: -7px; margin-right: .6rem; }
   .shelfcard h2 { display: flex; align-items: baseline; gap: .7rem; margin: 0 0 1.1rem; }
   .shelfcard h2 .jp { white-space: nowrap; }   /* 電子ペーパー breaks as one word */
   @media (max-width: 40rem) {   /* on a phone the Japanese goes under the title, so the title keeps the width */
@@ -417,15 +420,11 @@
   @media (max-width: 40rem) { #komadori { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }   /* as the cards above it */
   #komadori .lymirow { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.2rem 2rem; align-items: center; }   /* the picture, and everything else to its right */
   #komadori .lymishot img { width: 100%; height: auto; max-width: none; display: block; }
-  #komadori h4 { margin: 0; font-size: 1.35rem; } #komadori h4 .sub { color: var(--quiet); font-size: .9em; }
-  /* the app's own icon, the robin, in its round launcher shape, to the left of the name; on a narrow card the Japanese name goes under the name as one, beside the icon */
-  #komadori h4 { position: relative; min-height: 36px; padding-left: 46px; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; column-gap: .55em; }
-  #komadori h4 .appicon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; }
   #komadori p { max-width: none; }
   #komadori .links.go { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin: .2rem 0 0; }
   #komadori .links.go .gobtn { margin: 0; }
   #komadori .links.go .turn { flex: 0 0 100%; height: 0; margin-top: -.6rem; }   /* the two buttons on one line, the plain links on the next */
-  #komadori .lymitext > p.en { margin: .8rem 0 1.1rem; }
+  #komadori .lymitext > p.en { margin: 0 0 1.1rem; }
   #komadori .cast { display: flex; justify-content: center; align-items: flex-end; gap: 1.5rem; margin: 1.2rem -1.5rem 0;
     padding: .6rem 1rem 0; background: linear-gradient(to bottom, transparent 70%, var(--floor) 70%); }
   #komadori .cast img { height: 110px; width: auto; display: block; }
@@ -502,6 +501,7 @@
   @media (max-width: 23rem) { .world .gobtn { white-space: normal; } }
 </style>
 <section class="world" aria-label="Wander, and two places from its world">
+<h2 class="cardhead">Wander family</h2>
 <div class="apps" id="wander">
 <div class="app full" id="sanpo">
   <div class="shotwrap">
@@ -738,7 +738,7 @@
   #gamecard { background: var(--raise); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 6px 6px 0 var(--hard);
     padding: 1.3rem 1.4rem 1.5rem; position: relative; text-align: center; }
   @media (max-width: 40rem) { #gamecard { padding: 1rem 0.9rem 1.2rem; margin-left: -0.25rem; margin-right: -0.25rem; } }
-  #gamecard .trailimg { display: block; width: 100%; max-width: 1020px; margin: 0.4rem auto 0; }
+  #gamecard .trailimg { display: block; width: 100%; margin: 0; }
   #gamecard .trailimg img { width: 100%; height: auto; max-width: none; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
   #gamecard .capline { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0.9rem auto 0; }   /* the game's icon beside the words, as tall as Log's seal */
   #gamecard .blaze { flex: 0 0 auto; display: block; width: 3rem; height: 3rem; opacity: .9; }
@@ -754,11 +754,12 @@
 </style>
 <div class="apps" id="atgame">
 <div class="app full trailcard" id="gamecard">
+  <h2 class="cardhead"><a href="atgame/">Appalachian Trail GA→ME</a></h2>
   <a class="trailimg" href="atgame/" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame.png" width="340" height="130" loading="lazy"
      alt="Pixel art: hikers on the ledge of McAfee Knob at dusk, one more coming up the trail below, blue ridges behind"></a>
   <div class="capline">
   <a class="blaze" href="atgame/" title="Appalachian Trail GA→ME" aria-label="Appalachian Trail GA→ME, the game's page"><img src="shots/atgame-icon.png" width="48" height="48" alt="" loading="lazy"></a>
-  <p class="trailcap"><i><a href="atgame/">Appalachian Trail GA→ME</a></i> &mdash; a game about a thru-hike, from Springer Mountain to Katahdin.
+  <p class="trailcap">A game about a thru-hike, from Springer Mountain to Katahdin.
   The first thirty miles are free, in your browser, on a phone or a computer. The whole trail comes out in early February 2027.
   <a href="atgame/">The game's page</a>, or <a href="atgame/play/">start walking</a>.</p>
   </div>
@@ -769,11 +770,11 @@
 <div class="apps">
 
 <div class="app full lymicard" id="komadori">
+  <h2 class="cardhead"><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="30" height="30" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h2>
   <div class="lymirow">
   <a class="lymishot" href="komadori/"><img class="shot" src="shots/komadori.gif" width="640" height="294" loading="lazy"
        alt="komadori's capture screen over a film of a felted figure on a cutting mat, shot one frame at a time: the figure leans in toward the lens and settles into a crouch, at each press the round shutter darkens for a moment and the frame count at the right climbs by one, from 1 to 44, the last frame showing faintly over each new one."></a>
   <div class="lymitext">
-  <h4><a href="komadori/"><img class="appicon" src="shots/komadori-icon.png" width="36" height="36" alt="">komadori</a> <span class="jp">/ 駒撮り · stop motion</span></h4>
   <p class="en">Frame-by-frame capture for stop motion. It opens every rear lens the phone will let it, and
   locks the exposure, focus and white balance for the whole film. With onion skin, drawn guides, an
   interval timer and RAW.</p>
